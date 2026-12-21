@@ -1,0 +1,98 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "RadioGroup",
+  "version": "0.1.0",
+  "tier": 2,
+  "_doc": "Container for Radio members. Owns the shared name, the value, and the WAI-ARIA roving-tabindex. Fase 1 #3b (shipped alongside Radio).",
+
+  "intent": {
+    "purpose": "Group of mutually exclusive Radio options. Owns the selection and the keyboard navigation pattern (arrow keys follow focus + select).",
+    "behaviour": [
+      "Renders a div with role='radiogroup'.",
+      "Owns the shared name attribute used by all child Radios (auto-generated if not given).",
+      "Controlled via value + onChange, OR uncontrolled via defaultValue.",
+      "Implements WAI-ARIA Radio pattern: Tab enters first/selected, arrow keys move focus+selection, Tab leaves the group entirely."
+    ],
+    "notFor": [
+      "Multi-select. Use a list of Checkboxes wrapped in a Fieldset.",
+      "A single Radio. Radios require at least 2 options to be meaningful."
+    ]
+  },
+
+  "guidance": {
+    "dos": [
+      "Label the group with <label> or a Fieldset + Legend. aria-labelledby wires to the label.",
+      "Order options from most to least common; the first option becomes the default tab stop.",
+      "Pre-select a sensible default to speed decisions."
+    ],
+    "donts": [
+      { "case": "RadioGroup with 1 Radio", "useInstead": "Switch or Checkbox", "why": "One radio can't be exclusive with anything." },
+      { "case": "RadioGroup without a label", "useInstead": "Add aria-label or wrap in Fieldset + Legend", "why": "Screen readers announce 'radio group' with no context otherwise." }
+    ],
+    "related": [
+      { "component": "Radio",    "relation": "contains",    "difference": "Children of RadioGroup." },
+      { "component": "Checkbox", "relation": "alternative", "difference": "For multi-select or independent on/off." }
+    ]
+  },
+
+  "axes": {
+    "size":        { "values": ["s", "m", "l"], "default": "m", "description": "Sizes all child Radios uniformly via inherited size." },
+    "orientation": { "values": ["vertical", "horizontal"], "default": "vertical" }
+  },
+
+  "props": {
+    "value":        { "type": "string", "description": "Controlled selected value." },
+    "defaultValue": { "type": "string", "description": "Uncontrolled initial value." },
+    "onChange":     { "type": "function", "description": "Fires with (nextValue, event) when selection changes." },
+    "name":         { "type": "string", "description": "Shared name attribute for all Radios. Auto-generated if omitted." },
+    "disabled":     { "type": "boolean", "default": false, "description": "Disables all Radios." },
+    "children":     { "type": "node", "description": "Radio components." },
+    "aria-label":   { "type": "string" },
+    "aria-labelledby": { "type": "string" }
+  },
+
+  "states": {
+    "focused":  { "kind": "intrinsic", "control": "internal", "aria": "implicit — a Radio inside has focus" }
+  },
+
+  "collection": {
+    "items": "Radio",
+    "identity": "value",
+    "selection": { "cardinality": "one", "control": "shared", "initial": "first-enabled" },
+    "navigation": { "orientation": "vertical", "wrap": true, "followsFocus": true, "disabledItems": "skip" },
+    "_doc": "Per weave-style conformance. Nito implements roving-tabindex: only the selected Radio has tabindex=0; others tabindex=-1. Arrow keys cycle + select."
+  },
+
+  "extends": ["linear-navigation"],
+
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "div[role=radiogroup]",
+      "description": "Container. Positions children via orientation axis.",
+      "paints": { "display": "flex", "flex-direction": "column", "gap": "var(--nito-space-3)" }
+    }
+  },
+
+  "bindings": {
+    "whenAxis.orientation=horizontal": { "flex-direction": "row", "gap": "var(--nito-space-4)", "flex-wrap": "wrap" },
+    "whenAxis.orientation=vertical":   { "flex-direction": "column", "gap": "var(--nito-space-3)" }
+  },
+
+  "a11y": {
+    "role": "radiogroup",
+    "focus": "delegated to focused Radio",
+    "hitArea": "N/A (container)",
+    "keyboard": { "Tab": "enter/leave group", "Arrow keys": "move focus + select within group" },
+    "aria": { "label": "aria-label or aria-labelledby required", "orientation": "aria-orientation=vertical|horizontal when set" }
+  },
+
+  "meta": {
+    "needsReview": [
+      "Roving tabindex implementation: setting tabindex on child Radios requires knowing which is selected. Current impl reads context from React — works, but if a consumer sets tabindex manually it'll fight. Likely OK for v0.1.",
+      "Horizontal orientation with long labels wraps unpredictably. May need `flex-wrap: nowrap` + overflow story later.",
+      "Required state of the group (one radio must be selected to submit a form) requires `required` on at least one Radio OR group-level required prop + validation logic. Deferred to FormField integration."
+    ],
+    "source": "Hand-written. First component to use the 'collection + member' selection pattern from weave's schema."
+  }
+}

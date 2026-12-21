@@ -1,0 +1,248 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://nito.design/contracts/component.schema.json",
+  "title": "Nito component contract",
+  "description": "Validates every contracts/components/<Name>/<Name>.contract.json. Nito is deterministic and opinionated: paints ship concrete `var(--nito-*)`. This schema describes the SEMANTIC shape — what the component is, what states it holds, who owns them — without adopting weave's tokenPolicy prefix (ADR 001 forbids consumer-wired identity).",
+
+  "type": "object",
+  "required": ["name", "version", "tier", "intent", "axes", "states", "anatomy", "a11y"],
+  "additionalProperties": true,
+
+  "properties": {
+    "$schema": { "type": "string" },
+    "_doc": { "type": "string", "description": "Optional free-form note for the human reader." },
+
+    "name": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Za-z0-9]+$",
+      "description": "PascalCase. Matches the folder name."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "SEMVER. Starts at 0.1.0 while Layer 3 is in draft."
+    },
+    "tier": {
+      "type": "integer",
+      "enum": [1, 2, 3],
+      "description": "1 = primitive, 2 = form control, 3 = complex composite. Per NITO_DS_BRIEF."
+    },
+    "extends": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Conformance contracts this component inherits (e.g. 'dismissal', 'linear-navigation')."
+    },
+
+    "intent": {
+      "type": "object",
+      "required": ["purpose"],
+      "additionalProperties": false,
+      "description": "WHY this component exists. The thing no linter can check and that gets re-litigated without it. Stolen from weave.",
+      "properties": {
+        "purpose": {
+          "type": "string",
+          "description": "One or two sentences. A purpose that equally describes three other components means the boundary is wrong."
+        },
+        "behaviour": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "What it does in response to use. Interaction + keyboard model + what it does NOT do."
+        },
+        "notFor": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Uses this component deliberately does not cover + what to reach for instead."
+        }
+      }
+    },
+
+    "guidance": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "AI-readiness payload. Layer 5 lives HERE, not a separate metadata.ts. Stolen from SD.",
+      "properties": {
+        "dos": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "donts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["case", "useInstead"],
+            "additionalProperties": false,
+            "properties": {
+              "case": { "type": "string" },
+              "useInstead": { "type": "string", "description": "Component name or 'none'." },
+              "why": { "type": "string" }
+            }
+          }
+        },
+        "related": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["component", "relation", "difference"],
+            "additionalProperties": false,
+            "properties": {
+              "component": { "type": "string" },
+              "relation": { "enum": ["alternative", "similar", "contains", "contained-by"] },
+              "difference": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+
+    "axes": {
+      "type": "object",
+      "description": "Every axis MUST appear in prop-canon.json. Values MUST be a contiguous subset of canon values. Default MUST be one of the listed values.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["values"],
+        "additionalProperties": false,
+        "properties": {
+          "values": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "default": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+
+    "props": {
+      "type": "object",
+      "description": "Non-axis props. camelCase keys. Boolean naming: bare adjective (disabled, loading, fullWidth) — never is*/has*/show*.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["type"],
+        "additionalProperties": false,
+        "properties": {
+          "type": { "type": "string", "enum": ["boolean", "string", "number", "node", "function", "enum"] },
+          "default": {},
+          "values": { "type": "array" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+
+    "states": {
+      "type": "object",
+      "description": "Every state this component holds. `kind`: intrinsic (platform provides) or authored (impl tracks). `control`: consumer (consumer sets) / shared (consumer AND user) / internal (platform observes). The two are ORTHOGONAL — `disabled` is intrinsic+consumer, `focus-visible` is intrinsic+internal. Stolen from weave.",
+      "propertyNames": { "pattern": "^[a-z][a-z0-9-]*$" },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["kind", "control"],
+        "additionalProperties": false,
+        "properties": {
+          "kind": { "enum": ["intrinsic", "authored"] },
+          "control": { "enum": ["consumer", "shared", "internal"] },
+          "description": { "type": "string" },
+          "aria": { "type": "string", "description": "ARIA attribute this state projects (e.g. 'aria-busy=true')." },
+          "visual": { "type": "string", "description": "What visibly changes. A gating state may legitimately paint nothing — say so plainly." }
+        }
+      }
+    },
+
+    "slots": {
+      "type": "object",
+      "description": "Named content slots. Each maps to a part in anatomy.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "accepts": { "type": "string", "description": "What goes here (e.g. 'Icon', 'text')." },
+          "required": { "type": "boolean" },
+          "part": { "type": "string", "description": "The anatomy part this slot fills." },
+          "description": { "type": "string" }
+        }
+      }
+    },
+
+    "anatomy": {
+      "type": "object",
+      "required": ["root"],
+      "additionalProperties": false,
+      "description": "The tree of named parts. Each part gets a `data-part` attr on web. Stolen from weave but lighter — no backdrop/role-per-part/visibleWhen yet; add when a composite component needs it.",
+      "properties": {
+        "root": { "$ref": "#/definitions/part" }
+      }
+    },
+
+    "bindings": {
+      "type": "object",
+      "description": "whenAxis.<axis>=<value> → concrete CSS custom property references. Nito ships paints, so these are var(--nito-*) — NOT prefix policies. Shared flat keys (radius, motion, typography) apply across all axis values.",
+      "additionalProperties": true
+    },
+
+    "a11y": {
+      "type": "object",
+      "required": ["role", "focus", "hitArea"],
+      "additionalProperties": true,
+      "description": "Accessibility contract. Honest statements, human-reviewed — a wrong role passes every gate.",
+      "properties": {
+        "role": { "type": "string" },
+        "focus": { "type": "string" },
+        "hitArea": { "type": "string" },
+        "keyboard": { "type": "object", "additionalProperties": { "type": "string" } },
+        "contrast": { "type": "object", "additionalProperties": true },
+        "aria": { "type": "object", "additionalProperties": true },
+        "reducedMotion": { "type": "string" },
+        "reducedTransparency": { "type": "string" }
+      }
+    },
+
+    "rules": {
+      "type": "object",
+      "additionalProperties": { "type": "string" },
+      "description": "Component-specific invariants the implementation or lint must enforce."
+    },
+
+    "meta": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Layer 5 extensions + honesty.",
+      "properties": {
+        "needsReview": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Honest doubts. Places the author wasn't sure. Stolen from SD — the most valuable block for the next session."
+        },
+        "source": { "type": "string" }
+      }
+    },
+
+    "figma": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Figma parity binding. Populated in Layer 6. Will also carry the `mismatch` block (stolen from BELLA) when code and Figma can disagree."
+    },
+
+    "notes": { "type": "string" }
+  },
+
+  "definitions": {
+    "part": {
+      "type": "object",
+      "required": ["part"],
+      "additionalProperties": false,
+      "properties": {
+        "part": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+          "description": "kebab-case. Projects to data-part='<name>' on web."
+        },
+        "description": { "type": "string" },
+        "element": { "type": "string", "description": "Hint for the React backend: 'button', 'span', 'slot' etc. Not binding — React picks the tag." },
+        "paints": {
+          "type": "object",
+          "description": "Visual channels this part paints. Values are concrete var(--nito-*) references, or null meaning 'declared but not yet wired'.",
+          "additionalProperties": true
+        },
+        "parts": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/definitions/part" }
+        }
+      }
+    }
+  }
+}

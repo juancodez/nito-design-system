@@ -1,0 +1,174 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "Checkbox",
+  "version": "0.1.0",
+  "tier": 2,
+
+  "_doc": "Tri-state selection control (unchecked/checked/mixed). Fase 1 #3a per ADR 011. Wraps native <input type='checkbox'> in a <label> so clicking label or box both toggle. Metallic recipe shifts: chrome rim at rest, GOLD rim when checked — here the warm metal reinforces 'ON' (unlike Input where rim stays chrome because input is not pressable). Mixed state shows a horizontal bar (minus) instead of a tick.",
+
+  "intent": {
+    "purpose": "A single on/off choice, with the option of a third 'mixed' state for parent checkboxes that aggregate children in different states. One Checkbox = one independent decision.",
+    "behaviour": [
+      "Toggles between unchecked and checked on click (anywhere on label), Space keypress, or programmatic value change.",
+      "A mixed/indeterminate checkbox resolves to CHECKED when the user activates it — mixed is not a user-reachable state, only a visual summary.",
+      "Clicking the label toggles the checkbox (standard HTML <label> behavior from wrapping the input).",
+      "Reports changes via onChange(nextChecked, event) — receives the new value, not just the event, for ergonomic callers.",
+      "Supports controlled (checked prop) and uncontrolled (defaultChecked) modes."
+    ],
+    "notFor": [
+      "Selecting one of several mutually exclusive options. Use RadioGroup.",
+      "An on/off setting that should look like a hardware switch (preferences, notifications). Use Switch.",
+      "Multi-select from a long list. Use a Combobox with multi mode, or a list of Checkboxes wrapped in a Fieldset.",
+      "Marking items as done in a task list. Native semantics apply, but a dedicated TaskItem component may expose more affordances."
+    ]
+  },
+
+  "guidance": {
+    "dos": [
+      "Label the checkbox with a clear statement the user can agree or disagree with: 'Remember me on this device', not just 'Remember me'.",
+      "Use mixed/indeterminate ONLY for parent checkboxes summarizing a group where some children are checked and others aren't.",
+      "For a group of related checkboxes, wrap in a Fieldset + Legend so screen readers announce the group context.",
+      "Pair destructive-adjacent checkboxes ('Also delete related records') with variant='danger' + clear text.",
+      "Keep the label on the RIGHT of the box (LTR). RTL flips automatically."
+    ],
+    "donts": [
+      { "case": "Checkbox with no visible label", "useInstead": "Add children or aria-label", "why": "A standalone box is meaningless to any user; screen readers announce 'unchecked, checkbox' with no context." },
+      { "case": "Mixed state as a user-reachable click target", "useInstead": "Only set programmatically from aggregated child state", "why": "A third click target that users reach by clicking is not a WAI-ARIA valid pattern; mixed exists as a VISUAL SUMMARY only." },
+      { "case": "Checkbox for one-of-many choice", "useInstead": "RadioGroup", "why": "Checkboxes allow independent selection; radios enforce exclusivity. Screen readers announce them differently." },
+      { "case": "Checkbox styled as a toggle switch", "useInstead": "Switch", "why": "Users expect checkboxes to mean 'select/mark' and switches to mean 'turn on/off'. Visual language matters." }
+    ],
+    "related": [
+      { "component": "Radio",       "relation": "alternative", "difference": "Radio = exactly one of a group; Checkbox = independent on/off." },
+      { "component": "RadioGroup",  "relation": "alternative", "difference": "Group of mutually exclusive options; Checkbox is standalone." },
+      { "component": "Switch",      "relation": "alternative", "difference": "Switch for on/off hardware-like settings; Checkbox for select/consent." },
+      { "component": "FormField",   "relation": "contained-by", "difference": "FormField wraps for hint/error layout; standalone Checkbox uses children as label." }
+    ]
+  },
+
+  "axes": {
+    "size":    { "values": ["s", "m", "l"], "default": "m" },
+    "variant": { "values": ["neutral", "danger"], "default": "neutral", "description": "danger paints the box with danger-metal when the checkbox represents a destructive consent ('Yes, permanently delete')." }
+  },
+
+  "props": {
+    "checked":        { "type": "boolean", "description": "Controlled. true/false. For mixed, use 'mixed' prop (separate because 'mixed' would widen checked's type unnecessarily in TS)." },
+    "mixed":          { "type": "boolean", "default": false, "description": "Shows the horizontal bar (indeterminate). Visually only — not a user-reachable click state. When mixed=true AND user activates, resolves to checked=true." },
+    "defaultChecked": { "type": "boolean", "description": "Uncontrolled initial value." },
+    "onChange":       { "type": "function", "description": "Fires with (nextChecked, event) when user toggles. Not fired when disabled." },
+    "disabled":       { "type": "boolean", "default": false },
+    "required":       { "type": "boolean", "default": false, "description": "Maps to aria-required + native HTML required. In a form, submission blocked if unchecked." },
+    "invalid":        { "type": "boolean", "default": false, "description": "aria-invalid=true + visual danger treatment regardless of variant." },
+    "children":       { "type": "node", "description": "Label content. Appears to the right of the box. Clicking it toggles (via native label wrapping)." }
+  },
+
+  "states": {
+    "unchecked":     { "kind": "intrinsic", "control": "shared",   "aria": "aria-checked=false (implicit from native input)", "visual": "Chrome rim + empty glass plate. No tick." },
+    "checked":       { "kind": "intrinsic", "control": "shared",   "aria": "aria-checked=true (implicit)",                 "visual": "Gold metallic rim + glass plate with white tick (SVG check mark)." },
+    "mixed":         { "kind": "authored",  "control": "consumer", "aria": "aria-checked=mixed (set via input.indeterminate=true)", "visual": "Gold rim + horizontal bar (minus) inside plate." },
+    "disabled":      { "kind": "intrinsic", "control": "consumer", "aria": "disabled (HTML)", "visual": "Rim desaturated; label dimmed to text-disabled." },
+    "invalid":       { "kind": "authored",  "control": "consumer", "aria": "aria-invalid=true", "visual": "Rim swaps to danger-metal regardless of checked state." },
+    "focus-visible": { "kind": "intrinsic", "control": "internal", "visual": "Gold double ring box-shadow around the box (not the label)." }
+  },
+
+  "slots": {
+    "children": { "accepts": "text or node", "required": false, "part": "label", "description": "Visible label; clicking toggles. Omit only when aria-label or aria-labelledby is set externally." }
+  },
+
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "label",
+      "description": "<label> wrapping the native input + visual box + label span. Clicking anywhere toggles.",
+      "paints": {
+        "display": "inline-flex", "align-items": "center", "gap": "var(--nito-space-2)",
+        "cursor": "pointer", "user-select": "none",
+        "color": "var(--nito-text-interactive)",
+        "font-family": "var(--nito-type-family-sans)", "font-size": "var(--nito-type-body)", "font-weight": "var(--nito-type-weight-500)",
+        "line-height": "1.25"
+      },
+      "parts": {
+        "input": {
+          "part": "input",
+          "element": "input[type=checkbox]",
+          "description": "The native checkbox. Visually hidden (clip-path trick) but focus-reachable + keyboard-operable.",
+          "paints": { "position": "absolute", "inline-size": "1px", "block-size": "1px", "clip-path": "inset(50%)", "overflow": "hidden" }
+        },
+        "box": {
+          "part": "box",
+          "element": "span",
+          "description": "The visible metallic toggle. ADR 012 recipe: 9-stop gradient (chrome default, gold when checked) + ::before plate. Tick icon + indeterminate bar as SVGs inside.",
+          "paints": {
+            "position": "relative", "isolation": "isolate", "overflow": "hidden",
+            "inline-size": "var(--nito-checkbox-size, 20px)", "block-size": "var(--nito-checkbox-size, 20px)",
+            "border-radius": "6px",
+            "background": "var(--nito-locked-metal-chrome-gradient)",
+            "background-size": "220% 100%",
+            "animation": "nito-metal-drift var(--nito-motion-drift) var(--nito-ease-in-out) infinite",
+            "box-shadow": "var(--nito-shadow-rest)",
+            "flex-shrink": "0"
+          },
+          "pseudo": {
+            "::before": { "part": "plate", "paints": { "inset": "var(--nito-locked-edge-medium)", "background": "var(--nito-glass-plate-medium)", "backdrop-filter": "blur(8px)", "box-shadow": "var(--nito-bevel-top), var(--nito-bevel-bottom)", "border-radius": "inherit" }}
+          }
+        },
+        "tick":  { "part": "tick",  "element": "svg", "description": "Check mark SVG. Visible only when checked and NOT mixed.", "paints": { "position": "relative", "z-index": "2", "color": "var(--nito-text-interactive)" }},
+        "mixedBar": { "part": "mixed-bar", "element": "svg", "description": "Horizontal bar SVG. Visible only when mixed=true.", "paints": { "position": "relative", "z-index": "2", "color": "var(--nito-text-interactive)" }},
+        "label": { "part": "label", "element": "span", "description": "The children text.", "paints": {} }
+      }
+    }
+  },
+
+  "bindings": {
+    "whenAxis.size=s": { "checkbox-size": "16px", "font-size": "var(--nito-type-body-sm)" },
+    "whenAxis.size=m": { "checkbox-size": "20px", "font-size": "var(--nito-type-body)" },
+    "whenAxis.size=l": { "checkbox-size": "24px", "font-size": "var(--nito-type-body-lg)" },
+
+    "whenAxis.variant=danger": { "box-rim-rest": "var(--nito-locked-metal-danger-gradient)", "box-rim-checked": "var(--nito-locked-metal-danger-gradient)" },
+
+    "whenState.checked":  { "box-rim": "var(--nito-locked-metal-gold-gradient)" },
+    "whenState.mixed":    { "box-rim": "var(--nito-locked-metal-gold-gradient)" },
+    "whenState.invalid":  { "box-rim": "var(--nito-locked-metal-danger-gradient)" },
+    "whenState.disabled": { "box-rim": "var(--nito-metal-disabled)", "cursor": "not-allowed", "animation": "none" },
+    "whenState.focus-visible": { "box-shadow": "0 0 0 2px var(--nito-focus-gold-inner), 0 0 0 5px var(--nito-focus-gold-outer), var(--nito-shadow-rest)" }
+  },
+
+  "a11y": {
+    "role": "checkbox (implicit from native input)",
+    "focus": "double-ring-around-box (gold)",
+    "hitArea": "label expands click target; box ≥20px at m, surrounded by label text and padding — meets WCAG 2.5.5 via label inclusion",
+    "keyboard": { "Space": "toggle", "Tab": "focus next", "click-anywhere-on-label": "toggle" },
+    "contrast": {
+      "tick":  "AAA-minded AA — 4.5:1 for check mark against plate",
+      "label": "AA — 4.5:1 for label against page background",
+      "focus": "3:1 double ring",
+      "measurement": "scripts/contrast-pairs.mjs — pending"
+    },
+    "aria": {
+      "checked": "aria-checked=true/false/mixed — implicit from input.checked + input.indeterminate",
+      "invalid": "aria-invalid=true when invalid OR variant=danger",
+      "required": "aria-required=true + HTML required",
+      "label": "Via children (wrapping <label>) or explicit aria-label"
+    },
+    "reducedMotion": "box animation → 0ms",
+    "reducedTransparency": "plate backdrop-filter dropped; opacity bumped"
+  },
+
+  "rules": {
+    "mixedNotUserReachable": "Clicking a mixed checkbox resolves to checked=true. Mixed is a visual summary set programmatically (parent-of-children aggregation).",
+    "labelAndInputLinked": "Native <label> wrapping handles label-input association; no explicit htmlFor needed.",
+    "focusRingOnBoxOnly": "Focus ring surrounds the metallic box, NOT the full label area (per WCAG focus visibility — ring on the actual control)."
+  },
+
+  "meta": {
+    "needsReview": [
+      "Mixed state visual (horizontal bar inside gold plate) is new — needs visual audit for readability at s/m/l sizes.",
+      "Tick SVG stroke width and shape — starter is a 2px stroke check; may need tuning per size (thinner at s, thicker at l).",
+      "Hit area at size='s' (16px box): the label text extends the click target, but if someone uses Checkbox without children + without aria-label, the control becomes a 16px box which fails WCAG 2.5.5. Need lint or runtime warning when children is empty + no aria-label.",
+      "Label text wrapping: if label is long and wraps to multiple lines, the box should align to the FIRST line, not vertically-center across lines. Current 'align-items: center' flex may break this.",
+      "Checkbox + Radio could share a 'selection-primitive.module.css' for the box recipe. ponytail: duplicate for now; refactor when Switch confirms the third copy."
+    ],
+    "source": "Hand-written following Input pattern. First selection primitive; Radio and Switch will share the recipe."
+  },
+
+  "figma": { "_doc": "Populated in Layer 6." }
+}

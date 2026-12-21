@@ -1,0 +1,67 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "FormField",
+  "version": "0.1.0",
+  "tier": 3,
+  "_doc": "Wrapper: label + child control + hint + error. Auto-wires id, aria-describedby, aria-invalid. Child must be a single React element (Input/Select/Checkbox/Switch/etc).",
+  "intent": {
+    "purpose": "Provide the surrounding chrome (label + hint + error) that every form control needs. Keeps the controls themselves label-free so they're composable.",
+    "behaviour": [
+      "Generates an id if the child doesn't have one; passes it to the child + wires <label htmlFor>.",
+      "If `error` is provided, child's aria-invalid=true AND aria-describedby points at the error id (plus hint id if present).",
+      "If `hint` is provided alone, child's aria-describedby points at the hint id.",
+      "`required` renders a red * next to the label AND propagates required to the child.",
+      "`optional` renders '(optional)' next to the label — visible counterpoint when required is the norm."
+    ],
+    "notFor": [
+      "Multiple controls in one field. Use a FieldGroup or Fieldset (future).",
+      "Standalone error messages. Use Toast or an inline error pattern."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Use for every Input/Select/Checkbox/Switch/DatePicker in a form.",
+      "Keep labels short and clear ('Email', 'Company', 'Date of birth').",
+      "Put error text in product voice ('Please enter a valid email', not 'ValidationError: EMAIL_INVALID')."
+    ],
+    "donts": [
+      { "case": "Multiple children", "useInstead": "FieldGroup (future)", "why": "FormField uses Children.only; multiple children throws." }
+    ],
+    "related": [
+      { "component": "Input",    "relation": "contains", "difference": "FormField is the wrapper; Input is the control." },
+      { "component": "Select",   "relation": "contains", "difference": "" },
+      { "component": "Checkbox", "relation": "contains", "difference": "Checkbox has its own label children; FormField's label becomes a group label above the Checkbox." }
+    ]
+  },
+  "axes": {},
+  "props": {
+    "label":    { "type": "node" },
+    "hint":     { "type": "node" },
+    "error":    { "type": "node" },
+    "required": { "type": "boolean", "default": false },
+    "optional": { "type": "boolean", "default": false },
+    "children": { "type": "node", "description": "Exactly one child — the form control." }
+  },
+  "states": {
+    "default": { "kind": "intrinsic", "control": "internal" },
+    "error":   { "kind": "authored",  "control": "consumer", "aria": "aria-invalid=true on child" }
+  },
+  "anatomy": {
+    "root": {
+      "part": "root", "element": "div",
+      "parts": {
+        "label": { "part": "label", "element": "label" },
+        "hint":  { "part": "hint",  "element": "span" },
+        "error": { "part": "error", "element": "span[role=alert]" }
+      }
+    }
+  },
+  "a11y": {
+    "role": "N/A (wrapper)",
+    "focus": "inherits from child",
+    "hitArea": "N/A",
+    "keyboard": { "default": "label click focuses child (native <label for>)" },
+    "aria": { "describedby": "wires hint + error IDs to child aria-describedby", "invalid": "sets aria-invalid when error present" }
+  },
+  "meta": { "needsReview": ["Only supports single child — grouped fields (RadioGroup is a group, Checkbox-group) need different pattern."] }
+}

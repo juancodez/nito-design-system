@@ -1,0 +1,33 @@
+# Dependencies
+**/node_modules/
+
+# Build outputs
+**/storybook-static/
+**/dist/
+**/.vite/
+**/.turbo/
+
+# IDE / OS
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+*.swp
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# References — commit only our own writeups. Cloned repos and teacher content
+# (which have their own owners/licenses) stay local.
+references/*/
+!references/thedesignsystem-guide/
+
+# Agent runtime artifacts
+.claude/
+.ai/local/
+
+# Figma temp files
+.figma/_temp/

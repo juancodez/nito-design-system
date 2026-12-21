@@ -1,0 +1,101 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "Radio",
+  "version": "0.1.0",
+  "tier": 2,
+  "_doc": "One option in a mutually-exclusive group. Fase 1 #3b. Member-of RadioGroup (which owns selection + name). Visual: circular metallic (16/20/24px circle with gold when selected + inner dot). Shares the selection-primitive recipe with Checkbox — difference: circle not square, aria-checked true/false only (no mixed).",
+
+  "intent": {
+    "purpose": "One of a set of mutually exclusive options. Must live inside a RadioGroup (which owns the name attribute and selection) — a lone Radio is a usage error.",
+    "behaviour": [
+      "Selected when its value matches the group's value.",
+      "Arrow keys within RadioGroup move focus AND selection (WAI-ARIA 'followsFocus=true' for radios).",
+      "Native semantics: <input type='radio' name=groupName value=optionValue>.",
+      "Space selects (secondary to arrow keys per WAI-ARIA)."
+    ],
+    "notFor": [
+      "Independent on/off. Use Checkbox.",
+      "On/off setting (preferences). Use Switch.",
+      "Long lists of options. Use Select or Combobox."
+    ]
+  },
+
+  "guidance": {
+    "dos": [
+      "Always wrap in a RadioGroup. A lone Radio can't participate in the group's name/selection.",
+      "Label each Radio with the option value as text (children). Group label is RadioGroup's responsibility.",
+      "Pre-select the most common / safest default to speed decision-making."
+    ],
+    "donts": [
+      { "case": "Radio outside RadioGroup", "useInstead": "Wrap in RadioGroup", "why": "Native radios need a shared name attribute to coordinate selection. RadioGroup provides it + the roving-tabindex behavior." },
+      { "case": "Radio for binary on/off", "useInstead": "Switch or Checkbox", "why": "A 2-option radio is always clearer as a Switch (settings) or Checkbox (consent)." },
+      { "case": "More than ~7 radio options", "useInstead": "Select or Combobox", "why": "Long radio groups hide options below the fold; Select is scannable." }
+    ],
+    "related": [
+      { "component": "RadioGroup", "relation": "contained-by", "difference": "RadioGroup owns name + value + change handler; Radio renders one option." },
+      { "component": "Checkbox",   "relation": "alternative",  "difference": "Checkboxes are independent; radios enforce exclusivity." }
+    ]
+  },
+
+  "axes": {
+    "size":    { "values": ["s", "m", "l"], "default": "m" },
+    "variant": { "values": ["neutral", "danger"], "default": "neutral" }
+  },
+
+  "props": {
+    "value":    { "type": "string", "description": "The value this radio contributes to the group. Required." },
+    "children": { "type": "node", "description": "Visible label." },
+    "disabled": { "type": "boolean", "default": false },
+    "id":       { "type": "string", "description": "DOM id. Auto-generated if omitted." }
+  },
+
+  "states": {
+    "unchecked":     { "kind": "intrinsic", "control": "internal", "aria": "aria-checked=false", "visual": "Chrome circular rim + empty plate." },
+    "checked":       { "kind": "intrinsic", "control": "internal", "aria": "aria-checked=true", "visual": "Gold circular rim + inner dot." },
+    "disabled":      { "kind": "intrinsic", "control": "consumer", "aria": "disabled", "visual": "Rim desaturated." },
+    "focus-visible": { "kind": "intrinsic", "control": "internal", "visual": "Gold double ring around the circle." }
+  },
+
+  "slots": {
+    "children": { "accepts": "text or node", "required": false, "part": "label" }
+  },
+
+  "member": {
+    "of": "RadioGroup",
+    "identity": "value",
+    "reflects": "checked",
+    "_doc": "Per weave-style selection: this component is a member of RadioGroup's collection. Its checked state is derived from the group's value, not set directly."
+  },
+
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "label",
+      "description": "<label> wrapping native input + visible circle + text.",
+      "paints": { "display": "inline-flex", "align-items": "center", "gap": "var(--nito-space-2)", "cursor": "pointer" },
+      "parts": {
+        "input": { "part": "input", "element": "input[type=radio]", "paints": { "position": "absolute", "clip-path": "inset(50%)" }},
+        "box":   { "part": "box",   "element": "span", "description": "Circle with metallic rim + plate. Shares Checkbox's box recipe, round-cornered to 50%.", "paints": { "inline-size": "20px", "block-size": "20px", "border-radius": "50%" }},
+        "dot":   { "part": "dot",   "element": "span", "description": "Inner solid circle, shown only when checked.", "paints": { "background": "var(--nito-text-interactive)", "border-radius": "50%" }},
+        "label": { "part": "label", "element": "span", "paints": {} }
+      }
+    }
+  },
+
+  "a11y": {
+    "role": "radio (implicit)",
+    "focus": "double-ring-around-circle (gold)",
+    "hitArea": "label extends click target",
+    "keyboard": { "ArrowDown/ArrowRight": "next in group + select", "ArrowUp/ArrowLeft": "prev in group + select", "Space": "select focused", "Tab": "enter/leave group" },
+    "contrast": { "dot": "4.5:1 vs plate", "label": "4.5:1 vs page" },
+    "aria": { "checked": "aria-checked true/false from native input" }
+  },
+
+  "meta": {
+    "needsReview": [
+      "Radio depends on RadioGroup for correct behavior — a standalone Radio is non-functional. Runtime warning in dev if no name attribute present?",
+      "Share CSS with Checkbox via common '.selection-primitive.module.css' once Switch is in (3rd copy threshold)."
+    ],
+    "source": "Hand-written, piggybacks on Checkbox anatomy."
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "Switch",
+  "version": "0.1.0",
+  "tier": 2,
+  "_doc": "Hardware-style on/off toggle. Fase 1 #4 — completes Elisa's Fase 1. Different anatomy from Checkbox (track + thumb, not box + tick). role='switch'. Chrome track when OFF, gold track when ON. Thumb is a metallic pill that slides across.",
+
+  "intent": {
+    "purpose": "An on/off setting that takes effect immediately — notifications, dark mode, airplane mode. Feels like a hardware switch. Immediate commitment.",
+    "behaviour": [
+      "Toggles on click (anywhere on label), Space, or Enter.",
+      "Thumb slides from left (off) to right (on) with a spring easing per docs/design/motion.md.",
+      "Reports changes via onChange(nextChecked, event).",
+      "Takes effect IMMEDIATELY — no 'save' button required. Checkbox is for commit-later; Switch is for commit-now."
+    ],
+    "notFor": [
+      "Selecting between options. Use RadioGroup.",
+      "Consent or multi-select. Use Checkbox.",
+      "Settings that only take effect after Save. Use Checkbox."
+    ]
+  },
+
+  "guidance": {
+    "dos": [
+      "Use for settings that apply immediately (preferences, feature flags, dark mode, notifications).",
+      "Place the label on either side; consistency within a Settings panel matters more than side.",
+      "Confirm destructive-adjacent switches via Dialog ('Turn off two-factor authentication?')."
+    ],
+    "donts": [
+      { "case": "Switch for consent ('I agree')", "useInstead": "Checkbox", "why": "Consent is one-time commit; switch implies ongoing ON/OFF state." },
+      { "case": "Switch for choosing one of 3+ options", "useInstead": "RadioGroup", "why": "Switch is binary; it cannot represent a 3rd state." },
+      { "case": "Switch with a Save button nearby", "useInstead": "Checkbox + Save, OR remove the Save button", "why": "Switch implies instant commit; adding Save creates a 'did it take effect?' ambiguity." }
+    ],
+    "related": [
+      { "component": "Checkbox", "relation": "alternative", "difference": "Checkbox = consent / mark; Switch = on/off setting with immediate effect." },
+      { "component": "Radio",    "relation": "alternative", "difference": "Switch = binary on/off; Radio = one-of-N." }
+    ]
+  },
+
+  "axes": {
+    "size":    { "values": ["s", "m", "l"], "default": "m" },
+    "variant": { "values": ["neutral", "danger"], "default": "neutral", "description": "danger shows a red track when ON — for toggles that enable destructive behavior ('Allow deletion without confirmation')." }
+  },
+
+  "props": {
+    "checked":        { "type": "boolean", "description": "Controlled." },
+    "defaultChecked": { "type": "boolean", "description": "Uncontrolled initial." },
+    "onChange":       { "type": "function", "description": "Fires with (nextChecked, event)." },
+    "disabled":       { "type": "boolean", "default": false },
+    "children":       { "type": "node", "description": "Label; clicking toggles." },
+    "id":             { "type": "string" }
+  },
+
+  "states": {
+    "off":           { "kind": "intrinsic", "control": "shared", "aria": "aria-checked=false", "visual": "Chrome track; thumb at start." },
+    "on":            { "kind": "intrinsic", "control": "shared", "aria": "aria-checked=true", "visual": "Gold track; thumb at end." },
+    "disabled":      { "kind": "intrinsic", "control": "consumer", "aria": "disabled", "visual": "Desaturated." },
+    "focus-visible": { "kind": "intrinsic", "control": "internal", "visual": "Gold ring around track." }
+  },
+
+  "slots": {
+    "children": { "accepts": "text or node", "required": false, "part": "label" }
+  },
+
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "label",
+      "description": "<label> wrapping native input + visual track + thumb + text.",
+      "paints": { "display": "inline-flex", "align-items": "center", "gap": "var(--nito-space-2)", "cursor": "pointer" },
+      "parts": {
+        "input": { "part": "input", "element": "input[type=checkbox role=switch]", "paints": { "position": "absolute", "clip-path": "inset(50%)" }},
+        "track": { "part": "track", "element": "span", "description": "The pill-shaped container with metallic rim + plate.", "paints": { "inline-size": "40px", "block-size": "24px", "border-radius": "9999px" }},
+        "thumb": { "part": "thumb", "element": "span", "description": "Circular knob that slides. Translates X on checked.", "paints": { "inline-size": "18px", "block-size": "18px", "border-radius": "50%", "background": "var(--nito-text-interactive)" }},
+        "label": { "part": "label", "element": "span", "paints": {} }
+      }
+    }
+  },
+
+  "a11y": {
+    "role": "switch (via role='switch' on the native checkbox input)",
+    "focus": "double-ring-around-track (gold)",
+    "hitArea": "label expands click target; track ≥40x24 at m",
+    "keyboard": { "Space": "toggle", "Enter": "toggle", "Tab": "focus next" },
+    "contrast": { "track-off": "3:1 non-text", "track-on": "3:1 non-text", "focus": "3:1 double ring" },
+    "aria": { "checked": "aria-checked true/false", "role": "role=switch explicitly" }
+  },
+
+  "meta": {
+    "needsReview": [
+      "Thumb slide duration is 200ms with glass spring easing — may need per-size tuning (smaller thumb = faster animation).",
+      "role='switch' is well-supported but older screen readers may announce as 'checkbox checked/unchecked'. Acceptable per WAI-ARIA fallback pattern.",
+      "Danger variant ON (red track) — is red the right signal for 'dangerous toggle enabled' or does it suggest an error? Open question; worth user research.",
+      "Thumb at OFF currently sits flush-left with the track padding. At tiny sizes this may look awkward; needs visual audit."
+    ],
+    "source": "Hand-written. Closes Fase 1."
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "Dialog",
+  "version": "0.1.0",
+  "tier": 3,
+  "_doc": "Modal dialog (Elisa Fase 2 'Modal'). Focus trap, backdrop, Escape dismiss, body scroll lock. Glass panel with metallic rim via mask-composite. Title + optional description + body + footer slots.",
+  "intent": {
+    "purpose": "Interrupt the user flow to require a decision or present important info that needs full attention.",
+    "behaviour": [
+      "Rendered via React portal implicitly (position: fixed, inset:0).",
+      "Focus moves to first focusable in panel on open; restored to opener on close.",
+      "Tab + Shift+Tab cycle within the panel (focus trap).",
+      "Escape closes (unless closeOnEscape=false).",
+      "Click on backdrop closes (unless closeOnBackdrop=false).",
+      "Body scroll locked while open."
+    ],
+    "notFor": [
+      "Inline validation messages — use FormField hints.",
+      "Non-blocking feedback — use Toast.",
+      "Multi-step flows — use a dedicated wizard pattern."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Title must be a verb + object ('Delete account?', 'Share link').",
+      "Provide clear cancel + confirm buttons. Confirm matches the title's action.",
+      "Keep body content short; if scrolling needed, consider a full page instead."
+    ],
+    "donts": [
+      { "case": "Dialog within a Dialog", "useInstead": "Replace the first or use a wizard", "why": "Nested modals confuse focus trap + user mental model." },
+      { "case": "Dialog with a disable-close option and no action", "useInstead": "Give the user a way out", "why": "Trapping users is a WCAG/UX failure." }
+    ],
+    "related": [
+      { "component": "Toast",    "relation": "alternative", "difference": "Toast = non-blocking; Dialog = blocking." },
+      { "component": "Popover",  "relation": "alternative", "difference": "Popover = contextual, non-modal; Dialog = modal." }
+    ]
+  },
+  "axes": { "size": { "values": ["s", "m", "l"], "default": "m" } },
+  "extends": ["dismissal"],
+  "props": {
+    "open":             { "type": "boolean", "description": "Controlled open state." },
+    "onOpenChange":     { "type": "function" },
+    "title":            { "type": "node" },
+    "description":      { "type": "node", "description": "Optional sub-heading; wired to aria-describedby." },
+    "children":         { "type": "node" },
+    "footer":           { "type": "node", "description": "Action buttons area." },
+    "closeOnBackdrop":  { "type": "boolean", "default": true },
+    "closeOnEscape":    { "type": "boolean", "default": true }
+  },
+  "states": {
+    "open":   { "kind": "intrinsic", "control": "shared", "aria": "aria-modal=true" },
+    "closed": { "kind": "intrinsic", "control": "shared", "visual": "Dialog unmounted" }
+  },
+  "dismisses": { "state": "open", "on": ["escape", "outside-press"] },
+  "anatomy": {
+    "root": {
+      "part": "root", "element": "div",
+      "description": "Backdrop + centered panel container.",
+      "parts": {
+        "panel":       { "part": "panel", "element": "div[role=dialog]", "description": "The glass card with metallic rim." },
+        "header":      { "part": "header", "element": "header" },
+        "title":       { "part": "title", "element": "h2" },
+        "closeBtn":    { "part": "close-btn", "element": "button" },
+        "description": { "part": "description", "element": "p" },
+        "body":        { "part": "body", "element": "div" },
+        "footer":      { "part": "footer", "element": "footer" }
+      }
+    }
+  },
+  "a11y": {
+    "role": "dialog + aria-modal=true",
+    "focus": "trap inside panel; restore on close",
+    "hitArea": "N/A",
+    "keyboard": { "Escape": "close", "Tab": "cycle within panel", "Shift+Tab": "reverse cycle" },
+    "aria": {
+      "modal":        "aria-modal=true on panel",
+      "label":        "aria-labelledby=titleId OR aria-label",
+      "describedby":  "aria-describedby=descriptionId when description provided"
+    }
+  },
+  "meta": {
+    "needsReview": [
+      "No React portal — uses fixed positioning in-place. Works for most layouts but could conflict with transform ancestors. Add portal later.",
+      "Focus trap uses a querySelector on each Tab — fine for small dialogs, could be slow for large content. Consider aria-hidden siblings pattern too (inert attribute).",
+      "closeOnBackdrop fires on any mouseDown outside panel — including accidentally dragging a selection out of body. Consider mouseUp or click instead."
+    ],
+    "source": "Hand-written, no deps."
+  }
+}

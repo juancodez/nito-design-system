@@ -1,0 +1,105 @@
+{
+  "_doc": "Canonical axes registry + value glossary for Nito. Hand-maintained. The source of truth for which props exist system-wide and what their canonical values are. Every component contract must align with this file.",
+  "_canon": "docs/design/consistency.md is the prose statement of this registry. Keep the two in step — axes and values here must match the prose.",
+  "_starter": "These axes ship as a STARTING POINT. Add a new axis via ADR, not by editing silently.",
+
+  "conventions": {
+    "propCase": "camelCase",
+    "valueCase": "kebab-case",
+    "booleanNaming": "Bare adjective or state — disabled, loading, fullWidth. Never is*/has*/show*: the prop reads as a predicate at the call site (<Button disabled />) and the prefix only adds noise."
+  },
+
+  "axes": {
+    "size": {
+      "concept": "Component physical scale. A component exposes a contiguous subset of the ladder — never a gap. Also drives icon slot sizing.",
+      "values": ["xs", "s", "m", "l", "xl"],
+      "default": "m"
+    },
+    "hierarchy": {
+      "concept": "How much emphasis an action carries. Orthogonal to variant. Interactive components only — surfaces have elevation, not hierarchy.",
+      "values": ["primary", "secondary", "tertiary"],
+      "default": "primary",
+      "_nito-note": "Nito's default is PRIMARY (not weave's secondary). Reason: Nito's identity is quieter overall (no brand color), so a primary default gives consumers a sensible starting flag. See docs/design/visual-hierarchy.md DR2."
+    },
+    "variant": {
+      "concept": "Semantic intent — selects the color role. Orthogonal to hierarchy. Never collapse the two axes.",
+      "values": ["neutral", "brand", "success", "warning", "danger"],
+      "default": "neutral",
+      "_nito-note": "Nito has NO brand color token per ADR 007. `variant='brand'` resolves to the default metallic treatment (chrome). Use only when a product adds its own brand accent via consumer override."
+    },
+    "glass": {
+      "concept": "Which glass role a surface-bearing component uses. Not consumer-settable — determined by the component itself.",
+      "values": ["subtle", "medium", "strong", "none"],
+      "_nito-note": "'none' means the component has no glass surface (e.g. tertiary Button is text-only). See docs/design/glass-treatments.md."
+    },
+    "elevation": {
+      "concept": "Which z-index level the component occupies. 5 levels.",
+      "values": ["base", "card", "popover", "dialog", "toast"],
+      "default": "card"
+    },
+    "orientation": {
+      "concept": "Layout axis along which the component and its children flow.",
+      "values": ["horizontal", "vertical"]
+    },
+    "placement": {
+      "concept": "Where the component sits relative to its anchor or host. Two profiles — a component picks one whole profile, never a mix.",
+      "profiles": {
+        "overlay": {
+          "note": "Full floating-element vocabulary for anchored overlays (popover, menu, tooltip, combobox).",
+          "values": [
+            "top", "top-start", "top-end",
+            "bottom", "bottom-start", "bottom-end",
+            "left", "left-start", "left-end",
+            "right", "right-start", "right-end"
+          ]
+        },
+        "edge": {
+          "note": "For things that dock to a side of their container (drawer, sheet).",
+          "values": ["top", "bottom", "start", "end"]
+        }
+      }
+    },
+    "status": {
+      "concept": "Feedback overlay on a component — what the system is signaling. Distinct from variant (identity) and hierarchy (emphasis).",
+      "values": ["none", "success", "warning", "error", "info"],
+      "default": "none"
+    }
+  },
+
+  "glossary": {
+    "_doc": "One spelling, one meaning. Introduce a new value here in the same change that uses it — otherwise the second person to need it coins a synonym.",
+
+    "neutral": "Default low-emphasis intent. Canonical — never 'default' or 'base'.",
+    "brand": "Carries the system's primary brand color. Nito has no brand color per ADR 007; this value exists for consumers who override with their own brand. Canonical — never 'primary' as a color (primary is a hierarchy rank).",
+    "danger": "Error or destructive. Canonical — never 'error' or 'critical' or 'red' at variant level.",
+    "success": "Confirmation or completed state. Canonical — never 'positive' or 'green'.",
+    "warning": "Needs attention but is not an error. Canonical — never 'caution' or 'yellow'.",
+    "info": "Informational, no action needed. Canonical — never 'note' or 'blue'.",
+
+    "xs": "Extra small. Canonical — never 'xsmall' or 'tiny'.",
+    "s": "Small. Canonical — never 'small' or 'sm'.",
+    "m": "Medium, the default step. Canonical — never 'medium' or 'md'.",
+    "l": "Large. Canonical — never 'large' or 'lg'.",
+    "xl": "Extra large. Canonical — never 'xlarge' or 'huge'.",
+
+    "start": "Logical inline start — left in LTR, right in RTL. Preferred over 'left'.",
+    "end": "Logical inline end — right in LTR, left in RTL. Preferred over 'right'.",
+    "horizontal": "Flows along the inline axis.",
+    "vertical": "Flows along the block axis.",
+
+    "subtle": "Lightest glass role — badges, tags, tooltips.",
+    "medium": "Default glass role — cards, buttons, menus, popovers.",
+    "strong": "Heaviest glass role — dialogs, sheets, fullscreen overlays.",
+
+    "primary": "Highest emphasis. One per view. Carries gold metallic edge.",
+    "secondary": "Moderate emphasis. Carries chrome metallic edge.",
+    "tertiary": "Lowest emphasis. Text/link-only, no glass.",
+
+    "disabled": "Non-interactive and visually dimmed. Canonical — never 'inactive'.",
+    "loading": "Action in progress; non-interactive but not disabled.",
+    "focus-visible": "Focused via keyboard (not mouse). Receives the focus ring."
+  },
+
+  "_dispositionDoc": "How to record a measured divergence from the canon. 'fix' = defect, someone should change the component. 'review' = needs a decision. 'accepted' = intentional, with reason. 'legacy' = tolerated on existing component, never introduced in new work. A divergence with NO entry here reports as 'unreviewed', which is what stops a new one landing silently. Keys are '<Component>.<propName>'. The generator FAILS on a disposition naming a component or prop that does not exist.",
+  "dispositions": {}
+}

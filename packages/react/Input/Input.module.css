@@ -1,0 +1,196 @@
+/* Nito Input — v0.1.0.
+ * Contract: contracts/components/Input/Input.contract.json v0.1.0
+ * ADR 012 metallic recipe adapted for a form container:
+ *   - No shimmer (::after omitted) — form controls don't shimmer on hover
+ *   - Rim stays chrome on focus — the gold goes to the FOCUS RING, not the rim
+ *   - variant='danger' / invalid swaps rim to danger-metal
+ *   - :focus-within on root (parent-of-native-input) lights up the ring
+ */
+
+.root {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nito-space-2, 8px);
+
+  inline-size: var(--nito-input-inline-size, 240px);
+  min-block-size: var(--nito-space-touch-target, 44px);
+  padding-inline: var(--nito-space-3, 12px);
+
+  border: none;
+  border-radius: var(--nito-radius-3, 12px);
+
+  background: var(--nito-locked-metal-chrome-gradient);
+  background-size: 220% 100%;
+  background-position: 0% 50%;
+  animation: nito-metal-drift var(--nito-motion-drift, 8s) var(--nito-ease-in-out, ease-in-out) infinite;
+
+  box-shadow: var(--nito-shadow-rest, 0 8px 22px rgba(0, 0, 0, 0.16));
+  cursor: text;
+  transition: box-shadow var(--nito-motion-default, 200ms) ease-out;
+}
+
+/* THE PLATE */
+.root::before {
+  content: "";
+  position: absolute;
+  inset: var(--nito-locked-edge-medium, 1.5px);
+  z-index: 0;
+  border-radius: inherit;
+  background: var(--nito-glass-plate-medium, rgba(26, 26, 31, 0.78));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    var(--nito-bevel-top, inset 0 1px 0 rgba(255, 255, 255, 0.28)),
+    var(--nito-bevel-bottom, inset 0 -1px 0 rgba(0, 0, 0, 0.16));
+  pointer-events: none;
+  transition: background var(--nito-motion-default, 200ms) ease-out;
+}
+
+/* ---- VARIANT ---- */
+.root[data-variant="danger"] {
+  background: var(--nito-locked-metal-danger-gradient, var(--nito-locked-metal-chrome-gradient));
+}
+.root[data-variant="success"] {
+  background: var(--nito-locked-metal-success-gradient, var(--nito-locked-metal-chrome-gradient));
+}
+
+/* ---- SIZE ---- */
+.root[data-size="s"] {
+  padding-inline: var(--nito-space-2, 8px);
+  font-size: var(--nito-type-body-sm, 14px);
+}
+.root[data-size="l"] {
+  padding-inline: var(--nito-space-4, 16px);
+  font-size: var(--nito-type-body-lg, 18px);
+}
+
+/* ---- FOCUS (via :focus-within on the parent since the input is a child) ---- */
+.root:focus-within {
+  box-shadow:
+    0 0 0 2px var(--nito-focus-gold-inner, #fbe6a8),
+    0 0 0 5px var(--nito-focus-gold-outer, rgba(251, 230, 168, 0.4)),
+    var(--nito-shadow-rest, 0 8px 22px rgba(0, 0, 0, 0.16));
+}
+.root[data-variant="danger"]:focus-within {
+  box-shadow:
+    0 0 0 2px var(--nito-danger-9, #f87171),
+    0 0 0 5px var(--nito-danger-7, rgba(248, 113, 113, 0.4)),
+    var(--nito-shadow-rest, 0 8px 22px rgba(0, 0, 0, 0.16));
+}
+
+/* ---- DISABLED / READONLY ---- */
+.root[data-disabled] {
+  cursor: not-allowed;
+  animation: none;
+  background: var(--nito-metal-disabled, #44444a);
+}
+.root[data-disabled]::before {
+  background: var(--nito-glass-plate-disabled, rgba(26, 26, 31, 0.9));
+}
+.root[data-readonly] {
+  cursor: default;
+}
+
+/* ---- FIELD (the native input) ---- */
+.field {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-inline-size: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+
+  color: var(--nito-text-interactive, #f5f5f8);
+  font-family: var(--nito-type-family-sans, "Outfit", system-ui, sans-serif);
+  font-size: inherit;
+  font-weight: var(--nito-type-weight-500, 500);
+  line-height: 1.25;
+
+  padding-block: var(--nito-space-3, 12px);
+  margin: 0;
+
+  /* Remove UA default styles */
+  appearance: none;
+  -webkit-appearance: none;
+}
+.root[data-size="s"] .field { padding-block: var(--nito-space-2, 8px); }
+.root[data-size="l"] .field { padding-block: var(--nito-space-4, 16px); font-weight: var(--nito-type-weight-500, 500); }
+
+.field::placeholder {
+  color: var(--nito-text-dim, #a6a6b0);
+  opacity: 1; /* override Firefox default */
+}
+
+.field:disabled {
+  color: var(--nito-text-disabled, #6a6a74);
+  cursor: not-allowed;
+}
+
+.field:read-only {
+  cursor: default;
+}
+
+/* Remove UA search input clear button in webkit — our iconEnd handles it */
+.field[type="search"]::-webkit-search-cancel-button { display: none; }
+
+/* Number input — hide spinners when iconEnd is present (future; v0.1 just hides globally) */
+.field[type="number"] {
+  -moz-appearance: textfield;
+}
+.field[type="number"]::-webkit-outer-spin-button,
+.field[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* ---- ICONS ---- */
+.iconStart,
+.iconEnd {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--nito-text-dim, #a6a6b0);
+  flex-shrink: 0;
+  font-size: 18px;
+  line-height: 1;
+}
+.root[data-size="s"] .iconStart,
+.root[data-size="s"] .iconEnd { font-size: 16px; }
+.root[data-size="l"] .iconStart,
+.root[data-size="l"] .iconEnd { font-size: 20px; }
+
+.iconStart svg,
+.iconEnd svg {
+  width: 1em;
+  height: 1em;
+  display: block;
+}
+
+.root[data-variant="danger"] .iconStart,
+.root[data-variant="danger"] .iconEnd {
+  color: var(--nito-danger-9, #f87171);
+}
+
+@keyframes nito-metal-drift {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root { animation: none; transition: none; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .root::before {
+    background: var(--nito-glass-plate-medium-reduced, rgba(26, 26, 31, 0.94));
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}

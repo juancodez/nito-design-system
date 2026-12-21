@@ -1,0 +1,7 @@
+{
+  "_doc": "Dismissal behavior contract. Any component that opens must implement this.",
+  "triggers": ["Escape", "click-outside", "focus-leave"],
+  "exceptions": {
+    "modal": "Escape only — click-outside disabled when modal=true"
+  }
+}

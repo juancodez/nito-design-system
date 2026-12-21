@@ -1,0 +1,50 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "EmptyState",
+  "version": "0.1.0",
+  "tier": 3,
+  "_doc": "Composition pattern — icon + title + description + action. Visible when a list/screen has no data.",
+  "intent": {
+    "purpose": "Show something meaningful when the natural content is empty — help the user understand why + what to do next.",
+    "behaviour": [
+      "Center-aligned, vertical stack.",
+      "Icon is decorative (aria-hidden).",
+      "Title is a <h3>; description is a <p>.",
+      "Actions row shows secondary before primary (reading order)."
+    ],
+    "notFor": ["Error states — use error-specific UI with recovery actions.", "Loading states — use Spinner or skeleton."]
+  },
+  "guidance": {
+    "dos": ["Explain what's missing AND what to do. 'No invoices — your first invoice will appear here' not just 'No invoices'.", "Use icons that reinforce the context (inbox, search, folder)."],
+    "donts": [{ "case": "EmptyState for errors", "useInstead": "Dedicated error UI with retry", "why": "Users read empty as 'nothing to do', error as 'something went wrong'." }],
+    "related": [{ "component": "Button", "relation": "contains", "difference": "Action is typically a Button." }]
+  },
+  "axes": {},
+  "props": {
+    "icon":            { "type": "node" },
+    "title":           { "type": "node" },
+    "description":     { "type": "node" },
+    "action":          { "type": "node" },
+    "secondaryAction": { "type": "node" }
+  },
+  "states": { "default": { "kind": "intrinsic", "control": "internal" } },
+  "anatomy": {
+    "root": {
+      "part": "root", "element": "div",
+      "parts": {
+        "icon":        { "part": "icon", "element": "div[aria-hidden]" },
+        "title":       { "part": "title", "element": "h3" },
+        "description": { "part": "description", "element": "p" },
+        "actions":     { "part": "actions", "element": "div" }
+      }
+    }
+  },
+  "a11y": {
+    "role": "N/A (semantic h3 + p)",
+    "focus": "action buttons",
+    "hitArea": "N/A",
+    "keyboard": { "default": "Tab reaches actions" },
+    "aria": { "hidden": "icon is aria-hidden; title/description announced via native semantics" }
+  },
+  "meta": { "needsReview": ["Icon sizing fixed at 48px; may need size axis for dense/sparse contexts."] }
+}

@@ -1,0 +1,148 @@
+import type { Meta, StoryObj } from "@storybook/react";
+import { Table } from "./Table";
+
+type Invoice = { id: string; date: string; customer: string; amount: number; status: "Paid" | "Pending" | "Failed" };
+const INVOICES: Invoice[] = [
+  { id: "INV-001", date: "2026-12-01", customer: "Acme Corp",    amount: 1240.00, status: "Paid" },
+  { id: "INV-002", date: "2026-12-05", customer: "Globex",       amount:  780.50, status: "Paid" },
+  { id: "INV-003", date: "2026-12-08", customer: "Soylent",      amount:  350.00, status: "Pending" },
+  { id: "INV-004", date: "2026-12-12", customer: "Initech",      amount: 2890.75, status: "Failed" },
+  { id: "INV-005", date: "2026-12-18", customer: "Umbrella Co.", amount:  445.20, status: "Paid" },
+];
+
+const meta: Meta<typeof Table> = {
+  title: "Primitives/Table",
+  component: Table,
+  tags: ["autodocs"],
+  parameters: { docs: { description: { component: "Nito Table — glass container, metallic rim, zebra-on-hover. Zero data deps — you pass columns + rows + rowKey." }}},
+};
+export default meta;
+type Story = StoryObj<typeof Table>;
+
+const StatusBadge = ({ s }: { s: Invoice["status"] }) => (
+  <span style={{
+    display: "inline-block",
+    padding: "2px 10px",
+    borderRadius: 999,
+    fontSize: 12,
+    fontWeight: 500,
+    background:
+      s === "Paid"    ? "rgba(74, 222, 128, 0.14)" :
+      s === "Pending" ? "rgba(251, 230, 168, 0.14)" :
+                        "rgba(248, 113, 113, 0.14)",
+    color:
+      s === "Paid"    ? "#4ade80" :
+      s === "Pending" ? "#fbe6a8" :
+                        "#f87171",
+  }}>{s}</span>
+);
+
+export const Default: Story = {
+  render: () => (
+    <div style={{ padding: 20, inlineSize: 900 }}>
+      <Table
+        aria-label="Invoices"
+        rowKey={(r) => r.id}
+        rows={INVOICES}
+        columns={[
+          { key: "id", header: "Invoice", cell: (r) => <code>{r.id}</code>, width: "110px" },
+          { key: "date", header: "Date", cell: (r) => r.date },
+          { key: "customer", header: "Customer", cell: (r) => r.customer },
+          { key: "amount", header: "Amount", align: "end", cell: (r) => `€${r.amount.toFixed(2)}` },
+          { key: "status", header: "Status", align: "center", cell: (r) => <StatusBadge s={r.status} /> },
+        ]}
+      />
+    </div>
+  ),
+};
+
+export const WithCaption: Story = {
+  render: () => (
+    <div style={{ padding: 20, inlineSize: 900 }}>
+      <Table
+        aria-label="Invoices (Dec 2026)"
+        caption="Invoices — December 2026 · 5 rows"
+        rowKey={(r) => r.id}
+        rows={INVOICES}
+        columns={[
+          { key: "id", header: "Invoice", cell: (r) => <code>{r.id}</code> },
+          { key: "customer", header: "Customer", cell: (r) => r.customer },
+          { key: "amount", header: "Amount", align: "end", cell: (r) => `€${r.amount.toFixed(2)}` },
+          { key: "status", header: "Status", align: "center", cell: (r) => <StatusBadge s={r.status} /> },
+        ]}
+      />
+    </div>
+  ),
+};
+
+export const Clickable: Story = {
+  render: () => (
+    <div style={{ padding: 20, inlineSize: 700 }}>
+      <Table
+        aria-label="Clickable rows"
+        rowKey={(r) => r.id}
+        rows={INVOICES}
+        onRowClick={(r) => alert(`Clicked ${r.id}`)}
+        columns={[
+          { key: "id", header: "Invoice", cell: (r) => r.id },
+          { key: "customer", header: "Customer", cell: (r) => r.customer },
+          { key: "amount", header: "Amount", align: "end", cell: (r) => `€${r.amount.toFixed(2)}` },
+        ]}
+      />
+    </div>
+  ),
+};
+
+export const Small: Story = {
+  render: () => (
+    <div style={{ padding: 20, inlineSize: 700 }}>
+      <Table
+        aria-label="Compact"
+        size="s"
+        rowKey={(r) => r.id}
+        rows={INVOICES}
+        columns={[
+          { key: "id", header: "ID", cell: (r) => r.id },
+          { key: "customer", header: "Customer", cell: (r) => r.customer },
+          { key: "amount", header: "Amount", align: "end", cell: (r) => `€${r.amount.toFixed(2)}` },
+        ]}
+      />
+    </div>
+  ),
+};
+
+export const Empty: Story = {
+  render: () => (
+    <div style={{ padding: 20, inlineSize: 700 }}>
+      <Table
+        aria-label="No invoices"
+        rowKey={(r: any) => r.id}
+        rows={[]}
+        emptyMessage="No invoices yet — your first invoice will appear here."
+        columns={[
+          { key: "id", header: "Invoice", cell: (r: any) => r.id },
+          { key: "customer", header: "Customer", cell: (r: any) => r.customer },
+          { key: "amount", header: "Amount", align: "end", cell: (r: any) => `€${r.amount.toFixed(2)}` },
+        ]}
+      />
+    </div>
+  ),
+};
+
+export const OverImage: Story = {
+  parameters: { backgrounds: { default: "image-backdrop" } },
+  render: () => (
+    <div style={{ padding: 20, inlineSize: 700 }}>
+      <Table
+        aria-label="Over image"
+        rowKey={(r) => r.id}
+        rows={INVOICES.slice(0, 3)}
+        columns={[
+          { key: "id", header: "Invoice", cell: (r) => r.id },
+          { key: "customer", header: "Customer", cell: (r) => r.customer },
+          { key: "amount", header: "Amount", align: "end", cell: (r) => `€${r.amount.toFixed(2)}` },
+        ]}
+      />
+    </div>
+  ),
+};

@@ -1,0 +1,12 @@
+{
+  "_doc": "Arrow-key navigation contract. For lists, menus, tabs, and similar sequential structures.",
+  "keys": {
+    "ArrowDown": "next item (vertical orientation)",
+    "ArrowUp": "previous item (vertical orientation)",
+    "ArrowRight": "next item (horizontal orientation)",
+    "ArrowLeft": "previous item (horizontal orientation)",
+    "Home": "first item",
+    "End": "last item"
+  },
+  "wrap": false
+}

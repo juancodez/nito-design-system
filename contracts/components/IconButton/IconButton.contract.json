@@ -1,0 +1,201 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "IconButton",
+  "version": "0.1.0",
+  "tier": 1,
+
+  "_doc": "Button's icon-only cousin. Exists SO Button can enforce 'no icon-only use' at the type level: Button requires text children; IconButton requires aria-label. Both share the metallic recipe (ADR 012). IconButton adds xs size for compact chrome (toolbars, dense tables). Fase 1b per ADR 011.",
+
+  "intent": {
+    "purpose": "Runs an action represented by a single icon, with no visible text label. The icon IS the control; aria-label is the only accessible name.",
+    "behaviour": [
+      "Fires onPress on click + Enter + Space (native button).",
+      "Enforces aria-label at the TypeScript type level — the prop is required, not optional.",
+      "Carries the same hierarchy + variant axes as Button. Gold edge for primary, chrome for secondary, no glass for tertiary.",
+      "At size='xs' becomes a 32×32 compact chrome (toolbars, dense rows) — padding tightens but the 44×44 pointer target is preserved via invisible overflow (pointer-events area extends beyond the visible square).",
+      "Loading swaps the icon for a Spinner at the same iconSize; aria-busy announced; clicks blocked."
+    ],
+    "notFor": [
+      "Any action whose purpose cannot be conveyed by a universally-understood icon. If users need a label to understand it, use Button.",
+      "Carrying a text label next to the icon. That is Button with iconStart.",
+      "Decorative icons. aria-label is REQUIRED; a decorative icon has no action.",
+      "Toggling state that persists. Use a Toggle or Switch.",
+      "Navigation to a URL. Use Link with an icon."
+    ]
+  },
+
+  "guidance": {
+    "dos": [
+      "Always provide aria-label with a verb describing the action: 'Open settings', 'Delete row', 'Search'.",
+      "Use only icons with near-universal meaning (gear, trash, search, close, chevron). When in doubt, use Button with a text label.",
+      "Pair with a Tooltip showing the same words as aria-label for sighted users.",
+      "Use size='xs' only in dense chrome (toolbars, table rows); default to 's' or 'm' in open UI.",
+      "For destructive IconButton (trash, delete), set variant='danger' + hierarchy='secondary'."
+    ],
+    "donts": [
+      {
+        "case": "Icon without aria-label",
+        "useInstead": "Add aria-label (TypeScript enforces this)",
+        "why": "An IconButton with no accessible name is unusable to screen-reader users and fails WCAG 4.1.2."
+      },
+      {
+        "case": "Ambiguous icon (user has to guess the action)",
+        "useInstead": "Button with text label",
+        "why": "If sighted users need a tooltip to understand, the icon is wrong. Switch to text."
+      },
+      {
+        "case": "Icon + visible text next to it",
+        "useInstead": "Button with iconStart",
+        "why": "Button handles icon + label. IconButton is specifically for icon-alone."
+      },
+      {
+        "case": "aria-label that merely repeats the icon name ('Close icon')",
+        "useInstead": "aria-label describing the ACTION ('Close dialog')",
+        "why": "Screen readers already announce 'button'. The name should say what the button does, not what it looks like."
+      }
+    ],
+    "related": [
+      { "component": "Button",  "relation": "similar",     "difference": "Button requires a text label; IconButton requires aria-label." },
+      { "component": "Tooltip", "relation": "contains",    "difference": "Every IconButton should be wrapped in a Tooltip showing the aria-label words to sighted users." },
+      { "component": "Link",    "relation": "alternative", "difference": "Use Link with an icon for navigation; IconButton is for actions only." }
+    ]
+  },
+
+  "axes": {
+    "size": {
+      "values": ["xs", "s", "m", "l"],
+      "default": "m",
+      "description": "Contiguous subset of canon size ladder. xs (32×32 compact chrome) is enabled here but not on Button — Button needs the 44×44 touch floor even at small text sizes; IconButton can shrink the visible square and extend the pointer target invisibly."
+    },
+    "hierarchy": {
+      "values": ["primary", "secondary", "tertiary"],
+      "default": "secondary",
+      "description": "IconButton's default is SECONDARY (chrome edge), NOT primary like Button. Reason: an icon-only control is almost never the view's primary action — primary actions need labels. If you catch yourself writing hierarchy='primary' here, Button is probably the right component."
+    },
+    "variant": {
+      "values": ["neutral", "brand", "success", "warning", "danger"],
+      "default": "neutral"
+    }
+  },
+
+  "props": {
+    "aria-label": {
+      "type": "string",
+      "description": "REQUIRED. The accessible name. One short verb-phrase describing the action ('Open settings', not 'Settings icon')."
+    },
+    "icon": {
+      "type": "node",
+      "description": "REQUIRED. The icon SVG. Consumer-supplied per ADR 005; Nito paints it with hierarchy's metallic treatment."
+    },
+    "disabled": { "type": "boolean", "default": false },
+    "loading":  { "type": "boolean", "default": false, "description": "Spinner replaces icon; aria-busy=true; clicks blocked." },
+    "type":     { "type": "enum", "values": ["button", "submit", "reset"], "default": "button" },
+    "onPress":  { "type": "function", "description": "Fires on click + Enter + Space; not when disabled or loading." }
+  },
+
+  "states": {
+    "disabled":      { "kind": "intrinsic", "control": "consumer", "aria": "disabled (HTML attr)",      "visual": "Metallic desaturated; icon color drops to neutral.8." },
+    "loading":       { "kind": "authored",  "control": "consumer", "aria": "aria-busy=true + aria-disabled=true", "visual": "Icon swapped for Spinner; dimensions unchanged." },
+    "hover":         { "kind": "intrinsic", "control": "internal", "visual": "Plate lifts 1px; shimmer sweeps across (same recipe as Button)." },
+    "active":        { "kind": "intrinsic", "control": "internal", "visual": "Plate compresses to scale(0.98)." },
+    "focus-visible": { "kind": "intrinsic", "control": "internal", "visual": "Double ring (gold/chrome by hierarchy) via box-shadow stack." }
+  },
+
+  "slots": {
+    "icon": { "accepts": "Icon", "required": true, "part": "icon", "description": "The icon SVG. Replaced by Spinner when loading=true." }
+  },
+
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "button",
+      "description": "Square (or near-square) interactive container. Owns the metallic rim, the glass plate, the hit area, the aria-label.",
+      "paints": {
+        "aspect-ratio":  "1 / 1",
+        "background":    "var(--nito-locked-metal-chrome-gradient)",
+        "background-size": "220% 100%",
+        "animation":     "nito-metal-drift var(--nito-motion-drift) var(--nito-ease-in-out) infinite",
+        "border":        "none",
+        "border-radius": "var(--nito-radius-3)",
+        "box-shadow":    "var(--nito-shadow-rest)",
+        "overflow":      "hidden",
+        "isolation":     "isolate",
+        "position":      "relative",
+        "color":         "var(--nito-text-interactive)"
+      },
+      "pseudo": {
+        "_doc": "Same recipe as Button per ADR 012. Plate + shimmer.",
+        "::before": { "part": "plate",   "paints": { "inset": "var(--nito-locked-edge-medium)", "background": "var(--nito-glass-plate-medium)", "backdrop-filter": "blur(10px)", "box-shadow": "var(--nito-bevel-top), var(--nito-bevel-bottom)", "border-radius": "inherit" }},
+        "::after":  { "part": "shimmer", "paints": { "width": "40%", "inset-block": "2px", "transform-rest": "translateX(-140%) skewX(-18deg)", "transform-hover": "translateX(260%) skewX(-18deg)", "opacity-rest": "0", "opacity-hover": "1", "mix-blend-mode": "screen" }}
+      },
+      "parts": {
+        "icon": {
+          "part": "icon",
+          "element": "slot",
+          "description": "The icon, centered. Replaced by Spinner when loading.",
+          "paints": {
+            "position": "relative",
+            "z-index":  "2",
+            "color":    "inherit",
+            "display":  "inline-flex",
+            "align-items": "center",
+            "justify-content": "center"
+          }
+        }
+      }
+    }
+  },
+
+  "bindings": {
+    "_doc": "Per-axis paint overrides. hierarchy swaps the metallic. size controls the SQUARE and icon size; pointer target stays 44x44 via overflow.",
+
+    "whenAxis.hierarchy=primary":   { "background": "var(--nito-locked-metal-gold-gradient)",   "focus-ring": "0 0 0 2px var(--nito-focus-gold-inner), 0 0 0 5px var(--nito-focus-gold-outer)" },
+    "whenAxis.hierarchy=secondary": { "background": "var(--nito-locked-metal-chrome-gradient)", "focus-ring": "0 0 0 2px var(--nito-focus-chrome-inner), 0 0 0 5px var(--nito-focus-chrome-outer)" },
+    "whenAxis.hierarchy=tertiary":  { "background": "transparent", "animation": "none", "box-shadow": "none", "hide-pseudo": "::before, ::after" },
+
+    "whenAxis.size=xs": { "inline-size": "32px", "block-size": "32px", "icon-size": "16px", "pointer-target-extends": "6px around (keeps 44x44 WCAG 2.5.5)" },
+    "whenAxis.size=s":  { "inline-size": "36px", "block-size": "36px", "icon-size": "18px", "pointer-target-extends": "4px around" },
+    "whenAxis.size=m":  { "inline-size": "44px", "block-size": "44px", "icon-size": "20px" },
+    "whenAxis.size=l":  { "inline-size": "52px", "block-size": "52px", "icon-size": "24px" }
+  },
+
+  "a11y": {
+    "role": "button",
+    "focus": "double-ring-over-glass",
+    "hitArea": "44x44 — enforced invisibly via ::after pointer extension when visible size < 44",
+    "keyboard": { "Enter": "activate", "Space": "activate", "Tab": "focus next" },
+    "contrast": {
+      "icon":  "AAA-minded AA — min 3:1 non-text (icons are graphical objects per WCAG 1.4.11)",
+      "focus": "min 3:1 double ring",
+      "measurement": "scripts/contrast-pairs.mjs — pending; manual verification required until then"
+    },
+    "aria": {
+      "label":    "REQUIRED. TypeScript-enforced via required prop.",
+      "disabled": "aria-disabled=true when disabled OR loading (focusable when loading)",
+      "loading":  "aria-busy=true when loading=true",
+      "tooltip":  "Consumers should wrap in a Tooltip with matching text for sighted users."
+    },
+    "reducedMotion": "transition and drift animation → 0ms",
+    "reducedTransparency": "Identity preserved per ADR 004 — plate opacity bumped, backdrop-filter dropped."
+  },
+
+  "rules": {
+    "ariaLabelRequired": "TypeScript enforces aria-label as a required prop. Runtime assertion as backup for JS-only consumers.",
+    "pointerTargetFloor": "At size xs/s, the visible square shrinks but a transparent pseudo-element extends the pointer target to ≥44×44 per WCAG 2.5.5.",
+    "loadingSwapsIcon":   "When loading=true, the icon is replaced by Spinner at the same icon-size. Container dimensions unchanged.",
+    "noTextLabel":        "Must not render visible text. If a text label is needed, caller should use Button."
+  },
+
+  "meta": {
+    "needsReview": [
+      "Pointer-target extension via pseudo-element overflow is described but not yet proven — needs manual pointer test at xs size on a dense toolbar.",
+      "Tooltip pairing is 'should' not 'must' — no mechanism enforces it. Possible future rule: lint for IconButton outside Tooltip wrapper.",
+      "Focus ring at xs size (32×32) may clip visually since the 5px outer ring extends past the pointer-target overflow. Needs visual audit.",
+      "contrast for icon color against glass plate over gradient — same open issue as Button's text contrast. Awaits scripts/contrast-pairs.mjs.",
+      "Default hierarchy is 'secondary' here but 'primary' on Button. Documented but consumers may trip. Consider a lint 'hierarchy' prop audit when IconButton is explicitly set to primary — likely a misuse."
+    ],
+    "source": "Hand-written following Button v0.3.0 pattern. First component after Button; validates the schema can carry a second component without changes."
+  },
+
+  "figma": { "_doc": "Populated in Layer 6." }
+}

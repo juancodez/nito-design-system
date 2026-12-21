@@ -1,0 +1,117 @@
+/* Nito Dialog — v0.1.0. Modal with focus trap, backdrop, glass panel. */
+
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--nito-space-4, 16px);
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: nito-dialog-backdrop-in 180ms ease-out;
+}
+
+.panel {
+  position: relative;
+  isolation: isolate;
+  inline-size: min(100%, 480px);
+  max-block-size: calc(100vh - 2 * var(--nito-space-4, 16px));
+  overflow: auto;
+  border-radius: var(--nito-radius-3, 12px);
+  background: var(--nito-glass-plate-medium, rgba(26, 26, 31, 0.94));
+  color: var(--nito-text-interactive, #f5f5f8);
+  font-family: var(--nito-type-family-sans, "Outfit", system-ui, sans-serif);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  animation: nito-dialog-panel-in 220ms var(--nito-ease-glass, cubic-bezier(0.34, 1.56, 0.64, 1));
+}
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--nito-locked-metal-chrome-gradient);
+  padding: 1.5px;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  pointer-events: none;
+}
+.panel[data-size="s"] { inline-size: min(100%, 360px); }
+.panel[data-size="l"] { inline-size: min(100%, 640px); }
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nito-space-3, 12px);
+  padding: var(--nito-space-4, 16px) var(--nito-space-4, 16px) var(--nito-space-2, 8px);
+}
+.title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: var(--nito-type-weight-600, 600);
+}
+.closeBtn {
+  inline-size: 32px;
+  block-size: 32px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--nito-text-dim, #a6a6b0);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+  transition: background 120ms, color 120ms;
+}
+.closeBtn:hover { background: rgba(255, 255, 255, 0.08); color: var(--nito-text-interactive, #f5f5f8); }
+.closeBtn:focus-visible { outline: 2px solid var(--nito-focus-gold-inner, #fbe6a8); outline-offset: 1px; }
+
+.description {
+  margin: 0;
+  padding: 0 var(--nito-space-4, 16px) var(--nito-space-3, 12px);
+  color: var(--nito-text-dim, #a6a6b0);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.body {
+  padding: var(--nito-space-2, 8px) var(--nito-space-4, 16px) var(--nito-space-4, 16px);
+  font-size: var(--nito-type-body, 16px);
+  line-height: 1.5;
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--nito-space-2, 8px);
+  padding: var(--nito-space-3, 12px) var(--nito-space-4, 16px);
+  border-block-start: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@keyframes nito-dialog-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes nito-dialog-panel-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root, .panel { animation: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .root { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(0, 0, 0, 0.75); }
+  .panel { background: rgba(26, 26, 31, 0.99); }
+}

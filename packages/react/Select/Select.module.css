@@ -1,0 +1,203 @@
+/* Nito Select — v0.1.0.
+ * Compound: trigger (Input-like) + floating listbox panel.
+ * Trigger reuses Input's metallic recipe. Panel is its own glass card.
+ */
+
+.root {
+  position: relative;
+  display: inline-block;
+  inline-size: var(--nito-select-inline-size, 240px);
+  font-family: var(--nito-type-family-sans, "Outfit", system-ui, sans-serif);
+}
+
+/* ---- TRIGGER — mirrors Input's visual ---- */
+.trigger {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nito-space-2, 8px);
+  inline-size: 100%;
+  min-block-size: var(--nito-space-touch-target, 44px);
+  padding-inline: var(--nito-space-3, 12px);
+  padding-block: var(--nito-space-3, 12px);
+
+  border: none;
+  border-radius: var(--nito-radius-3, 12px);
+
+  background: var(--nito-locked-metal-chrome-gradient);
+  background-size: 220% 100%;
+  background-position: 0% 50%;
+  animation: nito-metal-drift var(--nito-motion-drift, 8s) var(--nito-ease-in-out, ease-in-out) infinite;
+
+  color: var(--nito-text-interactive, #f5f5f8);
+  font-family: inherit;
+  font-size: var(--nito-type-body, 16px);
+  font-weight: var(--nito-type-weight-500, 500);
+  line-height: 1.25;
+  text-align: start;
+
+  box-shadow: var(--nito-shadow-rest, 0 8px 22px rgba(0, 0, 0, 0.16));
+  cursor: pointer;
+  transition: box-shadow var(--nito-motion-default, 200ms) ease-out;
+}
+.trigger::before {
+  content: "";
+  position: absolute;
+  inset: var(--nito-locked-edge-medium, 1.5px);
+  z-index: 0;
+  border-radius: inherit;
+  background: var(--nito-glass-plate-medium, rgba(26, 26, 31, 0.78));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    var(--nito-bevel-top, inset 0 1px 0 rgba(255, 255, 255, 0.28)),
+    var(--nito-bevel-bottom, inset 0 -1px 0 rgba(0, 0, 0, 0.16));
+  pointer-events: none;
+}
+
+.root[data-variant="danger"] .trigger {
+  background: var(--nito-locked-metal-danger-gradient, var(--nito-locked-metal-chrome-gradient));
+}
+
+.trigger:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--nito-focus-gold-inner, #fbe6a8),
+    0 0 0 5px var(--nito-focus-gold-outer, rgba(251, 230, 168, 0.4)),
+    var(--nito-shadow-rest, 0 8px 22px rgba(0, 0, 0, 0.16));
+}
+.trigger:disabled {
+  cursor: not-allowed;
+  background: var(--nito-metal-disabled, #44444a);
+  color: var(--nito-text-disabled, #6a6a74);
+  animation: none;
+}
+
+.value {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-inline-size: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.trigger[data-placeholder] .value {
+  color: var(--nito-text-dim, #a6a6b0);
+}
+
+.chevron {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  color: var(--nito-text-dim, #a6a6b0);
+  font-size: 16px;
+  transition: transform var(--nito-motion-default, 200ms) var(--nito-ease-glass, cubic-bezier(0.34, 1.56, 0.64, 1));
+  flex-shrink: 0;
+}
+.chevron svg { display: block; }
+.root[data-open] .chevron {
+  transform: rotate(180deg);
+  color: var(--nito-text-interactive, #f5f5f8);
+}
+
+/* ---- SIZE ---- */
+.root[data-size="s"] .trigger {
+  min-block-size: 36px;
+  padding-block: var(--nito-space-2, 8px);
+  padding-inline: var(--nito-space-2, 8px);
+  font-size: var(--nito-type-body-sm, 14px);
+}
+.root[data-size="l"] .trigger {
+  min-block-size: 52px;
+  padding-block: var(--nito-space-4, 16px);
+  padding-inline: var(--nito-space-4, 16px);
+  font-size: var(--nito-type-body-lg, 18px);
+}
+
+/* ---- PANEL ---- */
+.panel {
+  position: absolute;
+  inset-block-start: calc(100% + 6px);
+  inset-inline: 0;
+  z-index: 100;
+
+  border-radius: var(--nito-radius-3, 12px);
+  background: var(--nito-glass-plate-medium, rgba(26, 26, 31, 0.92));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  animation: nito-panel-in 180ms var(--nito-ease-glass, cubic-bezier(0.34, 1.56, 0.64, 1));
+}
+
+.listbox {
+  list-style: none;
+  padding: var(--nito-space-1, 4px);
+  margin: 0;
+  max-block-size: 280px;
+  overflow-y: auto;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nito-space-2, 8px);
+  padding-block: var(--nito-space-2, 8px);
+  padding-inline: var(--nito-space-3, 12px);
+  border-radius: 8px;
+  color: var(--nito-text-interactive, #f5f5f8);
+  font-size: inherit;
+  cursor: pointer;
+  user-select: none;
+  transition: background 120ms ease-out;
+}
+.option[data-highlighted] {
+  background: rgba(251, 230, 168, 0.14);
+}
+.option[data-selected] {
+  color: var(--nito-focus-gold-inner, #fbe6a8);
+  font-weight: var(--nito-type-weight-600, 600);
+}
+.option[data-disabled] {
+  color: var(--nito-text-disabled, #6a6a74);
+  cursor: not-allowed;
+}
+
+.checkmark {
+  color: var(--nito-focus-gold-inner, #fbe6a8);
+  flex-shrink: 0;
+}
+
+/* Panel open animation */
+@keyframes nito-panel-in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes nito-metal-drift {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trigger { animation: none; transition: none; }
+  .chevron { transition: none; }
+  .panel { animation: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .trigger::before,
+  .panel {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .trigger::before { background: var(--nito-glass-plate-medium-reduced, rgba(26, 26, 31, 0.94)); }
+  .panel { background: rgba(26, 26, 31, 0.98); }
+}

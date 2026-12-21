@@ -1,0 +1,214 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "Input",
+  "version": "0.1.0",
+  "tier": 2,
+
+  "_doc": "First form primitive (Fase 1 #2 per ADR 011). Container, not pressable. Inherits the ADR 012 metallic recipe with two deliberate departures: (1) rim stays chrome at rest — gold edges would read as 'pressable', which an input is NOT; (2) no hover shimmer — form controls shimmering on hover is user-hostile. Focus gets a gold ring (emphasis without changing the rim). Variant=danger paints the rim red for inline validation visuals.",
+
+  "intent": {
+    "purpose": "A single-line text entry control. The one control for free-form short text — email, name, search terms, URLs, numbers. The form building-block every consumer needs on day one.",
+    "behaviour": [
+      "Accepts text input via the native HTML <input> element — keyboard, paste, autofill, IME composition all work free.",
+      "Fires onChange on every keystroke; parent controls value (React controlled pattern) or Input holds its own (uncontrolled via defaultValue).",
+      "Reports focus/blur via onFocus/onBlur; focus-visible state styled with a gold double ring that follows the chrome rim.",
+      "Shows invalid state when `invalid=true` OR when variant='danger' — chrome rim swaps to danger gradient; aria-invalid=true announced.",
+      "Supports icon slots inside the plate (iconStart/iconEnd) — useful for search magnifier, password reveal, clear button.",
+      "Native type attribute (text/email/password/search/url/tel/number) determines keyboard + validation; Input passes through without opinion.",
+      "Disabled removes from focus order; readOnly keeps focus but blocks edits (standard HTML semantics).",
+      "No visible label — labeling is FormField's job (Fase 3). Input exposes aria-label and aria-labelledby for standalone cases."
+    ],
+    "notFor": [
+      "Multi-line text. Use Textarea (future component).",
+      "Choosing from a fixed set. Use Select, Combobox, or RadioGroup.",
+      "Rich-text editing. Use a dedicated editor component.",
+      "Owning the label + hint + error text. That's FormField's job. Input is just the input control itself.",
+      "Autocomplete suggestions. Combobox handles that pattern."
+    ]
+  },
+
+  "guidance": {
+    "dos": [
+      "Wrap in FormField (when it ships) for label + hint + error. Standalone Input requires aria-label or aria-labelledby.",
+      "Use type='email', type='tel', type='url', type='number' when applicable — mobile keyboards + browser validation come free.",
+      "For search inputs: type='search' + an iconStart magnifier + placeholder. Native UA clear button appears on some browsers.",
+      "For password: type='password' + an iconEnd eye/eye-off toggle via IconButton.",
+      "Set `invalid={hasError}` AND render the error text in a FormField hint slot; both are needed (visual + announcement).",
+      "Use `required` HTML attr (not a 'required' prop) — maps to aria-required and native form validation."
+    ],
+    "donts": [
+      {
+        "case": "Bundling a label inside Input",
+        "useInstead": "FormField with Input as its child",
+        "why": "Keeps Input composable. Label placement + error layout + hint positioning are view-level concerns, not control-level."
+      },
+      {
+        "case": "Using Input for a dropdown of fixed options",
+        "useInstead": "Select or Combobox",
+        "why": "Input accepts any text; Select constrains to options. Using Input for choice loses validation + keyboard discoverability."
+      },
+      {
+        "case": "Using Input without any accessible name",
+        "useInstead": "Wrap in FormField, or add aria-label",
+        "why": "Screen readers announce the input as 'edit' with no context. WCAG 4.1.2 fails."
+      },
+      {
+        "case": "Using placeholder AS the label",
+        "useInstead": "Separate label + a placeholder that shows FORMAT or EXAMPLE",
+        "why": "Placeholder vanishes on type; users forget what to enter. Low contrast; fails WCAG 1.4.3."
+      },
+      {
+        "case": "variant='danger' without an error message",
+        "useInstead": "variant='danger' + hint text explaining the error",
+        "why": "Red rim alone is not accessible to colorblind users; fails WCAG 1.4.1. Must have text."
+      }
+    ],
+    "related": [
+      { "component": "FormField", "relation": "contained-by", "difference": "FormField wraps Input with label + hint + error rendering." },
+      { "component": "Textarea",  "relation": "similar",      "difference": "Multi-line variant; same visual recipe, different HTML element." },
+      { "component": "Select",    "relation": "alternative",  "difference": "Choose from fixed options, not free text entry." },
+      { "component": "Combobox",  "relation": "alternative",  "difference": "Free text + autocomplete suggestions. Use when options are known but typing is also valid." }
+    ]
+  },
+
+  "axes": {
+    "size": {
+      "values": ["s", "m", "l"],
+      "default": "m",
+      "description": "Contiguous subset of canon. xs reserved for compact chrome where a 32px-tall input would be hard to click; xl for hero search inputs is a future concern."
+    },
+    "variant": {
+      "values": ["neutral", "danger", "success"],
+      "default": "neutral",
+      "description": "Inline validation visual. 'neutral' is the resting state. 'danger' paints the rim with the danger metal (red-tinted gradient) + sets aria-invalid=true. 'success' is OPTIONAL — some forms show green when a field passes async validation; 'neutral' is the default because showing success on every valid field is noisy. 'brand' and 'warning' are deliberately omitted — inputs rarely need them, and if they do, raise an ADR."
+    }
+  },
+
+  "props": {
+    "value":        { "type": "string", "description": "Controlled value. Omit for uncontrolled (uses defaultValue)." },
+    "defaultValue": { "type": "string", "description": "Uncontrolled initial value. Omit when using value." },
+    "placeholder":  { "type": "string", "description": "Shown when empty. NOT a label — see guidance.donts." },
+    "type":         { "type": "enum", "values": ["text", "email", "password", "search", "url", "tel", "number"], "default": "text" },
+    "invalid":      { "type": "boolean", "default": false, "description": "Marks input as failing validation. Sets aria-invalid=true + applies variant=danger visual regardless of variant prop." },
+    "disabled":     { "type": "boolean", "default": false },
+    "readOnly":     { "type": "boolean", "default": false, "description": "Keeps focus, blocks edits. Native HTML behavior." },
+    "required":     { "type": "boolean", "default": false, "description": "Native HTML required; maps to aria-required." },
+    "iconStart":    { "type": "node", "description": "Icon at start of input (inside the plate). For search magnifiers, avatar marks, format hints." },
+    "iconEnd":      { "type": "node", "description": "Icon at end of input. For clear buttons, password visibility toggles, validation status indicators." },
+    "onChange":     { "type": "function", "description": "Fires on every keystroke. Receives native change event." },
+    "onFocus":      { "type": "function" },
+    "onBlur":       { "type": "function" }
+  },
+
+  "states": {
+    "empty":          { "kind": "intrinsic", "control": "internal", "description": "Value is empty (shows placeholder if provided).", "visual": "Placeholder color = text-dim; main text slot shows placeholder." },
+    "filled":         { "kind": "intrinsic", "control": "internal", "description": "Value is non-empty.", "visual": "Placeholder hidden; text in text-interactive color." },
+    "focus-visible":  { "kind": "intrinsic", "control": "internal", "aria": "none (focus is implicit)", "visual": "Gold double ring via box-shadow outside the chrome rim. Rim itself does NOT change." },
+    "invalid":        { "kind": "authored",  "control": "consumer", "aria": "aria-invalid=true", "visual": "Chrome rim swaps to danger-metal gradient (red-tinted); icon slots tint danger." },
+    "disabled":       { "kind": "intrinsic", "control": "consumer", "aria": "disabled (HTML)", "visual": "Rim desaturates; text color drops to text-disabled; cursor: not-allowed." },
+    "readonly":       { "kind": "intrinsic", "control": "consumer", "aria": "aria-readonly=true (implicit from HTML)", "visual": "Rim dims slightly; cursor: default. Still focusable; text selectable." }
+  },
+
+  "slots": {
+    "iconStart": { "accepts": "Icon", "required": false, "part": "icon-start" },
+    "iconEnd":   { "accepts": "Icon", "required": false, "part": "icon-end" }
+  },
+
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "div",
+      "description": "The container. Owns the metallic rim, the glass plate, focus ring, invalid state.",
+      "paints": {
+        "position":       "relative",
+        "isolation":      "isolate",
+        "display":        "inline-flex",
+        "align-items":    "center",
+        "gap":            "var(--nito-space-2)",
+        "inline-size":    "var(--nito-input-inline-size, 240px)",
+        "min-block-size": "var(--nito-space-touch-target)",
+        "padding-inline": "var(--nito-space-3)",
+        "border":         "none",
+        "border-radius":  "var(--nito-radius-3)",
+        "background":     "var(--nito-locked-metal-chrome-gradient)",
+        "background-size":"220% 100%",
+        "animation":      "nito-metal-drift var(--nito-motion-drift) var(--nito-ease-in-out) infinite",
+        "box-shadow":     "var(--nito-shadow-rest)",
+        "overflow":       "hidden",
+        "cursor":         "text"
+      },
+      "pseudo": {
+        "_doc": "Same ADR 012 recipe — minus the shimmer (no ::after). Form controls don't shimmer on hover; that's user-hostile.",
+        "::before": { "part": "plate", "paints": { "inset": "var(--nito-locked-edge-medium)", "background": "var(--nito-glass-plate-medium)", "backdrop-filter": "blur(10px)", "box-shadow": "var(--nito-bevel-top), var(--nito-bevel-bottom)", "border-radius": "inherit" }}
+      },
+      "parts": {
+        "iconStart": { "part": "icon-start", "element": "slot", "paints": { "position": "relative", "z-index": "2", "display": "inline-flex", "color": "var(--nito-text-dim)" }},
+        "field":     { "part": "field", "element": "input", "description": "The native <input>. Transparent background; text sits above the plate.", "paints": { "position": "relative", "z-index": "2", "flex": "1", "min-inline-size": "0", "background": "transparent", "border": "none", "outline": "none", "color": "var(--nito-text-interactive)", "font-family": "var(--nito-type-family-sans)", "font-size": "var(--nito-type-body)", "font-weight": "var(--nito-type-weight-500)", "padding-block": "var(--nito-space-3)" }},
+        "iconEnd":   { "part": "icon-end", "element": "slot", "paints": { "position": "relative", "z-index": "2", "display": "inline-flex", "color": "var(--nito-text-dim)" }}
+      }
+    }
+  },
+
+  "bindings": {
+    "whenAxis.size=s": { "font-size": "var(--nito-type-body-sm)", "padding-inline": "var(--nito-space-2)", "min-block-size": "var(--nito-space-touch-target)" },
+    "whenAxis.size=m": { "font-size": "var(--nito-type-body)", "padding-inline": "var(--nito-space-3)" },
+    "whenAxis.size=l": { "font-size": "var(--nito-type-body-lg)", "padding-inline": "var(--nito-space-4)" },
+
+    "whenAxis.variant=neutral": { "rim": "var(--nito-locked-metal-chrome-gradient)" },
+    "whenAxis.variant=danger":  { "rim": "var(--nito-locked-metal-danger-gradient)", "aria-invalid": "true" },
+    "whenAxis.variant=success": { "rim": "var(--nito-locked-metal-success-gradient)" },
+
+    "whenState.focus-visible":  { "box-shadow": "0 0 0 2px var(--nito-focus-gold-inner), 0 0 0 5px var(--nito-focus-gold-outer), var(--nito-shadow-rest)" },
+    "whenState.invalid":        { "rim": "var(--nito-locked-metal-danger-gradient)", "aria-invalid": "true" },
+    "whenState.disabled":       { "rim": "var(--nito-metal-disabled)", "cursor": "not-allowed", "animation": "none" }
+  },
+
+  "a11y": {
+    "role": "textbox (implicit from <input>)",
+    "focus": "double-ring-over-chrome-rim (gold inner + gold alpha outer)",
+    "hitArea": "44x44 — enforced by min-block-size on root",
+    "keyboard": {
+      "all printable keys": "insert character",
+      "Backspace / Delete": "remove character",
+      "Arrow keys": "move caret",
+      "Home / End": "jump to start / end of input",
+      "Ctrl+A": "select all",
+      "Tab": "focus next field"
+    },
+    "contrast": {
+      "text":         "AAA-minded AA — 4.5:1 for value against resolved plate ground",
+      "placeholder":  "AA — min 4.5:1 (common WCAG failure; our text-dim token must clear 4.5)",
+      "focus-ring":   "3:1 against adjacent + 3:1 against ground (gold double ring)",
+      "measurement":  "scripts/contrast-pairs.mjs — pending"
+    },
+    "aria": {
+      "label":       "Via aria-label (standalone) or aria-labelledby (FormField wires it to a <label>).",
+      "invalid":     "aria-invalid=true when invalid OR variant=danger",
+      "required":    "aria-required=true when required=true",
+      "describedby": "aria-describedby wired by FormField to hint/error slot IDs",
+      "placeholder": "Native placeholder; announced by screen readers but NOT the accessible name"
+    },
+    "reducedMotion": "animation → 0ms",
+    "reducedTransparency": "plate backdrop-filter dropped; opacity bumped per ADR 004"
+  },
+
+  "rules": {
+    "placeholderNotLabel": "Placeholder is example/format, not identifier. Enforced by lint: no placeholder text that matches [a-zA-Z][a-z]* pattern AND no aria-label AND no aria-labelledby = warning.",
+    "invalidNeedsText":    "variant='danger' or invalid=true without an adjacent error message = FormField lint warning (component-level can't enforce since Input doesn't own the error slot).",
+    "focusRingNotRim":     "Focus does NOT change the metallic rim (buttons do that). Focus shows a RING outside the rim. Rule prevents form-control / action-control visual confusion."
+  },
+
+  "meta": {
+    "needsReview": [
+      "`--nito-locked-metal-danger-gradient` and `--nito-locked-metal-success-gradient` are not yet in nito.preview.css — need to add 9-stop red + green gradients mirroring gold/chrome recipe.",
+      "`--nito-text-dim` token is referenced for placeholder + icon color but not yet defined. Add to preview.css.",
+      "Placeholder contrast is the single most common input a11y failure. Need to measure once scripts/contrast-pairs.mjs exists. Likely needs text-dim at ≥4.5:1 against plate — may require raising lightness to #a0a0a8 or similar.",
+      "Icon slots inside input are new — Button + IconButton use them, but there the icon IS the content. Here they're decorative within an interactive text field. aria-hidden on them is correct; but if an icon IS interactive (clear button, password toggle), that becomes a nested IconButton — need composition story.",
+      "Number inputs on desktop browsers show spinner controls that collide with iconEnd. Likely need `type='number'` + MozAppearance:textfield + webkit-appearance:none in CSS to remove native spinners when iconEnd is present. Not addressed in v0.1.",
+      "The chrome rim stays chrome on focus (intentional — see rules.focusRingNotRim), but if a consumer explicitly wants gold-on-focus (primary action feel), there's no escape hatch. Consider opt-in `focusRimWarm` prop in a future version."
+    ],
+    "source": "Hand-written following Button + IconButton patterns. Confirms the schema can carry a form primitive (container, not pressable) without changes."
+  },
+
+  "figma": { "_doc": "Populated in Layer 6." }
+}

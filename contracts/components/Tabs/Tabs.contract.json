@@ -1,0 +1,62 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "Tabs",
+  "version": "0.1.0",
+  "tier": 3,
+  "_doc": "Tabs + TabList + Tab + TabPanel composable pattern. Selected tab paints the gold metallic rectangle (first component using gold as a fill instead of a rim).",
+  "intent": {
+    "purpose": "Switch between sibling views without changing route.",
+    "behaviour": [
+      "ArrowLeft/Right cycle in horizontal; ArrowUp/Down in vertical. Home/End jump to ends.",
+      "Selected tab has tabindex=0; others tabindex=-1 (roving tabindex).",
+      "Changing focus activates (click on arrow key move) — WAI-ARIA tabs automatic activation mode."
+    ],
+    "notFor": [
+      "Primary navigation between routes. Use a NavBar or <a> links.",
+      "Wizard / multi-step forms. Use a Stepper (future).",
+      "Accordion (one visible at a time with collapse). Use Accordion (future)."
+    ]
+  },
+  "guidance": {
+    "dos": ["Label TabList via aria-label (what group of tabs is this?).", "Keep tab labels short — one or two words."],
+    "donts": [{ "case": "> 6 tabs", "useInstead": "Navigation menu or a Select", "why": "Scanning > 6 tabs defeats the pattern's one-glance scanability." }],
+    "related": [{ "component": "Dialog", "relation": "alternative", "difference": "Dialog interrupts; Tabs switches without flow break." }]
+  },
+  "axes": { "orientation": { "values": ["horizontal", "vertical"], "default": "horizontal" } },
+  "extends": ["linear-navigation"],
+  "props": {
+    "value":        { "type": "string" },
+    "defaultValue": { "type": "string" },
+    "onChange":     { "type": "function" },
+    "orientation":  { "type": "enum", "values": ["horizontal","vertical"], "default": "horizontal" },
+    "children":     { "type": "node" }
+  },
+  "states": {
+    "selected":      { "kind": "intrinsic", "control": "shared", "aria": "aria-selected" },
+    "focus-visible": { "kind": "intrinsic", "control": "internal" }
+  },
+  "collection": {
+    "items": "Tab",
+    "identity": "value",
+    "selection": { "cardinality": "one", "control": "shared", "initial": "first" },
+    "navigation": { "orientation": "horizontal", "wrap": true, "followsFocus": true, "disabledItems": "skip", "homeEnd": true }
+  },
+  "anatomy": {
+    "root": {
+      "part": "root", "element": "div",
+      "parts": {
+        "list":  { "part": "list",  "element": "div[role=tablist]" },
+        "tab":   { "part": "tab",   "element": "button[role=tab]" },
+        "panel": { "part": "panel", "element": "div[role=tabpanel]" }
+      }
+    }
+  },
+  "a11y": {
+    "role": "tablist + tab + tabpanel",
+    "focus": "roving tabindex on tabs",
+    "hitArea": "tabs ≥32px tall",
+    "keyboard": { "ArrowKeys": "cycle", "Home/End": "ends", "Tab": "exit tablist" },
+    "aria": { "selected": "aria-selected", "controls": "aria-controls pointing to panel", "labelledby": "panel aria-labelledby points to tab" }
+  },
+  "meta": { "needsReview": ["No manual-activation mode (where Arrow moves focus but doesn't select; Space selects). Deferred."] }
+}

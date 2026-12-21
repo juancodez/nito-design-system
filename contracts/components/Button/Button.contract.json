@@ -1,0 +1,346 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "Button",
+  "version": "0.3.0",
+  "tier": 1,
+
+  "_doc": "v0.3.0 — API unchanged; paint recipe upgraded to the gradient-under-inset technique (ADR 012). Metallic is now a 9-stop gradient + ::before plate + ::after shimmer, not a flat colored border. Proves the contract abstraction: consumers see no API change, identity goes from 'colored rim' to 'metallic material'.",
+
+  "intent": {
+    "purpose": "Runs an action when chosen. Nito's Button is the only primitive with a glass surface + metallic edge whose rank is read by the eye before the label is read — hierarchy is CARRIED by chrome vs gold, not by color.",
+    "behaviour": [
+      "Runs its onPress on click, Enter and Space, because the host is a native <button>.",
+      "Carries hierarchy (primary/secondary/tertiary) separately from variant (neutral/brand/success/warning/danger). A destructive secondary action is `variant='danger'` + `hierarchy='secondary'` — never one combined axis.",
+      "Does nothing while disabled or loading. Loading additionally announces aria-busy so a second press isn't silently swallowed.",
+      "Keeps its width while loading — iconStart swaps to Spinner at the same iconSize so a row doesn't reflow.",
+      "Under reduced-transparency, keeps its identity (glass stays, opacity lowers to the role's -reduced variant) — never falls back to a solid plate."
+    ],
+    "notFor": [
+      "Navigation. A control that changes the URL is a Link; rendering it as a button loses open-in-new-tab, copy-address, and the screen-reader announcement of 'link'.",
+      "Toggling a persistent state. A control that stays pressed is a Switch or a Toggle; Button forgets the moment it releases.",
+      "Choosing between options. That's a RadioGroup or a Select.",
+      "Carrying an icon with no label. An icon-only button needs an aria-label the consumer supplies — Button cannot enforce it. Use IconButton."
+    ]
+  },
+
+  "guidance": {
+    "dos": [
+      "One `hierarchy='primary'` per view. More than one defeats the gold edge.",
+      "Label with a verb: 'Save changes', not 'OK'. The label is what the screen reader reads.",
+      "Position primary last in LTR reading order. Secondary before primary. Tertiary first (the 'back out' action).",
+      "Use `variant='danger'` + `hierarchy='secondary'` for destructive confirmations — never a muted danger hack.",
+      "Let hierarchy do the emphasis work. Don't use size to make a secondary feel primary."
+    ],
+    "donts": [
+      {
+        "case": "Pure page navigation",
+        "useInstead": "Link",
+        "why": "A link can be opened in a new tab, copied, and is announced as a link."
+      },
+      {
+        "case": "On/off state that persists",
+        "useInstead": "Switch",
+        "why": "Button executes, it doesn't hold state."
+      },
+      {
+        "case": "Icon alone, no label",
+        "useInstead": "IconButton",
+        "why": "IconButton enforces aria-label at the type level; Button cannot."
+      },
+      {
+        "case": "Two primary buttons in one view",
+        "useInstead": "One primary + rest secondary/tertiary",
+        "why": "If everything shouts, nothing does. The gold edge loses its signal."
+      }
+    ],
+    "related": [
+      { "component": "IconButton", "relation": "alternative", "difference": "Icon only, aria-label required." },
+      { "component": "Link",        "relation": "similar",     "difference": "Navigates to a URL; Button runs an action." },
+      { "component": "Switch",      "relation": "similar",     "difference": "Holds an on/off state; Button is stateless." }
+    ]
+  },
+
+  "axes": {
+    "size": {
+      "values": ["s", "m", "l"],
+      "default": "m",
+      "description": "Contiguous subset of canon size ladder. xs is reserved for IconButton compact chrome; xl for hero contexts where the Button would compete with a display heading."
+    },
+    "hierarchy": {
+      "values": ["primary", "secondary", "tertiary"],
+      "default": "primary",
+      "description": "Nito-specific default (breaks weave's secondary-default). Reason: Nito's identity is quieter overall — no brand color — so primary-default gives consumers a sensible starting flag. See docs/design/visual-hierarchy.md DR2."
+    },
+    "variant": {
+      "values": ["neutral", "brand", "success", "warning", "danger"],
+      "default": "neutral",
+      "description": "Semantic intent. 'brand' resolves to chrome metallic — Nito has no brand color per ADR 007; this value exists only for consumers who ship their own brand accent."
+    }
+  },
+
+  "props": {
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Non-interactive and visually dimmed. Not announced by state change — stays out of the focus order."
+    },
+    "loading": {
+      "type": "boolean",
+      "default": false,
+      "description": "Action in progress. Spinner replaces iconStart at the same iconSize; aria-busy=true; button stays focusable but blocks activation."
+    },
+    "fullWidth": {
+      "type": "boolean",
+      "default": false,
+      "description": "Stretches to container width. Never used as the sole emphasis signal — see visual-hierarchy.md DR7."
+    },
+    "type": {
+      "type": "enum",
+      "values": ["button", "submit", "reset"],
+      "default": "button",
+      "description": "Native HTML button type. 'submit' only in a form context."
+    },
+    "onPress": {
+      "type": "function",
+      "description": "Fires on click + Enter + Space + touch-release. Not called when disabled or loading."
+    }
+  },
+
+  "states": {
+    "disabled": {
+      "kind": "intrinsic",
+      "control": "consumer",
+      "description": "Native HTML disabled. Platform tracks it, consumer sets it.",
+      "aria": "disabled (HTML attribute)",
+      "visual": "Chrome/gold edge dims to neutral.6; label color drops to neutral.8; glass opacity -40%. Never opacity: on the whole element (loses WCAG contrast)."
+    },
+    "loading": {
+      "kind": "authored",
+      "control": "consumer",
+      "description": "The action we started is running. The impl must track this; no platform provides it.",
+      "aria": "aria-busy=true + aria-disabled=true (element stays focusable)",
+      "visual": "iconStart slot is replaced by Spinner. Label stays. Width unchanged — a row of buttons does not reflow when one starts working."
+    },
+    "hover": {
+      "kind": "intrinsic",
+      "control": "internal",
+      "description": "Pointer is over the button and it is neither disabled nor loading.",
+      "visual": "Glass highlight shifts +10% toward the metallic edge; chrome/gold edge lifts one tone stop."
+    },
+    "active": {
+      "kind": "intrinsic",
+      "control": "internal",
+      "description": "A pointer or key is held — the CSS :active state.",
+      "visual": "Glass compresses slightly (scale 0.98); edge darkens one tone stop toward neutral."
+    },
+    "focus-visible": {
+      "kind": "intrinsic",
+      "control": "internal",
+      "description": "Focused via keyboard, not mouse click. Browser's :focus-visible.",
+      "visual": "Double ring outside the button box — inner ring matches hierarchy metal (gold for primary, chrome for secondary), outer ring provides 3:1 against ground."
+    }
+  },
+
+  "slots": {
+    "iconStart": {
+      "accepts": "Icon",
+      "required": false,
+      "part": "iconStart",
+      "description": "Consumer-supplied SVG. Nito's Icon wrapper paints with hierarchy's metallic treatment. Replaced by Spinner when loading=true."
+    },
+    "children": {
+      "accepts": "text",
+      "required": true,
+      "part": "label",
+      "description": "Label text. Weight clamped to >=500 over glass — Outfit 400 disappears behind backdrop blur (typography.md DR8)."
+    },
+    "iconEnd": {
+      "accepts": "Icon",
+      "required": false,
+      "part": "iconEnd",
+      "description": "Trailing icon — for disclosure carets, external-link marks. Decorative; label carries the meaning."
+    }
+  },
+
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "button",
+      "description": "The button. Owns the glass surface, the metallic edge, the hit area, and the rank.",
+      "paints": {
+        "background":    "var(--nito-locked-metal-gold-gradient)",
+        "background-size": "220% 100%",
+        "animation":     "nito-metal-drift var(--nito-motion-drift) var(--nito-ease-in-out) infinite",
+        "border":        "none",
+        "border-radius": "var(--nito-radius-3)",
+        "box-shadow":    "var(--nito-shadow-rest)",
+        "overflow":      "hidden",
+        "isolation":     "isolate",
+        "padding-block": null,
+        "padding-inline": null,
+        "font-family":   "var(--nito-type-family-sans)",
+        "font-weight":   "var(--nito-type-weight-600)",
+        "transition":    "transform var(--nito-motion-default) var(--nito-ease-glass), box-shadow var(--nito-motion-default) ease-out"
+      },
+      "pseudo": {
+        "_doc": "ADR 012: metallic rim via gradient-under-inset. The ::before plate covers all but the rim; the ::after shimmer animates on hover.",
+        "::before": {
+          "part": "plate",
+          "paints": {
+            "inset":            "var(--nito-locked-edge-medium)",
+            "background":       "var(--nito-glass-plate-medium)",
+            "backdrop-filter":  "blur(10px)",
+            "box-shadow":       "var(--nito-bevel-top), var(--nito-bevel-bottom)",
+            "border-radius":    "inherit",
+            "pointer-events":   "none"
+          }
+        },
+        "::after": {
+          "part": "shimmer",
+          "paints": {
+            "width":             "40%",
+            "inset-block":       "2px",
+            "transform-rest":    "translateX(-140%) skewX(-18deg)",
+            "transform-hover":   "translateX(260%) skewX(-18deg)",
+            "opacity-rest":      "0",
+            "opacity-hover":     "1",
+            "mix-blend-mode":    "screen",
+            "filter":            "blur(2px)",
+            "transition":        "transform var(--nito-motion-shimmer) var(--nito-ease-in-out), opacity var(--nito-motion-default) ease-out"
+          }
+        }
+      },
+      "parts": {
+        "iconStart": {
+          "part": "icon-start",
+          "element": "slot",
+          "description": "Leading icon, and the slot the Spinner takes over while loading.",
+          "paints": {
+            "inline-size": null,
+            "block-size":  null,
+            "color":       "inherit"
+          }
+        },
+        "label": {
+          "part": "label",
+          "element": "span",
+          "description": "Label text. Never wraps — a button that wraps to two lines is a link in disguise.",
+          "paints": {
+            "color":       "var(--nito-text-interactive)",
+            "white-space": "nowrap"
+          }
+        },
+        "iconEnd": {
+          "part": "icon-end",
+          "element": "slot",
+          "description": "Trailing icon.",
+          "paints": {
+            "inline-size": null,
+            "block-size":  null,
+            "color":       "inherit"
+          }
+        }
+      }
+    }
+  },
+
+  "bindings": {
+    "_doc": "whenAxis.<axis>=<value> → concrete var(--nito-*). Nito is deterministic: these are not patch-bay slots, they ARE the identity.",
+
+    "whenAxis.hierarchy=primary": {
+      "background":    "var(--nito-locked-metal-gold-gradient)",
+      "focus-ring":    "0 0 0 2px var(--nito-focus-gold-inner), 0 0 0 5px var(--nito-focus-gold-outer)"
+    },
+    "whenAxis.hierarchy=secondary": {
+      "background":    "var(--nito-locked-metal-chrome-gradient)",
+      "focus-ring":    "0 0 0 2px var(--nito-focus-chrome-inner), 0 0 0 5px var(--nito-focus-chrome-outer)"
+    },
+    "whenAxis.hierarchy=tertiary": {
+      "background":    "transparent",
+      "animation":     "none",
+      "box-shadow":    "none",
+      "hide-pseudo":   "::before, ::after",
+      "color":         "var(--nito-text-interactive)",
+      "text-decoration-when-low-contrast": "underline var(--nito-locked-metal-chrome-gradient)"
+    },
+
+    "whenAxis.size=s": {
+      "padding-block":  "var(--nito-space-2)",
+      "padding-inline": "var(--nito-space-3)",
+      "font-size":      "var(--nito-type-body-sm)",
+      "icon-size":      "16",
+      "min-block-size": "var(--nito-space-touch-target)"
+    },
+    "whenAxis.size=m": {
+      "padding-block":  "var(--nito-space-3)",
+      "padding-inline": "var(--nito-space-4)",
+      "font-size":      "var(--nito-type-body)",
+      "icon-size":      "18"
+    },
+    "whenAxis.size=l": {
+      "padding-block":  "var(--nito-space-4)",
+      "padding-inline": "var(--nito-space-5)",
+      "font-size":      "var(--nito-type-body-lg)",
+      "icon-size":      "20"
+    },
+
+    "whenAxis.variant=neutral":  { "intent-color": "var(--nito-action-neutral)" },
+    "whenAxis.variant=success":  { "intent-color": "var(--nito-action-success)" },
+    "whenAxis.variant=warning":  { "intent-color": "var(--nito-action-warning)" },
+    "whenAxis.variant=danger":   { "intent-color": "var(--nito-action-danger)" },
+    "whenAxis.variant=brand":    { "intent-color": "var(--nito-action-brand)", "note": "Consumer-overridable; defaults to chrome metallic — Nito has no brand color per ADR 007." }
+  },
+
+  "a11y": {
+    "role": "button",
+    "focus": "double-ring-over-glass",
+    "hitArea": "44x44",
+    "keyboard": {
+      "Enter": "activate",
+      "Space": "activate",
+      "Tab":   "focus next"
+    },
+    "contrast": {
+      "text":  "AAA-minded AA — min 4.5:1 against resolved glass ground (worst-ground-wins per accessibility.md)",
+      "focus": "min 3:1 against adjacent + 3:1 against ground (double ring)",
+      "measurement": "scripts/contrast-pairs.mjs computes against each glass role × mode and writes $extensions.nito.a11y"
+    },
+    "aria": {
+      "disabled": "aria-disabled=true when disabled OR loading (keeps element focusable when loading)",
+      "loading":  "aria-busy=true when loading=true",
+      "iconOnly": "Not supported — use IconButton which enforces aria-label at the type level."
+    },
+    "reducedMotion": "transition duration -> 0ms (motion.md DR6)",
+    "reducedTransparency": "Identity preserved — glass stays, opacity lowered to the role's -reduced variant (ADR 004). Never falls back to a solid plate."
+  },
+
+  "rules": {
+    "primaryPerView": "At most one hierarchy='primary' Button per view — Storybook lint enforces (visual-hierarchy.md DR1).",
+    "noIconOnly":     "Button requires a text label in children. Icon-only use case → IconButton.",
+    "loadingSwapsStart": "When loading=true, iconStart is replaced by Spinner at the same iconSize. Label stays. Width unchanged.",
+    "pressTarget":    "onPress fires on click + Enter + Space; never on Space-held-then-drag-off (WAI-ARIA button pattern)."
+  },
+
+  "meta": {
+    "resolved": [
+      "v0.2.0 note 'gold edge reads as warm brown' — RESOLVED by ADR 012 (9-stop gradient, not flat hex).",
+      "v0.2.0 note 'chrome edge is nearly invisible' — RESOLVED by ADR 012 (9-stop gradient with pure black + pure white anchors).",
+      "v0.2.0 note 'double focus ring recipe unchosen' — RESOLVED: box-shadow stack. Follows border-radius natively.",
+      "v0.2.0 note 'hover visual spec was a starter' — REPLACED: the hover visual is now defined by the ::after shimmer in ADR 012."
+    ],
+    "needsReview": [
+      "Drift speed (8s) and amplitude (background-position 0→100%) are first-pass. On a page with 6+ buttons, cumulative motion may be distracting. Consider per-page `--nito-motion-drift: 0s` opt-out or a `density='calm'` preset.",
+      "Shimmer streak is uniformly white at 0.45 alpha. On gold rim it reads neutral; on chrome rim it should probably be warmer. Consider two shimmer gradients (--nito-shimmer-warm, --nito-shimmer-cool) keyed to hierarchy.",
+      "`--nito-text-interactive` on plate contrast — glass plate is rgba(26,26,31,0.78) over the gold gradient. White text reads 12.9:1 against the darkest gradient stop, 2.1:1 against the lightest. Worst-ground-wins says fail. Need `scripts/contrast-pairs.mjs` to measure the actual plate color as rendered (semi-transparent over gradient), not the plate alone.",
+      "Tertiary has no glass at all — on a page with glass surfaces around it, tertiary Button looks disconnected. May need a `tertiary-on-glass` variant that inherits the parent's glass role. Open.",
+      "Light theme (data-theme='light') plate/bevel values exist in nito.preview.css but have not been visually audited. Likely need further tuning once Klaro consumes Nito and we see real screens."
+    ],
+    "source": "Hand-written. Future BELLA-style extraction from the shipped React component is possible once Layer 4 token pipeline + scripts/spec-build.mjs land."
+  },
+
+  "figma": {
+    "_doc": "Populated in Layer 6. Will carry a `mismatch` block (stolen from BELLA) when code and Figma can disagree."
+  },
+
+  "notes": "This contract is the first conformance test of Layer 2 tokens AND the first test of the v0.2 schema. Any missing var() reference the Layer-4 implementer hits should go into meta.needsReview — do not invent a token to fill the gap."
+}

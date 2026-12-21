@@ -1,0 +1,141 @@
+/* Nito Radio — v0.1.0.
+ * Shares the Checkbox recipe; circular instead of rounded-square.
+ */
+
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nito-space-2, 8px);
+  cursor: pointer;
+  user-select: none;
+  color: var(--nito-text-interactive, #f5f5f8);
+  font-family: var(--nito-type-family-sans, "Outfit", system-ui, sans-serif);
+  font-size: var(--nito-type-body, 16px);
+  font-weight: var(--nito-type-weight-500, 500);
+  line-height: 1.25;
+}
+.root[data-disabled] {
+  cursor: not-allowed;
+  color: var(--nito-text-disabled, #6a6a74);
+}
+
+/* Hidden native input */
+.input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Visible metallic circle */
+.box {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  flex-shrink: 0;
+
+  inline-size: 20px;
+  block-size: 20px;
+  border-radius: 50%;
+
+  background: var(--nito-locked-metal-chrome-gradient);
+  background-size: 220% 100%;
+  background-position: 0% 50%;
+  animation: nito-metal-drift var(--nito-motion-drift, 8s) var(--nito-ease-in-out, ease-in-out) infinite;
+
+  box-shadow: var(--nito-shadow-rest, 0 4px 10px rgba(0, 0, 0, 0.14));
+  transition: box-shadow var(--nito-motion-default, 200ms) ease-out;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.box::before {
+  content: "";
+  position: absolute;
+  inset: var(--nito-locked-edge-medium, 1.5px);
+  z-index: 0;
+  border-radius: inherit;
+  background: var(--nito-glass-plate-medium, rgba(26, 26, 31, 0.78));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow:
+    var(--nito-bevel-top, inset 0 1px 0 rgba(255, 255, 255, 0.28)),
+    var(--nito-bevel-bottom, inset 0 -1px 0 rgba(0, 0, 0, 0.16));
+  pointer-events: none;
+}
+
+/* The inner dot, visible only when checked */
+.dot {
+  position: relative;
+  z-index: 2;
+  inline-size: 45%;
+  block-size: 45%;
+  border-radius: 50%;
+  background: var(--nito-text-interactive, #f5f5f8);
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    opacity var(--nito-motion-default, 200ms) ease-out,
+    transform var(--nito-motion-default, 200ms) var(--nito-ease-glass, ease-out);
+}
+.root[data-checked] .dot {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Sizes */
+.root[data-size="s"] { font-size: var(--nito-type-body-sm, 14px); }
+.root[data-size="s"] .box { inline-size: 16px; block-size: 16px; }
+.root[data-size="l"] { font-size: var(--nito-type-body-lg, 18px); }
+.root[data-size="l"] .box { inline-size: 24px; block-size: 24px; }
+
+/* Checked — gold rim */
+.root[data-checked] .box {
+  background: var(--nito-locked-metal-gold-gradient);
+  background-size: 220% 100%;
+}
+
+/* Focus — ring on box */
+.input:focus-visible + .box {
+  box-shadow:
+    0 0 0 2px var(--nito-focus-gold-inner, #fbe6a8),
+    0 0 0 5px var(--nito-focus-gold-outer, rgba(251, 230, 168, 0.4)),
+    var(--nito-shadow-rest, 0 4px 10px rgba(0, 0, 0, 0.14));
+}
+
+/* Disabled */
+.input:disabled + .box {
+  background: var(--nito-metal-disabled, #44444a);
+  animation: none;
+}
+.input:disabled + .box::before {
+  background: var(--nito-glass-plate-disabled, rgba(26, 26, 31, 0.9));
+}
+.input:disabled + .box .dot {
+  background: var(--nito-text-disabled, #6a6a74);
+}
+
+.label { display: inline-block; }
+
+@keyframes nito-metal-drift {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .box { animation: none; transition: none; }
+  .dot { transition: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .box::before {
+    background: var(--nito-glass-plate-medium-reduced, rgba(26, 26, 31, 0.94));
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}

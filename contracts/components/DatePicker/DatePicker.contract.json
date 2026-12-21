@@ -1,0 +1,116 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "DatePicker",
+  "version": "0.1.0",
+  "tier": 3,
+  "_doc": "Trigger + floating calendar panel. Zero deps. Month-grid keyboard nav (WAI-ARIA 'grid' pattern lite): arrow keys move day, PageUp/Dn move month, Home/End jump to month edges. Monday-first week. Selected date paints a gold tile.",
+
+  "intent": {
+    "purpose": "Pick a single calendar date. For date-ranges or time-of-day, future RangeDatePicker/TimePicker.",
+    "behaviour": [
+      "Click trigger → calendar panel appears below.",
+      "Arrow keys move focus one day; PageUp/Down one month; Home/End jump to start/end of the visible month.",
+      "Enter/Space on a day commits it; Escape or outside-click closes without commit.",
+      "minDate/maxDate disable out-of-range days.",
+      "Today is outlined; selected day gets the gold metallic tile.",
+      "Locale-aware label via Intl.DateTimeFormat; defaults to browser locale."
+    ],
+    "notFor": [
+      "Date ranges. Use a RangeDatePicker (future).",
+      "Time-of-day. Use TimePicker (future).",
+      "Free-text date entry. Use Input type='date' or Combobox + parsing.",
+      "Age pickers / year-only. Use a Select with year options."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Set sensible minDate/maxDate — don't let users pick Feb 30, 1980 when you only accept 2025-2030.",
+      "Wrap in FormField for label + hint.",
+      "Use type='date' Input as a fallback for mobile native pickers if you need iOS native UX."
+    ],
+    "donts": [
+      { "case": "DatePicker for time of day", "useInstead": "TimePicker", "why": "Separation of concerns; date and time scales are different." },
+      { "case": "DatePicker for ages/years", "useInstead": "Select year list", "why": "Scrolling 100 years in a day-grid is slow." }
+    ],
+    "related": [
+      { "component": "Input",  "relation": "similar",     "difference": "Input type=date uses OS native picker; DatePicker is custom-Nito-styled." },
+      { "component": "Select", "relation": "similar",     "difference": "Both are trigger + floating panel; DatePicker has a grid of days instead of a list." }
+    ]
+  },
+
+  "axes": {
+    "size":    { "values": ["s", "m", "l"], "default": "m" },
+    "variant": { "values": ["neutral", "danger"], "default": "neutral" }
+  },
+  "extends": ["dismissal"],
+
+  "props": {
+    "value":        { "type": "node", "description": "Controlled Date | null." },
+    "defaultValue": { "type": "node" },
+    "onChange":     { "type": "function" },
+    "minDate":      { "type": "node", "description": "Date floor." },
+    "maxDate":      { "type": "node", "description": "Date ceiling." },
+    "placeholder":  { "type": "string", "default": "Select date" },
+    "disabled":     { "type": "boolean", "default": false },
+    "invalid":      { "type": "boolean", "default": false },
+    "format":       { "type": "node", "description": "Intl.DateTimeFormatOptions for the trigger label." },
+    "locale":       { "type": "string", "description": "BCP-47 locale tag; defaults to browser locale." }
+  },
+
+  "states": {
+    "closed":        { "kind": "intrinsic", "control": "internal", "aria": "aria-expanded=false" },
+    "open":          { "kind": "intrinsic", "control": "internal", "aria": "aria-expanded=true" },
+    "focus-visible": { "kind": "intrinsic", "control": "internal" },
+    "disabled":      { "kind": "intrinsic", "control": "consumer" },
+    "invalid":       { "kind": "authored",  "control": "consumer" }
+  },
+
+  "dismisses": { "state": "open", "on": ["escape", "outside-press"] },
+
+  "anatomy": {
+    "root": {
+      "part": "root", "element": "div",
+      "paints": { "position": "relative", "display": "inline-block" },
+      "parts": {
+        "trigger": { "part": "trigger", "element": "button", "description": "Reuses Input visual recipe." },
+        "panel":   { "part": "panel", "element": "div[role=dialog]", "description": "Floating calendar." },
+        "header":  { "part": "header", "element": "div", "description": "Month label + nav buttons." },
+        "grid":    { "part": "grid",   "element": "div[role=grid]", "description": "7×6 day grid." },
+        "day":     { "part": "day",    "element": "button[role=gridcell]", "description": "One day cell." }
+      }
+    }
+  },
+
+  "a11y": {
+    "role": "button (trigger) + dialog (panel) + grid (day grid)",
+    "focus": "double-ring on trigger; focused day has outline inside grid",
+    "hitArea": "trigger ≥44x44; days aspect-ratio 1:1 with min ~32x32 at m",
+    "keyboard": {
+      "Space/Enter on trigger": "open",
+      "ArrowLeft/Right": "day ±1",
+      "ArrowUp/Down":    "day ±7 (previous/next week)",
+      "PageUp/Down":     "month ±1",
+      "Home/End":        "start/end of current month",
+      "Enter/Space on day": "commit",
+      "Escape":          "close"
+    },
+    "aria": {
+      "expanded": "aria-expanded on trigger",
+      "haspopup": "aria-haspopup='dialog'",
+      "selected": "aria-selected on committed day",
+      "current":  "aria-current='date' on today",
+      "disabled": "aria-disabled on out-of-range days"
+    }
+  },
+
+  "meta": {
+    "needsReview": [
+      "Monday-first week hard-coded. Locales where week starts Sunday (US) will misalign. Needs weekStartsOn prop.",
+      "No type-ahead for jumping to a specific year (e.g. typing '2030' doesn't jump).",
+      "No year picker or decade view — only month nav. Long jumps need many PageUp/Down presses.",
+      "Day label shows digit only; screen reader announces just the number. Should be announced via aria-label with full date ('December 20, 2026').",
+      "Panel doesn't flip above on viewport bottom overflow — same limitation as Select; add floating-ui later."
+    ],
+    "source": "Hand-written; no deps."
+  }
+}

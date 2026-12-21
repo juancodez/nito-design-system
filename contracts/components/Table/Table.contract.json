@@ -1,0 +1,81 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "Table",
+  "version": "0.1.0",
+  "tier": 3,
+  "_doc": "Elisa Fase 2 'Tabla'. Headless-ish data table — consumer passes columns + rows + rowKey. Zero data mgmt (no built-in sort/filter/paginate in v0.1 — those come as adjacent components or in v0.2).",
+
+  "intent": {
+    "purpose": "Render tabular data with consistent spacing, metallic rim, zebra-on-hover, and basic a11y (native <table>, <th scope>, caption).",
+    "behaviour": [
+      "Pass `columns` array describing each column (key, header, cell renderer, align, width).",
+      "Pass `rows` + `rowKey` for keyed rendering.",
+      "onRowClick turns rows into clickable (cursor:pointer, hover highlight).",
+      "stickyHeader keeps thead visible while body scrolls.",
+      "emptyMessage shown when rows.length === 0."
+    ],
+    "notFor": [
+      "Spreadsheet-style editing — use a dedicated grid.",
+      "Virtualized 10k+ rows — compose with react-virtuoso or similar.",
+      "Tree/nested rows — future TreeTable."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Always provide aria-label when the table isn't preceded by a visible heading.",
+      "Use caption for context (date range, filter summary).",
+      "Align numeric columns to the end (right in LTR)."
+    ],
+    "donts": [
+      { "case": "Table for layout", "useInstead": "CSS grid or flex", "why": "Tables imply tabular data to assistive tech." }
+    ],
+    "related": [
+      { "component": "Dialog", "relation": "alternative", "difference": "For row-detail, open a Dialog on row click." }
+    ]
+  },
+  "axes": {
+    "size": { "values": ["s", "m", "l"], "default": "m" }
+  },
+  "props": {
+    "columns":      { "type": "node", "description": "Array<{key, header, cell, align?, width?}>" },
+    "rows":         { "type": "node", "description": "Array<T>" },
+    "rowKey":       { "type": "function", "description": "(row, index) => string | number" },
+    "caption":      { "type": "node" },
+    "stickyHeader": { "type": "boolean", "default": false },
+    "onRowClick":   { "type": "function" },
+    "emptyMessage": { "type": "node", "default": "No data" }
+  },
+  "states": {
+    "empty":  { "kind": "intrinsic", "control": "internal", "visual": "emptyMessage shown in a single cell spanning all columns." },
+    "filled": { "kind": "intrinsic", "control": "internal" }
+  },
+  "anatomy": {
+    "root": {
+      "part": "root", "element": "div",
+      "parts": {
+        "head":       { "part": "head", "element": "thead" },
+        "headerCell": { "part": "header-cell", "element": "th" },
+        "body":       { "part": "body", "element": "tbody" },
+        "row":        { "part": "row", "element": "tr" },
+        "cell":       { "part": "cell", "element": "td" }
+      }
+    }
+  },
+  "a11y": {
+    "role": "table (implicit from <table>)",
+    "focus": "N/A for cells in v0.1; rows get focus-visible when onRowClick",
+    "hitArea": "cells ≥32px tall",
+    "keyboard": { "default": "Native table navigation; row keyboard trigger for clickable rows not yet implemented" },
+    "aria": { "label": "aria-label required if no visible heading" }
+  },
+  "meta": {
+    "needsReview": [
+      "No sortable columns in v0.1. Column config could take `sortable: true` + an onSort callback; sorts are consumer-managed (headless pattern).",
+      "No row selection. Future: `selectable: 'single' | 'multi'` + Checkbox in first column.",
+      "No pagination. Pair with a future Pagination component below the table.",
+      "onRowClick fires on click but not on Enter/Space from keyboard. If rows are interactive, they should be <button> or carry tabindex + role=button. Deferred.",
+      "Mobile / narrow viewport: tables overflow horizontally. Needs an 'overflow-x: auto' wrapper or a card-mode breakpoint."
+    ],
+    "source": "Hand-written, no deps."
+  }
+}
