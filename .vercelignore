@@ -1,0 +1,14 @@
+# CLI deploys only: the build needs packages, apps, contracts, tokens and the lockfile.
+# references/ holds other people's repositories and course material and must stay local.
+references
+.claude
+.ai
+.figma
+docs
+discovery-framework
+icons
+node_modules
+**/node_modules
+**/dist
+**/storybook-static
+.env*
