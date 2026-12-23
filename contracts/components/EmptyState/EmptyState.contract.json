@@ -49,5 +49,5 @@
   },
   "meta": { "needsReview": ["Icon sizing fixed at 48px; may need size axis for dense/sparse contexts."] },
 
-  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"dark":{"text":8.77,"icon":6.33},"light":{"text":8.54,"icon":4.98}}} } }
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":8.54,"icon":4.98},"dark":{"text":8.77,"icon":6.33}}} } }
 }

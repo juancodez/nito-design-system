@@ -9,6 +9,8 @@ import { LiquidMark } from "./LiquidMark";
 
 const REPO = "https://github.com/juancodez/nito-design-system";
 const STORYBOOK = "/storybook/";
+// The portal is its own app; the site build puts it next to this page.
+const PORTAL = import.meta.env.DEV ? "http://localhost:5174/portal/" : "/portal/";
 
 export function App() {
   return (
@@ -19,6 +21,7 @@ export function App() {
         <Hero />
         <Tune />
         <Pieces />
+        <Proof />
         <Measured />
         <Agents />
         <Start />
@@ -275,6 +278,24 @@ function Pieces() {
   );
 }
 
+/* ---- Proof: the same parts in a whole product ---- */
+
+function Proof() {
+  return (
+    <section className="section proof">
+      <div className="section-head">
+        <h2>Then use a whole product</h2>
+        <p>Marea is a made-up design studio. Its client portal uses all twenty-six components: sign in, approve a drawing, question an invoice, change the density.</p>
+        <p><Link hierarchy="secondary" href={PORTAL}>Open the client portal</Link></p>
+      </div>
+      <a className="proof-shot" href={PORTAL} tabIndex={-1} aria-hidden="true">
+        <img className="on-dark" src="/portal-dark.webp" width="1280" height="800" alt="" loading="lazy" />
+        <img className="on-light" src="/portal-light.webp" width="1280" height="800" alt="" loading="lazy" />
+      </a>
+    </section>
+  );
+}
+
 /* ---- Measured: numbers read from the contracts at build time ---- */
 
 type Ratios = { text?: number; icon?: number };
@@ -287,6 +308,16 @@ const contracts = Object.values(
 );
 const measuredOn = contracts.find((c) => c.$extensions?.nito?.a11y)?.$extensions?.nito?.a11y?.measured;
 
+// How close to its own limit: 4.5 for text, 3 for icons.
+const margin = (c: Contract) => {
+  const w = c.$extensions?.nito?.a11y?.worstContrast;
+  const at = (n: number | undefined, limit: number) => (n ?? Infinity) / limit;
+  return Math.min(at(w?.dark.text, 4.5), at(w?.light.text, 4.5), ...(w?.dark.text ? [] : [at(w?.dark.icon, 3), at(w?.light.icon, 3)]));
+};
+// Closest to the limit first: those are the numbers worth checking.
+const byRisk = [...contracts].sort((a, b) => margin(a) - margin(b) || a.name.localeCompare(b.name));
+const FIRST = 8;
+
 const ratio = (c: Contract, theme: "dark" | "light") => {
   const r = c.$extensions?.nito?.a11y?.worstContrast[theme];
   if (!r) return c.name === "Radio" ? "In RadioGroup" : "No text or icon";
@@ -296,6 +327,7 @@ const ratio = (c: Contract, theme: "dark" | "light") => {
 const docsFor = (name: string) => `${STORYBOOK}?path=/docs/primitives-${name === "Radio" ? "radiogroup" : name.toLowerCase()}--docs`;
 
 function Measured() {
+  const [all, setAll] = useState(false);
   return (
     <section id="contrast" className="section measured">
       <div className="section-head">
@@ -304,10 +336,11 @@ function Measured() {
         <p>WCAG AA asks for 4.5:1 on text and 3:1 on icons. Every component passes in both themes.</p>
         {measuredOn && <p className="note">Lowest ratio per component, measured {new Date(measuredOn).toLocaleDateString("en", { dateStyle: "long", timeZone: "UTC" })}. Hover states and screen readers aren't covered yet.</p>}
       </div>
+      <div className="stack">
       <Table
         aria-label="Lowest contrast per component"
         size="s"
-        rows={contracts}
+        rows={all ? byRisk : byRisk.slice(0, FIRST)}
         rowKey={(c) => c.name}
         columns={[
           { key: "name", header: "Component", cell: (c) => <Link href={docsFor(c.name)}>{c.name}</Link> },
@@ -315,6 +348,10 @@ function Measured() {
           { key: "light", header: "Light", align: "end", cell: (c) => ratio(c, "light") },
         ]}
       />
+      <div className="actions">
+        <Button hierarchy="tertiary" aria-expanded={all} onPress={() => setAll(!all)}>{all ? `Show the ${FIRST} closest to the limit` : `Show all ${byRisk.length}`}</Button>
+      </div>
+      </div>
     </section>
   );
 }
@@ -329,7 +366,8 @@ const excerpt = JSON.stringify(
   },
   null,
   2,
-);
+).replace(/\[\s+("[^\]{]*")\s+\]/g, (_, list: string) => `[${list.replace(/\s+/g, " ")}]`) // short lists on one line
+  .replace(/\{\s+("case"[^}]*?)\s+\}/g, (_, pair: string) => `{ ${pair.replace(/\s+/g, " ")} }`);
 
 function Agents() {
   return (
@@ -360,13 +398,17 @@ function Start() {
     <section id="start" className="section start">
       <Panel>
         <div className="start-body">
-        <h2>Run it locally</h2>
-        <p>Nito isn't on npm yet. Clone the repository and Storybook opens with every component.</p>
-        <Code label="Setup commands">{INSTALL}</Code>
-        <div className="actions">
-          <Link hierarchy="secondary" href={REPO}>View on GitHub</Link>
-          <Button onPress={copy}>Copy commands</Button>
-        </div>
+          <div className="stack">
+            <h2>Run it locally</h2>
+            <p>Nito isn't on npm yet. Clone the repository and Storybook opens with every component.</p>
+          </div>
+          <div className="stack">
+            <Code label="Setup commands">{INSTALL}</Code>
+            <div className="actions">
+              <Button onPress={copy}>Copy commands</Button>
+              <Link href={REPO}>View on GitHub</Link>
+            </div>
+          </div>
         </div>
       </Panel>
     </section>

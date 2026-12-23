@@ -36,6 +36,7 @@
   font: inherit;
   font-size: var(--nito-type-body-sm);
   font-weight: var(--nito-type-weight-500);
+  line-height: var(--nito-type-leading-control);
   cursor: pointer;
   position: relative;
   transition: background var(--nito-motion-fast) var(--nito-ease-standard-out), color var(--nito-motion-fast);
@@ -59,7 +60,8 @@
 }
 
 .panel {
-  padding: calc(var(--nito-space-2) * var(--nito-density));
+  /* No inline padding: content lines up with the tabs and the page around it. */
+  padding-block: calc(var(--nito-space-2) * var(--nito-density));
   flex: 1;
 }
 .panel:focus-visible {

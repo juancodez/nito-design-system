@@ -1,7 +1,7 @@
 {
   "$schema": "../../component.schema.json",
   "name": "Tabs",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "tier": 3,
   "_doc": "Tabs + TabList + Tab + TabPanel composable pattern. Selected tab paints the gold metallic rectangle (first component using gold as a fill instead of a rim).",
   "intent": {

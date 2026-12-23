@@ -1,7 +1,7 @@
 {
   "$schema": "../../component.schema.json",
   "name": "DatePicker",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "tier": 3,
   "_doc": "Trigger + floating calendar panel. Zero deps. Month-grid keyboard nav (WAI-ARIA 'grid' pattern lite): arrow keys move day, PageUp/Dn move month, Home/End jump to month edges. Monday-first week. Selected date paints a gold tile.",
 

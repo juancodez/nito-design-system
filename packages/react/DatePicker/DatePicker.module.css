@@ -25,8 +25,10 @@
   background-size: 220% 100%;
   animation: nito-metal-drift var(--nito-motion-drift) var(--nito-ease-in-out) infinite;
   color: var(--nito-text-interactive);
-  font: inherit;
+  font-family: inherit;
+  font-size: var(--nito-type-body);
   font-weight: var(--nito-type-weight-500);
+  line-height: var(--nito-type-leading-control); /* the page's own would make it taller than Select */
   text-align: start;
   cursor: pointer;
   box-shadow: var(--nito-shadow-rest);

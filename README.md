@@ -37,6 +37,7 @@ Open http://localhost:6006 → sidebar → Primitives / or Patterns /.
 
 ```bash
 npm run www          # landing page, http://localhost:5173
+npm run portal       # client portal built only with Nito, http://localhost:5174/portal/
 npm run build:site   # landing page + Storybook at /storybook/, into apps/www/dist
 ```
 
@@ -90,6 +91,7 @@ npm run check        # in another: tokens, types, contracts, a11y, behavior, con
 ```
 
 `npm run check:www` audits the landing page the same way (needs `npm run www`).
+`npm run check:portal` walks through the client portal and audits every page (needs `npm run portal`).
 
 The browser checks use your installed Chrome (set `CHROME_PATH` for another Chromium).
 

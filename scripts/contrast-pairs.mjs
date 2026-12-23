@@ -154,7 +154,7 @@ if (process.argv.includes("--write") && !failures.size) {
     const block = `,\n\n  "$extensions": { "nito": { "a11y": ${JSON.stringify({
       measured: measuredOn,
       method: "scripts/contrast-pairs.mjs — worst rendered pixel over all stories",
-      worstContrast: Object.fromEntries(Object.entries(themes).map(([t, v]) => [t, Object.fromEntries(Object.entries(v).map(([k, n]) => [k, Math.floor(n * 100) / 100]))])),
+      worstContrast: Object.fromEntries(Object.entries(themes).sort().reverse().map(([t, v]) => [t, Object.fromEntries(Object.entries(v).map(([k, n]) => [k, Math.floor(n * 100) / 100]))])), // light, dark: stable, so a rerun changes only numbers
     })} } }\n}\n`;
     json = json.replace(/,\s*"\$extensions": \{ "nito": \{ "a11y": .*\} \} \}\s*\}\s*$/, "\n}\n");
     json = json.trimEnd().replace(/\s*\}$/, "") + block;
