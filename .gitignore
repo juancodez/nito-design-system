@@ -31,3 +31,6 @@ references/*/
 
 # Figma temp files
 .figma/_temp/
+
+# Vercel project link
+.vercel/

@@ -1,7 +1,7 @@
 {
   "$schema": "../../component.schema.json",
   "name": "Button",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "tier": 1,
 
   "_doc": "v0.3.0 — API unchanged; paint recipe upgraded to the gradient-under-inset technique (ADR 012). Metallic is now a 9-stop gradient + ::before plate + ::after shimmer, not a flat colored border. Proves the contract abstraction: consumers see no API change, identity goes from 'colored rim' to 'metallic material'.",

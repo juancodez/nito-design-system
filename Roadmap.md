@@ -6,6 +6,37 @@ Date-by-date log of everything done, what was achieved, why decisions were taken
 
 ---
 
+## 2026-12-23 (part 2) — Landing page
+
+### Done
+
+- **`apps/www`**: landing page built with the real `@nito/react` components. Wordmark is a WebGL surface that reflects the locked chrome and gold tokens; it falls back to a CSS gradient and holds still under reduced motion.
+- The tuner sets the open radius and space tokens live. The contrast table and contract excerpt are read from `contracts/` at build time, so they cannot drift.
+- **`npm run build:site`** puts the page and Storybook (`/storybook/`) in one folder; `vercel.json` uses it.
+- **`npm run check:www`**: axe on both themes, desktop and phone, every tab and the dialog.
+- Storybook now loads Outfit (typography.md DR1); before, it only appeared if installed on the machine.
+
+### Bugs the page exposed
+
+- Button `fullWidth` left its label at the start edge; now centred (0.4.1).
+- Dialog's `<header>`/`<footer>` were announced as page landmarks; now plain elements (0.2.1).
+
+### Why
+
+- Links on the page are not Buttons, because Button's contract rules navigation out. The page draws the rim itself until Nito has a Link component.
+
+### Known gaps
+
+- Heading and display sizes from typography.md are not tokens yet; the page defines its own two.
+- `--nito-density` is documented in radius-and-density.md but not implemented. The page tunes the space tokens instead.
+
+### What's next
+
+1. Link component (contract first).
+2. Type-scale tokens for headings and display.
+
+---
+
 ## 2026-12-23 — Accessibility and technical-debt pass
 
 ### Done

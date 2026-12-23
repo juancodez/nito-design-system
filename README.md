@@ -32,6 +32,15 @@ npm run storybook    # opens http://localhost:6006
 
 Open http://localhost:6006 → sidebar → Primitives / or Patterns /.
 
+## Run the website
+
+```bash
+npm run www          # landing page, http://localhost:5173
+npm run build:site   # landing page + Storybook at /storybook/, into apps/www/dist
+```
+
+Vercel builds the same `build:site` output ([`vercel.json`](vercel.json)).
+
 ## Project layout
 
 ```
@@ -55,6 +64,7 @@ packages/
 
 apps/
   storybook/                 workbench + published docs
+  www/                       landing page, built from the real components and contracts
 
 docs/
   ADR/                       13 Architecture Decision Records
@@ -76,6 +86,8 @@ discovery-framework/         reusable DS questionnaire (fork for future DS)
 npm run storybook    # in one terminal; the browser checks read it
 npm run check        # in another: tokens, types, contracts, a11y, behavior, contrast
 ```
+
+`npm run check:www` audits the landing page the same way (needs `npm run www`).
 
 The browser checks use your installed Chrome (set `CHROME_PATH` for another Chromium).
 

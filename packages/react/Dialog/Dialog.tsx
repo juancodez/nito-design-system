@@ -146,12 +146,12 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
         className={styles.panel}
         tabIndex={-1}
       >
-        <header data-part="header" className={styles.header}>
+        <div data-part="header" className={styles.header}>
           <h2 id={titleId} data-part="title" className={styles.title}>{title}</h2>
           <button type="button" className={styles.closeBtn} aria-label="Close dialog" data-part="close-btn" data-dialog-close="" onClick={close}>
             <CloseIcon />
           </button>
-        </header>
+        </div>
         {description && (
           <p id={descId} data-part="description" className={styles.description}>{description}</p>
         )}
@@ -159,7 +159,7 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
           {children}
         </div>
         {footer && (
-          <footer data-part="footer" className={styles.footer}>{footer}</footer>
+          <div data-part="footer" className={styles.footer}>{footer}</div>
         )}
       </div>
     </div>,

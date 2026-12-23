@@ -137,5 +137,5 @@
     "source": "Hand-written. First compound component; exercises dismissal + linear-navigation conformance contracts for the first time."
   },
 
-  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"dark":{"text":4.83,"icon":5.3},"light":{"text":4.84,"icon":5.14}}} } }
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":4.84,"icon":5.14},"dark":{"text":4.83,"icon":5.3}}} } }
 }

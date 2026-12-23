@@ -1,7 +1,7 @@
 {
   "$schema": "../../component.schema.json",
   "name": "Dialog",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "tier": 3,
   "_doc": "Modal dialog (Elisa Fase 2 'Modal'). Focus trap, backdrop, Escape dismiss, body scroll lock. Glass panel with metallic rim via mask-composite. Title + optional description + body + footer slots.",
   "intent": {
@@ -58,12 +58,12 @@
       "description": "Backdrop + centered panel container.",
       "parts": {
         "panel":       { "part": "panel", "element": "div[role=dialog]", "description": "The glass card with metallic rim." },
-        "header":      { "part": "header", "element": "header" },
+        "header":      { "part": "header", "element": "div" },
         "title":       { "part": "title", "element": "h2" },
         "closeBtn":    { "part": "close-btn", "element": "button" },
         "description": { "part": "description", "element": "p" },
         "body":        { "part": "body", "element": "div" },
-        "footer":      { "part": "footer", "element": "footer" }
+        "footer":      { "part": "footer", "element": "div" }
       }
     }
   },

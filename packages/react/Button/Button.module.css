@@ -144,6 +144,7 @@
 /* ---- FULL WIDTH ---- */
 .root[data-full-width] {
   inline-size: 100%;
+  justify-content: center;
 }
 
 /* ---- VARIANT — intent picks the metal, hierarchy picks how much of it ----

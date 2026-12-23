@@ -45,6 +45,7 @@ packages/                    PLATFORM IMPLEMENTATIONS
   behavior/, wc/             planned, empty
 apps/
   storybook/                 CSF3 + a11y addon + designs addon
+  www/                       landing page (Vite); reads contracts and tokens directly
   react-sandbox/             planned, empty
 docs/
   design/                    design records (principles, not values)
@@ -86,6 +87,7 @@ references/                  research + 7 reference repos (do not modify)
 | Name a prop or value | [`contracts/prop-canon.json`](./contracts/prop-canon.json) |
 | Write a token | `tokens/primitives.json` + `tokens/semantic.json`, then `npm run tokens` ([ADR 013](./docs/ADR/013-measured-contrast-and-token-pipeline.md)) |
 | Understand an architectural decision | [`docs/ADR/`](./docs/ADR/) — index by number |
+| Change the website | `apps/www/src/`, then `npm run check:www` with `npm run www` running |
 | See where decisions come from | [`references/Patterns-of-DS-and-References.md`](./references/Patterns-of-DS-and-References.md) |
 | Catalog of patterns from references | [`references/Patterns-Design-Systems.md`](./references/Patterns-Design-Systems.md) |
 | Start a new DS from scratch (fork) | [`discovery-framework/README.md`](./discovery-framework/README.md) |
