@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { Avatar, Badge, Button, Divider, IconButton, Link, ToastProvider } from "@nito/react";
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
+import { AppShell, Avatar, Badge, Button, IconButton, Link, NavItem, NavList, Stack, Text, ToastProvider, Tooltip, VisuallyHidden } from "@nito/react";
 import { PROJECTS, type Project } from "./data";
 import { Icon } from "./Icon";
 import { Invoices } from "./pages/Invoices";
@@ -57,14 +57,13 @@ const NAV = [
 
 function Shell({ projects, onApprove, prefs, setPrefs, onSignOut }: ShellProps) {
   const path = usePath();
-  const main = useRef<HTMLElement>(null);
   const [section, id] = path.split("/");
   const project = projects.find((p) => p.id === id);
   const waiting = projects.filter((p) => p.ask).length;
 
   // A new page starts at its heading, for the screen, the keyboard and the screen reader.
   useEffect(() => {
-    const heading = main.current?.querySelector<HTMLElement>("h1");
+    const heading = document.querySelector<HTMLElement>("main h1");
     document.title = `${heading?.textContent ?? "Portal"} · Marea client portal`;
     heading?.focus({ preventScroll: true });
     scrollTo(0, 0);
@@ -79,33 +78,42 @@ function Shell({ projects, onApprove, prefs, setPrefs, onSignOut }: ShellProps) 
 
   const next = prefs.theme === "dark" ? "light" : "dark";
   return (
-    <div className="shell">
-      <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); main.current?.focus(); }}>Skip to content</a>
-      <header className="bar">
-        <a className="brand" href="#/projects"><span className="brand-dot" aria-hidden="true" />Marea</a>
-        <nav aria-label="Main" className="nav">
+    <AppShell
+      brand={<a className="brand" href="#/projects"><span className="brand-dot" aria-hidden="true" />Marea</a>}
+      nav={
+        <NavList aria-label="Main">
           {NAV.map((n) => (
-            <a key={n.path} href={`#/${n.path}`} aria-current={section === n.path ? (id ? "true" : "page") : undefined} className="nav-item">
-              <Icon name={n.icon} />
+            <NavItem
+              key={n.path}
+              href={`#/${n.path}`}
+              icon={<Icon name={n.icon} />}
+              aria-current={section === n.path ? (id ? "true" : "page") : undefined}
+              count={n.path === "projects" && waiting > 0 && <Badge size="s" variant="warning">{waiting}<VisuallyHidden> waiting for you</VisuallyHidden></Badge>}
+            >
               {n.label}
-              {n.path === "projects" && waiting > 0 && <Badge size="s" variant="warning">{waiting}<span className="sr"> waiting for you</span></Badge>}
-            </a>
+            </NavItem>
           ))}
-        </nav>
-        <div className="account">
-          <Divider className="account-line" />
+        </NavList>
+      }
+      actions={
+        <>
           <div className="person">
-            <Avatar name="Inés Marín" decorative size="s" />
-            <span className="account-name">Inés Marín<small>Harbour Authority</small></span>
+            <Stack orientation="horizontal" gap={2} align="center">
+              <Avatar name="Inés Marín" decorative size="s" />
+              <div><Text size="s">Inés Marín</Text><Text size="xs" dim>Harbour Authority</Text></div>
+            </Stack>
           </div>
-          <IconButton hierarchy="tertiary" size="s" aria-label={`Switch to ${next} theme`} icon={<Icon name={next === "light" ? "sun" : "moon"} />} onPress={() => setPrefs({ ...prefs, theme: next })} />
-          <Button className="sign-out" hierarchy="tertiary" size="s" onPress={onSignOut}>Sign out</Button>
-        </div>
-      </header>
-      <main ref={main} id="main" tabIndex={-1} className="page">
+          <Tooltip label={`Switch to ${next} theme`}>
+            <IconButton hierarchy="tertiary" size="s" aria-label={`Switch to ${next} theme`} icon={<Icon name={next === "light" ? "sun" : "moon"} />} onPress={() => setPrefs({ ...prefs, theme: next })} />
+          </Tooltip>
+          <Button hierarchy="tertiary" size="s" onPress={onSignOut}>Sign out</Button>
+        </>
+      }
+    >
+      <div className="page">
         {page}
-        <footer className="foot">Demo with made-up data, built with <Link href="https://nito-design-system.vercel.app/">Nito Design System</Link>. Nothing is sent or saved.</footer>
-      </main>
-    </div>
+        <Text as="div" size="s" dim className="foot">Demo with made-up data, built with <Link href="https://nito-design-system.vercel.app/">Nito Design System</Link>. Nothing is sent or saved.</Text>
+      </div>
+    </AppShell>
   );
 }

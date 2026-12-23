@@ -1,0 +1,129 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "Stack",
+  "version": "0.1.0",
+  "tier": 1,
+  "intent": {
+    "purpose": "Puts things in a row or column with even spacing that follows density.",
+    "behaviour": [
+      "Only layout: paints nothing.",
+      "The gap is a step of the spacing scale, times density."
+    ],
+    "notFor": [
+      "Equal columns. Use Grid."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Use a small gap inside a group and a larger one between groups."
+    ],
+    "donts": [
+      {
+        "case": "Cards in columns",
+        "useInstead": "Grid",
+        "why": "A row does not line up its wrapped lines."
+      }
+    ],
+    "related": [
+      {
+        "component": "Grid",
+        "relation": "alternative",
+        "difference": "Grid makes columns."
+      }
+    ]
+  },
+  "axes": {
+    "orientation": {
+      "values": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "vertical"
+    }
+  },
+  "props": {
+    "as": {
+      "type": "enum",
+      "default": "div",
+      "values": [
+        "div",
+        "section",
+        "article",
+        "ul",
+        "ol",
+        "form",
+        "fieldset",
+        "header",
+        "footer"
+      ],
+      "description": "The element."
+    },
+    "gap": {
+      "type": "enum",
+      "default": 4,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "description": "Step of the spacing scale."
+    },
+    "align": {
+      "type": "enum",
+      "values": [
+        "start",
+        "center",
+        "end",
+        "stretch",
+        "baseline"
+      ],
+      "description": "Across the direction."
+    },
+    "justify": {
+      "type": "enum",
+      "values": [
+        "start",
+        "center",
+        "end",
+        "between"
+      ],
+      "description": "Along the direction."
+    },
+    "wrap": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "states": {},
+  "slots": {
+    "children": {
+      "accepts": "any",
+      "part": "root",
+      "required": true
+    }
+  },
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "div"
+    }
+  },
+  "a11y": {
+    "role": "from the element",
+    "focus": "none",
+    "hitArea": "N/A"
+  },
+  "meta": {
+    "needsReview": []
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":8.95},"dark":{"text":9.19}}} } }
+}

@@ -1,0 +1,21 @@
+/* Nito Skeleton. Contract: contracts/components/Skeleton/Skeleton.contract.json */
+
+.root { display: block; inline-size: 100%; }
+.root[data-shape="text"] { font-size: var(--nito-type-body); line-height: var(--nito-type-leading-body); }
+.root[data-shape="box"] { block-size: var(--nito-space-10); border-radius: var(--nito-radius-3); }
+.root[data-shape="circle"] { inline-size: var(--nito-size-avatar-m); block-size: var(--nito-size-avatar-m); border-radius: 50%; }
+.line { display: block; block-size: 0.75em; margin-block: 0.375em; border-radius: var(--nito-radius-1); }
+.line:last-child:not(:first-child) { inline-size: 60%; }
+
+.line, .root:not([data-shape="text"]) { position: relative; overflow: hidden; background: var(--nito-overlay-accent); }
+.line::after, .root:not([data-shape="text"])::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--nito-overlay-accent), transparent);
+  animation: nito-skeleton var(--nito-motion-shimmer) var(--nito-ease-in-out) infinite;
+}
+@keyframes nito-skeleton { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+
+@media (prefers-reduced-motion: reduce) { .line::after, .root::after { animation: none; content: none; } }
+@media (forced-colors: active) { .line, .root:not([data-shape="text"]) { border: 1px solid GrayText; } }

@@ -31,6 +31,7 @@
 
   /* type */
   --nito-type-family-sans: "Outfit", system-ui, -apple-system, sans-serif;
+  --nito-type-family-mono: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
   --nito-type-caption: 0.75rem;
   --nito-type-label: 0.8125rem;
   --nito-type-body-sm: 0.875rem;

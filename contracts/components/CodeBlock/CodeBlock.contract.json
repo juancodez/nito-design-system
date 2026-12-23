@@ -1,0 +1,109 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "CodeBlock",
+  "version": "0.1.0",
+  "tier": 1,
+  "intent": {
+    "purpose": "Code to read and copy.",
+    "behaviour": [
+      "Scrolls sideways instead of wrapping. The copy button puts all of it on the clipboard and says so."
+    ],
+    "notFor": [
+      "One key. Use Kbd."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Name it with aria-label: 'Install command'."
+    ],
+    "donts": [
+      {
+        "case": "A file name inside a sentence",
+        "useInstead": "Text",
+        "why": "Use a plain code element."
+      }
+    ],
+    "related": [
+      {
+        "component": "Kbd",
+        "relation": "similar",
+        "difference": "Kbd shows a key."
+      }
+    ]
+  },
+  "axes": {},
+  "props": {
+    "copyLabel": {
+      "type": "string",
+      "default": "Copy"
+    },
+    "copiedLabel": {
+      "type": "string",
+      "default": "Copied"
+    }
+  },
+  "states": {
+    "focus-visible": {
+      "kind": "intrinsic",
+      "control": "internal",
+      "description": "Keyboard focus. 2px ring, 3:1 against the ground."
+    }
+  },
+  "slots": {
+    "children": {
+      "accepts": "a string",
+      "part": "code",
+      "required": true
+    }
+  },
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "div",
+      "paints": {
+        "background": "var(--nito-glass-plate-strong)",
+        "border": "var(--nito-hairline)",
+        "border-radius": "var(--nito-radius-3)"
+      },
+      "parts": {
+        "scroller": {
+          "part": "scroller",
+          "element": "pre",
+          "parts": {
+            "code": {
+              "part": "code",
+              "element": "code",
+              "paints": {
+                "font-family": "var(--nito-type-family-mono)"
+              }
+            }
+          }
+        },
+        "copy": {
+          "part": "copy",
+          "element": "span",
+          "description": "Holds a Button."
+        }
+      }
+    }
+  },
+  "a11y": {
+    "role": "region",
+    "focus": "the scroller and the copy button",
+    "hitArea": "copy 36px with a mouse, 44px on touch",
+    "keyboard": {
+      "Arrows": "scroll"
+    },
+    "aria": {
+      "scroller": "aria-label required",
+      "copy": "the change to Copied is announced"
+    }
+  },
+  "meta": {
+    "needsReview": [
+      "No syntax colors."
+    ]
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":17.18},"dark":{"text":15.93}}} } }
+}

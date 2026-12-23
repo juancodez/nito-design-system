@@ -1,0 +1,15 @@
+/* Nito Grid. Contract: contracts/components/Grid/Grid.contract.json */
+
+.root {
+  --_column: var(--nito-size-panel);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--_column)), 1fr));
+  gap: calc(var(--_gap) * var(--nito-density));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.root[data-size="s"] { --_column: var(--nito-size-rail); }
+.root[data-size="l"] { --_column: var(--nito-size-container-s); }
+/* A card in a list item is as tall as its row. */
+.root > li { display: grid; min-inline-size: 0; }

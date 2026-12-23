@@ -1,0 +1,175 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "Combobox",
+  "version": "0.1.0",
+  "tier": 3,
+  "extends": [
+    "dismissal",
+    "linear-navigation",
+    "overlay-positioning"
+  ],
+  "intent": {
+    "purpose": "Pick one option from a long list by typing part of its name.",
+    "behaviour": [
+      "Typing filters, ignoring case and accents. The first match is highlighted.",
+      "Leaving the field restores the chosen option. Emptying it clears the choice.",
+      "Enter that confirms text from an input method (Japanese, Chinese) does not choose an option."
+    ],
+    "notFor": [
+      "Fewer than about 12 options. Use Select.",
+      "Free text. Use Input."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Wrap it in a FormField.",
+      "Write emptyLabel as what to do next: 'No client with that name'."
+    ],
+    "donts": [
+      {
+        "case": "Five options",
+        "useInstead": "Select",
+        "why": "Typing is slower than looking."
+      },
+      {
+        "case": "Searching a server as someone types",
+        "useInstead": "none",
+        "why": "Options are filtered in the browser only."
+      }
+    ],
+    "related": [
+      {
+        "component": "Select",
+        "relation": "alternative",
+        "difference": "Select shows every option and has no typing field."
+      },
+      {
+        "component": "Input",
+        "relation": "contains",
+        "difference": "The typing field."
+      }
+    ]
+  },
+  "axes": {
+    "size": {
+      "values": [
+        "s",
+        "m",
+        "l"
+      ],
+      "default": "m"
+    }
+  },
+  "props": {
+    "options": {
+      "type": "node",
+      "description": "{ value, label, disabled? }[]"
+    },
+    "defaultValue": {
+      "type": "string"
+    },
+    "onChange": {
+      "type": "function",
+      "description": "(value, option) => void. value is '' and option undefined when cleared."
+    },
+    "placeholder": {
+      "type": "string"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "invalid": {
+      "type": "boolean",
+      "default": false
+    },
+    "required": {
+      "type": "boolean",
+      "default": false
+    },
+    "emptyLabel": {
+      "type": "string",
+      "default": "No matches",
+      "description": "Shown when nothing matches."
+    }
+  },
+  "states": {
+    "open": {
+      "kind": "authored",
+      "control": "shared",
+      "description": "The panel is shown.",
+      "aria": "aria-expanded=true"
+    },
+    "disabled": {
+      "kind": "intrinsic",
+      "control": "consumer"
+    },
+    "focus-visible": {
+      "kind": "intrinsic",
+      "control": "internal",
+      "description": "Keyboard focus. 2px ring, 3:1 against the ground."
+    }
+  },
+  "slots": {},
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "div",
+      "parts": {
+        "panel": {
+          "part": "panel",
+          "element": "div",
+          "paints": {
+            "background": "var(--nito-glass-plate-strong)",
+            "backdrop-filter": "blur(var(--nito-locked-blur-strong))",
+            "border-radius": "var(--nito-radius-3)",
+            "box-shadow": "var(--nito-shadow-panel)",
+            "z-index": "var(--nito-z-popover)"
+          }
+        },
+        "listbox": {
+          "part": "listbox",
+          "element": "ul"
+        },
+        "option": {
+          "part": "option",
+          "element": "li",
+          "paints": {
+            "border-radius": "var(--nito-radius-2)",
+            "highlight": "var(--nito-overlay-accent)",
+            "selected": "var(--nito-text-accent)"
+          }
+        },
+        "empty": {
+          "part": "empty",
+          "element": "p",
+          "paints": {
+            "color": "var(--nito-text-dim)"
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "role": "combobox with listbox",
+    "focus": "stays in the field",
+    "hitArea": "44px field; options 36px with a mouse, 44px on touch",
+    "keyboard": {
+      "ArrowDown / ArrowUp": "open; next / previous",
+      "Enter": "choose",
+      "Escape": "close, then clear nothing",
+      "Tab": "close and restore"
+    },
+    "aria": {
+      "field": "aria-autocomplete=list, aria-activedescendant",
+      "empty": "role=status"
+    }
+  },
+  "meta": {
+    "needsReview": [
+      "The number of matches is not announced; only an empty result is."
+    ]
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":4.97,"icon":3.49},"dark":{"text":4.75,"icon":5.39}}} } }
+}

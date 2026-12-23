@@ -1,0 +1,141 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "AppShell",
+  "version": "0.1.0",
+  "tier": 3,
+  "intent": {
+    "purpose": "The frame of a product: name, navigation, account and the page itself.",
+    "behaviour": [
+      "placement start: a sidebar that becomes a top bar on narrow screens. placement top: always a bar.",
+      "Starts with a skip link to the page content.",
+      "The navigation scrolls sideways by itself when it does not fit."
+    ],
+    "notFor": [
+      "A marketing page.",
+      "A part of a page. Use Card."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Put a NavList in nav.",
+      "Move focus to the main element after a route change; its id is mainId."
+    ],
+    "donts": [
+      {
+        "case": "More than about seven places in the bar",
+        "useInstead": "none",
+        "why": "Group them inside pages first."
+      }
+    ],
+    "related": [
+      {
+        "component": "NavList",
+        "relation": "contains",
+        "difference": "The links inside the frame."
+      }
+    ]
+  },
+  "axes": {
+    "placement": {
+      "values": [
+        "top",
+        "start"
+      ],
+      "default": "start"
+    }
+  },
+  "props": {
+    "mainId": {
+      "type": "string",
+      "default": "main"
+    },
+    "skipLabel": {
+      "type": "string",
+      "default": "Skip to content"
+    }
+  },
+  "states": {
+    "focus-visible": {
+      "kind": "intrinsic",
+      "control": "internal",
+      "description": "Keyboard focus. 2px ring, 3:1 against the ground."
+    }
+  },
+  "slots": {
+    "brand": {
+      "accepts": "Link, text or logo",
+      "part": "brand",
+      "required": true
+    },
+    "nav": {
+      "accepts": "NavList",
+      "part": "nav",
+      "required": true
+    },
+    "actions": {
+      "accepts": "Buttons, Avatar, Menu",
+      "part": "actions"
+    },
+    "children": {
+      "accepts": "the page",
+      "part": "main",
+      "required": true
+    }
+  },
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "div",
+      "paints": {
+        "background": "var(--nito-bg-canvas)",
+        "z-index": "var(--nito-z-card)"
+      },
+      "parts": {
+        "skip": {
+          "part": "skip",
+          "element": "a"
+        },
+        "bar": {
+          "part": "bar",
+          "element": "header",
+          "paints": {
+            "border": "var(--nito-hairline)"
+          },
+          "parts": {
+            "brand": {
+              "part": "brand",
+              "element": "div"
+            },
+            "nav": {
+              "part": "nav",
+              "element": "div"
+            },
+            "actions": {
+              "part": "actions",
+              "element": "div"
+            }
+          }
+        },
+        "main": {
+          "part": "main",
+          "element": "main"
+        }
+      }
+    }
+  },
+  "a11y": {
+    "role": "banner and main; nav comes from NavList",
+    "focus": "skip link first; main is focusable by script",
+    "hitArea": "44px rows",
+    "keyboard": {
+      "Tab": "skip link, brand, navigation, actions, page"
+    }
+  },
+  "meta": {
+    "needsReview": [
+      "No collapsible sidebar."
+    ]
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":5.79,"icon":5.79},"dark":{"text":9.2,"icon":9.2}}} } }
+}

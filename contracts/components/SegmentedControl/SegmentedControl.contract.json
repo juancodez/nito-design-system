@@ -1,0 +1,133 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "SegmentedControl",
+  "version": "0.1.0",
+  "tier": 2,
+  "intent": {
+    "purpose": "Picks one of a few options that are all in view.",
+    "behaviour": [
+      "Changes take effect at once.",
+      "Native radio buttons underneath, so arrows and forms work."
+    ],
+    "notFor": [
+      "More than five options, or long names. Use Select.",
+      "Sections with their own content. Use Tabs."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Two to five options with short, parallel labels."
+    ],
+    "donts": [
+      {
+        "case": "Turning one thing on or off",
+        "useInstead": "Switch",
+        "why": "On and off is not a choice between names."
+      }
+    ],
+    "related": [
+      {
+        "component": "Tabs",
+        "relation": "similar",
+        "difference": "Tabs own the panels they show."
+      },
+      {
+        "component": "RadioGroup",
+        "relation": "alternative",
+        "difference": "RadioGroup has room for longer labels."
+      }
+    ]
+  },
+  "axes": {
+    "size": {
+      "values": [
+        "s",
+        "m"
+      ],
+      "default": "m"
+    }
+  },
+  "props": {
+    "options": {
+      "type": "node",
+      "description": "{ value, label, icon? }[]"
+    },
+    "defaultValue": {
+      "type": "string"
+    },
+    "onChange": {
+      "type": "function",
+      "description": "(value) => void"
+    },
+    "fullWidth": {
+      "type": "boolean",
+      "default": false,
+      "description": "Segments share the width equally."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "states": {
+    "hover": {
+      "kind": "intrinsic",
+      "control": "internal"
+    },
+    "focus-visible": {
+      "kind": "intrinsic",
+      "control": "internal",
+      "description": "Keyboard focus. 2px ring, 3:1 against the ground."
+    },
+    "disabled": {
+      "kind": "intrinsic",
+      "control": "consumer"
+    }
+  },
+  "slots": {},
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "div",
+      "paints": {
+        "background": "var(--nito-locked-metal-chrome-gradient)",
+        "plate": "var(--nito-glass-plate-strong)",
+        "border-radius": "var(--nito-radius-3)",
+        "box-shadow": "var(--nito-shadow-rest)"
+      },
+      "parts": {
+        "option": {
+          "part": "option",
+          "element": "label",
+          "paints": {
+            "border-radius": "var(--nito-radius-2)",
+            "selected": "var(--nito-locked-metal-gold-fill)",
+            "selected-color": "var(--nito-text-on-gold)"
+          },
+          "parts": {
+            "icon": {
+              "part": "icon",
+              "element": "span"
+            }
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "role": "radiogroup",
+    "focus": "the selected option",
+    "hitArea": "36px with a mouse, 44px on touch",
+    "keyboard": {
+      "Arrows": "move and select"
+    },
+    "aria": {
+      "root": "aria-label or aria-labelledby required"
+    }
+  },
+  "meta": {
+    "needsReview": []
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":8.77,"icon":10.98},"dark":{"text":8.77,"icon":10.98}}} } }
+}

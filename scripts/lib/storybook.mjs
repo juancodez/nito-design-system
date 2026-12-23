@@ -41,6 +41,8 @@ export async function openStory(page, id, theme = "dark") {
       id,
     );
   }
+  // Drawn is not finished. Storybook reloads the whole page when a story is swapped before it finishes.
+  await page.waitForFunction(() => window.__STORYBOOK_PREVIEW__?.currentRender?.isPending() === false);
   await page.mouse.move(0, 0);
   await page.evaluate(() => document.fonts.ready);
   if (await page.locator("body.sb-show-errordisplay").count()) throw new Error("story failed to render");
@@ -63,7 +65,9 @@ export async function* states(page, id) {
       await button.click();
     }
     await page.evaluate(() => { window.setTimeout = window.nitoSetTimeout; });
-  } else if (/primitives-dialog/.test(id) && !(await page.locator("[role=dialog]").count())) {
+  } else if (/primitives-tooltip/.test(id)) {
+    await page.keyboard.press("Tab"); // keyboard focus opens it at once
+  } else if (/primitives-(dialog|drawer)/.test(id) && !(await page.locator("[role=dialog]").count())) {
     await page.locator("#storybook-root button").first().click();
   } else return;
   await page.waitForTimeout(350); // entrance animation
@@ -72,7 +76,7 @@ export async function* states(page, id) {
 
 /** True once per job when Storybook reloaded the page mid-check. That says nothing about the story, so
  *  the caller rethrows, pool() repeats the job on a fresh load, and a second time counts as a failure. */
-export const reloaded = (job, e) => !job.repeated && /context was destroyed|reading 'once'|already running/.test(e.message);
+export const reloaded = (job, e) => !job.repeated && /context was destroyed|interrupted by another navigation|reading 'once'|already running/.test(e.message);
 
 /** Runs `work(page, job)` over all jobs, a few pages in parallel, each page staying in one theme. */
 export async function pool(browser, jobs, work, contextOptions = {}, size = Math.max(4, Math.min(10, availableParallelism() - 2))) {

@@ -1,0 +1,10 @@
+/* Nito Popover. Contract: contracts/components/Popover/Popover.contract.json */
+
+.root {
+  inline-size: max-content;
+  max-inline-size: min(var(--nito-size-container-s), 100vw - 2 * var(--nito-space-4));
+  padding: calc(var(--nito-space-4) * var(--nito-density));
+}
+.root:focus { outline: none; }
+.title { margin: 0 0 calc(var(--nito-space-2) * var(--nito-density)); font-weight: var(--nito-type-weight-600); }
+.body { line-height: var(--nito-type-leading-body); }

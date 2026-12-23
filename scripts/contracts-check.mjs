@@ -32,7 +32,7 @@ const contracts = globSync("contracts/components/*/*.contract.json");
 const names = contracts.map((f) => basename(dirname(f)));
 const conformance = globSync("contracts/conformance/*.json").map((f) => basename(f, ".json"));
 // Named in guidance because people will look for them. Each mention has to say it does not exist.
-const UNBUILT = /\b(Combobox|Tooltip|Popover|Menu|TimePicker|RangeDatePicker|FieldGroup|MultiSelect|Pagination|Slider|Textarea)\b/;
+const UNBUILT = /\b(TimePicker|RangeDatePicker|FieldGroup|MultiSelect|Textarea)\b/;
 
 // Props every component may take without listing them: see contracts/components/README.md.
 const UNIVERSAL = /^(id|name|value|className|aria-.+)$/;
@@ -75,7 +75,8 @@ for (const file of contracts) {
   if (latest !== contract.version) report(name, `CHANGELOG.md starts at ${latest || "nothing"}, the contract is ${contract.version}`);
 
   for (const [axis, { values, default: initial }] of Object.entries(contract.axes)) {
-    const allowed = canon[axis]?.values;
+    // placement has two profiles, anchored and docked; a component uses one of them whole.
+    const allowed = canon[axis]?.values ?? Object.values(canon[axis]?.profiles ?? {}).map((x) => x.values).find((x) => values.every((v) => x.includes(v)));
     if (!allowed) { report(name, `axis "${axis}" is not in prop-canon.json`); continue; }
     for (const v of values) if (!allowed.includes(v)) report(name, `${axis}="${v}" is not a canon value`);
     if (axis === "size" && !allowed.join().includes(values.join())) report(name, "size values skip a step of the ladder");

@@ -1,0 +1,74 @@
+/* Nito AppShell. Contract: contracts/components/AppShell/AppShell.contract.json */
+
+.root {
+  /* Read by NavList: a row with an underline here, a column in the sidebar below. */
+  --nito-nav-direction: row;
+  --nito-nav-current: transparent;
+  --nito-nav-line: var(--nito-focus-width);
+  position: relative;
+  display: grid;
+  grid-template: auto 1fr / minmax(0, 1fr);
+  min-block-size: 100dvh;
+  background: var(--nito-bg-canvas);
+  color: var(--nito-text-interactive);
+  font-family: var(--nito-type-family-sans);
+}
+.skip {
+  position: absolute;
+  inset: var(--nito-space-2) auto auto var(--nito-space-2);
+  z-index: var(--nito-z-popover);
+  padding: calc(var(--nito-space-3) * var(--nito-density)) calc(var(--nito-space-4) * var(--nito-density));
+  border-radius: var(--nito-radius-2);
+  background: var(--nito-bg-canvas);
+  color: inherit;
+  transform: translateY(-200%);
+}
+.skip:focus { transform: none; outline: var(--nito-focus-width) solid var(--nito-focus-chrome-inner); }
+
+.bar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--nito-z-card);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  padding: calc(var(--nito-space-1) * var(--nito-density)) calc(var(--nito-space-3) * var(--nito-density)) 0;
+  border-block-end: 1px solid var(--nito-hairline);
+  background: var(--nito-bg-canvas);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--nito-space-touch-target);
+  padding-inline: calc(var(--nito-space-2) * var(--nito-density));
+  font-size: var(--nito-type-heading-sm);
+  font-weight: var(--nito-type-weight-600);
+}
+.nav { grid-column: 1 / -1; grid-row: 2; min-inline-size: 0; overflow-x: auto; scrollbar-width: none; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--nito-space-2) * var(--nito-density)); }
+.main { min-inline-size: 0; padding: calc(var(--nito-space-6) * var(--nito-density)) var(--nito-layout-gutter); }
+.main:focus { outline: none; }
+
+@media (min-width: 60rem) {
+  .root[data-placement="top"] .bar { grid-template-columns: auto minmax(0, 1fr) auto; gap: calc(var(--nito-space-5) * var(--nito-density)); padding-inline: var(--nito-layout-gutter); }
+  .root[data-placement="top"] .nav { grid-area: auto; }
+
+  .root[data-placement="start"] {
+    --nito-nav-direction: column;
+    --nito-nav-current: var(--nito-overlay-accent);
+    --nito-nav-line: var(--nito-space-0);
+    grid-template: 1fr / var(--nito-size-field) minmax(0, 1fr);
+  }
+  .root[data-placement="start"] .bar {
+    box-sizing: border-box;
+    block-size: 100dvh;
+    grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+    align-items: start;
+    gap: calc(var(--nito-space-4) * var(--nito-density));
+    padding: calc(var(--nito-space-5) * var(--nito-density)) calc(var(--nito-space-3) * var(--nito-density));
+    border-block-end: 0;
+    border-inline-end: 1px solid var(--nito-hairline);
+  }
+  .root[data-placement="start"] .nav { grid-area: auto; block-size: 100%; overflow: auto; }
+  .root[data-placement="start"] .actions { padding-inline: calc(var(--nito-space-2) * var(--nito-density)); }
+}

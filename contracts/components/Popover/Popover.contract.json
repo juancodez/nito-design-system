@@ -1,0 +1,140 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "Popover",
+  "version": "0.1.0",
+  "tier": 3,
+  "extends": [
+    "dismissal",
+    "overlay-positioning"
+  ],
+  "intent": {
+    "purpose": "Holds a few controls or a short explanation next to the button that opens it.",
+    "behaviour": [
+      "Opens on press and moves focus inside.",
+      "Closes on Escape, a press outside, or when focus leaves. Escape returns focus to the button.",
+      "The page stays usable: it is not modal."
+    ],
+    "notFor": [
+      "A list of actions. Use Menu.",
+      "Anything that must be answered. Use Dialog."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Give it a title, or an aria-label when the content explains itself."
+    ],
+    "donts": [
+      {
+        "case": "Confirming a deletion",
+        "useInstead": "Dialog",
+        "why": "A press outside would dismiss the question."
+      }
+    ],
+    "related": [
+      {
+        "component": "Dialog",
+        "relation": "alternative",
+        "difference": "Dialog blocks the page until it is answered."
+      },
+      {
+        "component": "Menu",
+        "relation": "similar",
+        "difference": "Menu holds only actions."
+      }
+    ]
+  },
+  "axes": {
+    "placement": {
+      "values": [
+        "top",
+        "top-start",
+        "top-end",
+        "bottom",
+        "bottom-start",
+        "bottom-end"
+      ],
+      "default": "bottom-start"
+    }
+  },
+  "props": {
+    "open": {
+      "type": "boolean",
+      "description": "Controlled state."
+    },
+    "defaultOpen": {
+      "type": "boolean",
+      "default": false
+    },
+    "onOpenChange": {
+      "type": "function",
+      "description": "(open) => void"
+    }
+  },
+  "states": {
+    "open": {
+      "kind": "authored",
+      "control": "shared",
+      "description": "The panel is shown.",
+      "aria": "aria-expanded=true"
+    }
+  },
+  "slots": {
+    "trigger": {
+      "accepts": "Button or IconButton",
+      "part": "root",
+      "required": true
+    },
+    "title": {
+      "accepts": "text",
+      "part": "title"
+    },
+    "children": {
+      "accepts": "any",
+      "part": "body",
+      "required": true
+    }
+  },
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "div",
+      "paints": {
+        "background": "var(--nito-glass-plate-strong)",
+        "backdrop-filter": "blur(var(--nito-locked-blur-strong))",
+        "border-radius": "var(--nito-radius-3)",
+        "box-shadow": "var(--nito-shadow-panel)",
+        "z-index": "var(--nito-z-popover)"
+      },
+      "parts": {
+        "title": {
+          "part": "title",
+          "element": "p"
+        },
+        "body": {
+          "part": "body",
+          "element": "div"
+        }
+      }
+    }
+  },
+  "a11y": {
+    "role": "dialog, not modal",
+    "focus": "first control inside, or the panel",
+    "hitArea": "N/A",
+    "keyboard": {
+      "Escape": "close and return focus",
+      "Tab": "leaving the panel closes it"
+    },
+    "aria": {
+      "trigger": "aria-expanded, aria-haspopup=dialog",
+      "root": "named by title or aria-label"
+    }
+  },
+  "meta": {
+    "needsReview": [
+      "Nested popovers are untested."
+    ]
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":9.32},"dark":{"text":8.1}}} } }
+}

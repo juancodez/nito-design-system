@@ -20,10 +20,10 @@
     ],
     "notFor": [
       "Multi-line text. Use TextArea.",
-      "Choosing from a fixed set. Use Select, Combobox (not built yet), or RadioGroup.",
+      "Choosing from a fixed set. Use Select, Combobox, or RadioGroup.",
       "Rich-text editing. Use a dedicated editor component.",
       "Owning the label + hint + error text. That's FormField's job. Input is just the input control itself.",
-      "Autocomplete suggestions. Combobox (not built yet) handles that pattern."
+      "Autocomplete suggestions. Combobox handles that pattern."
     ]
   },
 
@@ -44,7 +44,7 @@
       },
       {
         "case": "Using Input for a dropdown of fixed options",
-        "useInstead": "Select or Combobox (not built yet)",
+        "useInstead": "Select or Combobox",
         "why": "Input accepts any text; Select constrains to options. Using Input for choice loses validation + keyboard discoverability."
       },
       {
@@ -208,5 +208,5 @@
 
   "figma": { "_doc": "Populated in Layer 6." },
 
-  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":4.83,"icon":5.44},"dark":{"text":4.83,"icon":5.3}}} } }
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":4.83,"icon":5.44},"dark":{"text":4.75,"icon":5.39}}} } }
 }

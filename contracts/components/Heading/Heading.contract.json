@@ -1,0 +1,79 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "Heading",
+  "version": "0.1.0",
+  "tier": 1,
+  "intent": {
+    "purpose": "A title, with its level and its size chosen separately.",
+    "behaviour": [
+      "level sets the element, size the look. Without a size, it follows the level."
+    ],
+    "notFor": [
+      "Bold text that names nothing. Use Text with strong."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Pick the level by the outline: one h1, no skipped levels."
+    ],
+    "donts": [
+      {
+        "case": "Choosing level 4 because it looks right",
+        "useInstead": "none",
+        "why": "Set size instead."
+      }
+    ],
+    "related": [
+      {
+        "component": "Text",
+        "relation": "similar",
+        "difference": "Text is not in the outline."
+      }
+    ]
+  },
+  "axes": {
+    "size": {
+      "values": [
+        "s",
+        "m",
+        "l",
+        "xl"
+      ]
+    }
+  },
+  "props": {
+    "level": {
+      "type": "number",
+      "default": 2,
+      "description": "1 to 6."
+    }
+  },
+  "states": {},
+  "slots": {
+    "children": {
+      "accepts": "text",
+      "part": "root",
+      "required": true
+    }
+  },
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "h2",
+      "paints": {
+        "color": "var(--nito-text-interactive)",
+        "font-family": "var(--nito-type-family-sans)"
+      }
+    }
+  },
+  "a11y": {
+    "role": "heading",
+    "focus": "none",
+    "hitArea": "N/A"
+  },
+  "meta": {
+    "needsReview": []
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":15.84},"dark":{"text":15.93}}} } }
+}

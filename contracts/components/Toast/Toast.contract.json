@@ -1,7 +1,7 @@
 {
   "$schema": "../../component.schema.json",
   "name": "Toast",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "tier": 3,
   "_doc": "Non-blocking notification via <ToastProvider> + useToast() hook. Kinds: info/success/warning/danger. Live-region with polite/assertive per kind. Auto-dismiss or persistent.",
   "intent": {
@@ -9,19 +9,20 @@
     "behaviour": [
       "ToastProvider renders a fixed region bottom-right.",
       "useToast().toast({title, description, kind, duration}) fires a toast and returns its id.",
-      "Auto-dismisses after duration (default 4s); duration=0 persists until user clicks close.",
-      "role=status for info/success (aria-live=polite); role=alert for warning/danger (aria-live=assertive)."
+      "Auto-dismisses after duration (default 6s); duration=0 persists until user clicks close.",
+      "role=status for info/success (aria-live=polite); role=alert for warning/danger (aria-live=assertive).",
+      "Shows the newest four, on phones only the newest. Older ones wait and come back when there is room."
     ],
     "notFor": [
       "Blocking confirmations — use Dialog.",
-      "Permanent status display — use Banner (future).",
+      "Permanent status display — use Notice.",
       "Error details with stack traces — use a dedicated error page."
     ]
   },
   "guidance": {
     "dos": ["Keep titles short — 3-5 words.", "Use kind=danger sparingly — it steals focus via assertive."],
     "donts": [{ "case": "Toast for critical confirmation ('Really delete?')", "useInstead": "Dialog", "why": "Toast auto-dismisses; user can miss the choice." }],
-    "related": [{ "component": "Dialog", "relation": "alternative", "difference": "Toast non-blocking; Dialog blocking." }]
+    "related": [{ "component": "Notice", "relation": "alternative", "difference": "Notice sits in the page and stays." }, { "component": "Dialog", "relation": "alternative", "difference": "Toast non-blocking; Dialog blocking." }]
   },
   "axes": {},
   "props": {

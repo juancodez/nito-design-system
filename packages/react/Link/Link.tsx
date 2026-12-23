@@ -1,5 +1,6 @@
 import { forwardRef, type AnchorHTMLAttributes, type ReactNode } from "react";
 import button from "../Button/Button.module.css";
+import { Anchor } from "../internal/anchor";
 import { cx } from "../internal/cx";
 import shared from "../internal/shared.module.css";
 import styles from "./Link.module.css";
@@ -24,7 +25,7 @@ export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
   const look = hierarchy === "tertiary" ? undefined : button;
   const end = external ? <Arrow /> : iconEnd;
   return (
-    <a
+    <Anchor
       ref={ref}
       target={external ? "_blank" : undefined}
       rel={external ? "noopener" : undefined}
@@ -38,7 +39,7 @@ export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
       <span data-part="label" className={look?.label}>{children}</span>
       {end && <span data-part="icon-end" className={look?.iconEnd ?? styles.icon} aria-hidden="true">{end}</span>}
       {external && <span className={shared.hidden}> {externalLabel}</span>}
-    </a>
+    </Anchor>
   );
 });
 

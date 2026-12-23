@@ -18,7 +18,7 @@
     "notFor": [
       "Date ranges. Use a RangeDatePicker (not built yet) (future).",
       "Time-of-day. Use Input type='time'; Nito has no TimePicker yet.",
-      "Free-text date entry. Use Input type='date' or Combobox (not built yet) + parsing.",
+      "Free-text date entry. Use Input type='date' or Combobox + parsing.",
       "Age pickers / year-only. Use a Select with year options."
     ]
   },

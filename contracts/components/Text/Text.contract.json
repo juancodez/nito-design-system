@@ -1,0 +1,109 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "Text",
+  "version": "0.1.0",
+  "tier": 1,
+  "intent": {
+    "purpose": "Running text in Nito's type scale.",
+    "behaviour": [
+      "Sets size, weight and line height; no margins of its own."
+    ],
+    "notFor": [
+      "Titles. Use Heading.",
+      "The label of a field. Use FormField."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Use dim for supporting text, never opacity."
+    ],
+    "donts": [
+      {
+        "case": "Making text look like a title",
+        "useInstead": "Heading",
+        "why": "Screen readers find titles by their level."
+      }
+    ],
+    "related": [
+      {
+        "component": "Heading",
+        "relation": "similar",
+        "difference": "Heading has a level in the outline."
+      }
+    ]
+  },
+  "axes": {
+    "size": {
+      "values": [
+        "xs",
+        "s",
+        "m",
+        "l"
+      ],
+      "default": "m"
+    }
+  },
+  "props": {
+    "as": {
+      "type": "enum",
+      "default": "p",
+      "values": [
+        "p",
+        "span",
+        "div",
+        "strong",
+        "em",
+        "small",
+        "time",
+        "address"
+      ],
+      "description": "The element."
+    },
+    "dim": {
+      "type": "boolean",
+      "default": false,
+      "description": "Supporting text."
+    },
+    "strong": {
+      "type": "boolean",
+      "default": false,
+      "description": "Weight 600."
+    },
+    "truncate": {
+      "type": "boolean",
+      "default": false,
+      "description": "One line, cut with an ellipsis."
+    }
+  },
+  "states": {},
+  "slots": {
+    "children": {
+      "accepts": "text",
+      "part": "root",
+      "required": true
+    }
+  },
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "p",
+      "paints": {
+        "color": "var(--nito-text-interactive)",
+        "dim": "var(--nito-text-dim)",
+        "font-family": "var(--nito-type-family-sans)"
+      }
+    }
+  },
+  "a11y": {
+    "role": "from the element",
+    "focus": "none",
+    "hitArea": "N/A"
+  },
+  "meta": {
+    "needsReview": [
+      "Cut text is only visible to sighted people if they can open the whole."
+    ]
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":8.95},"dark":{"text":9.2}}} } }
+}

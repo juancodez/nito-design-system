@@ -5,6 +5,7 @@ import {
   useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 import styles from "./Toast.module.css";
@@ -31,7 +32,18 @@ export function useToast(): ToastContextValue {
   return c;
 }
 
+/** More than this covers what people are working on. Older toasts wait, and come back when there is room. */
+const LIMIT = 4;
+const PHONE_LIMIT = 1;
+const PHONE = "(max-width: 40rem)";
+const subscribe = (changed: () => void) => {
+  const query = window.matchMedia(PHONE);
+  query.addEventListener("change", changed);
+  return () => query.removeEventListener("change", changed);
+};
+
 export function ToastProvider({ children }: { children: ReactNode }) {
+  const limit = useSyncExternalStore(subscribe, () => (window.matchMedia(PHONE).matches ? PHONE_LIMIT : LIMIT), () => LIMIT);
   const [toasts, setToasts] = useState<Toast[]>([]);
   const idCounter = useRef(0);
   const regionRef = useRef<HTMLDivElement>(null);
@@ -60,14 +72,16 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     <ToastItem key={t.id} toast={t} onExpire={() => dismiss(t.id)} onDismiss={() => dismissByUser(t.id)} />
   );
 
+  const visible = toasts.slice(-limit);
+
   return (
     <ToastContext.Provider value={{ toast, dismiss }}>
       {children}
       <div ref={regionRef} data-part="root" className={styles.root} role="region" aria-label="Notifications" tabIndex={-1}>
         {/* The live regions exist before any toast does — inserting a region together with its
             content is not announced reliably. */}
-        <div role="alert" className={styles.stack}>{toasts.filter(isUrgent).map(renderToast)}</div>
-        <div role="status" className={styles.stack}>{toasts.filter((t) => !isUrgent(t)).map(renderToast)}</div>
+        <div role="alert" className={styles.stack}>{visible.filter(isUrgent).map(renderToast)}</div>
+        <div role="status" className={styles.stack}>{visible.filter((t) => !isUrgent(t)).map(renderToast)}</div>
       </div>
     </ToastContext.Provider>
   );

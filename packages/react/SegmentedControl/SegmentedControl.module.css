@@ -1,0 +1,35 @@
+/* Nito SegmentedControl. Contract: contracts/components/SegmentedControl/SegmentedControl.contract.json */
+
+.root { box-sizing: border-box; display: inline-flex; inline-size: fit-content; max-inline-size: 100%; padding: calc(var(--nito-space-1) * var(--nito-density)); }
+.root[data-full-width] { display: flex; inline-size: auto; }
+.root[data-full-width] .option { flex: 1; }
+
+.option {
+  position: relative; /* contains the hidden input */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--nito-space-2) * var(--nito-density));
+  min-block-size: var(--nito-size-control-s);
+  padding-inline: calc(var(--nito-space-3) * var(--nito-density));
+  border-radius: var(--nito-radius-2);
+  font-size: var(--nito-type-body);
+  font-weight: var(--nito-type-weight-500);
+  line-height: var(--nito-type-leading-control);
+  text-align: center;
+  cursor: pointer;
+  transition: background var(--nito-motion-fast) var(--nito-ease-standard-out);
+}
+.root[data-size="s"] .option { min-block-size: var(--nito-size-control-xs); font-size: var(--nito-type-body-sm); }
+.option:hover { background: var(--nito-overlay-hover); }
+.option:has(:checked) { background: var(--nito-locked-metal-gold-fill); color: var(--nito-text-on-gold); font-weight: var(--nito-type-weight-600); }
+.option:has(:focus-visible) { outline: var(--nito-focus-width) solid var(--nito-focus-gold-inner); outline-offset: var(--nito-focus-offset); }
+.option:has(:disabled) { background: transparent; color: var(--nito-text-disabled); cursor: not-allowed; }
+.option:has(:disabled:checked) { background: var(--nito-overlay-hover); }
+.icon { display: inline-flex; font-size: var(--nito-icon-s); }
+
+@media (pointer: coarse) { .root .option, .root[data-size="s"] .option { min-block-size: var(--nito-space-touch-target); } }
+@media (prefers-reduced-motion: reduce) { .option { transition: none; } }
+@media (forced-colors: active) {
+  .option:has(:checked) { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+}

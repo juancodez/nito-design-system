@@ -1,0 +1,24 @@
+/* Nito CodeBlock. Contract: contracts/components/CodeBlock/CodeBlock.contract.json */
+
+.root {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  inline-size: 100%;
+  border: 1px solid var(--nito-hairline);
+  border-radius: var(--nito-radius-3);
+  background: var(--nito-glass-plate-strong);
+  color: var(--nito-text-interactive);
+}
+.scroller {
+  flex: 1;
+  min-inline-size: 0;
+  margin: 0;
+  padding: calc(var(--nito-space-4) * var(--nito-density));
+  overflow-x: auto;
+  border-radius: inherit;
+}
+.scroller:focus-visible { outline: var(--nito-focus-width) solid var(--nito-focus-chrome-inner); outline-offset: calc(-1 * var(--nito-focus-offset)); }
+.code { font-family: var(--nito-type-family-mono); font-size: var(--nito-type-body-sm); line-height: var(--nito-type-leading-body); }
+.copy { flex: none; padding: calc(var(--nito-space-2) * var(--nito-density)); }

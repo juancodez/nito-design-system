@@ -1,6 +1,6 @@
 # What the test site showed
 
-The client portal in [`apps/react-sandbox`](../apps/react-sandbox/) is a whole small product built only with Nito: sign-in, projects, approvals, files, feedback, invoices, settings. It uses all 26 components. The rule was no custom component, only layout, text and tokens. Everything that broke the rule or got in the way is listed here.
+The client portal in [`apps/react-sandbox`](../apps/react-sandbox/) is a whole small product built only with Nito: sign-in, projects, approvals, files, feedback, invoices, settings. The rule was no custom component, only layout, text and tokens. Everything that broke the rule or got in the way is listed here. The first version was built with 26 components; the gaps below led to 25 more ([ADR 017](./ADR/017-third-component-wave.md)), and the portal now uses them.
 
 **Date:** 2026-12-23
 
@@ -12,19 +12,30 @@ The client portal in [`apps/react-sandbox`](../apps/react-sandbox/) is a whole s
 | Every form had to widen its controls by hand | Input, TextArea, Select and DatePicker fill their FormField (0.3.0) |
 | Tab content sat 8px inside the tabs and the page edge | TabPanel has no inline padding (0.2.1) |
 
-## Missing, in order of need
+## Was missing, now in Nito
 
-1. **App header and navigation.** The biggest piece of custom CSS: a sidebar that becomes a top bar, with a current item and a count. Every product needs one.
-2. **Text styles.** Headings, lead text and small text were rebuilt from type tokens. A `Text` and `Heading` component, or documented classes, would stop each product from choosing differently.
-3. **Layout helpers.** Stack, row and grid were written by hand, each multiplying its gap by density. It is easy to forget, and then density stops working there.
-4. **Links that work with a router.** Link, Card and Breadcrumb render a plain `<a>`. That is fine with addresses after `#`, but Next.js or React Router would reload the page. They need a way to pass the router's own link.
-5. **Tables on phones.** Five columns scroll sideways, and the status and total are out of view. Table needs a stacked form or a way to say which columns matter.
-6. **A list of label and value pairs.** Used twice (project facts, invoice details).
-7. **Toasts cover the page on phones.** Three in a row hide almost half the screen. Limit how many show at once.
+| Gap | Answer |
+|---|---|
+| App header and navigation | AppShell, NavList |
+| Text styles | Text, Heading |
+| Layout helpers that follow density | Stack, Grid |
+| Links that work with a router | `LinkProvider` |
+| Tables on phones | Table `stacked` |
+| Label and value pairs | DescriptionList |
+| Toasts covering the page | Four at once, one on phones |
+| Text for screen readers only | VisuallyHidden |
 
-## Not needed
+## Found while moving the portal over
 
-Tooltip, Menu, Combobox, Pagination and Slider never came up. They can wait until a product asks.
+| Found | Fix |
+|---|---|
+| The skip link changed the address, which a router after `#` reads as a page | It moves the focus and leaves the address alone |
+| A count in the navigation could not say what it counts | NavItem takes text for screen readers in `count` |
+| A list could open taller than a short screen | Floating panels stop at the edge and scroll |
+
+## Still written by hand
+
+The filter toolbar, the settings sections and the sign-in page are layout in the portal's own CSS. One product is not enough to know their general form.
 
 ## Worked without changes
 

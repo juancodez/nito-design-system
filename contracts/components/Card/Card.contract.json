@@ -1,7 +1,7 @@
 {
   "$schema": "../../component.schema.json",
   "name": "Card",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "tier": 3,
   "_doc": "ADR 011 places it with the composites. Uses the strong plate because it holds arbitrary text (ADR 013).",
   "intent": {
@@ -10,7 +10,8 @@
       "Glass surface with a still chrome rim. It does not drift: a grid of moving cards would be noise.",
       "With href, the title is a link and the whole card is clickable. Screen readers hear one link, not a card-sized blob.",
       "Buttons in the footer stay separately clickable on a linked card.",
-      "Nothing is clipped, so a Select inside can open past the edge."
+      "Nothing is clipped, so a Select inside can open past the edge.",
+      "Moves without reloading the page when a LinkProvider passes the router's own link."
     ],
     "notFor": [
       "Page sections. Space separates those.",
@@ -133,5 +134,5 @@
     ]
   },
 
-  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":8.9},"dark":{"text":8.09}}} } }
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":8.98},"dark":{"text":8.09}}} } }
 }

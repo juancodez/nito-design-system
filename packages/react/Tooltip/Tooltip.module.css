@@ -1,0 +1,10 @@
+/* Nito Tooltip. Contract: contracts/components/Tooltip/Tooltip.contract.json */
+
+.root {
+  max-inline-size: var(--nito-size-panel);
+  padding: calc(var(--nito-space-1) * var(--nito-density)) calc(var(--nito-space-2) * var(--nito-density));
+  border-radius: var(--nito-radius-2);
+  box-shadow: var(--nito-shadow-control);
+  font-size: var(--nito-type-body-sm);
+  overflow-wrap: anywhere;
+}

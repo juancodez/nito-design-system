@@ -246,8 +246,8 @@ export const Confirmaciones_Flow: Story = {
 export const Showcase: Story = {
   render: () => (
     <div style={{ padding: 40, minHeight: "100vh", color: "var(--nito-text-interactive)", fontFamily: "Outfit, system-ui, sans-serif" }}>
-      <h1 style={{ margin: 0, marginBottom: 20 }}>Nito Design System — 15 components</h1>
-      <p style={{ color: "var(--nito-text-dim)", marginBottom: 30 }}>Fase 1 primitives + Fase 2 compounds + Fase 3 patterns.</p>
+      <h1 style={{ margin: 0, marginBottom: 20 }}>Nito Design System</h1>
+      <p style={{ color: "var(--nito-text-dim)", marginBottom: 30 }}>A few of the parts together.</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", gap: 40 }}>
         <div>
           <h2>Form primitives</h2>

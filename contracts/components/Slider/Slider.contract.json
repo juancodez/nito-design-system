@@ -1,0 +1,133 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "Slider",
+  "version": "0.1.0",
+  "tier": 2,
+  "intent": {
+    "purpose": "Sets a number where the rough position matters more than the exact value.",
+    "behaviour": [
+      "The browser's own range control, painted in Nito's metal.",
+      "The value is always shown beside it."
+    ],
+    "notFor": [
+      "An exact number. Use Input type='number'.",
+      "A few named choices. Use SegmentedControl."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Wrap it in a FormField.",
+      "Pass formatValue when the number has a unit; it is read out too."
+    ],
+    "donts": [
+      {
+        "case": "Choosing a price to the cent",
+        "useInstead": "Input",
+        "why": "Dragging cannot hit exact values."
+      }
+    ],
+    "related": [
+      {
+        "component": "Progress",
+        "relation": "similar",
+        "difference": "Progress shows an amount, Slider sets it."
+      }
+    ]
+  },
+  "axes": {},
+  "props": {
+    "defaultValue": {
+      "type": "number",
+      "description": "min when left out."
+    },
+    "onChange": {
+      "type": "function",
+      "description": "(value) => void"
+    },
+    "min": {
+      "type": "number",
+      "default": 0
+    },
+    "max": {
+      "type": "number",
+      "default": 100
+    },
+    "step": {
+      "type": "number",
+      "default": 1
+    },
+    "formatValue": {
+      "type": "function",
+      "description": "(value) => string. Also sets aria-valuetext."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "invalid": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "states": {
+    "hover": {
+      "kind": "intrinsic",
+      "control": "internal"
+    },
+    "focus-visible": {
+      "kind": "intrinsic",
+      "control": "internal",
+      "description": "Keyboard focus. 2px ring, 3:1 against the ground."
+    },
+    "disabled": {
+      "kind": "intrinsic",
+      "control": "consumer"
+    }
+  },
+  "slots": {},
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "div",
+      "parts": {
+        "field": {
+          "part": "field",
+          "element": "input",
+          "paints": {
+            "track": "var(--nito-overlay-accent)",
+            "fill": "var(--nito-locked-metal-gold-fill)",
+            "thumb": "var(--nito-locked-metal-chrome-gradient)",
+            "thumb-shadow": "var(--nito-shadow-thumb)"
+          }
+        },
+        "value": {
+          "part": "value",
+          "element": "output",
+          "paints": {
+            "color": "var(--nito-text-interactive)"
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "role": "slider (native range)",
+    "focus": "ring on the thumb",
+    "hitArea": "44px tall",
+    "keyboard": {
+      "Arrows": "one step",
+      "Page Up / Down": "larger step",
+      "Home / End": "min / max"
+    },
+    "aria": {
+      "field": "aria-valuetext from formatValue; aria-invalid"
+    }
+  },
+  "meta": {
+    "needsReview": [
+      "One thumb only; no ranges."
+    ]
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":5.91},"dark":{"text":6.26}}} } }
+}

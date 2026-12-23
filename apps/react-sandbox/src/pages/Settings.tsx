@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Button, Divider, FormField, Input, Radio, RadioGroup, Switch, TextArea, useToast } from "@nito/react";
+import { Button, Divider, FormField, Heading, Input, SegmentedControl, Stack, Switch, Text, TextArea, useToast } from "@nito/react";
 import type { Preferences } from "../App";
 
 export function Settings({ prefs, setPrefs }: { prefs: Preferences; setPrefs: (p: Preferences) => void }) {
@@ -13,45 +13,38 @@ export function Settings({ prefs, setPrefs }: { prefs: Preferences; setPrefs: (p
 
   return (
     <>
-      <h1 tabIndex={-1}>Settings</h1>
-      <div className="stack-l">
+      <Heading level={1} tabIndex={-1}>Settings</Heading>
+      <Stack gap={6}>
         <section className="setting">
-          <div><h2>Display</h2><p>Changes apply right away.</p></div>
-          <div className="stack">
+          <Stack gap={1}><Heading size="m">Display</Heading><Text size="s" dim>Changes apply right away.</Text></Stack>
+          <Stack align="start">
             <FormField label="Theme">
-              <RadioGroup orientation="horizontal" value={prefs.theme} onChange={(v) => setPrefs({ ...prefs, theme: v as Preferences["theme"] })}>
-                <Radio value="dark">Dark</Radio>
-                <Radio value="light">Light</Radio>
-              </RadioGroup>
+              <SegmentedControl value={prefs.theme} onChange={(v) => setPrefs({ ...prefs, theme: v as Preferences["theme"] })} options={[{ value: "dark", label: "Dark" }, { value: "light", label: "Light" }]} />
             </FormField>
             <FormField label="Density">
-              <RadioGroup orientation="horizontal" value={prefs.density} onChange={(v) => setPrefs({ ...prefs, density: v as Preferences["density"] })}>
-                <Radio value="compact">Compact</Radio>
-                <Radio value="default">Standard</Radio>
-                <Radio value="spacious">Spacious</Radio>
-              </RadioGroup>
+              <SegmentedControl value={prefs.density} onChange={(v) => setPrefs({ ...prefs, density: v as Preferences["density"] })} options={[{ value: "compact", label: "Compact" }, { value: "default", label: "Standard" }, { value: "spacious", label: "Spacious" }]} />
             </FormField>
-          </div>
+          </Stack>
         </section>
         <Divider />
         <section className="setting">
-          <div><h2>Email me when</h2><p>We never send more than one a day.</p></div>
-          <div className="stack">
+          <Stack gap={1}><Heading size="m">Email me when</Heading><Text size="s" dim>We never send more than one a day.</Text></Stack>
+          <Stack align="start">
             <Switch defaultChecked>Something needs my approval</Switch>
             <Switch defaultChecked>An invoice is due in a week</Switch>
             <Switch>New files are added</Switch>
-          </div>
+          </Stack>
         </section>
         <Divider />
         <section className="setting">
-          <div><h2>Billing</h2><p>Printed on every new invoice.</p></div>
-          <form className="stack" onSubmit={save}>
+          <Stack gap={1}><Heading size="m">Billing</Heading><Text size="s" dim>Printed on every new invoice.</Text></Stack>
+          <Stack as="form" onSubmit={save}>
             <FormField label="Company"><Input defaultValue="Harbour Authority" /></FormField>
             <FormField label="Address"><TextArea rows={3} defaultValue={"Pier 4\n20457 Hamburg"} /></FormField>
             <div><Button type="submit" loading={saving}>Save billing details</Button></div>
-          </form>
+          </Stack>
         </section>
-      </div>
+      </Stack>
     </>
   );
 }

@@ -1,0 +1,93 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "Stat",
+  "version": "0.1.0",
+  "tier": 1,
+  "intent": {
+    "purpose": "One number worth seeing first, with its name.",
+    "behaviour": [
+      "Name above, value large, detail below."
+    ],
+    "notFor": [
+      "Several facts about one thing. Use DescriptionList.",
+      "A chart."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Say the comparison in words in detail: '3 more than last month'."
+    ],
+    "donts": [
+      {
+        "case": "Ten numbers in a row",
+        "useInstead": "Table",
+        "why": "If everything is large, nothing is."
+      }
+    ],
+    "related": [
+      {
+        "component": "DescriptionList",
+        "relation": "similar",
+        "difference": "DescriptionList gives every value equal weight."
+      }
+    ]
+  },
+  "axes": {},
+  "props": {},
+  "states": {},
+  "slots": {
+    "label": {
+      "accepts": "text",
+      "part": "label",
+      "required": true
+    },
+    "value": {
+      "accepts": "number or text",
+      "part": "value",
+      "required": true
+    },
+    "detail": {
+      "accepts": "text or Badge",
+      "part": "detail"
+    }
+  },
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "div",
+      "parts": {
+        "label": {
+          "part": "label",
+          "element": "p",
+          "paints": {
+            "color": "var(--nito-text-dim)"
+          }
+        },
+        "value": {
+          "part": "value",
+          "element": "p",
+          "paints": {
+            "color": "var(--nito-text-interactive)"
+          }
+        },
+        "detail": {
+          "part": "detail",
+          "element": "div",
+          "paints": {
+            "color": "var(--nito-text-dim)"
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "role": "none; read in order: name, value, detail",
+    "focus": "none",
+    "hitArea": "N/A"
+  },
+  "meta": {
+    "needsReview": []
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":8.95},"dark":{"text":8.09}}} } }
+}

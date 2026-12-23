@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Avatar, Badge, Button, Card, EmptyState, FormField, Input, Link, Progress, Select } from "@nito/react";
+import { Avatar, Badge, Button, Card, EmptyState, FormField, Grid, Heading, Input, Link, Progress, Select, Stack, VisuallyHidden } from "@nito/react";
 import { STATUS, type Project, type Status } from "../data";
 import { Icon } from "../Icon";
 
@@ -12,15 +12,15 @@ export function Projects({ projects }: { projects: Project[] }) {
 
   return (
     <>
-      <h1 tabIndex={-1}>Projects</h1>
+      <Heading level={1} tabIndex={-1}>Projects</Heading>
       {asks.map((p) => (
         <Card key={p.id} headingLevel={2} title={p.ask!.title} description={`${p.name}, due ${p.due}`} className="ask" footer={<Link hierarchy="primary" href={`#/projects/${p.id}`}>Review the drawings</Link>}>
           {p.ask!.detail}
         </Card>
       ))}
-      <section aria-labelledby="all-projects" className="stack-l">
+      <Stack as="section" gap={6} aria-labelledby="all-projects">
         <div className="toolbar">
-          <h2 id="all-projects">All projects</h2>
+          <Heading size="m" id="all-projects">All projects</Heading>
           <div className="filters">
             <FormField label="Search"><Input type="search" value={text} onChange={(e) => setText(e.target.value)} iconStart={<Icon name="search" />} /></FormField>
             <FormField label="Status">
@@ -28,27 +28,27 @@ export function Projects({ projects }: { projects: Project[] }) {
             </FormField>
           </div>
         </div>
-        <p className="sr" role="status">{shown.length} {shown.length === 1 ? "project" : "projects"} shown</p>
+        <VisuallyHidden role="status">{shown.length} {shown.length === 1 ? "project" : "projects"} shown</VisuallyHidden>
         {shown.length === 0 ? (
           <EmptyState icon={<Icon name="folder" />} title="No project matches" description="Try another word, or look at every status." action={<Button hierarchy="secondary" onPress={clear}>Clear filters</Button>} />
         ) : (
-          <ul className="grid">
+          <Grid as="ul">
             {shown.map((p) => (
               <li key={p.id}>
                 <Card title={p.name} description={`${p.kind}, ${p.status === "done" ? p.due.replace("Delivered", "delivered") : `due ${p.due}`}`} href={`#/projects/${p.id}`}>
-                  <div className="stack">
+                  <Stack>
                     <Progress label="Steps done" value={p.done} max={p.steps} valueText={`${p.done} of ${p.steps}`} variant={p.status === "done" ? "success" : "neutral"} />
-                    <div className="between">
-                      <div className="person"><Avatar name={p.lead} decorative size="xs" />{p.lead}</div>
+                    <Stack orientation="horizontal" gap={3} align="center" justify="between">
+                      <Stack orientation="horizontal" gap={2} align="center"><Avatar name={p.lead} decorative size="xs" /><span>{p.lead}</span></Stack>
                       <Badge size="s" variant={STATUS[p.status].variant}>{STATUS[p.status].label}</Badge>
-                    </div>
-                  </div>
+                    </Stack>
+                  </Stack>
                 </Card>
               </li>
             ))}
-          </ul>
+          </Grid>
         )}
-      </section>
+      </Stack>
     </>
   );
 }

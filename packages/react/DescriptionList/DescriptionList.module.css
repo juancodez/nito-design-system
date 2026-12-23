@@ -1,0 +1,18 @@
+/* Nito DescriptionList. Contract: contracts/components/DescriptionList/DescriptionList.contract.json */
+
+.root {
+  display: grid;
+  align-content: start;
+  gap: calc(var(--nito-space-5) * var(--nito-density));
+  margin: 0;
+  color: var(--nito-text-interactive);
+  font-family: var(--nito-type-family-sans);
+  font-size: var(--nito-type-body);
+  font-weight: var(--nito-type-weight-500);
+  line-height: var(--nito-type-leading-body);
+}
+.item { display: grid; gap: calc(var(--nito-space-1) * var(--nito-density)); }
+.term { color: var(--nito-text-dim); font-size: var(--nito-type-body-sm); }
+.description { min-inline-size: 0; margin: 0; overflow-wrap: anywhere; }
+.root[data-orientation="horizontal"] { gap: calc(var(--nito-space-3) * var(--nito-density)); }
+.root[data-orientation="horizontal"] .item { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: baseline; gap: calc(var(--nito-space-4) * var(--nito-density)); }

@@ -1,0 +1,19 @@
+/* Nito Combobox. Contract: contracts/components/Combobox/Combobox.contract.json. The field is Input's. */
+
+.root { inline-size: var(--nito-input-inline-size, var(--nito-size-field)); max-inline-size: 100%; }
+.root .input { inline-size: 100%; }
+.chevron { transition: transform var(--nito-motion-default) var(--nito-ease-glass); }
+.root[data-open] .chevron { transform: rotate(180deg); }
+
+/* The list scrolls, not the panel: assistive tech knows a listbox belongs to its field. */
+.panel { display: flex; flex-direction: column; overflow: hidden; max-block-size: min(var(--nito-size-panel), var(--_room, 100dvh)); }
+.listbox { min-block-size: 0; overflow: auto; margin: 0; padding: 0; list-style: none; }
+.option { flex: none; }
+.option[data-highlighted] { background: var(--nito-overlay-accent); }
+.option[aria-selected="true"] { color: var(--nito-text-accent); font-weight: var(--nito-type-weight-600); }
+.empty { margin: 0; padding: calc(var(--nito-space-2) * var(--nito-density)) calc(var(--nito-space-3) * var(--nito-density)); color: var(--nito-text-dim); }
+
+@media (prefers-reduced-motion: reduce) { .chevron { transition: none; } }
+@media (forced-colors: active) {
+  .option[data-highlighted] { outline: var(--nito-focus-width) solid Highlight; outline-offset: calc(-1 * var(--nito-focus-offset)); }
+}

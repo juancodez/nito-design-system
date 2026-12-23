@@ -1,0 +1,21 @@
+/* Nito Kbd. Contract: contracts/components/Kbd/Kbd.contract.json */
+
+.root {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--nito-size-box-l);
+  min-block-size: var(--nito-size-box-l);
+  padding-inline: calc(var(--nito-space-1) * var(--nito-density));
+  border: 1px solid var(--nito-hairline);
+  border-radius: var(--nito-radius-1);
+  background: var(--nito-glass-plate-strong);
+  box-shadow: var(--nito-shadow-thumb), var(--nito-bevel-top);
+  color: var(--nito-text-interactive);
+  font-family: var(--nito-type-family-sans);
+  font-size: var(--nito-type-label);
+  font-weight: var(--nito-type-weight-600);
+  line-height: var(--nito-type-leading-control);
+  white-space: nowrap;
+}

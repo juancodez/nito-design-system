@@ -1,8 +1,8 @@
 import { useState, type CSSProperties } from "react";
 import {
-  Accordion, AccordionItem, Avatar, Badge, Button, Card, Checkbox, DatePicker, Dialog, Divider, EmptyState,
-  FormField, IconButton, Input, Link, Progress, Radio, RadioGroup, Select, Switch, Tab, Table, TabList,
-  TabPanel, Tabs, Tag, ToastProvider, useToast, type CardProps,
+  Accordion, AccordionItem, Avatar, Badge, Button, Card, Checkbox, CodeBlock, Combobox, DatePicker, Dialog, Divider, EmptyState,
+  FilterChip, FormField, IconButton, Input, Link, Menu, MenuItem, MenuSeparator, Progress, Radio, RadioGroup, SegmentedControl, Select,
+  Slider, Stack, Switch, Tab, Table, TabList, TabPanel, Tabs, Tag, ToastProvider, Tooltip, useToast, type CardProps,
 } from "@nito/react";
 import buttonContract from "../../../contracts/components/Button/Button.contract.json";
 import { LiquidMark } from "./LiquidMark";
@@ -35,10 +35,6 @@ export function App() {
 
 function Panel({ className = "", ...rest }: CardProps) {
   return <Card className={`panel ${className}`} {...rest} />;
-}
-
-function Code({ children, label }: { children: string; label: string }) {
-  return <pre className="code" tabIndex={0} role="region" aria-label={label}><code>{children}</code></pre>;
 }
 
 const Icon = ({ d }: { d: string }) => (
@@ -90,7 +86,7 @@ function Hero() {
       <div className="hero-copy">
         <LiquidMark />
         <h1>The liquid-glass design system you can't accidentally break</h1>
-        <p className="lede">Twenty-six React components in glass and metal. The look is locked. The edges and spacing are yours.</p>
+        <p className="lede">{contracts.length} React components in glass and metal. The look is locked. The edges and spacing are yours.</p>
         <div className="actions">
           <Link hierarchy="secondary" size="l" href={STORYBOOK}>Browse components</Link>
           <Link hierarchy="primary" size="l" href="#start">Get started</Link>
@@ -143,20 +139,12 @@ function Tune() {
       <div className="tune">
         <div className="tune-controls">
           <FormField label="Edges">
-            <RadioGroup value={edges} onChange={(v) => setEdges(v as keyof typeof EDGES)} orientation="horizontal">
-              <Radio value="sharp">Sharp</Radio>
-              <Radio value="soft">Soft</Radio>
-              <Radio value="round">Round</Radio>
-            </RadioGroup>
+            <SegmentedControl value={edges} onChange={(v) => setEdges(v as keyof typeof EDGES)} options={[{ value: "sharp", label: "Sharp" }, { value: "soft", label: "Soft" }, { value: "round", label: "Round" }]} />
           </FormField>
           <FormField label="Spacing">
-            <RadioGroup value={spacing} onChange={(v) => setSpacing(v as keyof typeof SPACING)} orientation="horizontal">
-              <Radio value="compact">Compact</Radio>
-              <Radio value="standard">Standard</Radio>
-              <Radio value="spacious">Spacious</Radio>
-            </RadioGroup>
+            <SegmentedControl value={spacing} onChange={(v) => setSpacing(v as keyof typeof SPACING)} options={[{ value: "compact", label: "Compact" }, { value: "standard", label: "Standard" }, { value: "spacious", label: "Spacious" }]} />
           </FormField>
-          <Code label="CSS for these settings">{css}</Code>
+          <CodeBlock aria-label="CSS for these settings">{css}</CodeBlock>
         </div>
         <Panel className="tune-preview" style={vars as CSSProperties} title="New project">
           <div className="stack">
@@ -187,6 +175,8 @@ const INVOICES = [
   { id: "1040", client: "Ostra", due: "3 Dec", total: "€5,120", status: "Overdue", variant: "danger" },
 ] as const;
 
+const CITIES = ["Barcelona", "Bogotá", "Hamburg", "København", "Lima", "Málaga", "Zürich"].map((label) => ({ value: label, label }));
+
 function Pieces() {
   const { toast } = useToast();
   const [asking, setAsking] = useState(false);
@@ -201,6 +191,7 @@ function Pieces() {
         <TabList aria-label="Component examples">
           <Tab value="data">Data</Tab>
           <Tab value="content">Content</Tab>
+          <Tab value="choices">Choices</Tab>
           <Tab value="feedback">Feedback</Tab>
           <Tab value="actions">Actions</Tab>
           <Tab value="empty">Empty states</Tab>
@@ -239,6 +230,21 @@ function Pieces() {
             </Accordion>
           </div>
         </TabPanel>
+        <TabPanel value="choices">
+          <div className="piece piece-content">
+            <Stack gap={5}>
+              <FormField label="City" hint="Accents are optional."><Combobox options={CITIES} placeholder="Type to search" /></FormField>
+              <FormField label="Budget"><Slider defaultValue={4000} min={500} max={12000} step={500} formatValue={(n) => `€${n.toLocaleString("en")}`} /></FormField>
+            </Stack>
+            <Stack gap={5}>
+              <FormField label="View"><SegmentedControl options={[{ value: "week", label: "Week" }, { value: "month", label: "Month" }, { value: "year", label: "Year" }]} defaultValue="month" /></FormField>
+              <Stack orientation="horizontal" gap={2} wrap role="group" aria-label="Status">
+                <FilterChip defaultPressed count={4}>In progress</FilterChip>
+                <FilterChip count={9}>Done</FilterChip>
+              </Stack>
+            </Stack>
+          </div>
+        </TabPanel>
         <TabPanel value="feedback">
           <div className="piece piece-row">
             <Button hierarchy="secondary" onPress={() => toast({ kind: "success", title: "Invoice sent", description: "Harbour will get it in a minute." })}>Send invoice</Button>
@@ -253,7 +259,13 @@ function Pieces() {
             <Button loading>Publishing</Button>
             <Button variant="success">Approve</Button>
             <Button variant="danger">Delete</Button>
-            <IconButton aria-label="Search" icon={<Icon d={SEARCH} />} />
+            <Tooltip label="Search"><IconButton aria-label="Search" icon={<Icon d={SEARCH} />} /></Tooltip>
+            <Menu trigger={<Button hierarchy="secondary">More actions</Button>}>
+              <MenuItem onPress={() => toast({ title: "Copy saved" })}>Make a copy</MenuItem>
+              <MenuItem onPress={() => toast({ title: "Project archived" })}>Archive</MenuItem>
+              <MenuSeparator />
+              <MenuItem variant="danger" onPress={() => toast({ title: "Project deleted" })}>Delete project</MenuItem>
+            </Menu>
           </div>
         </TabPanel>
         <TabPanel value="empty">
@@ -285,7 +297,7 @@ function Proof() {
     <section className="section proof">
       <div className="section-head">
         <h2>Then use a whole product</h2>
-        <p>Marea is a made-up design studio. Its client portal uses all twenty-six components: sign in, approve a drawing, question an invoice, change the density.</p>
+        <p>Marea is a made-up design studio. Its client portal is built only with Nito: sign in, approve a drawing, question an invoice, change the density.</p>
         <p><Link hierarchy="secondary" href={PORTAL}>Open the client portal</Link></p>
       </div>
       <a className="proof-shot" href={PORTAL} tabIndex={-1} aria-hidden="true">
@@ -378,7 +390,7 @@ function Agents() {
         <p>A check compares contract and code, so the instructions your agent follows match what ships.</p>
         <p><Link href={`${REPO}/tree/main/contracts`}>Read the contracts</Link></p>
       </div>
-      <Code label="Excerpt from Button.contract.json">{excerpt}</Code>
+      <CodeBlock aria-label="Excerpt from Button.contract.json">{excerpt}</CodeBlock>
     </section>
   );
 }
@@ -388,12 +400,6 @@ function Agents() {
 const INSTALL = `git clone ${REPO}.git\ncd nito-design-system\nnpm install\nnpm run storybook`;
 
 function Start() {
-  const { toast } = useToast();
-  const copy = () =>
-    navigator.clipboard.writeText(INSTALL).then(
-      () => toast({ kind: "success", title: "Commands copied" }),
-      () => toast({ kind: "danger", title: "Couldn't copy", description: "Select the commands and copy them by hand." }),
-    );
   return (
     <section id="start" className="section start">
       <Panel>
@@ -403,9 +409,8 @@ function Start() {
             <p>Nito isn't on npm yet. Clone the repository and Storybook opens with every component.</p>
           </div>
           <div className="stack">
-            <Code label="Setup commands">{INSTALL}</Code>
+            <CodeBlock aria-label="Setup commands">{INSTALL}</CodeBlock>
             <div className="actions">
-              <Button onPress={copy}>Copy commands</Button>
               <Link href={REPO}>View on GitHub</Link>
             </div>
           </div>

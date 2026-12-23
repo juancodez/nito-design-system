@@ -1,0 +1,4 @@
+/* Nito CheckboxGroup. Contract: contracts/components/CheckboxGroup/CheckboxGroup.contract.json */
+
+.root { display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--nito-space-3) * var(--nito-density)); }
+.root[data-orientation="horizontal"] { flex-flow: row wrap; gap: calc(var(--nito-space-3) * var(--nito-density)) calc(var(--nito-space-4) * var(--nito-density)); }

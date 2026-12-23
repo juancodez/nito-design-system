@@ -1,0 +1,69 @@
+/* Nito Steps. Contract: contracts/components/Steps/Steps.contract.json */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--nito-text-interactive);
+  font-family: var(--nito-type-family-sans);
+  font-size: var(--nito-type-body);
+  font-weight: var(--nito-type-weight-500);
+  line-height: var(--nito-type-leading-control);
+}
+.step { position: relative; display: flex; gap: calc(var(--nito-space-3) * var(--nito-density)); }
+.step:not(:last-child) { padding-block-end: calc(var(--nito-space-5) * var(--nito-density)); }
+/* The line to the next step. */
+.step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-block: var(--nito-size-control-xs) 0;
+  inset-inline-start: calc(var(--nito-size-control-xs) / 2);
+  border-inline-start: 1px solid var(--nito-text-dim);
+}
+.marker {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--nito-size-control-xs);
+  block-size: var(--nito-size-control-xs);
+  border-radius: 50%;
+  background: var(--nito-locked-metal-chrome-gradient);
+  font-size: var(--nito-type-body-sm);
+  font-weight: var(--nito-type-weight-600);
+}
+.marker::before {
+  content: "";
+  position: absolute;
+  inset: var(--nito-locked-edge-medium);
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--nito-glass-plate-strong-reduced);
+}
+.step[aria-current] .marker { background: var(--nito-locked-metal-gold-fill); color: var(--nito-text-on-gold); }
+.step[aria-current] .marker::before { content: none; }
+.text { display: flex; flex-direction: column; justify-content: center; gap: calc(var(--nito-space-1) * var(--nito-density)); min-inline-size: 0; min-block-size: var(--nito-size-control-xs); overflow-wrap: anywhere; }
+.step:not([aria-current]):not([data-done]) .label { color: var(--nito-text-dim); }
+.step[aria-current] .label { font-weight: var(--nito-type-weight-600); }
+.description { color: var(--nito-text-dim); font-size: var(--nito-type-body-sm); }
+
+/* Side by side once there is room; a phone gets the column. */
+@media (min-width: 40rem) {
+  .root[data-orientation="horizontal"] { flex-direction: row; }
+  .root[data-orientation="horizontal"] .step { flex: 1; flex-direction: column; gap: calc(var(--nito-space-2) * var(--nito-density)); padding: 0 calc(var(--nito-space-3) * var(--nito-density)) 0 0; }
+  .root[data-orientation="horizontal"] .text { justify-content: start; }
+  .root[data-orientation="horizontal"] .step:not(:last-child)::after {
+    inset-block: calc(var(--nito-size-control-xs) / 2) auto;
+    inset-inline: calc(var(--nito-size-control-xs) + var(--nito-space-2)) var(--nito-space-2);
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--nito-text-dim);
+  }
+}
+@media (forced-colors: active) {
+  .marker { border: 1px solid CanvasText; }
+  .step[aria-current] .marker { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+}

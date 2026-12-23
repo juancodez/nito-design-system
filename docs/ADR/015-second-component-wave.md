@@ -17,6 +17,8 @@ ADR 011 ordered components by what a consumer can build, and parked Badge, Tag, 
 
 ## Not in this wave
 
+Built later, except TextField: [ADR 017](./017-third-component-wave.md).
+
 - **Tooltip, Popover, Menu, Combobox** need an anchored layer that follows scroll and handles all four sides. `useAnchoredPanel` measures once and only flips up.
 - **Pagination, Slider** are next in line.
 - **TextField** is what Input already is. **Kbd** stays deferred (ADR 011).

@@ -1,12 +1,13 @@
 {
-  "_doc": "Positioning contract for a panel anchored to a trigger (Select, DatePicker). Implemented by packages/react/internal/useAnchoredPanel.ts.",
-  "default": "below the trigger, aligned to its inline start",
-  "flip": "above the trigger when the panel does not fit below AND there is more room above",
-  "shift": "sideways, just enough to stay 16px inside the screen",
-  "measured": "once, on open",
-  "reflects": "data-placement='top' | 'bottom' on the root while open",
+  "_doc": "Positioning contract for a panel anchored to a trigger. Tooltip, Popover, Menu and Combobox use packages/react/internal/useFloating.ts; Select and DatePicker use useAnchoredPanel.ts.",
+  "default": "the placement asked for; below the trigger and aligned to its inline start where a component has no such axis",
+  "flip": "to the opposite side when the panel does not fit AND there is more room there",
+  "shift": "along the trigger, just enough to stay 16px inside the screen",
+  "size": "never taller than the room on its side; the rest scrolls inside (useFloating)",
+  "measured": "on open, and again whenever the page scrolls or anything changes size (useFloating); once, on open (useAnchoredPanel)",
+  "layer": "useFloating puts the panel in the browser's top layer, so no ancestor can cut it off and no dialog can cover it",
+  "reflects": "data-placement: the side on the panel (useFloating), or on the root (useAnchoredPanel)",
   "notCovered": [
-    "following the anchor while the page scrolls",
-    "escaping an ancestor with overflow: hidden"
+    "Select and DatePicker: following the anchor while the page scrolls, and escaping an ancestor with overflow: hidden"
   ]
 }

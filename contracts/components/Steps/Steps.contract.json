@@ -1,0 +1,110 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "Steps",
+  "version": "0.1.0",
+  "tier": 3,
+  "intent": {
+    "purpose": "Shows how far along a fixed sequence someone is.",
+    "behaviour": [
+      "Finished steps have a tick, the current one is gold.",
+      "Only shows. Moving on is a Button's job."
+    ],
+    "notFor": [
+      "Loading. Use Progress.",
+      "Views in any order. Use Tabs."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Three to five steps, named by what is done in them."
+    ],
+    "donts": [
+      {
+        "case": "Percentage of an upload",
+        "useInstead": "Progress",
+        "why": "There are no named steps."
+      }
+    ],
+    "related": [
+      {
+        "component": "Progress",
+        "relation": "similar",
+        "difference": "Progress is a continuous amount."
+      }
+    ]
+  },
+  "axes": {
+    "orientation": {
+      "values": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal"
+    }
+  },
+  "props": {
+    "items": {
+      "type": "node",
+      "description": "{ label, description? }[]"
+    },
+    "current": {
+      "type": "number",
+      "description": "Index of the current step, from 0. The number of items means all done."
+    },
+    "completedLabel": {
+      "type": "string",
+      "default": "completed",
+      "description": "Read after a finished step."
+    }
+  },
+  "states": {},
+  "slots": {},
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "ol",
+      "parts": {
+        "step": {
+          "part": "step",
+          "element": "li",
+          "parts": {
+            "marker": {
+              "part": "marker",
+              "element": "span",
+              "paints": {
+                "background": "var(--nito-locked-metal-chrome-gradient)",
+                "current": "var(--nito-locked-metal-gold-fill)"
+              }
+            },
+            "label": {
+              "part": "label",
+              "element": "span"
+            },
+            "description": {
+              "part": "description",
+              "element": "span",
+              "paints": {
+                "color": "var(--nito-text-dim)"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "role": "list",
+    "focus": "none",
+    "hitArea": "N/A",
+    "aria": {
+      "step": "aria-current=step; 'completed' as hidden text"
+    }
+  },
+  "meta": {
+    "needsReview": [
+      "Finished steps cannot be links yet."
+    ]
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":8.87,"icon":16.89},"dark":{"text":8.87,"icon":15.76}}} } }
+}

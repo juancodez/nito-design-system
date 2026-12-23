@@ -150,3 +150,23 @@ export const StickyScroll: Story = {
     </div>
   ),
 };
+
+/** Below 40rem of its own width, a row becomes a block with its header beside every value. */
+export const Stacked: Story = {
+  render: () => (
+    <div style={{ inlineSize: "min(360px, 100vw - 2rem)" }}>
+      <Table
+        stacked
+        aria-label="Invoices"
+        rowKey={(r) => r.id}
+        rows={INVOICES.slice(0, 3)}
+        columns={[
+          { key: "id", header: "Invoice", cell: (r) => r.id },
+          { key: "customer", header: "Customer", cell: (r) => r.customer },
+          { key: "amount", header: "Amount", align: "end", cell: (r) => `€${r.amount.toFixed(2)}` },
+          { key: "status", header: "Status", cell: (r) => <StatusBadge s={r.status} /> },
+        ]}
+      />
+    </div>
+  ),
+};
