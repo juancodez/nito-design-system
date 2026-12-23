@@ -98,5 +98,5 @@
     "source": "Hand-written. Closes Fase 1."
   },
 
-  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"dark":{"text":10.25},"light":{"text":10.25}}} } }
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":10.25},"dark":{"text":10.25}}} } }
 }

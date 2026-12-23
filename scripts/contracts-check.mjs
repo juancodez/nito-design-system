@@ -55,8 +55,10 @@ for (const file of globSync("packages/react/*/*.module.css")) {
   checkVars(basename(file), css);
   for (const line of css.split("\n")) {
     if (/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i.test(line) && !/mask/.test(line)) report(basename(file), `raw color: ${line.trim()}`);
-    // -1px is the visually-hidden idiom, not spacing.
-    if (/^\s*(padding|margin|gap|font-size|border-radius)[a-z-]*:.*\d(px|rem)/.test(line) && !/margin: -1px/.test(line)) report(basename(file), `raw size: ${line.trim()}`);
+    // 1px is a hairline (or the visually-hidden idiom); media queries cannot read custom properties.
+    if (!/@media|@container/.test(line) && /(?<![\w.-])(?!1px)\d*\.?\d+(px|rem|ms)\b/.test(line)) report(basename(file), `raw size or duration: ${line.trim()}`);
+    if (/z-index: *\d{2,}/.test(line)) report(basename(file), `raw z-index: ${line.trim()}`);
+    if (/(padding|margin|gap)[a-z-]*:/.test(line) && /var\(--nito-space-(half|\d+)\)(?! \* var\(--nito-density\))/.test(line)) report(basename(file), `spacing ignores density (ADR 010): ${line.trim()}`);
   }
 }
 

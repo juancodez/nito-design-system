@@ -1,0 +1,133 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "TextArea",
+  "version": "0.1.0",
+  "tier": 2,
+  "_doc": "Input's multi-line twin. Shares Input's stylesheet, so the two cannot drift apart.",
+  "intent": {
+    "purpose": "Collects text that may run over several lines: a message, a description, notes.",
+    "behaviour": [
+      "Enter makes a new line; it never submits.",
+      "Resizes vertically by hand.",
+      "Same rim, ring and invalid treatment as Input."
+    ],
+    "notFor": [
+      "One-line answers. Use Input.",
+      "Formatted text."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Wrap it in FormField for its label, hint and error.",
+      "Set rows to the length you expect."
+    ],
+    "donts": [
+      {
+        "case": "Placeholder as the label",
+        "useInstead": "FormField",
+        "why": "It vanishes on the first key."
+      }
+    ],
+    "related": [
+      {
+        "component": "Input",
+        "relation": "alternative",
+        "difference": "Single line."
+      },
+      {
+        "component": "FormField",
+        "relation": "contained-by",
+        "difference": "Label, hint and error."
+      }
+    ]
+  },
+  "axes": {
+    "size": {
+      "values": [
+        "s",
+        "m",
+        "l"
+      ],
+      "default": "m"
+    },
+    "variant": {
+      "values": [
+        "neutral",
+        "success",
+        "danger"
+      ],
+      "default": "neutral"
+    }
+  },
+  "props": {
+    "rows": {
+      "type": "number",
+      "default": 4
+    },
+    "invalid": {
+      "type": "boolean",
+      "default": false
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "readOnly": {
+      "type": "boolean",
+      "default": false
+    },
+    "required": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "states": {
+    "focus-visible": {
+      "kind": "intrinsic",
+      "control": "internal",
+      "description": "Keyboard focus. 2px ring, 3:1 against the ground."
+    },
+    "disabled": {
+      "kind": "intrinsic",
+      "control": "consumer"
+    },
+    "invalid": {
+      "kind": "authored",
+      "control": "consumer",
+      "aria": "aria-invalid=true"
+    }
+  },
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "div",
+      "paints": {
+        "background": "var(--nito-locked-metal-chrome-gradient)",
+        "plate": "var(--nito-glass-plate-medium)"
+      },
+      "parts": {
+        "field": {
+          "part": "field",
+          "element": "textarea"
+        }
+      }
+    }
+  },
+  "a11y": {
+    "role": "textbox (multiline)",
+    "focus": "ring on the container",
+    "hitArea": "at least 44px tall",
+    "keyboard": {
+      "Tab": "leaves the field",
+      "Enter": "new line"
+    }
+  },
+  "meta": {
+    "needsReview": [
+      "Does not grow with its content.",
+      "No character counter."
+    ]
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":4.93},"dark":{"text":4.75}}} } }
+}

@@ -1,7 +1,8 @@
-import { useState, type AnchorHTMLAttributes, type CSSProperties, type ReactNode } from "react";
+import { useState, type CSSProperties } from "react";
 import {
-  Button, Checkbox, DatePicker, Dialog, EmptyState, FormField, IconButton, Input, Radio, RadioGroup,
-  Select, Switch, Tab, Table, TabList, TabPanel, Tabs, ToastProvider, useToast,
+  Accordion, AccordionItem, Avatar, Badge, Button, Card, Checkbox, DatePicker, Dialog, Divider, EmptyState,
+  FormField, IconButton, Input, Link, Progress, Radio, RadioGroup, Select, Switch, Tab, Table, TabList,
+  TabPanel, Tabs, Tag, ToastProvider, useToast, type CardProps,
 } from "@nito/react";
 import buttonContract from "../../../contracts/components/Button/Button.contract.json";
 import { LiquidMark } from "./LiquidMark";
@@ -29,13 +30,8 @@ export function App() {
 
 /* ---- Shared ---- */
 
-/** Navigation is a link, not a Button (see Button's contract, notFor). Nito has no Link yet, so the rim is drawn here from its tokens. */
-function LinkButton({ hierarchy = "secondary", ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & { hierarchy?: "primary" | "secondary" }) {
-  return <a className="link-button" data-hierarchy={hierarchy} {...rest} />;
-}
-
-function Panel({ children, className = "", style }: { children: ReactNode; className?: string; style?: CSSProperties }) {
-  return <div className={`panel ${className}`} style={style}><div className="panel-body">{children}</div></div>;
+function Panel({ className = "", ...rest }: CardProps) {
+  return <Card className={`panel ${className}`} {...rest} />;
 }
 
 function Code({ children, label }: { children: string; label: string }) {
@@ -91,10 +87,10 @@ function Hero() {
       <div className="hero-copy">
         <LiquidMark />
         <h1>The liquid-glass design system you can't accidentally break</h1>
-        <p className="lede">Fifteen React components in glass and metal. The look is locked. The edges and spacing are yours.</p>
+        <p className="lede">Twenty-six React components in glass and metal. The look is locked. The edges and spacing are yours.</p>
         <div className="actions">
-          <LinkButton href={STORYBOOK}>Browse components</LinkButton>
-          <LinkButton hierarchy="primary" href="#start">Get started</LinkButton>
+          <Link hierarchy="secondary" size="l" href={STORYBOOK}>Browse components</Link>
+          <Link hierarchy="primary" size="l" href="#start">Get started</Link>
         </div>
       </div>
       <div className="hero-side hero-left">
@@ -125,23 +121,21 @@ function Hero() {
 
 /* ---- Tune: the promise, demonstrated ---- */
 
-const EDGES = { sharp: [2, 3, 4], soft: [6, 8, 12], round: [12, 16, 22] } as const;
-const SPACING = { compact: 0.75, standard: 1, spacious: 1.35 } as const;
-const BASE_SPACE = [4, 8, 12, 16, 20, 24];
+const EDGES = { sharp: [2, 3, 4], soft: [4, 8, 12], round: [12, 16, 22] } as const;
+const SPACING = { compact: 0.8, standard: 1, spacious: 1.25 } as const;
 
 function Tune() {
   const [edges, setEdges] = useState<keyof typeof EDGES>("soft");
   const [spacing, setSpacing] = useState<keyof typeof SPACING>("standard");
-  const vars: Record<string, string> = {};
+  const vars: Record<string, string> = { "--nito-density": String(SPACING[spacing]) };
   EDGES[edges].forEach((px, i) => (vars[`--nito-radius-${i + 1}`] = `${px}px`));
-  BASE_SPACE.forEach((px, i) => (vars[`--nito-space-${i + 1}`] = `${Math.round(px * SPACING[spacing])}px`));
   const css = `:root {\n${Object.entries(vars).map(([k, v]) => `  ${k}: ${v};`).join("\n")}\n}`;
 
   return (
     <section id="tune" className="section">
       <div className="section-head">
         <h2>Change the edges. The glass stays.</h2>
-        <p>Set radius and spacing in CSS and every component follows. Glass, metal and the 44-pixel touch target don't move.</p>
+        <p>Set radius and density in CSS and every component follows. Glass, metal and the 44-pixel touch target don't move.</p>
       </div>
       <div className="tune">
         <div className="tune-controls">
@@ -161,8 +155,7 @@ function Tune() {
           </FormField>
           <Code label="CSS for these settings">{css}</Code>
         </div>
-        <Panel className="tune-preview" style={vars as CSSProperties}>
-          <h3>New project</h3>
+        <Panel className="tune-preview" style={vars as CSSProperties} title="New project">
           <div className="stack">
             <FormField label="Name" required><Input defaultValue="Harbour rebrand" /></FormField>
             <div className="pair">
@@ -186,14 +179,15 @@ function Tune() {
 /* ---- Pieces: live components, grouped by job ---- */
 
 const INVOICES = [
-  { id: "1042", client: "Harbour", due: "12 Jan", total: "€2,400" },
-  { id: "1041", client: "Lumen", due: "8 Jan", total: "€860" },
-  { id: "1040", client: "Ostra", due: "3 Jan", total: "€5,120" },
-];
+  { id: "1042", client: "Harbour", due: "12 Jan", total: "€2,400", status: "Sent", variant: "neutral" },
+  { id: "1041", client: "Lumen", due: "8 Jan", total: "€860", status: "Paid", variant: "success" },
+  { id: "1040", client: "Ostra", due: "3 Dec", total: "€5,120", status: "Overdue", variant: "danger" },
+] as const;
 
 function Pieces() {
   const { toast } = useToast();
   const [asking, setAsking] = useState(false);
+  const [tags, setTags] = useState(["Branding", "Print", "Signage"]);
   return (
     <section id="components" className="section">
       <div className="section-head">
@@ -203,6 +197,7 @@ function Pieces() {
       <Tabs defaultValue="data">
         <TabList aria-label="Component examples">
           <Tab value="data">Data</Tab>
+          <Tab value="content">Content</Tab>
           <Tab value="feedback">Feedback</Tab>
           <Tab value="actions">Actions</Tab>
           <Tab value="empty">Empty states</Tab>
@@ -211,16 +206,34 @@ function Pieces() {
           <div className="piece">
             <Table
               aria-label="Invoices"
-              rows={INVOICES}
+              rows={[...INVOICES]}
               rowKey={(r) => r.id}
               onRowClick={(r) => toast({ title: `Invoice ${r.id}`, description: `${r.client}, due ${r.due}` })}
               columns={[
                 { key: "id", header: "Invoice", cell: (r) => r.id },
                 { key: "client", header: "Client", cell: (r) => r.client },
                 { key: "due", header: "Due", cell: (r) => <span className="nowrap">{r.due}</span> },
+                { key: "status", header: "Status", cell: (r) => <Badge size="s" variant={r.variant}>{r.status}</Badge> },
                 { key: "total", header: "Total", align: "end", cell: (r) => r.total },
               ]}
             />
+          </div>
+        </TabPanel>
+        <TabPanel value="content">
+          <div className="piece piece-content">
+            <Card title="Harbour rebrand" description="Due 12 January" footer={<Button hierarchy="secondary" size="s" onPress={() => toast({ title: "Reminder sent", description: "Inés will see it in the inbox." })}>Send reminder</Button>}>
+              <div className="stack">
+                <Progress label="Drawings approved" value={7} max={9} valueText="7 of 9" />
+                <Divider />
+                <div className="person"><Avatar decorative size="s" name="Inés Marín" />Inés Marín</div>
+                <div className="tags">{tags.map((t) => <Tag key={t} onRemove={() => setTags(tags.filter((x) => x !== t))}>{t}</Tag>)}</div>
+              </div>
+            </Card>
+            <Accordion>
+              <AccordionItem title="Who can open a shared link?" defaultOpen>Anyone in your team. Turn on public access to include clients.</AccordionItem>
+              <AccordionItem title="How long are old versions kept?">For 90 days, then they are deleted.</AccordionItem>
+              <AccordionItem title="Can I export everything?">Yes. You get one archive with files, comments and invoices.</AccordionItem>
+            </Accordion>
           </div>
         </TabPanel>
         <TabPanel value="feedback">
@@ -276,7 +289,7 @@ const measuredOn = contracts.find((c) => c.$extensions?.nito?.a11y)?.$extensions
 
 const ratio = (c: Contract, theme: "dark" | "light") => {
   const r = c.$extensions?.nito?.a11y?.worstContrast[theme];
-  if (!r) return "In RadioGroup";
+  if (!r) return c.name === "Radio" ? "In RadioGroup" : "No text or icon";
   return r.text ? `${r.text.toFixed(2)}:1` : `${r.icon!.toFixed(2)}:1 icon`;
 };
 // Radio has no stories of its own; it is documented with its group.
@@ -297,7 +310,7 @@ function Measured() {
         rows={contracts}
         rowKey={(c) => c.name}
         columns={[
-          { key: "name", header: "Component", cell: (c) => <a href={docsFor(c.name)}>{c.name}</a> },
+          { key: "name", header: "Component", cell: (c) => <Link href={docsFor(c.name)}>{c.name}</Link> },
           { key: "dark", header: "Dark", align: "end", cell: (c) => ratio(c, "dark") },
           { key: "light", header: "Light", align: "end", cell: (c) => ratio(c, "light") },
         ]}
@@ -325,7 +338,7 @@ function Agents() {
         <h2>Your agent reads the contract first</h2>
         <p>Each component has a JSON contract: what it's for, when to use something else, which values exist and which tokens it paints with.</p>
         <p>A check compares contract and code, so the instructions your agent follows match what ships.</p>
-        <p><a href={`${REPO}/tree/main/contracts`}>Read the contracts</a></p>
+        <p><Link href={`${REPO}/tree/main/contracts`}>Read the contracts</Link></p>
       </div>
       <Code label="Excerpt from Button.contract.json">{excerpt}</Code>
     </section>
@@ -346,12 +359,14 @@ function Start() {
   return (
     <section id="start" className="section start">
       <Panel>
+        <div className="start-body">
         <h2>Run it locally</h2>
         <p>Nito isn't on npm yet. Clone the repository and Storybook opens with every component.</p>
         <Code label="Setup commands">{INSTALL}</Code>
         <div className="actions">
-          <LinkButton href={REPO}>View on GitHub</LinkButton>
+          <Link hierarchy="secondary" href={REPO}>View on GitHub</Link>
           <Button onPress={copy}>Copy commands</Button>
+        </div>
         </div>
       </Panel>
     </section>
@@ -361,7 +376,7 @@ function Start() {
 function Footer() {
   return (
     <footer className="footer">
-      <p>Nito Design System. MIT licensed. Built by <a href="https://github.com/juancodez">Juan Gomez-Vara</a>.</p>
+      <p>Nito Design System. MIT licensed. Built by <Link href="https://github.com/juancodez">Juan Gomez-Vara</Link>.</p>
       <nav aria-label="Footer">
         <a href={STORYBOOK}>Storybook</a>
         <a href={REPO}>GitHub</a>

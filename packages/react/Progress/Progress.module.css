@@ -1,0 +1,59 @@
+/* Nito Progress. Contract: contracts/components/Progress/Progress.contract.json */
+
+.root {
+  --_ink: var(--nito-text-accent);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--nito-space-2) * var(--nito-density));
+  inline-size: 100%;
+  color: var(--nito-text-interactive);
+  font-family: var(--nito-type-family-sans);
+  font-size: var(--nito-type-body-sm);
+  font-weight: var(--nito-type-weight-500);
+  line-height: var(--nito-type-leading-control);
+}
+.header { display: flex; justify-content: space-between; gap: calc(var(--nito-space-3) * var(--nito-density)); }
+.value { color: var(--nito-text-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.track {
+  overflow: hidden;
+  block-size: var(--nito-size-bar);
+  border-radius: var(--nito-radius-full);
+  background: var(--nito-overlay-hover);
+  box-shadow: inset 0 0 0 1px var(--nito-hairline);
+}
+/* Slides instead of growing: transform only (motion.md DR7). */
+.fill {
+  box-sizing: border-box;
+  block-size: 100%;
+  border-radius: inherit;
+  border: 1px solid var(--_ink); /* pale gold needs an edge on a light page */
+  background: var(--nito-locked-metal-gold-fill);
+  transform: translateX(calc((var(--_share) - 1) * 100%));
+  transition: transform var(--nito-motion-slow) var(--nito-ease-standard-out);
+}
+.fill:dir(rtl) { transform: translateX(calc((1 - var(--_share)) * 100%)); }
+
+.root[data-variant="success"] { --_ink: var(--nito-success-9); }
+.root[data-variant="warning"] { --_ink: var(--nito-warning-9); }
+.root[data-variant="danger"]  { --_ink: var(--nito-danger-9); }
+.root:not([data-variant="neutral"]) .fill { background: var(--_ink); }
+
+.root[data-indeterminate] .fill {
+  inline-size: 40%;
+  animation: nito-progress-slide var(--nito-motion-shimmer) var(--nito-ease-in-out) infinite;
+}
+@keyframes nito-progress-slide {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(250%); }
+}
+@keyframes nito-progress-pulse { 50% { opacity: 0.5; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fill { transition: none; }
+  .root[data-indeterminate] .fill { inline-size: 100%; transform: none; animation: nito-progress-pulse var(--nito-motion-shimmer) linear infinite; }
+}
+@media (forced-colors: active) {
+  .track { border: 1px solid CanvasText; }
+  .fill, .root:not([data-variant="neutral"]) .fill { forced-color-adjust: none; background: Highlight; border-color: Highlight; }
+}

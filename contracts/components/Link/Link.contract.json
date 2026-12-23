@@ -1,0 +1,160 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "Link",
+  "version": "0.1.0",
+  "tier": 1,
+  "_doc": "Completes the action family (Fase 1b in ADR 011). Button's contract sends all navigation here.",
+  "intent": {
+    "purpose": "Takes the person to another place: a page, a section, a file. The address is real, so it can be copied, bookmarked and opened in a new tab.",
+    "behaviour": [
+      "Renders a native <a href>. Enter follows it; Space scrolls the page, as links do.",
+      "hierarchy='tertiary' is text inside text: it inherits the surrounding size. 'primary' and 'secondary' borrow Button's rim and plate, for the one link on a page that must stand out.",
+      "external opens a new tab, shows an arrow and says so to screen readers."
+    ],
+    "notFor": [
+      "Running an action. If nothing about the address changes, it is a Button.",
+      "A disabled destination. A link that goes nowhere should be plain text."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Name the destination: 'Read the contracts', not 'Click here'.",
+      "Keep the default underline in running text. Color alone does not mark a link.",
+      "With a client-side router, keep the href and handle onClick."
+    ],
+    "donts": [
+      {
+        "case": "Submitting a form or opening a dialog",
+        "useInstead": "Button",
+        "why": "Screen readers announce a link as going somewhere."
+      },
+      {
+        "case": "Every link on the page as hierarchy='primary'",
+        "useInstead": "tertiary for the rest",
+        "why": "One primary per view, shared with Button."
+      }
+    ],
+    "related": [
+      {
+        "component": "Button",
+        "relation": "similar",
+        "difference": "Runs an action; Link goes to an address."
+      },
+      {
+        "component": "Breadcrumb",
+        "relation": "contained-by",
+        "difference": "A trail of Links."
+      }
+    ]
+  },
+  "axes": {
+    "size": {
+      "values": [
+        "s",
+        "m",
+        "l"
+      ],
+      "default": "m",
+      "description": "Only for primary and secondary. Tertiary inherits the text around it."
+    },
+    "hierarchy": {
+      "values": [
+        "primary",
+        "secondary",
+        "tertiary"
+      ],
+      "default": "tertiary",
+      "description": "Tertiary by default, unlike Button: links are quiet by nature (visual-hierarchy.md OQ2)."
+    }
+  },
+  "props": {
+    "href": {
+      "type": "string",
+      "description": "Required."
+    },
+    "external": {
+      "type": "boolean",
+      "default": false,
+      "description": "New tab, arrow icon, spoken hint."
+    },
+    "externalLabel": {
+      "type": "string",
+      "default": "(opens in a new tab)",
+      "description": "Translate it."
+    }
+  },
+  "states": {
+    "hover": {
+      "kind": "intrinsic",
+      "control": "internal"
+    },
+    "active": {
+      "kind": "intrinsic",
+      "control": "internal"
+    },
+    "focus-visible": {
+      "kind": "intrinsic",
+      "control": "internal",
+      "description": "Keyboard focus. 2px ring, 3:1 against the ground."
+    }
+  },
+  "slots": {
+    "iconStart": {
+      "accepts": "Icon",
+      "part": "icon-start"
+    },
+    "children": {
+      "accepts": "text",
+      "required": true,
+      "part": "label"
+    },
+    "iconEnd": {
+      "accepts": "Icon",
+      "part": "icon-end",
+      "description": "Replaced by the arrow when external."
+    }
+  },
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "a",
+      "paints": {
+        "color": "var(--nito-text-interactive)",
+        "text-decoration-color": "var(--nito-text-accent)"
+      },
+      "parts": {
+        "iconStart": {
+          "part": "icon-start",
+          "element": "span"
+        },
+        "label": {
+          "part": "label",
+          "element": "span"
+        },
+        "iconEnd": {
+          "part": "icon-end",
+          "element": "span"
+        }
+      }
+    }
+  },
+  "a11y": {
+    "role": "link",
+    "focus": "ring outside the box",
+    "hitArea": "44px tall for primary/secondary; inline links are exempt (WCAG 2.5.8)",
+    "keyboard": {
+      "Enter": "follow",
+      "Tab": "next"
+    },
+    "aria": {
+      "external": "externalLabel is visually hidden text inside the link"
+    }
+  },
+  "meta": {
+    "needsReview": [
+      "Visited links look the same as unvisited ones."
+    ]
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":9.42,"icon":10.14},"dark":{"text":8.49,"icon":10.4}}} } }
+}

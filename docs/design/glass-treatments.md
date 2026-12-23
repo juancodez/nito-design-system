@@ -49,7 +49,7 @@ Glass is Nito's signature. A glass surface in Nito is not a translucent rectangl
 | Light reduced opacity | 0.95 | 0.95 | 0.95 |
 | Dark default opacity | 0.50 | 0.45 | 0.40 |
 | Dark reduced opacity | 0.95 | 0.95 | 0.95 |
-| Blur (default state) | 8px | 16px | 32px |
+| Blur (default state), shipped ([ADR 014](../ADR/014-every-documented-value-is-a-token.md)) | 8px | 10px | 16px |
 | Blur (reduced state) | 0 | 0 | 0 |
 | Inner highlight opacity | 0.10 | 0.15 | 0.20 (light); 0.15 (dark) |
 | Metallic edge thickness | 1px chrome | 1.5px chrome | 2px chrome |

@@ -1,0 +1,26 @@
+/* Nito Link. Contract: contracts/components/Link/Link.contract.json
+ * primary and secondary take their look from Button.module.css. */
+
+.root { text-decoration: none; }
+.root:not([data-hierarchy="tertiary"]) { justify-content: center; }
+
+.root[data-hierarchy="tertiary"] {
+  position: relative; /* contains the hidden "new tab" text */
+  color: var(--nito-text-interactive);
+  text-decoration: underline;
+  text-decoration-color: var(--nito-text-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.root[data-hierarchy="tertiary"]:hover { text-decoration-thickness: var(--nito-focus-width); }
+.root[data-hierarchy="tertiary"]:focus-visible {
+  outline: var(--nito-focus-width) solid var(--nito-focus-chrome-inner);
+  outline-offset: var(--nito-focus-offset);
+  border-radius: var(--nito-radius-1);
+}
+
+.icon {
+  display: inline-flex;
+  vertical-align: -0.125em;
+  margin-inline: 0.2em;
+}

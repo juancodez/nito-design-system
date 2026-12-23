@@ -21,13 +21,18 @@ await pool(
       await openStory(page, id, theme);
       await page.evaluate(axeSource);
       for await (const state of states(page, id)) {
-        const result = await page.evaluate(() =>
-          window.axe.run(document, {
+        const result = await page.evaluate(async () => {
+          // Storybook's own a11y panel may be mid-run on the first story; axe allows one run at a time.
+          const run = (options, tries = 50) => window.axe.run(document, options).catch((e) => {
+            if (!tries || !/already running/.test(e.message)) throw e;
+            return new Promise((r) => setTimeout(r, 100)).then(() => run(options, tries - 1));
+          });
+          return run({
             runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"],
             // A story is a fragment, not a page.
             rules: { bypass: { enabled: false } },
-          }),
-        );
+          });
+        });
         audits++;
         for (const v of result.violations)
           failures.push(`${id} [${theme}, ${state}] ${v.impact} ${v.id}: ${v.help}\n    ${v.nodes.slice(0, 2).map((n) => n.html.slice(0, 160)).join("\n    ")}`);

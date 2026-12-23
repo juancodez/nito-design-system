@@ -189,7 +189,7 @@
           "paints": {
             "inset":            "var(--nito-locked-edge-medium)",
             "background":       "var(--nito-glass-plate-medium)",
-            "backdrop-filter":  "blur(10px)",
+            "backdrop-filter":  "blur(var(--nito-locked-blur-medium))",
             "box-shadow":       "var(--nito-bevel-top), var(--nito-bevel-bottom)",
             "border-radius":    "inherit",
             "pointer-events":   "none"
@@ -205,7 +205,7 @@
             "opacity-rest":      "0",
             "opacity-hover":     "1",
             "mix-blend-mode":    "screen",
-            "filter":            "blur(2px)",
+            "filter":            "blur(var(--nito-locked-edge-strong))",
             "transition":        "transform var(--nito-motion-shimmer) var(--nito-ease-in-out), opacity var(--nito-motion-default) ease-out"
           }
         }
@@ -249,11 +249,11 @@
 
     "whenAxis.hierarchy=primary": {
       "background":    "var(--nito-locked-metal-gold-gradient)",
-      "focus-ring":    "0 0 0 2px var(--nito-focus-gold-inner), 0 0 0 5px var(--nito-focus-gold-outer)"
+      "focus-ring":    "0 0 0 var(--nito-focus-width) var(--nito-focus-gold-inner), 0 0 0 var(--nito-focus-halo) var(--nito-focus-gold-outer)"
     },
     "whenAxis.hierarchy=secondary": {
       "background":    "var(--nito-locked-metal-chrome-gradient)",
-      "focus-ring":    "0 0 0 2px var(--nito-focus-chrome-inner), 0 0 0 5px var(--nito-focus-chrome-outer)"
+      "focus-ring":    "0 0 0 var(--nito-focus-width) var(--nito-focus-chrome-inner), 0 0 0 var(--nito-focus-halo) var(--nito-focus-chrome-outer)"
     },
     "whenAxis.hierarchy=tertiary": {
       "background":    "transparent",
@@ -342,5 +342,5 @@
 
   "notes": "This contract is the first conformance test of Layer 2 tokens AND the first test of the v0.2 schema. Any missing var() reference the Layer-4 implementer hits should go into meta.needsReview — do not invent a token to fill the gap.",
 
-  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"dark":{"text":6.26},"light":{"text":5.91}}} } }
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":5.91},"dark":{"text":6.26}}} } }
 }

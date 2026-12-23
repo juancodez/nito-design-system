@@ -1,0 +1,6 @@
+/* Nito Spinner. Contract: contracts/components/Spinner/Spinner.contract.json */
+
+.root { position: relative; display: inline-flex; color: var(--nito-text-accent); font-size: var(--nito-icon-xl); }
+.glyph { display: inline-flex; }
+.root[data-size="s"] { font-size: var(--nito-icon-s); }
+.root[data-size="l"] { font-size: var(--nito-icon-hero); }

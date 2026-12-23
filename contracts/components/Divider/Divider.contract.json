@@ -1,0 +1,89 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "Divider",
+  "version": "0.1.0",
+  "tier": 1,
+  "intent": {
+    "purpose": "Marks a change of subject where space alone is not enough.",
+    "behaviour": [
+      "A hairline across the container, or down it when vertical.",
+      "label puts words in the line, such as 'or' between two ways to sign in."
+    ],
+    "notFor": [
+      "Decoration.",
+      "Separating cards. The glass already does."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Try more space first."
+    ],
+    "donts": [
+      {
+        "case": "A line between every list item",
+        "useInstead": "spacing",
+        "why": "Repeated lines add noise, not structure."
+      }
+    ],
+    "related": [
+      {
+        "component": "Card",
+        "relation": "alternative",
+        "difference": "Groups by surface."
+      }
+    ]
+  },
+  "axes": {
+    "orientation": {
+      "values": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal"
+    }
+  },
+  "props": {
+    "label": {
+      "type": "string",
+      "description": "Horizontal only."
+    }
+  },
+  "states": {
+    "default": {
+      "kind": "intrinsic",
+      "control": "internal"
+    }
+  },
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "div",
+      "paints": {
+        "background": "var(--nito-hairline)"
+      },
+      "parts": {
+        "label": {
+          "part": "label",
+          "element": "span"
+        }
+      }
+    }
+  },
+  "a11y": {
+    "role": "separator",
+    "focus": "None. It is not interactive.",
+    "hitArea": "N/A",
+    "keyboard": {
+      "default": "None. It is not interactive."
+    },
+    "aria": {
+      "orientation": "aria-orientation when vertical",
+      "label": "aria-label=label, because a separator's children are not read"
+    }
+  },
+  "meta": {
+    "needsReview": []
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":7.89},"dark":{"text":8.23}}} } }
+}

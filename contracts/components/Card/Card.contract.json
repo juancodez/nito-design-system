@@ -1,0 +1,137 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "Card",
+  "version": "0.1.0",
+  "tier": 3,
+  "_doc": "ADR 011 places it with the composites. Uses the strong plate because it holds arbitrary text (ADR 013).",
+  "intent": {
+    "purpose": "Groups the content and actions of one thing, so several things can sit side by side and still be told apart.",
+    "behaviour": [
+      "Glass surface with a still chrome rim. It does not drift: a grid of moving cards would be noise.",
+      "With href, the title is a link and the whole card is clickable. Screen readers hear one link, not a card-sized blob.",
+      "Buttons in the footer stay separately clickable on a linked card.",
+      "Nothing is clipped, so a Select inside can open past the edge."
+    ],
+    "notFor": [
+      "Page sections. Space separates those.",
+      "A blocking question. That is a Dialog."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "One subject per card.",
+      "Set headingLevel to fit the page outline."
+    ],
+    "donts": [
+      {
+        "case": "A card inside a card",
+        "useInstead": "Divider or spacing",
+        "why": "Stacked glass stops reading as depth."
+      },
+      {
+        "case": "Rows of comparable values",
+        "useInstead": "Table",
+        "why": "Cards hide the comparison."
+      }
+    ],
+    "related": [
+      {
+        "component": "Table",
+        "relation": "alternative",
+        "difference": "For comparing many items by the same fields."
+      },
+      {
+        "component": "Dialog",
+        "relation": "similar",
+        "difference": "Blocks the page; Card sits in it."
+      }
+    ]
+  },
+  "axes": {},
+  "props": {
+    "title": {
+      "type": "node"
+    },
+    "headingLevel": {
+      "type": "number",
+      "default": 3,
+      "description": "2–6."
+    },
+    "description": {
+      "type": "node"
+    },
+    "media": {
+      "type": "node",
+      "description": "Edge-to-edge image or illustration on top. Give an <img> its own alt."
+    },
+    "href": {
+      "type": "string",
+      "description": "Makes the whole card a link through its title. Needs a title."
+    },
+    "footer": {
+      "type": "node",
+      "description": "Actions, primary last."
+    }
+  },
+  "states": {
+    "hover": {
+      "kind": "intrinsic",
+      "control": "internal",
+      "visual": "Lifts 1px, only with href."
+    },
+    "focus-visible": {
+      "kind": "intrinsic",
+      "control": "internal",
+      "description": "Keyboard focus. 2px ring, 3:1 against the ground."
+    }
+  },
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "div",
+      "paints": {
+        "background": "var(--nito-locked-metal-chrome-gradient)",
+        "plate": "var(--nito-glass-plate-strong)",
+        "border-radius": "var(--nito-radius-3)",
+        "box-shadow": "var(--nito-shadow-rest)"
+      },
+      "parts": {
+        "media": {
+          "part": "media",
+          "element": "div"
+        },
+        "title": {
+          "part": "title",
+          "element": "h3"
+        },
+        "description": {
+          "part": "description",
+          "element": "p"
+        },
+        "body": {
+          "part": "body",
+          "element": "div"
+        },
+        "footer": {
+          "part": "footer",
+          "element": "div"
+        }
+      }
+    }
+  },
+  "a11y": {
+    "role": "N/A (heading and content keep their own)",
+    "focus": "The title link; its ring is drawn around the card",
+    "hitArea": "The whole card with href",
+    "keyboard": {
+      "Enter": "follows the title link"
+    }
+  },
+  "meta": {
+    "needsReview": [
+      "Text on a linked card cannot be selected with the mouse, because the link covers it."
+    ]
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":8.49},"dark":{"text":8.09}}} } }
+}

@@ -125,7 +125,7 @@
       },
       "pseudo": {
         "_doc": "Same recipe as Button per ADR 012, except the shimmer moves its background instead of itself: the root cannot clip, because the pointer-target extension overflows it.",
-        "::before": { "part": "plate",   "paints": { "inset": "var(--nito-locked-edge-medium)", "background": "var(--nito-glass-plate-medium)", "backdrop-filter": "blur(10px)", "box-shadow": "var(--nito-bevel-top), var(--nito-bevel-bottom)", "border-radius": "inherit" }},
+        "::before": { "part": "plate",   "paints": { "inset": "var(--nito-locked-edge-medium)", "background": "var(--nito-glass-plate-medium)", "backdrop-filter": "blur(var(--nito-locked-blur-medium))", "box-shadow": "var(--nito-bevel-top), var(--nito-bevel-bottom)", "border-radius": "inherit" }},
         "::after":  { "part": "shimmer", "paints": { "inset": "var(--nito-locked-edge-medium)", "background-position-rest": "150% 0", "background-position-hover": "-50% 0", "opacity-rest": "0", "opacity-hover": "1", "mix-blend-mode": "screen" }}
       },
       "parts": {
@@ -149,14 +149,14 @@
   "bindings": {
     "_doc": "Per-axis paint overrides. hierarchy swaps the metallic. size controls the SQUARE and icon size; pointer target stays 44x44 via overflow.",
 
-    "whenAxis.hierarchy=primary":   { "background": "var(--nito-locked-metal-gold-gradient)",   "focus-ring": "0 0 0 2px var(--nito-focus-gold-inner), 0 0 0 5px var(--nito-focus-gold-outer)" },
-    "whenAxis.hierarchy=secondary": { "background": "var(--nito-locked-metal-chrome-gradient)", "focus-ring": "0 0 0 2px var(--nito-focus-chrome-inner), 0 0 0 5px var(--nito-focus-chrome-outer)" },
+    "whenAxis.hierarchy=primary":   { "background": "var(--nito-locked-metal-gold-gradient)",   "focus-ring": "0 0 0 var(--nito-focus-width) var(--nito-focus-gold-inner), 0 0 0 var(--nito-focus-halo) var(--nito-focus-gold-outer)" },
+    "whenAxis.hierarchy=secondary": { "background": "var(--nito-locked-metal-chrome-gradient)", "focus-ring": "0 0 0 var(--nito-focus-width) var(--nito-focus-chrome-inner), 0 0 0 var(--nito-focus-halo) var(--nito-focus-chrome-outer)" },
     "whenAxis.hierarchy=tertiary":  { "background": "transparent", "animation": "none", "box-shadow": "none", "hide-pseudo": "::before, ::after" },
 
-    "whenAxis.size=xs": { "inline-size": "32px", "block-size": "32px", "icon-size": "16px", "pointer-target-extends": "6px around (keeps 44x44 WCAG 2.5.5)" },
-    "whenAxis.size=s":  { "inline-size": "36px", "block-size": "36px", "icon-size": "18px", "pointer-target-extends": "4px around" },
-    "whenAxis.size=m":  { "inline-size": "44px", "block-size": "44px", "icon-size": "20px" },
-    "whenAxis.size=l":  { "inline-size": "52px", "block-size": "52px", "icon-size": "24px" }
+    "whenAxis.size=xs": { "inline-size": "var(--nito-size-control-xs)", "block-size": "var(--nito-size-control-xs)", "icon-size": "16px", "pointer-target-extends": "6px around (keeps 44x44 WCAG 2.5.5)" },
+    "whenAxis.size=s":  { "inline-size": "var(--nito-size-control-s)", "block-size": "var(--nito-size-control-s)", "icon-size": "18px", "pointer-target-extends": "4px around" },
+    "whenAxis.size=m":  { "inline-size": "var(--nito-size-control-m)", "block-size": "var(--nito-size-control-m)", "icon-size": "20px" },
+    "whenAxis.size=l":  { "inline-size": "var(--nito-size-control-l)", "block-size": "var(--nito-size-control-l)", "icon-size": "24px" }
   },
 
   "a11y": {

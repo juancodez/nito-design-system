@@ -1,0 +1,11 @@
+/* Nito TextArea. Contract: contracts/components/TextArea/TextArea.contract.json
+ * Rim, plate, ring and states come from Input.module.css. */
+
+.root { max-inline-size: 100%; }
+.field {
+  min-block-size: var(--nito-space-touch-target);
+  box-sizing: border-box;
+  line-height: var(--nito-type-leading-body);
+  resize: vertical;
+}
+.field:disabled { resize: none; }

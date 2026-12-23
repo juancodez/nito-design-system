@@ -1,0 +1,108 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "Avatar",
+  "version": "0.1.0",
+  "tier": 1,
+  "intent": {
+    "purpose": "Stands for a person or team with their picture, or their initials when there is none.",
+    "behaviour": [
+      "Falls back to initials when src is missing or fails to load.",
+      "Named by the person's name, unless decorative."
+    ],
+    "notFor": [
+      "Logos or product images.",
+      "Opening a menu. Put it inside a button."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Set decorative when the name is written next to it, so it is not read twice."
+    ],
+    "donts": [
+      {
+        "case": "An avatar as the only way to tell people apart",
+        "useInstead": "Avatar plus the name",
+        "why": "Two people can share initials."
+      }
+    ],
+    "related": [
+      {
+        "component": "Badge",
+        "relation": "similar",
+        "difference": "Says something about the person; Avatar is the person."
+      }
+    ]
+  },
+  "axes": {
+    "size": {
+      "values": [
+        "xs",
+        "s",
+        "m",
+        "l",
+        "xl"
+      ],
+      "default": "m"
+    }
+  },
+  "props": {
+    "name": {
+      "type": "string",
+      "description": "Required. Source of the initials and the accessible name."
+    },
+    "src": {
+      "type": "string"
+    },
+    "decorative": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "states": {
+    "fallback": {
+      "kind": "authored",
+      "control": "internal",
+      "visual": "Initials on the glass plate."
+    }
+  },
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "span",
+      "paints": {
+        "background": "var(--nito-locked-metal-chrome-gradient)",
+        "plate": "var(--nito-glass-plate-strong)"
+      },
+      "parts": {
+        "image": {
+          "part": "image",
+          "element": "img"
+        },
+        "initials": {
+          "part": "initials",
+          "element": "span"
+        }
+      }
+    }
+  },
+  "a11y": {
+    "role": "img",
+    "focus": "None. It is not interactive.",
+    "hitArea": "N/A",
+    "keyboard": {
+      "default": "None. It is not interactive."
+    },
+    "aria": {
+      "label": "name",
+      "decorative": "aria-hidden=true and no role"
+    }
+  },
+  "meta": {
+    "needsReview": [
+      "Initials take the first letter of the first and last word. That is wrong for some naming traditions.",
+      "No AvatarGroup yet."
+    ]
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":15.48},"dark":{"text":7.04}}} } }
+}

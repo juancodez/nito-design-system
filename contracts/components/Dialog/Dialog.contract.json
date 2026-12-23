@@ -87,5 +87,5 @@
     "source": "Hand-written, no deps."
   },
 
-  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"dark":{"text":4.75,"icon":5.39},"light":{"text":5.02,"icon":5.19}}} } }
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":5.02,"icon":5.19},"dark":{"text":4.83,"icon":5.39}}} } }
 }

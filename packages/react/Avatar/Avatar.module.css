@@ -1,0 +1,47 @@
+/* Nito Avatar. Contract: contracts/components/Avatar/Avatar.contract.json */
+
+.root {
+  --_size: var(--nito-size-avatar-m);
+  position: relative;
+  isolation: isolate;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--_size);
+  block-size: var(--_size);
+  border-radius: 50%;
+  background: var(--nito-locked-metal-chrome-gradient);
+  color: var(--nito-text-interactive);
+  font-family: var(--nito-type-family-sans);
+  font-size: var(--nito-type-body-sm);
+  font-weight: var(--nito-type-weight-600);
+  line-height: 1;
+  user-select: none;
+}
+.root::before {
+  content: "";
+  position: absolute;
+  inset: var(--nito-locked-edge-medium);
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--nito-glass-plate-strong);
+  box-shadow: var(--nito-bevel-top);
+}
+.image {
+  position: absolute;
+  inset: var(--nito-locked-edge-medium);
+  inline-size: calc(100% - 2 * var(--nito-locked-edge-medium));
+  block-size: calc(100% - 2 * var(--nito-locked-edge-medium));
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.root[data-size="xs"] { --_size: var(--nito-size-avatar-xs); font-size: var(--nito-type-caption); letter-spacing: -0.04em; }
+.root[data-size="s"]  { --_size: var(--nito-size-avatar-s);  font-size: var(--nito-type-caption); }
+.root[data-size="l"]  { --_size: var(--nito-size-avatar-l);  font-size: var(--nito-type-body); }
+.root[data-size="xl"] { --_size: var(--nito-size-avatar-xl); font-size: var(--nito-type-heading-sm); }
+
+@media (forced-colors: active) {
+  .root { border: 1px solid CanvasText; box-sizing: border-box; }
+}

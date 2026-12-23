@@ -30,7 +30,7 @@ await Promise.all(
     await audit("rest");
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     if (overflow > 0) failures.push(`${where} scrolls sideways by ${overflow}px`);
-    for (const tab of ["Feedback", "Actions", "Empty states"]) {
+    for (const tab of ["Content", "Feedback", "Actions", "Empty states"]) {
       await page.getByRole("tab", { name: tab }).click();
       await audit(tab);
     }

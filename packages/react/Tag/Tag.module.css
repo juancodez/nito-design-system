@@ -1,0 +1,66 @@
+/* Nito Tag. Contract: contracts/components/Tag/Tag.contract.json */
+
+.root {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--nito-space-1) * var(--nito-density));
+  max-inline-size: 100%;
+  min-block-size: var(--nito-size-control-xs);
+  padding-inline: calc(var(--nito-space-3) * var(--nito-density));
+  border-radius: var(--nito-radius-full);
+  background: var(--nito-locked-metal-chrome-gradient);
+  background-size: 220% 100%;
+  color: var(--nito-text-interactive);
+  font-family: var(--nito-type-family-sans);
+  font-size: var(--nito-type-body-sm);
+  font-weight: var(--nito-type-weight-500);
+  line-height: var(--nito-type-leading-control);
+}
+.root::before {
+  content: "";
+  position: absolute;
+  inset: var(--nito-locked-edge-subtle);
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--nito-glass-plate-strong);
+  box-shadow: var(--nito-bevel-top);
+}
+.root[data-size="s"] { min-block-size: var(--nito-size-box-l); font-size: var(--nito-type-caption); padding-inline: calc(var(--nito-space-2) * var(--nito-density)); }
+.root[data-removable] { padding-inline-end: calc(var(--nito-space-1) * var(--nito-density)); }
+.root[data-size="s"][data-removable] { padding-inline-end: 0; }
+
+.label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.icon { display: inline-flex; color: var(--nito-text-dim); }
+.icon svg { inline-size: 1em; block-size: 1em; }
+
+.remove {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--nito-space-target-min);
+  block-size: var(--nito-space-target-min);
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--nito-text-dim);
+  font-size: var(--nito-type-label);
+  cursor: pointer;
+}
+.remove:hover { background: var(--nito-overlay-hover); color: var(--nito-text-interactive); }
+.remove:focus-visible { outline: var(--nito-focus-width) solid var(--nito-focus-chrome-inner); outline-offset: calc(-1 * var(--nito-focus-offset)); }
+
+@media (pointer: coarse) {
+  .root[data-removable] { min-block-size: var(--nito-space-touch-target); }
+  .remove { inline-size: var(--nito-space-touch-target); block-size: var(--nito-space-touch-target); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .root::before { background: var(--nito-glass-plate-strong-reduced); }
+}
+@media (forced-colors: active) {
+  .root { border: 1px solid CanvasText; }
+}

@@ -4,40 +4,74 @@
 :where(:root) {
   color-scheme: dark;
   /* space */
+  --nito-space-0: 0px;
   --nito-space-1: 4px;
   --nito-space-2: 8px;
   --nito-space-3: 12px;
   --nito-space-4: 16px;
   --nito-space-5: 20px;
   --nito-space-6: 24px;
-  --nito-space-touch-target: 44px;
+  --nito-space-7: 32px;
+  --nito-space-8: 40px;
+  --nito-space-9: 48px;
+  --nito-space-10: 64px;
   --nito-space-half: 2px;
   --nito-space-target-min: 24px;
+  --nito-space-touch-target: 44px;
+  --nito-space-touch-target-comfortable: 48px;
 
   /* radius */
-  --nito-radius-1: 6px;
+  --nito-radius-0: 0px;
+  --nito-radius-1: 4px;
   --nito-radius-2: 8px;
   --nito-radius-3: 12px;
+  --nito-radius-4: 16px;
+  --nito-radius-5: 24px;
   --nito-radius-full: 9999px;
 
   /* type */
   --nito-type-family-sans: "Outfit", system-ui, -apple-system, sans-serif;
+  --nito-type-caption: 0.75rem;
+  --nito-type-label: 0.8125rem;
   --nito-type-body-sm: 0.875rem;
   --nito-type-body: 1rem;
   --nito-type-body-lg: 1.125rem;
+  --nito-type-heading-sm: 1.25rem;
+  --nito-type-heading: 1.5625rem;
+  --nito-type-heading-lg: 1.953rem;
+  --nito-type-display-sm: 2.441rem;
+  --nito-type-display: 3.052rem;
+  --nito-type-display-lg: 3.815rem;
+  --nito-type-display-xl: 4.768rem;
+  --nito-type-weight-400: 400;
   --nito-type-weight-500: 500;
   --nito-type-weight-600: 600;
-  --nito-type-caption: 0.75rem;
-  --nito-type-label: 0.8125rem;
+  --nito-type-weight-700: 700;
+  --nito-type-leading-control: 1.25;
+  --nito-type-leading-caption: 1.4;
+  --nito-type-leading-body: 1.5;
+  --nito-type-leading-heading-sm: 1.3;
+  --nito-type-leading-heading: 1.25;
+  --nito-type-leading-heading-lg: 1.2;
+  --nito-type-leading-display-sm: 1.15;
+  --nito-type-leading-display: 1.1;
+  --nito-type-leading-display-lg: 1.05;
+  --nito-type-leading-display-xl: 1;
 
   /* motion */
+  --nito-motion-instant: 0ms;
+  --nito-motion-fast: 100ms;
+  --nito-motion-panel: 180ms;
   --nito-motion-default: 200ms;
+  --nito-motion-slow: 400ms;
+  --nito-motion-spin: 900ms;
   --nito-motion-shimmer: 2.4s;
   --nito-motion-drift: 8s;
-  --nito-motion-fast: 120ms;
-  --nito-motion-panel: 180ms;
 
   /* ease */
+  --nito-ease-standard-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --nito-ease-standard-in: cubic-bezier(0.64, 0, 0.78, 0);
+  --nito-ease-standard: cubic-bezier(0.37, 0, 0.63, 1);
   --nito-ease-glass: cubic-bezier(0.34, 1.56, 0.64, 1);
   --nito-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
@@ -47,6 +81,48 @@
   --nito-icon-l: 20px;
   --nito-icon-xl: 24px;
   --nito-icon-hero: 48px;
+
+  /* size */
+  --nito-size-control-xs: 32px;
+  --nito-size-control-s: 36px;
+  --nito-size-control-m: 44px;
+  --nito-size-control-l: 52px;
+  --nito-size-box-s: 16px;
+  --nito-size-box-m: 20px;
+  --nito-size-box-l: 24px;
+  --nito-size-track-s: 20px;
+  --nito-size-track-m: 24px;
+  --nito-size-track-l: 28px;
+  --nito-size-track-inline-s: 32px;
+  --nito-size-track-inline-m: 40px;
+  --nito-size-track-inline-l: 48px;
+  --nito-size-track-inset: 3px;
+  --nito-size-bar: 8px;
+  --nito-size-avatar-xs: 24px;
+  --nito-size-avatar-s: 32px;
+  --nito-size-avatar-m: 40px;
+  --nito-size-avatar-l: 48px;
+  --nito-size-avatar-xl: 64px;
+  --nito-size-rail: 180px;
+  --nito-size-field: 240px;
+  --nito-size-panel: 280px;
+  --nito-size-container-s: 360px;
+  --nito-size-container-m: 480px;
+  --nito-size-container-l: 640px;
+
+  /* layout */
+  --nito-layout-gutter: clamp(1.25rem, 4vw, 4rem);
+  --nito-layout-group: clamp(2rem, 5vw, 4rem);
+  --nito-layout-section: clamp(5rem, 11vw, 9rem);
+  --nito-layout-measure: 34rem;
+  --nito-layout-content: 74rem;
+
+  /* z */
+  --nito-z-base: 0;
+  --nito-z-card: 10;
+  --nito-z-popover: 100;
+  --nito-z-dialog: 1000;
+  --nito-z-toast: 10000;
 
   /* locked */
   --nito-locked-metal-gold-gradient: linear-gradient(105deg, #2a1d05 0%, #7c5f1e 14%, #f4dc9a 26%, #6a4f14 38%, #1a1204 50%, #b4883a 64%, #fbe6a8 75%, #4a3410 87%, #2a1d05 100%);
@@ -58,6 +134,9 @@
   --nito-locked-metal-success-gradient: linear-gradient(105deg, #052a0f 0%, #1e7c3d 14%, #9af4b5 26%, #146a2d 38%, #041a08 50%, #3ab45c 64%, #a8fbbd 75%, #104a1e 87%, #052a0f 100%);
   --nito-locked-metal-gold-fill: linear-gradient(105deg, #c9a04e 0%, #f4dc9a 28%, #d9b566 50%, #fbe6a8 74%, #c9a04e 100%);
   --nito-locked-metal-warning-gradient: linear-gradient(105deg, #2a1205 0%, #7c3f1e 14%, #f4bd9a 26%, #6a3214 38%, #1a0b04 50%, #b4653a 64%, #fbc9a8 75%, #4a2410 87%, #2a1205 100%);
+  --nito-locked-blur-subtle: 8px;
+  --nito-locked-blur-medium: 10px;
+  --nito-locked-blur-strong: 16px;
 
   /* glass */
   --nito-glass-plate-medium: rgba(26, 26, 31, 0.78);
@@ -80,6 +159,9 @@
   --nito-shadow-dialog: 0 24px 64px rgba(0, 0, 0, 0.5);
 
   /* focus */
+  --nito-focus-width: 2px;
+  --nito-focus-halo: 5px;
+  --nito-focus-offset: 2px;
   --nito-focus-gold-inner: #fbe6a8;
   --nito-focus-gold-outer: rgba(251, 230, 168, 0.4);
   --nito-focus-chrome-inner: #ffffff;
@@ -128,6 +210,11 @@
 
   /* info */
   --nito-info-3: rgba(166, 166, 176, 0.18);
+
+  /* density */
+  --nito-density: 1;
+  --nito-density-compact: 0.8;
+  --nito-density-spacious: 1.25;
 }
 
 :where([data-theme="light"]) {
@@ -165,3 +252,8 @@
   --nito-warning-9: #92400e;
   --nito-info-3: rgba(74, 74, 82, 0.1);
 }
+
+/* ADR 010: density scales spacing and nothing else. */
+:where([data-density="compact"]) { --nito-density: var(--nito-density-compact); }
+:where([data-density="default"]) { --nito-density: 1; }
+:where([data-density="spacious"]) { --nito-density: var(--nito-density-spacious); }

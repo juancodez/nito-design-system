@@ -129,7 +129,7 @@
     "whenState.mixed":    { "box-rim": "var(--nito-locked-metal-gold-gradient)" },
     "whenState.invalid":  { "box-rim": "var(--nito-locked-metal-danger-gradient)" },
     "whenState.disabled": { "box-rim": "var(--nito-metal-disabled)", "cursor": "not-allowed", "animation": "none" },
-    "whenState.focus-visible": { "box-shadow": "0 0 0 2px var(--nito-focus-gold-inner), 0 0 0 5px var(--nito-focus-gold-outer), var(--nito-shadow-rest)" }
+    "whenState.focus-visible": { "box-shadow": "0 0 0 var(--nito-focus-width) var(--nito-focus-gold-inner), 0 0 0 var(--nito-focus-halo) var(--nito-focus-gold-outer), var(--nito-shadow-rest)" }
   },
 
   "a11y": {
@@ -171,5 +171,5 @@
 
   "figma": { "_doc": "Populated in Layer 6." },
 
-  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":5.36,"icon":10.84},"dark":{"text":6.26,"icon":11.31}}} } }
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":5.36,"icon":10.83},"dark":{"text":6.26,"icon":11.31}}} } }
 }

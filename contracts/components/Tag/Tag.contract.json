@@ -1,0 +1,127 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "Tag",
+  "version": "0.1.0",
+  "tier": 1,
+  "intent": {
+    "purpose": "Labels something with a category the person chose, and lets them take it off again.",
+    "behaviour": [
+      "Chrome-rimmed pill with a label.",
+      "With onRemove it gains a remove button, named after the tag.",
+      "Does not remove itself. The consumer owns the list."
+    ],
+    "notFor": [
+      "Status. That is a Badge.",
+      "Choosing from options. That is a Checkbox or Select."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Pass removeLabel when the label is not plain text or the product is not in English.",
+      "After removing, move focus to the next tag or to the field."
+    ],
+    "donts": [
+      {
+        "case": "Showing 'Paid' or 'Failed'",
+        "useInstead": "Badge",
+        "why": "State is not a category."
+      },
+      {
+        "case": "A clickable tag that navigates",
+        "useInstead": "Link",
+        "why": "Tag's only action is removal."
+      }
+    ],
+    "related": [
+      {
+        "component": "Badge",
+        "relation": "similar",
+        "difference": "Badge is read-only status."
+      }
+    ]
+  },
+  "axes": {
+    "size": {
+      "values": [
+        "s",
+        "m"
+      ],
+      "default": "m"
+    }
+  },
+  "props": {
+    "onRemove": {
+      "type": "function",
+      "description": "Shows the remove button."
+    },
+    "removeLabel": {
+      "type": "string",
+      "description": "Defaults to 'Remove <label>' when the label is text."
+    }
+  },
+  "states": {
+    "hover": {
+      "kind": "intrinsic",
+      "control": "internal"
+    },
+    "focus-visible": {
+      "kind": "intrinsic",
+      "control": "internal",
+      "description": "Keyboard focus. 2px ring, 3:1 against the ground."
+    }
+  },
+  "slots": {
+    "icon": {
+      "accepts": "Icon",
+      "part": "icon"
+    },
+    "children": {
+      "accepts": "text",
+      "required": true,
+      "part": "label"
+    }
+  },
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "span",
+      "paints": {
+        "background": "var(--nito-locked-metal-chrome-gradient)",
+        "plate": "var(--nito-glass-plate-strong)",
+        "border-radius": "var(--nito-radius-full)"
+      },
+      "parts": {
+        "icon": {
+          "part": "icon",
+          "element": "span"
+        },
+        "label": {
+          "part": "label",
+          "element": "span"
+        },
+        "remove": {
+          "part": "remove",
+          "element": "button"
+        }
+      }
+    }
+  },
+  "a11y": {
+    "role": "N/A; the remove control is a button",
+    "focus": "remove button",
+    "hitArea": "24x24 with a mouse, 44x44 on touch",
+    "keyboard": {
+      "Enter / Space": "remove"
+    },
+    "aria": {
+      "remove": "aria-label=removeLabel"
+    }
+  },
+  "meta": {
+    "needsReview": [
+      "Focus after removal is left to the consumer. A TagGroup could own it."
+    ]
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":15.76,"icon":8.57},"dark":{"text":13.65,"icon":8.51}}} } }
+}

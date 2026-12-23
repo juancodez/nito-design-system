@@ -1,0 +1,111 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "Breadcrumb",
+  "version": "0.1.0",
+  "tier": 3,
+  "_doc": "Part of Fase 3 'Navegación' (ADR 011).",
+  "intent": {
+    "purpose": "Shows where the current page sits in the hierarchy and offers the way back up.",
+    "behaviour": [
+      "An ordered list of Links; the last item is the current page and is not a link.",
+      "Wraps on narrow screens instead of hiding levels."
+    ],
+    "notFor": [
+      "Browser history.",
+      "Steps in a process."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Start at the top level, end at the current page.",
+      "Use the same words as the page titles."
+    ],
+    "donts": [
+      {
+        "case": "One level only",
+        "useInstead": "Link",
+        "why": "A single step back needs no trail."
+      },
+      {
+        "case": "Switching views on one page",
+        "useInstead": "Tabs",
+        "why": "Nothing is above or below."
+      }
+    ],
+    "related": [
+      {
+        "component": "Link",
+        "relation": "contains",
+        "difference": "Each step up."
+      },
+      {
+        "component": "Tabs",
+        "relation": "alternative",
+        "difference": "Sibling views."
+      }
+    ]
+  },
+  "axes": {},
+  "props": {
+    "items": {
+      "type": "node",
+      "description": "Array<{ label, href? }>, top level first. href is ignored on the last item."
+    },
+    "aria-label": {
+      "type": "string",
+      "default": "Breadcrumb"
+    }
+  },
+  "states": {
+    "current": {
+      "kind": "authored",
+      "control": "internal",
+      "aria": "aria-current=page"
+    }
+  },
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "nav",
+      "paints": {
+        "color": "var(--nito-text-dim)"
+      },
+      "parts": {
+        "list": {
+          "part": "list",
+          "element": "ol",
+          "parts": {
+            "item": {
+              "part": "item",
+              "element": "li"
+            },
+            "separator": {
+              "part": "separator",
+              "element": "svg"
+            }
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "role": "navigation",
+    "focus": "each link",
+    "hitArea": "24px tall with a mouse, 44px on touch",
+    "keyboard": {
+      "Tab": "next link",
+      "Enter": "follow"
+    },
+    "aria": {
+      "current": "aria-current=page on the last item",
+      "separator": "aria-hidden"
+    }
+  },
+  "meta": {
+    "needsReview": [
+      "Very deep trails wrap to several lines. No collapse yet."
+    ]
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":15.84,"icon":8.54},"dark":{"text":15.93,"icon":9.2}}} } }
+}
