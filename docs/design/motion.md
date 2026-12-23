@@ -17,7 +17,7 @@ Motion must never be the sole carrier of information. Users with `prefers-reduce
 ## Principles
 
 - **DR1 — Motion carries meaning, not decoration.** A transition explains a state change or directs attention. Animation purely for aesthetic reasons is a defect.
-- **DR2 — Duration tokens only.** Every `transition-duration` and `animation-duration` reads from the 4-token scale: `instant` (0ms), `fast` (100ms), `default` (200ms), `slow` (400ms).
+- **DR2 — Duration tokens only.** Every `transition-duration` and `animation-duration` reads from the 4-token scale: `instant` (0ms), `fast` (100ms), `default` (200ms), `slow` (400ms). Named one-job durations sit beside it: `panel`, `spin`, `shimmer`, `drift`.
 - **DR3 — Feedback within 100ms.** A user interaction (click, keyboard, touch) produces visible feedback within `motion.duration.fast`. Longer delays make the UI feel broken.
 - **DR4 — Easing is a named Nito curve.** Five curves: `standard-out` (entrances), `standard-in` (exits), `standard` (symmetric toggle), `glass` (signature spring-settle), `linear` (progress). No custom cubic-beziers in components.
 - **DR5 — Reduced motion drops movement, not information.** `prefers-reduced-motion: reduce` collapses all durations to `instant`. A loading spinner still indicates loading (via text + state), just without the spin. A dialog still opens, just instantly.

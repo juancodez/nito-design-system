@@ -2,24 +2,25 @@
 
 > Signature liquid-glass identity you can't accidentally break, with edges and density you can tune without leaving the system.
 
-Nito is a **contract-first, AI-ready design system** with a locked glass + metallic visual identity. 15 components, all rendering live in Storybook, checked against WCAG 2.2 AA in both themes.
+Nito is a **contract-first, AI-ready design system** with a locked glass + metallic visual identity. 26 components, all rendering live in Storybook, checked against WCAG 2.2 AA in both themes.
 
 ![Nito Button hierarchies](apps/storybook/screenshots/dark-hierarchies.png)
 
 ## Why Nito is different
 
 - **Identity is LOCKED.** The glass + metallic look isn't a theme — it's baked in. A consumer cannot accidentally break the Nito look. ([ADR 001](docs/ADR/001-identity-locked-ergonomics-open.md))
-- **Ergonomics are OPEN.** Radius, spacing, density — tunable via CSS custom properties. ([ADR 010](docs/ADR/010-radius-density-override-mechanism.md))
+- **Ergonomics are OPEN.** Radius, spacing, density — tunable via CSS custom properties, or `data-density="compact"` on any element. ([ADR 010](docs/ADR/010-radius-density-override-mechanism.md))
 - **Dual glass from day 1.** Light + dark modes behave fundamentally differently. ([ADR 002](docs/ADR/002-dual-glass-theming.md))
 - **Metallic rim technique.** 9-stop gradient + ::before plate inset — the "border" is a sliver of a 9-stop gradient, not a flat colored line. ([ADR 012](docs/ADR/012-metallic-rim-via-gradient-under-inset.md))
 
-## What's in the box (15 components)
+## What's in the box (26 components)
 
 | Phase | Components |
 |---|---|
 | **Fase 1 — Primitivos** | Button · IconButton · Input · Checkbox · Radio · RadioGroup · Switch |
 | **Fase 2 — Compuestos** | Select · DatePicker · Dialog · Table |
 | **Fase 3 — Patrones** | FormField · Tabs · EmptyState · Toast |
+| **Second wave** | Link · Card · Badge · Tag · Avatar · Divider · Spinner · Progress · TextArea · Breadcrumb · Accordion |
 
 Plus a **Patterns** story set demonstrating: Login form, Signup, Settings with Tabs, Empty states, Confirmation flows, and a full Showcase.
 
@@ -51,7 +52,7 @@ contracts/                   THE PRODUCT
   brand.md                   Layer 1 output
   prop-canon.json            axes registry + glossary
   component.schema.json      JSON Schema for every contract
-  components/<Name>/         one contract per component (15 of them)
+  components/<Name>/         one contract per component (26 of them)
   conformance/               shared behaviors (dismissal, linear-navigation, overlay-positioning)
 
 tokens/                      DTCG JSON → variables.css (npm run tokens)
@@ -60,19 +61,20 @@ tokens/                      DTCG JSON → variables.css (npm run tokens)
   variables.css              GENERATED, never hand-edit
 
 packages/
-  react/<Name>/              React implementation (15 components)
+  react/<Name>/              React implementation (26 components)
 
 apps/
   storybook/                 workbench + published docs
   www/                       landing page, built from the real components and contracts
 
 docs/
-  ADR/                       13 Architecture Decision Records
+  ADR/                       15 Architecture Decision Records
   design/                    12 design records (accessibility, glass, metallic, etc.)
+  quality.md, taste.md       rules and look, for people and agents generating UI
 
 scripts/
   build-tokens.mjs           JSON → variables.css
-  contracts-check.mjs        contracts valid, match the code, no raw values
+  contracts-check.mjs        contracts valid, match the code, no raw values, spacing follows density
   a11y-check.mjs             axe-core, every story, both themes, popups open
   contrast-pairs.mjs         contrast measured on rendered pixels
   behavior-check.mjs         keyboard and focus tests

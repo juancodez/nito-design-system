@@ -1,0 +1,123 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "Progress",
+  "version": "0.1.0",
+  "tier": 2,
+  "intent": {
+    "purpose": "Shows how much of a known piece of work is done.",
+    "behaviour": [
+      "Gold fill grows with value. The number is written out, so the bar never carries it alone.",
+      "Without value it is indeterminate: work has started, the share is unknown."
+    ],
+    "notFor": [
+      "Choosing a value. That is a slider.",
+      "Waiting with no measurable end. Use Spinner."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Label the work: 'Uploading 3 files'.",
+      "Use valueText when a percentage means little: '2 of 5 files'."
+    ],
+    "donts": [
+      {
+        "case": "A bar that jumps to 90% and waits",
+        "useInstead": "Spinner",
+        "why": "It promises something untrue."
+      }
+    ],
+    "related": [
+      {
+        "component": "Spinner",
+        "relation": "alternative",
+        "difference": "For unknown durations."
+      }
+    ]
+  },
+  "axes": {
+    "variant": {
+      "values": [
+        "neutral",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "default": "neutral",
+      "description": "danger: it failed. success: it finished."
+    }
+  },
+  "props": {
+    "label": {
+      "type": "string",
+      "description": "Required."
+    },
+    "value": {
+      "type": "number",
+      "description": "0 to max. Leave out for indeterminate."
+    },
+    "max": {
+      "type": "number",
+      "default": 100
+    },
+    "valueText": {
+      "type": "string",
+      "description": "Replaces the percentage, on screen and spoken."
+    }
+  },
+  "states": {
+    "indeterminate": {
+      "kind": "authored",
+      "control": "consumer",
+      "aria": "no aria-valuenow"
+    }
+  },
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "div",
+      "paints": {
+        "fill": "var(--nito-locked-metal-gold-fill)"
+      },
+      "parts": {
+        "label": {
+          "part": "label",
+          "element": "span"
+        },
+        "value": {
+          "part": "value",
+          "element": "span"
+        },
+        "track": {
+          "part": "track",
+          "element": "div",
+          "parts": {
+            "fill": {
+              "part": "fill",
+              "element": "div"
+            }
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "role": "progressbar",
+    "focus": "None. It is not interactive.",
+    "hitArea": "N/A",
+    "keyboard": {
+      "default": "None. It is not interactive."
+    },
+    "aria": {
+      "labelledby": "the visible label",
+      "valuetext": "valueText"
+    },
+    "reducedMotion": "the fill jumps; the indeterminate bar fades in place"
+  },
+  "meta": {
+    "needsReview": [
+      "Completion is not announced. Pair it with a Toast."
+    ]
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":8.54},"dark":{"text":9.2}}} } }
+}

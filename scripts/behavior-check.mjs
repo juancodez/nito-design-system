@@ -148,6 +148,53 @@ const tests = {
       assert.ok(name && !name.includes("MISSING"), "aria-labelledby resolves");
     }
   }],
+  "Density: spacing scales, the 44px target does not": ["patterns-density--presets", async (page) => {
+    const [compact, normal, spacious] = await page.locator("[data-density]").evaluateAll((all) => all.map((d) => {
+      const button = d.querySelector("button"), cs = getComputedStyle(button);
+      return { pad: parseFloat(cs.paddingInlineStart), height: button.getBoundingClientRect().height, font: cs.fontSize };
+    }));
+    assert.ok(Math.abs(compact.pad - normal.pad * 0.8) < 0.1 && Math.abs(spacious.pad - normal.pad * 1.25) < 0.1, "padding follows the preset");
+    assert.ok([compact, normal, spacious].every((d) => d.height >= 44 && d.font === normal.font));
+  }],
+  "Link: external says so and is safe": ["primitives-link--in-text", async (page) => {
+    const link = page.getByRole("link", { name: "WCAG 2.2 (opens in a new tab)" });
+    assert.deepEqual([await link.getAttribute("target"), await link.getAttribute("rel")], ["_blank", "noopener"]);
+  }],
+  "Card: a linked card is one link covering all of it": ["primitives-card--linked", async (page) => {
+    assert.equal(await page.getByRole("link").count(), 2);
+    const box = await page.locator("[data-linked]").first().boundingBox();
+    await page.mouse.click(box.x + box.width - 8, box.y + box.height - 8);
+    assert.equal(await page.evaluate(() => location.hash), "#lumen");
+  }],
+  "Tag: the remove button names and removes its tag": ["primitives-tag--removable", async (page) => {
+    await page.getByRole("button", { name: "Remove Print" }).press("Enter");
+    assert.deepEqual(await page.locator("[data-part=label]").allTextContents(), ["Branding", "Signage"]);
+  }],
+  "Avatar: a broken image falls back to initials": ["primitives-avatar--broken-image", async (page) => {
+    await page.getByText("Y", { exact: true }).waitFor();
+    assert.equal(await page.getByRole("img", { name: "Yuki" }).count(), 1);
+  }],
+  "Progress: value is spoken as shown": ["primitives-progress--outcomes", async (page) => {
+    const bar = page.getByRole("progressbar", { name: "Files checked" });
+    assert.deepEqual([await bar.getAttribute("aria-valuenow"), await bar.getAttribute("aria-valuetext")], ["2", "2 of 5 files"]);
+  }],
+  "TextArea: takes the field label, Enter adds a line": ["primitives-textarea--in-form-field", async (page) => {
+    const field = page.getByRole("textbox", { name: /Message/ });
+    await field.focus();
+    await keys(page, "Control+End", "Enter");
+    assert.match(await field.inputValue(), /\n$/);
+    assert.equal(await field.evaluate((e) => e.required && !!document.getElementById(e.getAttribute("aria-describedby"))), true);
+  }],
+  "Breadcrumb: the last item is the current page, not a link": ["primitives-breadcrumb--default", async (page) => {
+    assert.equal(await page.getByRole("navigation", { name: "Breadcrumb" }).getByRole("link").count(), 2);
+    assert.equal(await page.locator("[aria-current=page]").textContent(), "Signage");
+  }],
+  "Accordion: keyboard opens, exclusive closes the rest": ["primitives-accordion--exclusive", async (page) => {
+    const open = () => page.locator("details").evaluateAll((all) => all.map((d) => d.open));
+    await keys(page, "Tab", "Tab", "Enter");
+    await page.waitForFunction(() => document.querySelectorAll("details")[1].open);
+    assert.deepEqual(await open(), [false, true, false]);
+  }],
 };
 
 const filter = process.argv[2] ?? "";

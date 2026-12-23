@@ -1,0 +1,134 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "Badge",
+  "version": "0.1.0",
+  "tier": 1,
+  "intent": {
+    "purpose": "Names the state of the thing next to it: paid, overdue, draft. Read, never operated.",
+    "behaviour": [
+      "Static text on a tinted pill.",
+      "Color supports the word and never replaces it.",
+      "Sits on its own opaque ground, so contrast is the same on any surface."
+    ],
+    "notFor": [
+      "Anything that can be removed or clicked. That is a Tag or a Button.",
+      "Announcing a change. Use Toast."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "One or two words.",
+      "Same word and same variant for the same state across the product."
+    ],
+    "donts": [
+      {
+        "case": "A removable filter",
+        "useInstead": "Tag",
+        "why": "Badge has no controls."
+      },
+      {
+        "case": "An empty colored dot",
+        "useInstead": "Badge with a word",
+        "why": "Color alone says nothing to many people."
+      }
+    ],
+    "related": [
+      {
+        "component": "Tag",
+        "relation": "similar",
+        "difference": "Tag labels a category and can be removed."
+      },
+      {
+        "component": "Toast",
+        "relation": "alternative",
+        "difference": "Toast reports an event."
+      }
+    ]
+  },
+  "axes": {
+    "variant": {
+      "values": [
+        "neutral",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "default": "neutral"
+    },
+    "size": {
+      "values": [
+        "s",
+        "m"
+      ],
+      "default": "m"
+    }
+  },
+  "props": {},
+  "states": {
+    "default": {
+      "kind": "intrinsic",
+      "control": "internal"
+    }
+  },
+  "slots": {
+    "icon": {
+      "accepts": "Icon",
+      "part": "icon",
+      "description": "Decorative."
+    },
+    "children": {
+      "accepts": "text",
+      "required": true,
+      "part": "label"
+    }
+  },
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "span",
+      "paints": {
+        "background": "var(--nito-glass-plate-strong)",
+        "border-radius": "var(--nito-radius-full)"
+      },
+      "parts": {
+        "icon": {
+          "part": "icon",
+          "element": "span"
+        },
+        "label": {
+          "part": "label",
+          "element": "span"
+        }
+      }
+    }
+  },
+  "bindings": {
+    "whenAxis.variant=success": {
+      "tint": "var(--nito-success-3)",
+      "color": "var(--nito-success-9)"
+    },
+    "whenAxis.variant=warning": {
+      "tint": "var(--nito-warning-3)",
+      "color": "var(--nito-warning-9)"
+    },
+    "whenAxis.variant=danger": {
+      "tint": "var(--nito-danger-3)",
+      "color": "var(--nito-danger-9)"
+    }
+  },
+  "a11y": {
+    "role": "N/A (text)",
+    "focus": "None. It is not interactive.",
+    "hitArea": "N/A",
+    "keyboard": {
+      "default": "None. It is not interactive."
+    }
+  },
+  "meta": {
+    "needsReview": [
+      "No count form ('99+') yet. A number needs hidden text saying what it counts."
+    ]
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":5.36,"icon":6.07},"dark":{"text":5.28,"icon":6.75}}} } }
+}

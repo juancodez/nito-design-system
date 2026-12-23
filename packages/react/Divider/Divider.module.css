@@ -1,0 +1,19 @@
+/* Nito Divider. Contract: contracts/components/Divider/Divider.contract.json */
+
+.root {
+  display: flex;
+  align-items: center;
+  inline-size: 100%;
+  color: var(--nito-text-dim);
+  font-family: var(--nito-type-family-sans);
+  font-size: var(--nito-type-label);
+  font-weight: var(--nito-type-weight-500);
+  line-height: var(--nito-type-leading-control);
+}
+.root::before,
+.root::after { content: ""; flex: 1; border-block-start: 1px solid var(--nito-hairline); }
+.label { padding-inline: calc(var(--nito-space-3) * var(--nito-density)); }
+
+.root[data-orientation="vertical"] { inline-size: auto; align-self: stretch; align-items: stretch; }
+.root[data-orientation="vertical"]::before { border-block-start: none; border-inline-start: 1px solid var(--nito-hairline); }
+.root[data-orientation="vertical"]::after { display: none; }

@@ -1,0 +1,134 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "Accordion",
+  "version": "0.1.0",
+  "tier": 3,
+  "_doc": "Built on native <details>/<summary>: works before JavaScript loads and the browser's find-in-page opens the right item.",
+  "intent": {
+    "purpose": "Lets people open only the parts they need, when most will need few of them.",
+    "behaviour": [
+      "Each item opens and closes on its own.",
+      "exclusive closes the others when one opens, through the native name attribute.",
+      "No height animation (motion.md DR7)."
+    ],
+    "notFor": [
+      "Content most people need. Show it.",
+      "Switching between views. Use Tabs."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Write titles that say what is inside.",
+      "Leave exclusive off unless the content is truly either-or; people compare."
+    ],
+    "donts": [
+      {
+        "case": "Hiding form errors or required fields",
+        "useInstead": "Visible sections",
+        "why": "People cannot fix what they cannot see."
+      },
+      {
+        "case": "A single collapsible",
+        "useInstead": "native <details>",
+        "why": "One item is not an accordion."
+      }
+    ],
+    "related": [
+      {
+        "component": "Tabs",
+        "relation": "alternative",
+        "difference": "One view always open."
+      }
+    ]
+  },
+  "axes": {},
+  "props": {
+    "exclusive": {
+      "type": "boolean",
+      "default": false
+    },
+    "headingLevel": {
+      "type": "number",
+      "default": 3,
+      "description": "2–6, for every item title."
+    },
+    "title": {
+      "type": "node",
+      "description": "On AccordionItem."
+    },
+    "defaultOpen": {
+      "type": "boolean",
+      "default": false,
+      "description": "On AccordionItem."
+    }
+  },
+  "states": {
+    "open": {
+      "kind": "intrinsic",
+      "control": "shared",
+      "aria": "exposed by <summary>",
+      "visual": "Chevron turns; content shows."
+    },
+    "hover": {
+      "kind": "intrinsic",
+      "control": "internal"
+    },
+    "focus-visible": {
+      "kind": "intrinsic",
+      "control": "internal",
+      "description": "Keyboard focus. 2px ring, 3:1 against the ground."
+    }
+  },
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "div",
+      "paints": {
+        "background": "var(--nito-locked-metal-chrome-gradient)",
+        "plate": "var(--nito-glass-plate-strong)"
+      },
+      "parts": {
+        "item": {
+          "part": "item",
+          "element": "details",
+          "parts": {
+            "trigger": {
+              "part": "trigger",
+              "element": "summary"
+            },
+            "title": {
+              "part": "title",
+              "element": "h3"
+            },
+            "marker": {
+              "part": "marker",
+              "element": "svg"
+            },
+            "content": {
+              "part": "content",
+              "element": "div"
+            }
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "role": "details / summary",
+    "focus": "each summary",
+    "hitArea": "full width, at least 44px tall",
+    "keyboard": {
+      "Enter / Space": "open or close",
+      "Tab": "next title"
+    },
+    "reducedMotion": "the chevron flips without turning"
+  },
+  "meta": {
+    "needsReview": [
+      "Some screen readers drop the heading level inside <summary>. Test with NVDA and VoiceOver.",
+      "exclusive needs a browser from late 2024 or newer (details name). Older ones let several items stay open."
+    ]
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":6.92,"icon":8.49},"dark":{"text":7.99,"icon":9}}} } }
+}

@@ -6,6 +6,46 @@ Date-by-date log of everything done, what was achieved, why decisions were taken
 
 ---
 
+## 2026-12-23 (part 3) — Everything documented is defined; 26 components
+
+### Done
+
+- **Tokens:** every scale in the design records now exists (space, radius, headings and display, line heights, easing, z-index), plus `size` and `layout`. No raw sizes left in component CSS. ADR 014.
+- **Density:** `--nito-density` and `data-density` work on any element, as ADR 010 decided.
+- **Stricter gate:** `check:contracts` now fails on raw sizes, durations, z-index, and spacing that ignores density.
+- **Docs:** `docs/quality.md`, `docs/taste.md`, `contracts/components/README.md`.
+- **Link**, then ten more: Card, Badge, Tag, Avatar, Divider, Spinner, Progress, TextArea, Breadcrumb, Accordion. Contract first, 9 new behavior tests. ADR 015.
+- **Landing page** uses Link, Card and density instead of its own copies, and shows the new components.
+
+### Fixed on the way
+
+- Input was wider than its own width token, because padding came on top (0.2.1).
+- Calendar days and month buttons are 44px, not 36px.
+- The contrast check counted clipped text that is never painted, and skipped textareas.
+
+### Visible changes for consumers
+
+- `radius.1` is 4px (was 6px); `motion.fast` is 100ms (was 120ms); Toast sits at z-index 10000 (was 2000).
+
+### Why
+
+- Where a draft number and a shipped, measured one disagreed on type and blur, the shipped one stayed. Reasons in ADR 014.
+- The new components are the ones where the browser does the hard part. Tooltip and Menu need a real positioning layer first.
+
+### Known gaps
+
+- Still no screen reader test. Spinner and Accordion have specific questions in `needsReview`.
+- Hover contrast and forced colors are styled, not measured. 7:1 body text is not met everywhere; AA is.
+- `.claude/skills/` folders are empty.
+
+### What's next
+
+1. NVDA + VoiceOver pass.
+2. CI for `npm run check`.
+3. Pagination, then an anchored layer for Tooltip and Menu.
+
+---
+
 ## 2026-12-23 (part 2) — Landing page
 
 ### Done

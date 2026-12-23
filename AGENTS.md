@@ -4,7 +4,7 @@
 
 Guidance for coding agents (Claude Code, Cursor, etc.) working in this repository. This is the single source — the root [`CLAUDE.md`](./CLAUDE.md) only imports it, so every agent reads the same file.
 
-**Status:** v0 — Layers 1–4 complete for 15 components, Layer 5 partly. Layers 6–7 pending.
+**Status:** v0 — Layers 1–4 complete for 26 components, Layer 5 nearly. Layers 6–7 pending.
 
 ---
 
@@ -30,14 +30,14 @@ Articulated Purpose → Standards → Required Behavior → Contracts → Compon
 
 ```
 NITO_DS_BRIEF.md             the master brief — read first
-contracts/                   THE PRODUCT — brand, axes, schema, 15 component contracts
+contracts/                   THE PRODUCT — brand, axes, schema, 26 component contracts
   brand.md                   Layer 1 output: values → visual decisions
   prop-canon.json            axes registry + value glossary
   component.schema.json      JSON Schema validating every contract
   components/<Name>/         one folder per component
   conformance/               shared behaviors (dismissal, linear-navigation, overlay-positioning)
 tokens/                      DTCG JSON → variables.css (generated)
-  primitives.json            raw ramps: space, type, radius, motion
+  primitives.json            raw ramps: space, type, radius, motion, size, layout, z
   semantic.json              decisions: action/bg/text + locked glass/metallic + light & dark
   variables.css              GENERATED — never hand-edit
 packages/                    PLATFORM IMPLEMENTATIONS
@@ -67,13 +67,13 @@ references/                  research + 7 reference repos (do not modify)
 > Nito training data is stale. Before writing `<Name>.tsx`, read `contracts/components/<Name>/<Name>.contract.json`. If the contract does not exist, stop and ask — do not invent it.
 
 > **MANDATORY — Every value must trace back through the token chain.**
-> No hex colors in components. No `px` spacing in components. Every CSS value must be `var(--nito-...)`.
+> No hex colors in components. No raw `px`, `rem` or `ms` in components, and spacing is multiplied by `var(--nito-density)`. Every CSS value must be `var(--nito-...)`.
 
 > **MANDATORY — Locked tokens are locked.**
 > A `--nito-locked-*` variable is Nito's identity. Overriding it in a component or consumer is a defect. See [ADR 001](./docs/ADR/001-identity-locked-ergonomics-open.md).
 
 > **MANDATORY — WCAG 2.2 AA on every glass surface.**
-> No glass treatment may fall below 4.5:1 text / 3:1 focus. See [ADR 002](./docs/ADR/002-dual-glass-theming.md) and `docs/design/accessibility.md` (pending).
+> No glass treatment may fall below 4.5:1 text / 3:1 focus. See [ADR 002](./docs/ADR/002-dual-glass-theming.md) and [`docs/design/accessibility.md`](./docs/design/accessibility.md).
 
 ---
 
@@ -83,7 +83,8 @@ references/                  research + 7 reference repos (do not modify)
 |---|---|
 | Understand the brand | [`contracts/brand.md`](./contracts/brand.md) |
 | Design a screen | [`docs/design/README.md`](./docs/design/README.md) — index to 11 design records |
-| Write a component contract | `contracts/components/README.md` (pending) + [`contracts/component.schema.json`](./contracts/component.schema.json) |
+| Generate UI with Nito | [`docs/quality.md`](./docs/quality.md) (rules), [`docs/taste.md`](./docs/taste.md) (look) |
+| Write a component contract | [`contracts/components/README.md`](./contracts/components/README.md) + [`contracts/component.schema.json`](./contracts/component.schema.json) |
 | Name a prop or value | [`contracts/prop-canon.json`](./contracts/prop-canon.json) |
 | Write a token | `tokens/primitives.json` + `tokens/semantic.json`, then `npm run tokens` ([ADR 013](./docs/ADR/013-measured-contrast-and-token-pipeline.md)) |
 | Understand an architectural decision | [`docs/ADR/`](./docs/ADR/) — index by number |
@@ -98,9 +99,9 @@ references/                  research + 7 reference repos (do not modify)
 
 - ✅ Layer 1 — Brand Contract (`contracts/brand.md` + ADRs 001–003)
 - ✅ Layer 2 — Tokens (`docs/design/` + `tokens/*.json` → `variables.css`)
-- ✅ Layer 3 — Component Contracts (15 in `contracts/components/*`)
+- ✅ Layer 3 — Component Contracts (26 in `contracts/components/*`)
 - ✅ Layer 4 — Code (`packages/react/`; `packages/wc/` not started)
-- ⏳ Layer 5 — Storybook done; AI-readiness (`docs/quality.md`, `docs/taste.md`, skills) pending
+- ⏳ Layer 5 — Storybook, `docs/quality.md`, `docs/taste.md` done; skills pending
 - ⏸ Layer 6 — Figma Parity
 - ⏸ Layer 7 — Governance (SEMVER, deprecation, contribution)
 

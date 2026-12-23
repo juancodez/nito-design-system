@@ -1,0 +1,49 @@
+/* Nito Accordion. Contract: contracts/components/Accordion/Accordion.contract.json */
+
+.root { inline-size: 100%; }
+.item + .item { border-block-start: 1px solid var(--nito-hairline); }
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--nito-space-3) * var(--nito-density));
+  min-block-size: var(--nito-space-touch-target);
+  box-sizing: border-box;
+  padding: calc(var(--nito-space-3) * var(--nito-density)) calc(var(--nito-space-4) * var(--nito-density));
+  border-radius: var(--nito-radius-3);
+  list-style: none;
+  cursor: pointer;
+  transition: background var(--nito-motion-fast) var(--nito-ease-standard-out);
+}
+.trigger::-webkit-details-marker { display: none; }
+.trigger:hover { background: var(--nito-overlay-hover); }
+.trigger:focus-visible {
+  outline: var(--nito-focus-width) solid var(--nito-focus-chrome-inner);
+  outline-offset: calc(-2 * var(--nito-focus-offset));
+}
+.title {
+  margin: 0;
+  font-size: var(--nito-type-body);
+  font-weight: var(--nito-type-weight-600);
+  line-height: var(--nito-type-leading-control);
+}
+.marker {
+  flex-shrink: 0;
+  color: var(--nito-text-dim);
+  font-size: var(--nito-icon-m);
+  transition: transform var(--nito-motion-default) var(--nito-ease-glass);
+}
+.item[open] .marker { transform: rotate(180deg); }
+
+.content {
+  padding: calc(var(--nito-space-1) * var(--nito-density)) calc(var(--nito-space-4) * var(--nito-density)) calc(var(--nito-space-5) * var(--nito-density));
+  color: var(--nito-text-dim);
+  font-size: var(--nito-type-body);
+  font-weight: var(--nito-type-weight-500);
+  line-height: var(--nito-type-leading-body);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trigger, .marker { transition: none; }
+}

@@ -1,7 +1,7 @@
 {
   "$schema": "../../component.schema.json",
   "name": "Input",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "tier": 2,
 
   "_doc": "First form primitive (Fase 1 #2 per ADR 011). Container, not pressable. Inherits the ADR 012 metallic recipe with two deliberate departures: (1) rim stays chrome at rest — gold edges would read as 'pressable', which an input is NOT; (2) no hover shimmer — form controls shimmering on hover is user-hostile. Focus gets a gold ring (emphasis without changing the rim). Variant=danger paints the rim red for inline validation visuals.",
@@ -139,7 +139,7 @@
       },
       "pseudo": {
         "_doc": "Same ADR 012 recipe — minus the shimmer (no ::after). Form controls don't shimmer on hover; that's user-hostile.",
-        "::before": { "part": "plate", "paints": { "inset": "var(--nito-locked-edge-medium)", "background": "var(--nito-glass-plate-medium)", "backdrop-filter": "blur(10px)", "box-shadow": "var(--nito-bevel-top), var(--nito-bevel-bottom)", "border-radius": "inherit" }}
+        "::before": { "part": "plate", "paints": { "inset": "var(--nito-locked-edge-medium)", "background": "var(--nito-glass-plate-medium)", "backdrop-filter": "blur(var(--nito-locked-blur-medium))", "box-shadow": "var(--nito-bevel-top), var(--nito-bevel-bottom)", "border-radius": "inherit" }}
       },
       "parts": {
         "iconStart": { "part": "icon-start", "element": "slot", "paints": { "position": "relative", "z-index": "2", "display": "inline-flex", "color": "var(--nito-text-dim)" }},
@@ -158,7 +158,7 @@
     "whenAxis.variant=danger":  { "rim": "var(--nito-locked-metal-danger-gradient)", "aria-invalid": "true" },
     "whenAxis.variant=success": { "rim": "var(--nito-locked-metal-success-gradient)" },
 
-    "whenState.focus-visible":  { "box-shadow": "0 0 0 2px var(--nito-focus-gold-inner), 0 0 0 5px var(--nito-focus-gold-outer), var(--nito-shadow-rest)" },
+    "whenState.focus-visible":  { "box-shadow": "0 0 0 var(--nito-focus-width) var(--nito-focus-gold-inner), 0 0 0 var(--nito-focus-halo) var(--nito-focus-gold-outer), var(--nito-shadow-rest)" },
     "whenState.invalid":        { "rim": "var(--nito-locked-metal-danger-gradient)", "aria-invalid": "true" },
     "whenState.disabled":       { "rim": "var(--nito-metal-disabled)", "cursor": "not-allowed", "animation": "none" }
   },
@@ -209,5 +209,5 @@
 
   "figma": { "_doc": "Populated in Layer 6." },
 
-  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":4.75,"icon":5.19},"dark":{"text":4.75,"icon":5.22}}} } }
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":4.83,"icon":5.19},"dark":{"text":4.83,"icon":5.3}}} } }
 }

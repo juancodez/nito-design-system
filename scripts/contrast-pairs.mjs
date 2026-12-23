@@ -28,14 +28,24 @@ const collectInk = () => {
     const large = size >= 24 || (size >= 18.66 && +cs.fontWeight >= 700);
     out.push({ rect: [r.left, r.top, r.width, r.height], color, opacity: opacity(el), min: kind === "icon" || large ? 3 : 4.5, kind, text: text.trim().slice(0, 40) });
   };
+  // Only what is painted: ellipsized and visually hidden text reaches past its own box.
+  const clipped = (el, r) => {
+    let [l, t, right, b] = [r.left, r.top, r.right, r.bottom];
+    for (; el && el !== document.body; el = el.parentElement) {
+      if (getComputedStyle(el).overflowX === "visible") continue;
+      const c = el.getBoundingClientRect();
+      [l, t, right, b] = [Math.max(l, c.left), Math.max(t, c.top), Math.min(right, c.right), Math.min(b, c.bottom)];
+    }
+    return new DOMRect(l, t, Math.max(right - l, 0), Math.max(b - t, 0));
+  };
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n; (n = walker.nextNode()); ) {
     if (!n.textContent.trim() || n.parentElement.closest("script,style,.sb-wrapper,.sb-preparing-story,.sb-preparing-docs")) continue;
     const range = document.createRange();
     range.selectNodeContents(n);
-    push(n.parentElement, range.getBoundingClientRect(), getComputedStyle(n.parentElement).color, "text", n.textContent);
+    push(n.parentElement, clipped(n.parentElement, range.getBoundingClientRect()), getComputedStyle(n.parentElement).color, "text", n.textContent);
   }
-  for (const i of document.querySelectorAll("input[data-part=field]")) {
+  for (const i of document.querySelectorAll("input[data-part=field],textarea[data-part=field]")) {
     const color = getComputedStyle(i, i.value ? null : "::placeholder").color;
     const cs = getComputedStyle(i), r = i.getBoundingClientRect();
     // Content box only: the padding reaches over the metal rim, where no text is ever drawn.
@@ -80,7 +90,7 @@ await pool(browser, stories.flatMap((s) => THEMES.map((theme) => ({ ...s, theme 
     for await (const state of states(page, id)) {
       const ink = await page.evaluate(collectInk);
       const hide = await page.addStyleTag({
-        content: `*,*::before,*::after,*::placeholder{color:transparent!important;-webkit-text-fill-color:transparent!important;caret-color:transparent!important;text-decoration-color:transparent!important;transition:none!important}svg{visibility:hidden!important}`,
+        content: `*,*::before,*::after,*::placeholder{color:transparent!important;-webkit-text-fill-color:transparent!important;caret-color:transparent!important;text-decoration-color:transparent!important;transition:none!important}svg{visibility:hidden!important}textarea{resize:none!important}` /* the resize grip is a control, not ground */,
       });
       const drifts = await page.evaluate(() => document.getAnimations().some((a) => a.effect.getComputedTiming().iterations === Infinity));
       for (const phase of drifts ? PHASES : [0]) {

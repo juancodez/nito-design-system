@@ -1,0 +1,103 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "Spinner",
+  "version": "0.1.0",
+  "tier": 1,
+  "_doc": "ADR 011 kept it inside Button until it was needed elsewhere. Button and IconButton now draw the same glyph from packages/react/internal.",
+  "intent": {
+    "purpose": "Says that something is on its way when nobody can tell how long it takes.",
+    "behaviour": [
+      "Turns until it is unmounted.",
+      "Speaks its label once when it appears in a mounted status region.",
+      "Under reduced motion it fades instead of turning."
+    ],
+    "notFor": [
+      "Known progress. Use Progress.",
+      "A button at work. Use Button's loading."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Say what is loading: 'Loading invoices'.",
+      "Wait about a second before showing it; flashes are worse than nothing."
+    ],
+    "donts": [
+      {
+        "case": "A file upload",
+        "useInstead": "Progress",
+        "why": "The share done is known."
+      },
+      {
+        "case": "A Spinner inside a Button",
+        "useInstead": "Button loading",
+        "why": "It also blocks a second press."
+      }
+    ],
+    "related": [
+      {
+        "component": "Progress",
+        "relation": "alternative",
+        "difference": "For work with a known end."
+      }
+    ]
+  },
+  "axes": {
+    "size": {
+      "values": [
+        "s",
+        "m",
+        "l"
+      ],
+      "default": "m"
+    }
+  },
+  "props": {
+    "label": {
+      "type": "string",
+      "default": "Loading",
+      "description": "Hidden visually, read by screen readers."
+    }
+  },
+  "states": {
+    "default": {
+      "kind": "authored",
+      "control": "internal",
+      "aria": "role=status"
+    }
+  },
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "span",
+      "paints": {
+        "color": "var(--nito-text-accent)"
+      },
+      "parts": {
+        "glyph": {
+          "part": "glyph",
+          "element": "span"
+        },
+        "label": {
+          "part": "label",
+          "element": "span"
+        }
+      }
+    }
+  },
+  "a11y": {
+    "role": "status",
+    "focus": "None. It is not interactive.",
+    "hitArea": "N/A",
+    "keyboard": {
+      "default": "None. It is not interactive."
+    },
+    "reducedMotion": "opacity pulse, no rotation"
+  },
+  "meta": {
+    "needsReview": [
+      "Some screen readers skip a status region that is inserted together with its text. Test with NVDA and VoiceOver."
+    ]
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"icon":7},"dark":{"icon":14.02}}} } }
+}

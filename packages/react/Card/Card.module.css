@@ -1,0 +1,62 @@
+/* Nito Card. Contract: contracts/components/Card/Card.contract.json */
+
+.root {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--nito-space-4) * var(--nito-density));
+  padding: calc(var(--nito-space-5) * var(--nito-density));
+}
+
+.media {
+  --_bleed: calc(var(--nito-locked-edge-medium) - var(--nito-space-5) * var(--nito-density));
+  margin: var(--_bleed) var(--_bleed) 0;
+  overflow: hidden;
+  border-radius: calc(var(--nito-radius-3) - var(--nito-locked-edge-medium)) calc(var(--nito-radius-3) - var(--nito-locked-edge-medium)) 0 0;
+}
+.media > * { display: block; inline-size: 100%; }
+
+.header { display: flex; flex-direction: column; gap: calc(var(--nito-space-1) * var(--nito-density)); }
+.title {
+  margin: 0;
+  font-size: var(--nito-type-heading-sm);
+  font-weight: var(--nito-type-weight-600);
+  line-height: var(--nito-type-leading-heading-sm);
+  overflow-wrap: anywhere;
+}
+.description {
+  margin: 0;
+  color: var(--nito-text-dim);
+  font-size: var(--nito-type-body-sm);
+  font-weight: var(--nito-type-weight-500);
+  line-height: var(--nito-type-leading-body);
+}
+.body {
+  font-size: var(--nito-type-body);
+  font-weight: var(--nito-type-weight-500);
+  line-height: var(--nito-type-leading-body);
+}
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: calc(var(--nito-space-2) * var(--nito-density));
+  margin-block-start: auto;
+}
+
+/* ---- The whole card is the title link's target ---- */
+.link { color: inherit; text-decoration: none; outline: none; }
+.link::after { content: ""; position: absolute; inset: 0; border-radius: var(--nito-radius-3); }
+.link:focus-visible::after {
+  outline: var(--nito-focus-width) solid var(--nito-focus-chrome-inner);
+  outline-offset: var(--nito-focus-offset);
+}
+.root[data-linked] .footer { position: relative; z-index: 1; }
+.root[data-linked] { transition: transform var(--nito-motion-default) var(--nito-ease-glass), box-shadow var(--nito-motion-default) var(--nito-ease-standard-out); }
+.root[data-linked]:hover { transform: translateY(-1px); box-shadow: var(--nito-shadow-hover); }
+.root[data-linked]:hover .link { text-decoration: underline; text-decoration-color: var(--nito-text-accent); text-underline-offset: 0.2em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .root[data-linked] { transition: none; }
+  .root[data-linked]:hover { transform: none; }
+}

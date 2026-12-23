@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
+import { Badge } from "../Badge/Badge";
 import { Table } from "./Table";
 
 type Invoice = { id: string; date: string; customer: string; amount: number; status: "Paid" | "Pending" | "Failed" };
@@ -19,23 +20,8 @@ const meta: Meta<typeof Table> = {
 export default meta;
 type Story = StoryObj<typeof Table>;
 
-const StatusBadge = ({ s }: { s: Invoice["status"] }) => (
-  <span style={{
-    display: "inline-block",
-    padding: "2px 10px",
-    borderRadius: 999,
-    fontSize: 12,
-    fontWeight: 500,
-    background:
-      s === "Paid"    ? "var(--nito-success-3)" :
-      s === "Pending" ? "var(--nito-warning-3)" :
-                        "var(--nito-danger-3)",
-    color:
-      s === "Paid"    ? "var(--nito-success-9)" :
-      s === "Pending" ? "var(--nito-warning-9)" :
-                        "var(--nito-danger-9)",
-  }}>{s}</span>
-);
+const STATUS = { Paid: "success", Pending: "warning", Failed: "danger" } as const;
+const StatusBadge = ({ s }: { s: Invoice["status"] }) => <Badge size="s" variant={STATUS[s]}>{s}</Badge>;
 
 export const Default: Story = {
   render: () => (

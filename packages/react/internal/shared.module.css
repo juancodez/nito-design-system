@@ -1,0 +1,57 @@
+/* Pieces more than one component draws. */
+
+/* ADR 012 rim and plate for still surfaces that hold text. Nothing is clipped, so popups can open past the edge. */
+.surface {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--nito-radius-3);
+  background: var(--nito-locked-metal-chrome-gradient);
+  background-size: 220% 100%;
+  box-shadow: var(--nito-shadow-rest);
+  color: var(--nito-text-interactive);
+  font-family: var(--nito-type-family-sans);
+}
+.surface::before {
+  content: "";
+  position: absolute;
+  inset: var(--nito-locked-edge-medium);
+  z-index: -1;
+  border-radius: calc(var(--nito-radius-3) - var(--nito-locked-edge-medium));
+  background: var(--nito-glass-plate-strong);
+  backdrop-filter: blur(var(--nito-locked-blur-strong));
+  -webkit-backdrop-filter: blur(var(--nito-locked-blur-strong));
+  box-shadow: var(--nito-bevel-top), var(--nito-bevel-bottom);
+  pointer-events: none;
+}
+
+.hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.spinner { animation: nito-spin var(--nito-motion-spin) linear infinite; }
+
+@keyframes nito-spin { to { transform: rotate(360deg); } }
+@keyframes nito-pulse { 50% { opacity: 0.55; } }
+
+/* Still says "working" without moving (motion.md DR5). */
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation: nito-pulse calc(2 * var(--nito-motion-spin)) linear infinite; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .surface::before {
+    background: var(--nito-glass-plate-strong-reduced);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+@media (forced-colors: active) {
+  .surface { border: 1px solid CanvasText; }
+}

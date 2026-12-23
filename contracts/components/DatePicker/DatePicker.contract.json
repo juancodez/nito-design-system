@@ -86,7 +86,7 @@
   "a11y": {
     "role": "combobox (trigger) + dialog (panel) + grid (day grid)",
     "focus": "double-ring on trigger; DOM focus moves into the grid on open, follows the arrow keys, and returns to the trigger on close",
-    "hitArea": "trigger ≥44x44; days and month buttons 36x36",
+    "hitArea": "trigger ≥44x44; days and month buttons 44x44 (days shrink on screens under ~350px, never below 24px)",
     "keyboard": {
       "Space/Enter/ArrowDown on trigger": "open",
       "ArrowLeft/Right": "day ±1",
@@ -109,7 +109,6 @@
     "needsReview": [
       "No type-ahead for jumping to a specific year (e.g. typing '2030' doesn't jump).",
       "No year picker or decade view — only month nav. Long jumps need many PageUp/Down presses.",
-      "Day cells and month buttons are 36px: above the WCAG 2.2 AA minimum (24px) but below Nito's own 44px target (accessibility.md DR7). A 7-column grid at 44px needs a wider panel — decide with a touch layout.",
       "UI strings ('Choose date', 'Previous month', 'Next month') are English only; dates and weekdays follow `locale`."
     ],
     "source": "Hand-written; no deps."

@@ -1,4 +1,5 @@
 /** Shared by the browser checks: finds every story, visits it, and puts it in its interesting states. */
+import { availableParallelism } from "node:os";
 import { chromium } from "playwright-core";
 
 export const BASE = process.env.STORYBOOK_URL ?? "http://localhost:6006";
@@ -64,7 +65,7 @@ export async function* states(page, id) {
 }
 
 /** Runs `work(page, job)` over all jobs, a few pages in parallel, each page staying in one theme. */
-export async function pool(browser, jobs, work, contextOptions = {}, size = 6) {
+export async function pool(browser, jobs, work, contextOptions = {}, size = Math.max(4, Math.min(10, availableParallelism() - 2))) {
   const queues = Object.groupBy(jobs, (j) => j.theme);
   await Promise.all(
     Array.from({ length: size }, async (_, worker) => {

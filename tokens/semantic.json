@@ -1,19 +1,55 @@
 {
   "$description": "Decisions with dark ($value) and light ($extensions.nito.light) values. `locked.*` is Nito's identity (ADR 001). Gradients and shadows are stored as CSS strings, not DTCG composite objects.",
   "locked": {
-    "metal-gold-gradient": { "$type": "gradient", "$value": "linear-gradient(105deg, #2a1d05 0%, #7c5f1e 14%, #f4dc9a 26%, #6a4f14 38%, #1a1204 50%, #b4883a 64%, #fbe6a8 75%, #4a3410 87%, #2a1d05 100%)" },
-    "metal-chrome-gradient": { "$type": "gradient", "$value": "linear-gradient(105deg, #111 0%, #737373 14%, #fafafa 26%, #525252 38%, #0a0a0a 50%, #a3a3a3 64%, #ffffff 75%, #404040 87%, #111 100%)" },
-    "edge-subtle": { "$type": "dimension", "$value": "1px" },
-    "edge-medium": { "$type": "dimension", "$value": "1.5px" },
-    "edge-strong": { "$type": "dimension", "$value": "2px" },
-    "metal-danger-gradient": { "$type": "gradient", "$value": "linear-gradient(105deg, #2a0505 0%, #7c1e1e 14%, #f49a9a 26%, #6a1414 38%, #1a0404 50%, #b43a3a 64%, #fba8a8 75%, #4a1010 87%, #2a0505 100%)" },
-    "metal-success-gradient": { "$type": "gradient", "$value": "linear-gradient(105deg, #052a0f 0%, #1e7c3d 14%, #9af4b5 26%, #146a2d 38%, #041a08 50%, #3ab45c 64%, #a8fbbd 75%, #104a1e 87%, #052a0f 100%)" },
+    "metal-gold-gradient": {
+      "$type": "gradient",
+      "$value": "linear-gradient(105deg, #2a1d05 0%, #7c5f1e 14%, #f4dc9a 26%, #6a4f14 38%, #1a1204 50%, #b4883a 64%, #fbe6a8 75%, #4a3410 87%, #2a1d05 100%)"
+    },
+    "metal-chrome-gradient": {
+      "$type": "gradient",
+      "$value": "linear-gradient(105deg, #111 0%, #737373 14%, #fafafa 26%, #525252 38%, #0a0a0a 50%, #a3a3a3 64%, #ffffff 75%, #404040 87%, #111 100%)"
+    },
+    "edge-subtle": {
+      "$type": "dimension",
+      "$value": "1px"
+    },
+    "edge-medium": {
+      "$type": "dimension",
+      "$value": "1.5px"
+    },
+    "edge-strong": {
+      "$type": "dimension",
+      "$value": "2px"
+    },
+    "metal-danger-gradient": {
+      "$type": "gradient",
+      "$value": "linear-gradient(105deg, #2a0505 0%, #7c1e1e 14%, #f49a9a 26%, #6a1414 38%, #1a0404 50%, #b43a3a 64%, #fba8a8 75%, #4a1010 87%, #2a0505 100%)"
+    },
+    "metal-success-gradient": {
+      "$type": "gradient",
+      "$value": "linear-gradient(105deg, #052a0f 0%, #1e7c3d 14%, #9af4b5 26%, #146a2d 38%, #041a08 50%, #3ab45c 64%, #a8fbbd 75%, #104a1e 87%, #052a0f 100%)"
+    },
     "metal-gold-fill": {
       "$type": "gradient",
       "$value": "linear-gradient(105deg, #c9a04e 0%, #f4dc9a 28%, #d9b566 50%, #fbe6a8 74%, #c9a04e 100%)",
       "$description": "Gold as a FILL behind text. The 9-stop rim gradient has near-black stops, so no ink passes on all of it. ADR 013."
     },
-    "metal-warning-gradient": { "$type": "gradient", "$value": "linear-gradient(105deg, #2a1205 0%, #7c3f1e 14%, #f4bd9a 26%, #6a3214 38%, #1a0b04 50%, #b4653a 64%, #fbc9a8 75%, #4a2410 87%, #2a1205 100%)" }
+    "metal-warning-gradient": {
+      "$type": "gradient",
+      "$value": "linear-gradient(105deg, #2a1205 0%, #7c3f1e 14%, #f4bd9a 26%, #6a3214 38%, #1a0b04 50%, #b4653a 64%, #fbc9a8 75%, #4a2410 87%, #2a1205 100%)"
+    },
+    "blur-subtle": {
+      "$type": "dimension",
+      "$value": "8px"
+    },
+    "blur-medium": {
+      "$type": "dimension",
+      "$value": "10px"
+    },
+    "blur-strong": {
+      "$type": "dimension",
+      "$value": "16px"
+    }
   },
   "glass": {
     "plate-medium": {
@@ -93,10 +129,22 @@
     }
   },
   "shadow": {
-    "rest": { "$type": "shadow", "$value": "0 8px 22px rgba(0, 0, 0, 0.16), 0 2px 4px rgba(0, 0, 0, 0.08)" },
-    "hover": { "$type": "shadow", "$value": "0 10px 28px rgba(0, 0, 0, 0.22), 0 3px 6px rgba(0, 0, 0, 0.12)" },
-    "control": { "$type": "shadow", "$value": "0 4px 10px rgba(0, 0, 0, 0.14)" },
-    "thumb": { "$type": "shadow", "$value": "0 2px 4px rgba(0, 0, 0, 0.25)" },
+    "rest": {
+      "$type": "shadow",
+      "$value": "0 8px 22px rgba(0, 0, 0, 0.16), 0 2px 4px rgba(0, 0, 0, 0.08)"
+    },
+    "hover": {
+      "$type": "shadow",
+      "$value": "0 10px 28px rgba(0, 0, 0, 0.22), 0 3px 6px rgba(0, 0, 0, 0.12)"
+    },
+    "control": {
+      "$type": "shadow",
+      "$value": "0 4px 10px rgba(0, 0, 0, 0.14)"
+    },
+    "thumb": {
+      "$type": "shadow",
+      "$value": "0 2px 4px rgba(0, 0, 0, 0.25)"
+    },
     "panel": {
       "$type": "shadow",
       "$value": "0 12px 40px rgba(0, 0, 0, 0.36)",
@@ -117,6 +165,18 @@
     }
   },
   "focus": {
+    "width": {
+      "$type": "dimension",
+      "$value": "2px"
+    },
+    "halo": {
+      "$type": "dimension",
+      "$value": "5px"
+    },
+    "offset": {
+      "$type": "dimension",
+      "$value": "2px"
+    },
     "gold-inner": {
       "$type": "color",
       "$value": "#fbe6a8",
@@ -312,11 +372,20 @@
     }
   },
   "scrim": {
-    "_": { "$type": "color", "$value": "rgba(0, 0, 0, 0.55)" },
-    "reduced": { "$type": "color", "$value": "rgba(0, 0, 0, 0.75)" }
+    "_": {
+      "$type": "color",
+      "$value": "rgba(0, 0, 0, 0.55)"
+    },
+    "reduced": {
+      "$type": "color",
+      "$value": "rgba(0, 0, 0, 0.75)"
+    }
   },
   "shimmer": {
-    "_": { "$type": "color", "$value": "rgba(255, 255, 255, 0.45)" }
+    "_": {
+      "$type": "color",
+      "$value": "rgba(255, 255, 255, 0.45)"
+    }
   },
   "warning": {
     "3": {
@@ -347,6 +416,21 @@
           "light": "rgba(74, 74, 82, 0.1)"
         }
       }
+    }
+  },
+  "density": {
+    "_": {
+      "$type": "number",
+      "$value": "1",
+      "$description": "Multiplies spacing only (ADR 010). Set it anywhere, or use data-density."
+    },
+    "compact": {
+      "$type": "number",
+      "$value": "0.8"
+    },
+    "spacious": {
+      "$type": "number",
+      "$value": "1.25"
     }
   }
 }

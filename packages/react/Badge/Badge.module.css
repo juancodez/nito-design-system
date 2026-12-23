@@ -1,0 +1,29 @@
+/* Nito Badge. Contract: contracts/components/Badge/Badge.contract.json
+ * The tint lies on an opaque plate, so contrast does not depend on what is behind it. */
+
+.root {
+  --_tint: var(--nito-info-3);
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--nito-space-1) * var(--nito-density));
+  padding: calc(var(--nito-space-1) * var(--nito-density)) calc(var(--nito-space-3) * var(--nito-density));
+  border: 1px solid var(--nito-hairline);
+  border-radius: var(--nito-radius-full);
+  background: linear-gradient(var(--_tint), var(--_tint)), var(--nito-glass-plate-strong);
+  color: var(--nito-text-interactive);
+  font-family: var(--nito-type-family-sans);
+  font-size: var(--nito-type-label);
+  font-weight: var(--nito-type-weight-600);
+  line-height: var(--nito-type-leading-control);
+  white-space: nowrap;
+}
+.root[data-size="s"] {
+  padding: calc(var(--nito-space-half) * var(--nito-density)) calc(var(--nito-space-2) * var(--nito-density));
+  font-size: var(--nito-type-caption);
+}
+.root[data-variant="success"] { --_tint: var(--nito-success-3); color: var(--nito-success-9); }
+.root[data-variant="warning"] { --_tint: var(--nito-warning-3); color: var(--nito-warning-9); }
+.root[data-variant="danger"]  { --_tint: var(--nito-danger-3);  color: var(--nito-danger-9); }
+
+.icon { display: inline-flex; }
+.icon svg { inline-size: 1em; block-size: 1em; }

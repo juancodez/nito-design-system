@@ -5,12 +5,12 @@
 .root {
   display: flex;
   flex-direction: column;
-  gap: var(--nito-space-3);
+  gap: calc(var(--nito-space-3) * var(--nito-density));
 }
 
 .root[data-orientation="horizontal"] {
   flex-direction: row;
-  gap: var(--nito-space-4);
+  gap: calc(var(--nito-space-4) * var(--nito-density));
   flex-wrap: wrap;
 }
 

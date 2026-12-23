@@ -19,7 +19,7 @@ Typography also carries hierarchy without relying on color — per [ADR 007](../
 - **DR1 — Primary typeface is Outfit.** Open-source variable sans (SIL OFL). Weights 400 / 500 / 600 / 700 ship. Loaded from Google Fonts or self-hosted (consumer choice).
 - **DR2 — Minimum body weight over glass is 500.** Weight 400 (regular) is fine over solid surfaces; over glass it disappears. Any body text rendered on a `glass.*` surface uses weight 500 minimum. Audit-tokens skill checks this.
 - **DR3 — Type over glass respects AA against the glass, not against what's behind it.** Per [accessibility DR2 — worst-ground-wins](./accessibility.md). A body line sitting on `glass.medium` is measured against `glass.medium`, not the page underneath.
-- **DR4 — The scale is a 1.25 major third.** 11 named steps from `caption` to `display-xl`. Consumers pick steps by name, never by raw value.
+- **DR4 — The scale is a 1.25 major third from a 16px body** ([ADR 014](../ADR/014-every-documented-value-is-a-token.md)). `body-lg` (18px) and `label` (13px) sit between its steps for interface text. 11 named steps from `caption` to `display-xl`. Consumers pick steps by name, never by raw value.
 - **DR5 — 3 or 4 distinct text sizes per screen.** More sizes produce visual noise. Fewer produce flat hierarchy. A screen with 7 sizes is a screen with 7 priorities — pick 3 or 4.
 - **DR6 — 1 font family.** Nito uses only Outfit for text in v1. A monospace family is deferred to v2. Products needing `<code>` blocks bring their own mono (fine — Nito doesn't prevent it).
 - **DR7 — 4 weights (400, 500, 600, 700).** More weights add fonts to load; fewer flatten hierarchy. 4 is the balance.
@@ -28,19 +28,19 @@ Typography also carries hierarchy without relying on color — per [ADR 007](../
 
 | Scale step | Font size | Line-height | Rationale |
 |---|---|---|---|
-| `caption` | 11.2px | 1.40 (15.7px) | small text needs more leading for scannability |
-| `body-sm` | 12.3px | 1.50 (18.4px) | reading comfort for small body copy |
-| `body` | 14px | 1.50 (21px) | the reading comfort target per weave + Elisa |
-| `body-lg` | 17.5px | 1.50 (26.3px) | sustained reading |
-| `heading-sm` | 21.9px | 1.30 (28.5px) | transitional — not tight, not loose |
-| `heading` | 27.3px | 1.25 (34.1px) | headline balance |
-| `heading-lg` | 34.2px | 1.20 (41.0px) | editorial headline |
-| `display-sm` | 42.7px | 1.15 (49.1px) | display start |
-| `display` | 53.4px | 1.10 (58.7px) | display tight |
-| `display-lg` | 66.8px | 1.05 (70.1px) | tighter — big type reads crammed if loose |
-| `display-xl` | 83.5px | 1.00 (83.5px) | tightest — the piece carries by form, not leading |
+| `caption` | 12px | 1.40 (16.8px) | small text needs more leading for scannability |
+| `body-sm` | 14px | 1.50 (21px) | reading comfort for small body copy |
+| `body` | 16px | 1.50 (24px) | the reading comfort target per weave + Elisa |
+| `body-lg` | 18px | 1.50 (27px) | sustained reading |
+| `heading-sm` | 20px | 1.30 (26px) | transitional — not tight, not loose |
+| `heading` | 25px | 1.25 (31.3px) | headline balance |
+| `heading-lg` | 31.2px | 1.20 (37.5px) | editorial headline |
+| `display-sm` | 39.1px | 1.15 (44.9px) | display start |
+| `display` | 48.8px | 1.10 (53.7px) | display tight |
+| `display-lg` | 61px | 1.05 (64.1px) | tighter — big type reads crammed if loose |
+| `display-xl` | 76.3px | 1.00 (76.3px) | tightest — the piece carries by form, not leading |
 
-The pattern: body copy ≥ 14px holds at 1.5, heading sizes compress progressively toward 1.0 at display-xl. This mirrors Elisa's "interlineado proporcional al tamaño" principle — line-height is inversely proportional to size, bounded by 1.0 at the top and 1.5 at body.
+The pattern: body copy holds at 1.5, heading sizes compress progressively toward 1.0 at display-xl. This mirrors Elisa's "interlineado proporcional al tamaño" principle — line-height is inversely proportional to size, bounded by 1.0 at the top and 1.5 at body.
 - **DR10 — Sentence case is default; title case only for display.** Small UI labels, button text, body — all sentence case. Only display-sized headings may use title case for editorial contexts (opt-in).
 - **DR11 — No letter-spacing adjustments on body.** Outfit is designed with correct metrics. Body copy uses `letter-spacing: 0`. Display headings may use `letter-spacing: -0.02em` for optical balance. Document any exceptions.
 
@@ -91,10 +91,10 @@ The pattern: body copy ≥ 14px holds at 1.5, heading sizes compress progressive
 | DR1 | `tokens/primitives.json → font.family.primary` = `"Outfit", system-ui, sans-serif` |
 | DR2 | `tokens/semantic.json → text.body.{solid\|glass}.weight` |
 | DR3 | `scripts/contrast-pairs.mjs` + `$extensions.nito.a11y` on text tokens |
-| DR4 | `tokens/primitives.json → font.size.{caption\|body-sm\|body\|body-lg\|heading-sm\|heading\|heading-lg\|display-sm\|display\|display-lg\|display-xl}` |
-| DR7 | `tokens/primitives.json → font.weight.{regular\|medium\|semibold\|bold}` = 400/500/600/700 |
+| DR4 | `tokens/primitives.json → type.{caption\|body-sm\|body\|body-lg\|heading-sm\|heading\|heading-lg\|display-sm\|display\|display-lg\|display-xl}` |
+| DR7 | `tokens/primitives.json → type.weight-{400\|500\|600\|700}` = 400/500/600/700 |
 | DR8 | Storybook stories have `max-width: 65ch` containers for body examples |
-| DR9 | `tokens/primitives.json → font.lineHeight.{caption\|body-sm\|body\|body-lg\|heading-sm\|heading\|heading-lg\|display-sm\|display\|display-lg\|display-xl}` — one line-height token per font-size token |
+| DR9 | `tokens/primitives.json → type.leading-{caption\|body-sm\|body\|body-lg\|heading-sm\|heading\|heading-lg\|display-sm\|display\|display-lg\|display-xl}` — one line-height token per font-size token |
 
 ---
 

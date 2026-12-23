@@ -35,7 +35,7 @@
   box-shadow: var(--nito-shadow-rest);
   transition:
     transform var(--nito-motion-default) var(--nito-ease-glass),
-    box-shadow var(--nito-motion-default) ease-out;
+    box-shadow var(--nito-motion-default) var(--nito-ease-standard-out);
 }
 
 /* THE PLATE — covers metallic except rim */
@@ -46,12 +46,12 @@
   z-index: 0;
   border-radius: inherit;
   background-color: var(--nito-glass-plate-medium);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(var(--nito-locked-blur-medium));
+  -webkit-backdrop-filter: blur(var(--nito-locked-blur-medium));
   box-shadow:
     var(--nito-bevel-top),
     var(--nito-bevel-bottom);
-  transition: background-color var(--nito-motion-default) ease-out;
+  transition: background-color var(--nito-motion-default) var(--nito-ease-standard-out);
   pointer-events: none;
 }
 
@@ -71,7 +71,7 @@
   pointer-events: none;
   transition:
     background-position var(--nito-motion-shimmer) var(--nito-ease-in-out),
-    opacity var(--nito-motion-default) ease-out;
+    opacity var(--nito-motion-default) var(--nito-ease-standard-out);
 }
 
 /* ---- HIERARCHY ---- */
@@ -96,21 +96,21 @@
 
 /* ---- SIZE — the visible square shrinks, pointer target stays ---- */
 .root[data-size="xs"] {
-  inline-size: 32px;
-  block-size: 32px;
+  inline-size: var(--nito-size-control-xs);
+  block-size: var(--nito-size-control-xs);
   border-radius: calc(var(--nito-radius-3) * 0.75); /* keep proportion */
 }
 .root[data-size="s"] {
-  inline-size: 36px;
-  block-size: 36px;
+  inline-size: var(--nito-size-control-s);
+  block-size: var(--nito-size-control-s);
 }
 .root[data-size="m"] {
-  inline-size: 44px;
-  block-size: 44px;
+  inline-size: var(--nito-size-control-m);
+  block-size: var(--nito-size-control-m);
 }
 .root[data-size="l"] {
-  inline-size: 52px;
-  block-size: 52px;
+  inline-size: var(--nito-size-control-l);
+  block-size: var(--nito-size-control-l);
   border-radius: calc(var(--nito-radius-3) * 1.15);
 }
 
@@ -161,16 +161,16 @@
 
 /* ---- FOCUS ---- */
 .root:focus-visible {
-  outline: 2px solid transparent;
+  outline: var(--nito-focus-width) solid transparent;
   box-shadow:
-    0 0 0 2px var(--nito-focus-chrome-inner),
-    0 0 0 5px var(--nito-focus-chrome-outer),
+    0 0 0 var(--nito-focus-width) var(--nito-focus-chrome-inner),
+    0 0 0 var(--nito-focus-halo) var(--nito-focus-chrome-outer),
     var(--nito-shadow-rest);
 }
 .root[data-hierarchy="primary"]:focus-visible {
   box-shadow:
-    0 0 0 2px var(--nito-focus-gold-inner),
-    0 0 0 5px var(--nito-focus-gold-outer),
+    0 0 0 var(--nito-focus-width) var(--nito-focus-gold-inner),
+    0 0 0 var(--nito-focus-halo) var(--nito-focus-gold-outer),
     var(--nito-shadow-rest);
 }
 
@@ -215,10 +215,6 @@
   display: block;
 }
 
-.spinner {
-  animation: nito-spin 900ms linear infinite;
-}
-
 /* keyframes already declared by Button (global scope). Re-declared for safety
  * in isolation; CSS modules scope names — but keyframes at module scope are
  * renamed. So each component needs its own. */
@@ -227,14 +223,9 @@
   50%      { background-position: 100% 50%; }
 }
 
-@keyframes nito-spin {
-  to { transform: rotate(360deg); }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .root { animation: none; transition: none; }
   .root::after { display: none; }
-  .spinner { animation: none; }
 }
 
 @media (prefers-reduced-transparency: reduce) {

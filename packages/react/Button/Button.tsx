@@ -1,4 +1,5 @@
 import { forwardRef, type ButtonHTMLAttributes, type MouseEvent, type ReactNode } from "react";
+import { SpinnerGlyph } from "../internal/SpinnerGlyph";
 import styles from "./Button.module.css";
 
 type Size = "s" | "m" | "l";
@@ -59,7 +60,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     >
       {(iconStart || loading) && (
         <span data-part="icon-start" className={styles.iconStart} aria-hidden="true">
-          {loading ? <Spinner /> : iconStart}
+          {loading ? <SpinnerGlyph /> : iconStart}
         </span>
       )}
       <span data-part="label" className={styles.label}>
@@ -73,16 +74,3 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     </button>
   );
 });
-
-function Spinner() {
-  return (
-    <svg
-      className={styles.spinner}
-      viewBox="0 0 16 16"
-      width="1em"
-      height="1em"
-    >
-      <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeDasharray="28 10" />
-    </svg>
-  );
-}
