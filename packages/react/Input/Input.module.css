@@ -18,6 +18,7 @@
 
   box-sizing: border-box; /* the padding is part of the width, as in Select */
   inline-size: var(--nito-input-inline-size, var(--nito-size-field));
+  max-inline-size: 100%;
   min-block-size: var(--nito-space-touch-target);
   padding-inline: calc(var(--nito-space-3) * var(--nito-density));
 
@@ -102,6 +103,7 @@
   position: relative;
   z-index: 2;
   flex: 1;
+  align-self: stretch; /* the whole 44px takes the press, not only the text line */
   min-inline-size: 0;
   background: transparent;
   border: none;

@@ -72,7 +72,7 @@
     "needsReview": [
       "No sortable columns in v0.1. Column config could take `sortable: true` + an onSort callback; sorts are consumer-managed (headless pattern).",
       "No row selection. Future: `selectable: 'single' | 'multi'` + Checkbox in first column.",
-      "No pagination. Pair with a future Pagination component below the table.",
+      "No pagination. Put your own controls below the table; Pagination is not built yet.",
       "Clickable rows keep role=row, so a screen reader does not announce them as actionable. Put a real link or button in the first cell when the row action is the only way to reach something."
     ],
     "source": "Hand-written, no deps."

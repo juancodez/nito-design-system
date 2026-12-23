@@ -1,7 +1,7 @@
 {
   "$schema": "../../component.schema.json",
   "name": "FormField",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "tier": 3,
   "_doc": "Wrapper: label + child control + hint + error. Auto-wires id, aria-describedby, aria-invalid. Child must be a single React element (Input/Select/Checkbox/Switch/etc).",
   "intent": {
@@ -14,7 +14,7 @@
       "`optional` renders '(optional)' next to the label — visible counterpoint when required is the norm."
     ],
     "notFor": [
-      "Multiple controls in one field. Use a FieldGroup or Fieldset (future).",
+      "Multiple controls in one field. Use a <fieldset> with a <legend>.",
       "Standalone error messages. Use Toast or an inline error pattern."
     ]
   },
@@ -25,7 +25,7 @@
       "Put error text in product voice ('Please enter a valid email', not 'ValidationError: EMAIL_INVALID')."
     ],
     "donts": [
-      { "case": "Multiple children", "useInstead": "FieldGroup (future)", "why": "FormField uses Children.only; multiple children throws." }
+      { "case": "Multiple children", "useInstead": "<fieldset> with a <legend>", "why": "FormField uses Children.only; multiple children throws." }
     ],
     "related": [
       { "component": "Input",    "relation": "contains", "difference": "FormField is the wrapper; Input is the control." },
@@ -67,5 +67,5 @@
       "Checkbox groups have no component yet: several Checkboxes under one label need a CheckboxGroup (fieldset semantics)."
     ] },
 
-  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":4.97,"icon":5.19},"dark":{"text":4.83,"icon":5.39}}} } }
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":4.97,"icon":5.38},"dark":{"text":4.75,"icon":5.22}}} } }
 }

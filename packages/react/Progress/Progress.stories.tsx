@@ -10,10 +10,10 @@ const meta: Meta<typeof Progress> = {
 export default meta;
 type Story = StoryObj<typeof Progress>;
 
-export const Default: Story = { render: () => <div style={{ inlineSize: 320 }}><Progress label="Uploading drawings" value={64} /></div> };
+export const Default: Story = { render: () => <div style={{ inlineSize: "min(320px, 100vw - 2rem)" }}><Progress label="Uploading drawings" value={64} /></div> };
 export const Outcomes: Story = {
   render: () => (
-    <div style={{ inlineSize: 320, display: "grid", gap: 24 }}>
+    <div style={{ inlineSize: "min(320px, 100vw - 2rem)", display: "grid", gap: 24 }}>
       <Progress label="Files checked" value={2} max={5} valueText="2 of 5 files" />
       <Progress label="Backup" value={100} variant="success" valueText="Finished" />
       <Progress label="Storage" value={91} variant="warning" />
@@ -21,4 +21,4 @@ export const Outcomes: Story = {
     </div>
   ),
 };
-export const Indeterminate: Story = { render: () => <div style={{ inlineSize: 320 }}><Progress label="Preparing export" /></div> };
+export const Indeterminate: Story = { render: () => <div style={{ inlineSize: "min(320px, 100vw - 2rem)" }}><Progress label="Preparing export" /></div> };

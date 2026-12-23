@@ -6,6 +6,41 @@ Date-by-date log of everything done, what was achieved, why decisions were taken
 
 ---
 
+## 2026-12-23 (part 5) — Nito compared with its references
+
+### Done
+
+- Compared contracts, code and records with CHIP, BELLA and weave, and with our own rules. ADR 016.
+- **New checks:** `check:layout`, `check:system`, `check:contrast:reduced`. `check:contracts` now compares props both ways, rejects copied values, and requires a changelog per component. Site checks run at 1440, 1024, 768 and 320px.
+- **Changelogs** for all 26 components, rebuilt from git history.
+- Records corrected: shadows, touch targets, widths, and every mention of the `audit-tokens` skill that never existed.
+
+### Fixed in Nito
+
+- Touch: Select options, calendar days, the Input press area and small IconButtons are 44px.
+- Controls fill their FormField (0.3.0) and never exceed their container.
+- The calendar stays on screen on phones.
+- Portal navigation fits 320px. Light dim text passes 7:1.
+
+### Why
+
+A rule nobody checks drifts. The first runs of the new checks found all of the defects above.
+
+### Known gaps
+
+- No person has tested with a screen reader.
+- Focus visibility, reduced motion, forced colors and hover contrast are not automated.
+- Storybook sometimes reloads the page during a check. The cause is not found; the check repeats that story once and says so.
+- Skills folders are empty (Layer 5).
+
+### What's next
+
+1. CI for `npm run check`.
+2. Gaps from the findings: navigation, text styles, layout helpers, router links.
+3. NVDA + VoiceOver pass over the portal.
+
+---
+
 ## 2026-12-23 (part 4) — Test site and landing polish
 
 ### Done
@@ -23,7 +58,7 @@ Date-by-date log of everything done, what was achieved, why decisions were taken
 1. ✅ Every documented value is a token
 2. ✅ Every component has a contract, code, stories and passing checks
 3. ✅ Rules written for people and agents
-4. ⏳ A product built with it needs no workaround: portal built, 8 gaps open
+4. ⏳ A product built with it needs no workaround: portal built, 7 gaps open
 5. ⬜ Screen reader test by a person
 6. ⬜ Checks run on every pull request
 7. ⬜ Installable from npm, with versions and a changelog

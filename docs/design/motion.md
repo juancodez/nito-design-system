@@ -31,8 +31,8 @@ Motion must never be the sole carrier of information. Users with `prefers-reduce
 
 | Principle | Target | How to check |
 |---|---|---|
-| DR2 | every `transition-duration` reads from `motion.duration.*` | audit-tokens skill |
-| DR4 | every `transition-timing-function` reads from `motion.ease.*` | audit-tokens skill |
+| DR2 | every `transition-duration` reads from `motion.duration.*` | `check:contracts` |
+| DR4 | every `transition-timing-function` reads from `motion.ease.*` | Review |
 | DR5 | `prefers-reduced-motion: reduce` collapses durations | Playwright test |
 | DR6 | glass surfaces animate the inner highlight on press | Storybook interaction test |
 | DR7 | no `transition` on layout properties (`width`/`height`/`top`/`left`) | ESLint rule |

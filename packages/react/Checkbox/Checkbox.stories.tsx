@@ -100,7 +100,7 @@ export const InteractiveTriState: Story = {
 
 export const FormRow: Story = {
   render: () => (
-    <div style={{ display: "flex", flexDirection: "column", gap: 10, inlineSize: 320 }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: 10, inlineSize: "min(320px, 100vw - 2rem)" }}>
       <Checkbox defaultChecked>Remember me on this device</Checkbox>
       <Checkbox>Send me product updates (weekly)</Checkbox>
       <Checkbox required>I agree to the Terms and Privacy Policy</Checkbox>

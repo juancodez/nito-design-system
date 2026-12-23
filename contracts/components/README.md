@@ -10,13 +10,20 @@ One JSON file per component, written before its code. It says what the component
    - `axes`: only names and values from [`prop-canon.json`](../prop-canon.json), sizes without gaps.
    - `anatomy`: every part, in kebab-case. The code renders each as `data-part`.
    - `a11y`: role, focus, hit area, keys.
+   - Paints and bindings name tokens. A copied number goes stale.
+   - Guidance may name a component that does not exist only with "(not built yet)" beside it.
    - `meta.needsReview`: what you are unsure about. An empty list is a claim.
-3. **Build it** in `packages/react/<Name>/` and export it from `packages/react/index.ts`. Look in `packages/react/internal/` first: surface, spinner, hidden text and anchored panels exist.
-4. **Write stories** titled `Primitives/<Name>`, one per state that looks different. The browser checks read stories, so what has no story is not checked.
-5. **Test the keyboard** in `scripts/behavior-check.mjs` for anything the browser does not give you.
-6. **Run** `npm run check`, then `npm run check:contrast -- --write` to record the ratios.
+3. **Start `CHANGELOG.md`** beside it. The top entry is always the version in the contract.
+4. **Build it** in `packages/react/<Name>/` and export it from `packages/react/index.ts`. Look in `packages/react/internal/` first: surface, spinner, hidden text and anchored panels exist.
+5. **Write stories** titled `Primitives/<Name>`, one per state that looks different. The browser checks read stories, so what has no story is not checked.
+6. **Test the keyboard** in `scripts/behavior-check.mjs` for anything the browser does not give you.
+7. **Run** `npm run check`, then `npm run check:contrast -- --write` to record the ratios.
 
 [`docs/quality.md`](../../docs/quality.md) has the rules, [`docs/taste.md`](../../docs/taste.md) the look. [`Badge`](./Badge/Badge.contract.json) is a short example, [`Button`](./Button/Button.contract.json) a full one.
+
+## Props you don't list
+
+`id`, `name`, `value`, `className` and `aria-*` work on every component where they make sense, and native HTML attributes pass through. Every other prop in the code has to be in the contract, and the other way round. `check:contracts` compares both.
 
 ## Versions
 

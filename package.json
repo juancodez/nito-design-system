@@ -15,12 +15,15 @@
     "build:site": "npm run build -w @nito/www && npm run build -w @nito/react-sandbox -- --outDir ../www/dist/portal --emptyOutDir && npm run build-storybook -w @nito/storybook -- -o ../www/dist/storybook",
     "typecheck": "tsc --noEmit -p apps/storybook/tsconfig.json && tsc --noEmit -p apps/www/tsconfig.json && tsc --noEmit -p apps/react-sandbox/tsconfig.json",
     "check:contracts": "node scripts/contracts-check.mjs",
+    "check:system": "node scripts/system-check.mjs",
     "check:contrast": "node scripts/contrast-pairs.mjs",
+    "check:contrast:reduced": "node scripts/contrast-pairs.mjs --reduced",
     "check:a11y": "node scripts/a11y-check.mjs",
     "check:behavior": "node scripts/behavior-check.mjs",
+    "check:layout": "node scripts/layout-check.mjs",
     "check:www": "node scripts/www-check.mjs",
     "check:portal": "node scripts/portal-check.mjs",
-    "check": "npm run typecheck && npm run check:tokens && npm run check:contracts && npm run check:contrast && npm run check:a11y && npm run check:behavior"
+    "check": "npm run typecheck && npm run check:tokens && npm run check:contracts && npm run check:system && npm run check:contrast && npm run check:contrast:reduced && npm run check:a11y && npm run check:layout && npm run check:behavior"
   },
   "devDependencies": {
     "ajv": "^8.17.1",

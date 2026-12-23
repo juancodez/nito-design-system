@@ -1,7 +1,7 @@
 {
   "$schema": "../../component.schema.json",
   "name": "Accordion",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "tier": 3,
   "_doc": "Built on native <details>/<summary>: works before JavaScript loads and the browser's find-in-page opens the right item.",
   "intent": {
@@ -43,6 +43,7 @@
   },
   "axes": {},
   "props": {
+    "children": { "type": "node", "description": "AccordionItems in Accordion; the revealed content in AccordionItem." },
     "exclusive": {
       "type": "boolean",
       "default": false
@@ -130,5 +131,5 @@
     ]
   },
 
-  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":6.92,"icon":8.49},"dark":{"text":7.99,"icon":9}}} } }
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":7.26,"icon":8.9},"dark":{"text":7.99,"icon":9}}} } }
 }

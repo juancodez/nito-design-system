@@ -123,5 +123,5 @@
     ]
   },
 
-  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":15.76,"icon":8.57},"dark":{"text":13.65,"icon":8.51}}} } }
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":15.76,"icon":8.98},"dark":{"text":13.65,"icon":8.51}}} } }
 }

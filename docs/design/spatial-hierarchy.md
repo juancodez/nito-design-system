@@ -30,7 +30,7 @@ Space is how Nito groups content. A tight group of items on a glass surface read
 
 | Principle | Target | How to check |
 |---|---|---|
-| DR2 | every margin/gap/padding uses a `space.*` token | ESLint rule + audit-tokens |
+| DR2 | every margin/gap/padding uses a `space.*` token | `check:contracts` |
 | DR3 | every `space.*` token value is a multiple of 4 | schema check |
 | DR4 | 11 numeric tokens + 2 a11y tokens exist in `tokens/primitives.json` | schema check |
 | DR7 | `--nito-density` multiplier applies to all space tokens via `calc()` | CSS audit |

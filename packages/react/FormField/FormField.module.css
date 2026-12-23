@@ -1,5 +1,10 @@
+/* Controls fill their field; the field takes the width its layout gives it. */
 .root {
+  --nito-input-inline-size: 100%;
+  --nito-select-inline-size: 100%;
+  --nito-datepicker-inline-size: 100%;
   display: flex;
+  min-inline-size: 0; /* in a grid or row, the native input's own width must not win */
   flex-direction: column;
   gap: calc(var(--nito-space-1) * var(--nito-density));
   font-family: var(--nito-type-family-sans);

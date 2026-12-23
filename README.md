@@ -87,7 +87,7 @@ discovery-framework/         reusable DS questionnaire (fork for future DS)
 
 ```bash
 npm run storybook    # in one terminal; the browser checks read it
-npm run check        # in another: tokens, types, contracts, a11y, behavior, contrast
+npm run check        # in another: tokens, types, contracts, apps, contrast, a11y, layout, behavior
 ```
 
 `npm run check:www` audits the landing page the same way (needs `npm run www`).
@@ -97,6 +97,8 @@ The browser checks use your installed Chrome (set `CHROME_PATH` for another Chro
 
 - **axe-core** runs WCAG 2.0–2.2 A + AA rules on every story, in dark and light, at rest and with popups open. Stories are read from Storybook's index, so a new one is covered automatically.
 - **Contrast** is measured on rendered pixels, because axe cannot judge text on glass over moving metal. Worst ratios are recorded, dated, in each contract. ([ADR 013](docs/ADR/013-measured-contrast-and-token-pipeline.md))
+- **Layout**: 44px touch targets, no sideways scroll from 1440 down to 320px, nothing cut off when a reader widens the text spacing.
+- **System**: the landing page and the portal use only Nito's components and tokens. ([ADR 016](docs/ADR/016-documented-rules-are-checked.md))
 - **Behavior** drives real key presses: focus traps, grid navigation, type-ahead, timers.
 
 Not covered: hover-state contrast, and testing with real screen readers. Open points per component are in each contract's `meta.needsReview`.

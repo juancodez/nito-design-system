@@ -1,7 +1,7 @@
 {
   "$schema": "../../component.schema.json",
   "name": "Input",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "tier": 2,
 
   "_doc": "First form primitive (Fase 1 #2 per ADR 011). Container, not pressable. Inherits the ADR 012 metallic recipe with two deliberate departures: (1) rim stays chrome at rest — gold edges would read as 'pressable', which an input is NOT; (2) no hover shimmer — form controls shimmering on hover is user-hostile. Focus gets a gold ring (emphasis without changing the rim). Variant=danger paints the rim red for inline validation visuals.",
@@ -19,11 +19,11 @@
       "No visible label — labeling is FormField's job (Fase 3). Input exposes aria-label and aria-labelledby for standalone cases."
     ],
     "notFor": [
-      "Multi-line text. Use Textarea (future component).",
-      "Choosing from a fixed set. Use Select, Combobox, or RadioGroup.",
+      "Multi-line text. Use TextArea.",
+      "Choosing from a fixed set. Use Select, Combobox (not built yet), or RadioGroup.",
       "Rich-text editing. Use a dedicated editor component.",
       "Owning the label + hint + error text. That's FormField's job. Input is just the input control itself.",
-      "Autocomplete suggestions. Combobox handles that pattern."
+      "Autocomplete suggestions. Combobox (not built yet) handles that pattern."
     ]
   },
 
@@ -44,7 +44,7 @@
       },
       {
         "case": "Using Input for a dropdown of fixed options",
-        "useInstead": "Select or Combobox",
+        "useInstead": "Select or Combobox (not built yet)",
         "why": "Input accepts any text; Select constrains to options. Using Input for choice loses validation + keyboard discoverability."
       },
       {
@@ -65,9 +65,8 @@
     ],
     "related": [
       { "component": "FormField", "relation": "contained-by", "difference": "FormField wraps Input with label + hint + error rendering." },
-      { "component": "Textarea",  "relation": "similar",      "difference": "Multi-line variant; same visual recipe, different HTML element." },
-      { "component": "Select",    "relation": "alternative",  "difference": "Choose from fixed options, not free text entry." },
-      { "component": "Combobox",  "relation": "alternative",  "difference": "Free text + autocomplete suggestions. Use when options are known but typing is also valid." }
+      { "component": "TextArea",  "relation": "similar",      "difference": "Multi-line variant; same visual recipe, different HTML element." },
+      { "component": "Select",    "relation": "alternative",  "difference": "Choose from fixed options, not free text entry." }
     ]
   },
 
@@ -125,7 +124,7 @@
         "display":        "inline-flex",
         "align-items":    "center",
         "gap":            "var(--nito-space-2)",
-        "inline-size":    "var(--nito-input-inline-size, 240px)",
+        "inline-size":    "var(--nito-input-inline-size, var(--nito-size-field))",
         "min-block-size": "var(--nito-space-touch-target)",
         "padding-inline": "var(--nito-space-3)",
         "border":         "none",
@@ -209,5 +208,5 @@
 
   "figma": { "_doc": "Populated in Layer 6." },
 
-  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":4.83,"icon":5.19},"dark":{"text":4.83,"icon":5.3}}} } }
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":4.83,"icon":5.44},"dark":{"text":4.83,"icon":5.3}}} } }
 }

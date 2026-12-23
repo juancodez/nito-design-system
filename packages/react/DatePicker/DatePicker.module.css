@@ -4,6 +4,7 @@
   position: relative;
   display: inline-block;
   inline-size: var(--nito-datepicker-inline-size, var(--nito-size-field));
+  max-inline-size: 100%;
   font-family: var(--nito-type-family-sans);
 }
 
@@ -174,6 +175,18 @@
   color: var(--nito-text-disabled);
   text-decoration: line-through;
   cursor: not-allowed;
+}
+
+/* Touch: the gaps go to the days, so they are 44px from 360px screens up */
+@media (pointer: coarse) {
+  .panel {
+    inline-size: min(
+      calc(7 * var(--nito-size-control-m) + 2 * var(--nito-space-1) * var(--nito-density) + 2 * 1px),
+      calc(100vw - 2 * var(--nito-space-4))
+    );
+    padding-inline: calc(var(--nito-space-1) * var(--nito-density));
+  }
+  .week { column-gap: 0; }
 }
 
 @keyframes nito-panel-in {

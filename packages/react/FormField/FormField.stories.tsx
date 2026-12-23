@@ -15,7 +15,7 @@ type Story = StoryObj<typeof FormField>;
 
 export const Default: Story = {
   render: () => (
-    <div style={{ inlineSize: 320 }}>
+    <div style={{ inlineSize: "min(320px, 100vw - 2rem)" }}>
       <FormField label="Email address" hint="We'll never share your email.">
         <Input type="email" placeholder="you@example.com" />
       </FormField>
@@ -25,7 +25,7 @@ export const Default: Story = {
 
 export const Required: Story = {
   render: () => (
-    <div style={{ inlineSize: 320 }}>
+    <div style={{ inlineSize: "min(320px, 100vw - 2rem)" }}>
       <FormField label="Full name" required>
         <Input placeholder="Juan Gomez-Vara" />
       </FormField>
@@ -35,7 +35,7 @@ export const Required: Story = {
 
 export const WithError: Story = {
   render: () => (
-    <div style={{ inlineSize: 320 }}>
+    <div style={{ inlineSize: "min(320px, 100vw - 2rem)" }}>
       <FormField label="Email" error="Please enter a valid email address.">
         <Input type="email" defaultValue="not-an-email" />
       </FormField>
@@ -45,7 +45,7 @@ export const WithError: Story = {
 
 export const WithSelect: Story = {
   render: () => (
-    <div style={{ inlineSize: 320 }}>
+    <div style={{ inlineSize: "min(320px, 100vw - 2rem)" }}>
       <FormField label="Plan" hint="You can upgrade later." required>
         <Select options={[{value:"free",label:"Free"},{value:"pro",label:"Pro"},{value:"team",label:"Team"}]} placeholder="Pick plan" />
       </FormField>
@@ -55,7 +55,7 @@ export const WithSelect: Story = {
 
 export const Optional: Story = {
   render: () => (
-    <div style={{ inlineSize: 320 }}>
+    <div style={{ inlineSize: "min(320px, 100vw - 2rem)" }}>
       <FormField label="Company" optional hint="Visible on your invoice.">
         <Input placeholder="Acme Corp" />
       </FormField>

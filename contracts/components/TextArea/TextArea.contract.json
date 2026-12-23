@@ -1,7 +1,7 @@
 {
   "$schema": "../../component.schema.json",
   "name": "TextArea",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "tier": 2,
   "_doc": "Input's multi-line twin. Shares Input's stylesheet, so the two cannot drift apart.",
   "intent": {

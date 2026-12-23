@@ -6,10 +6,6 @@
   --s: var(--nito-density);
   caret-color: var(--nito-text-accent);
   scrollbar-color: var(--nito-text-dim) transparent;
-  /* GAP: controls have their own width instead of filling their field. */
-  --nito-input-inline-size: 100%;
-  --nito-select-inline-size: 100%;
-  --nito-datepicker-inline-size: 100%;
 }
 ::selection { background: var(--nito-text-accent); color: var(--nito-bg-canvas); }
 body {
@@ -92,6 +88,9 @@ small { display: block; }
 .signin { display: grid; place-items: center; min-block-size: 100dvh; padding: var(--nito-space-5) var(--nito-space-4); }
 .signin-inner { display: flex; flex-direction: column; gap: var(--nito-space-5); inline-size: min(100%, var(--nito-size-container-m)); max-inline-size: 26rem; }
 
+@media (max-width: 24rem) {
+  .nav-item > svg { display: none; } /* three words and a count need the width */
+}
 @media (min-width: 40rem) {
   .filters { inline-size: auto; grid-template-columns: repeat(2, 13rem); }
   .filters-start { grid-template-columns: repeat(2, 13rem) auto; justify-content: start; }

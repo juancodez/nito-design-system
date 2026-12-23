@@ -113,7 +113,7 @@ export const AllSizes: Story = {
 
 export const FormRow: Story = {
   render: () => (
-    <div style={{ display: "flex", flexDirection: "column", gap: 14, inlineSize: 320 }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: 14, inlineSize: "min(320px, 100vw - 2rem)" }}>
       <Select aria-label="Country" options={COUNTRIES} placeholder="Choose country" />
       <Select aria-label="Plan" options={PLANS} placeholder="Choose plan" />
     </div>

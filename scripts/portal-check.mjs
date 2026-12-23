@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /** Uses the client portal the way a client would, and runs axe-core on every page along the way:
- *  both themes, desktop and phone. Usage: npm run check:portal   Needs npm run portal, or set PORTAL_URL.
+ *  both themes, at 1440, 1024, 768 and 320px. Usage: npm run check:portal   Needs npm run portal, or set PORTAL_URL.
  *  SHOTS=folder also saves a screenshot of each stop. */
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -15,9 +15,9 @@ const review = new Set();
 let audits = 0;
 
 await Promise.all(
-  THEMES.flatMap((theme) => [1280, 390].map(async (width) => {
+  THEMES.flatMap((theme) => [1440, 1024, 768, 320].map(async (width) => {
     const where = `${theme} ${width}px`;
-    const context = await browser.newContext({ viewport: { width, height: 800 }, colorScheme: theme, reducedMotion: "reduce", hasTouch: width < 600 });
+    const context = await browser.newContext({ viewport: { width, height: 800 }, colorScheme: theme, reducedMotion: "reduce", hasTouch: width < 1000 });
     const page = await context.newPage();
     page.setDefaultTimeout(8000);
     page.on("pageerror", (e) => failures.push(`${where} script error: ${e.message}`));

@@ -157,7 +157,7 @@ export const Navegacion_Settings: Story = {
  * ============================================================ */
 export const EstadosVacios_EmptyTable: Story = {
   render: () => (
-    <div style={{ padding: 40, inlineSize: 800 }}>
+    <div style={{ padding: 40, boxSizing: "border-box", inlineSize: "min(800px, 100vw - 2rem)" }}>
       <h2 style={{ color: "var(--nito-text-interactive)", fontFamily: "Outfit, system-ui, sans-serif", margin: 0, marginBottom: 16 }}>Invoices</h2>
       <Table
         aria-label="Invoices"
@@ -183,7 +183,7 @@ export const EstadosVacios_EmptyTable: Story = {
 
 export const EstadosVacios_SearchNoResults: Story = {
   render: () => (
-    <div style={{ padding: 40, inlineSize: 600 }}>
+    <div style={{ padding: 40, boxSizing: "border-box", inlineSize: "min(600px, 100vw - 2rem)" }}>
       <Input iconStart={<SearchIcon />} defaultValue="metallic xyz" aria-label="Search" />
       <div style={{ marginTop: 40 }}>
         <EmptyState
@@ -248,7 +248,7 @@ export const Showcase: Story = {
     <div style={{ padding: 40, minHeight: "100vh", color: "var(--nito-text-interactive)", fontFamily: "Outfit, system-ui, sans-serif" }}>
       <h1 style={{ margin: 0, marginBottom: 20 }}>Nito Design System — 15 components</h1>
       <p style={{ color: "var(--nito-text-dim)", marginBottom: 30 }}>Fase 1 primitives + Fase 2 compounds + Fase 3 patterns.</p>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 40 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", gap: 40 }}>
         <div>
           <h2>Form primitives</h2>
           <div style={{ display: "flex", flexDirection: "column", gap: 10, maxWidth: 320 }}>

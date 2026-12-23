@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/** axe-core over the landing page: both themes, desktop and phone, every example tab and the dialog.
+/** axe-core over the landing page: both themes, at 1440, 1024, 768 and 320px, every example tab and the dialog.
  *  Usage: npm run check:www   Needs the page running (npm run www), or set WWW_URL. */
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -13,7 +13,7 @@ const review = new Set();
 let audits = 0;
 
 await Promise.all(
-  THEMES.flatMap((theme) => [1440, 390].map(async (width) => {
+  THEMES.flatMap((theme) => [1440, 1024, 768, 320].map(async (width) => {
     const where = `${theme} ${width}px`;
     const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: theme, reducedMotion: "reduce" });
     const page = await context.newPage();

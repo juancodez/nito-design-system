@@ -56,6 +56,14 @@ const tests = {
     assert.equal((await active(page)).role, "combobox");
     assert.match((await active(page)).text, /2027/);
   }],
+  "DatePicker: the calendar stays on a narrow screen": ["primitives-datepicker--default", async (page) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await keys(page, "Tab", "Enter");
+    await page.getByRole("grid").waitFor();
+    const { left, right } = await page.locator("[data-part=panel]").evaluate((n) => (n.getAnimations().forEach((a) => a.finish()), n.getBoundingClientRect().toJSON()));
+    await page.setViewportSize({ width: 1280, height: 800 });
+    assert.ok(left >= 0 && right <= 360, `panel spans ${left} to ${right}`);
+  }],
   "DatePicker: Escape on a month button closes": ["primitives-datepicker--default", async (page) => {
     await keys(page, "Tab", "Enter", "Shift+Tab", "Enter");
     assert.equal((await active(page)).label, "Next month", "month button keeps focus after paging");

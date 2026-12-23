@@ -21,7 +21,7 @@ h1, h2 { font-size: var(--www-display); font-weight: var(--nito-type-weight-600)
 h3 { font-size: var(--nito-type-heading-sm); font-weight: var(--nito-type-weight-600); line-height: var(--nito-type-leading-heading-sm); }
 p { color: var(--nito-text-dim); text-wrap: pretty; }
 a { color: var(--nito-text-interactive); text-underline-offset: 0.2em; text-decoration-color: var(--nito-text-accent); text-decoration-thickness: 1px; }
-a:hover { text-decoration-thickness: 2px; }
+a:hover { text-decoration-thickness: 0.125em; }
 a:focus-visible, .code:focus-visible {
   outline: var(--nito-focus-width) solid var(--nito-focus-chrome-inner);
   outline-offset: var(--nito-focus-offset);
@@ -46,9 +46,6 @@ a:focus-visible, .code:focus-visible {
 .brand { justify-self: start; font-size: var(--nito-type-heading-sm); font-weight: var(--nito-type-weight-600); }
 .header-end { justify-self: end; display: flex; align-items: center; gap: var(--nito-space-5); }
 
-/* Controls fill their panel. */
-.panel { --nito-input-inline-size: 100%; --nito-select-inline-size: 100%; --nito-datepicker-inline-size: 100%; }
-
 .nowrap { white-space: nowrap; }
 .stack { display: flex; flex-direction: column; gap: var(--nito-space-4); }
 .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: var(--nito-space-4); }
@@ -70,6 +67,7 @@ a:focus-visible, .code:focus-visible {
   padding: clamp(2rem, 7vh, 5rem) var(--nito-layout-gutter) 0;
 }
 .hero-copy { grid-column: 2; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.hero-copy .actions { justify-content: center; }
 .hero-copy .lede { max-inline-size: var(--nito-layout-measure); margin-block: var(--nito-space-5) var(--nito-space-6); }
 .hero-side { grid-row: 1; inline-size: 18.5rem; align-self: end; }
 .hero-left { grid-column: 1; justify-self: start; transform: translateY(5rem); }

@@ -30,7 +30,7 @@ Consistency is what makes 30 different components feel like one system. The glas
 
 | Principle | Target | How to check |
 |---|---|---|
-| DR1 | every value in a component contract appears in `prop-canon.json.glossary` | audit-tokens skill |
+| DR1 | every value in a component contract appears in `prop-canon.json.glossary` | `check:contracts` |
 | DR2 | shared axes resolve against `prop-canon.json.axes` | contract linter |
 | DR3 | component axis values are contiguous within the canon's ordered scale | contract linter |
 | DR5 | no component contract redefines `glass.*`, `metallic.*`, or `font.*` | audit |

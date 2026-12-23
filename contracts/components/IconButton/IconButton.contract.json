@@ -1,7 +1,7 @@
 {
   "$schema": "../../component.schema.json",
   "name": "IconButton",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "tier": 1,
 
   "_doc": "Button's icon-only cousin. Exists SO Button can enforce 'no icon-only use' at the type level: Button requires text children; IconButton requires aria-label. Both share the metallic recipe (ADR 012). IconButton adds xs size for compact chrome (toolbars, dense tables). Fase 1b per ADR 011.",
@@ -28,7 +28,7 @@
     "dos": [
       "Always provide aria-label with a verb describing the action: 'Open settings', 'Delete row', 'Search'.",
       "Use only icons with near-universal meaning (gear, trash, search, close, chevron). When in doubt, use Button with a text label.",
-      "Pair with a Tooltip showing the same words as aria-label for sighted users.",
+      "Use only icons people already know. If sighted users could misread it, use Button with a label.",
       "Use size='xs' only in dense chrome (toolbars, table rows); default to 's' or 'm' in open UI.",
       "For destructive IconButton (trash, delete), set variant='danger' + hierarchy='secondary'."
     ],
@@ -56,7 +56,6 @@
     ],
     "related": [
       { "component": "Button",  "relation": "similar",     "difference": "Button requires a text label; IconButton requires aria-label." },
-      { "component": "Tooltip", "relation": "contains",    "difference": "Every IconButton should be wrapped in a Tooltip showing the aria-label words to sighted users." },
       { "component": "Link",    "relation": "alternative", "difference": "Use Link with an icon for navigation; IconButton is for actions only." }
     ]
   },
@@ -153,10 +152,10 @@
     "whenAxis.hierarchy=secondary": { "background": "var(--nito-locked-metal-chrome-gradient)", "focus-ring": "0 0 0 var(--nito-focus-width) var(--nito-focus-chrome-inner), 0 0 0 var(--nito-focus-halo) var(--nito-focus-chrome-outer)" },
     "whenAxis.hierarchy=tertiary":  { "background": "transparent", "animation": "none", "box-shadow": "none", "hide-pseudo": "::before, ::after" },
 
-    "whenAxis.size=xs": { "inline-size": "var(--nito-size-control-xs)", "block-size": "var(--nito-size-control-xs)", "icon-size": "16px", "pointer-target-extends": "6px around (keeps 44x44 WCAG 2.5.5)" },
-    "whenAxis.size=s":  { "inline-size": "var(--nito-size-control-s)", "block-size": "var(--nito-size-control-s)", "icon-size": "18px", "pointer-target-extends": "4px around" },
-    "whenAxis.size=m":  { "inline-size": "var(--nito-size-control-m)", "block-size": "var(--nito-size-control-m)", "icon-size": "20px" },
-    "whenAxis.size=l":  { "inline-size": "var(--nito-size-control-l)", "block-size": "var(--nito-size-control-l)", "icon-size": "24px" }
+    "whenAxis.size=xs": { "inline-size": "var(--nito-size-control-xs)", "block-size": "var(--nito-size-control-xs)", "icon-size": "var(--nito-icon-s)", "pointer-target-extends": "to var(--nito-space-touch-target); on touch the square itself grows to it" },
+    "whenAxis.size=s":  { "inline-size": "var(--nito-size-control-s)", "block-size": "var(--nito-size-control-s)", "icon-size": "var(--nito-icon-m)", "pointer-target-extends": "to var(--nito-space-touch-target); on touch the square itself grows to it" },
+    "whenAxis.size=m":  { "inline-size": "var(--nito-size-control-m)", "block-size": "var(--nito-size-control-m)", "icon-size": "var(--nito-icon-l)" },
+    "whenAxis.size=l":  { "inline-size": "var(--nito-size-control-l)", "block-size": "var(--nito-size-control-l)", "icon-size": "var(--nito-icon-xl)" }
   },
 
   "a11y": {
@@ -173,7 +172,7 @@
       "label":    "REQUIRED. TypeScript-enforced via required prop.",
       "disabled": "aria-disabled=true when disabled OR loading (focusable when loading)",
       "loading":  "aria-busy=true when loading=true",
-      "tooltip":  "Consumers should wrap in a Tooltip with matching text for sighted users."
+      "tooltip":  "None yet. Tooltip (not built yet) will show the aria-label to sighted users."
     },
     "reducedMotion": "transition and drift animation → 0ms",
     "reducedTransparency": "Identity preserved per ADR 004 — plate opacity bumped, backdrop-filter dropped."
@@ -188,10 +187,10 @@
 
   "meta": {
     "needsReview": [
-      "Tooltip pairing is 'should' not 'must' — no mechanism enforces it. Possible future rule: lint for IconButton outside Tooltip wrapper.",
+      "Sighted mouse users get no words for the icon until Tooltip (not built yet) exists.",
       "Focus ring at xs size (32×32) may clip visually since the 5px outer ring extends past the pointer-target overflow. Needs visual audit.",
       "Default hierarchy is 'secondary' here but 'primary' on Button. Documented but consumers may trip. Consider a lint 'hierarchy' prop audit when IconButton is explicitly set to primary — likely a misuse.",
-      "xs and s extend their pointer target to 44px with an invisible pseudo-element. Neighbours closer than ~6px get overlapping targets; no lint catches that yet."
+      "With a mouse, xs and s extend their target to 44px with an invisible pseudo-element, so neighbours closer than ~6px overlap. On touch the square itself grows."
     ],
     "source": "Hand-written following Button v0.3.0 pattern. First component after Button; validates the schema can carry a second component without changes."
   },

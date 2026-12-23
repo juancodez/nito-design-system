@@ -79,4 +79,4 @@ Every component reads spacing as `calc(var(--nito-space-N, <fallback>) * var(--n
 - All component CSS uses `calc(var(--nito-space-N) * var(--nito-density))` for spacing
 - `docs/design/radius-and-density.md` — the user-facing override documentation
 - `AGENTS.md` — point consumers to the override pattern
-- `.claude/skills/audit-tokens/` — enforces that no `--nito-locked-*` variable is read for density/radius
+- `check:contracts` — fails when spacing ignores density or a locked variable is set (ADR 016)

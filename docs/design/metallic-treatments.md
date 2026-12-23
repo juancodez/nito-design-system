@@ -32,7 +32,7 @@ Metallic treatments are the companion to glass. Where glass is the fill, metal i
 | Principle | Target | How to check |
 |---|---|---|
 | DR1 | every metal token has ≥ 3 gradient stops | schema check in `tokens/primitives.json` |
-| DR3 | each metal has light + dark versions × 3 stops each | audit-tokens skill |
+| DR3 | each metal has light + dark versions × 3 stops each | Review |
 | DR4 | edge thickness is 1px Subtle, 1.5px Medium, 2px Strong | contract check against component size axis |
 | DR5 | focus ring contrast ≥ 3:1 vs adjacent | `scripts/contrast-pairs.mjs` |
 | DR6 | no component has a prop like `metal="danger"` | contract linter |
