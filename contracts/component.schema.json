@@ -238,6 +238,11 @@
           "description": "Visual channels this part paints. Values are concrete var(--nito-*) references, or null meaning 'declared but not yet wired'.",
           "additionalProperties": true
         },
+        "pseudo": {
+          "type": "object",
+          "description": "Parts painted by ::before / ::after (ADR 012 plate and shimmer). They have no element, so no data-part.",
+          "additionalProperties": true
+        },
         "parts": {
           "type": "object",
           "additionalProperties": { "$ref": "#/definitions/part" }

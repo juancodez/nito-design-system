@@ -18,7 +18,7 @@ const meta: Meta<typeof RadioGroup> = {
     docs: {
       description: {
         component: [
-          "Nito RadioGroup + Radio — mutually exclusive selection. Contracts: `RadioGroup.contract.json` + `Radio.contract.json` v0.1.0.",
+          "Nito RadioGroup + Radio — mutually exclusive selection. Contracts: `RadioGroup.contract.json` + `Radio.contract.json`.",
           "RadioGroup OWNS the name + value + change handler. Radios read from context.",
           "Visual: circular metallic (chrome rest / gold selected) with inner dot. Shares recipe with Checkbox; circular not rounded-square.",
         ].join("\n\n"),
@@ -95,6 +95,7 @@ export const AllSizes: Story = {
 };
 
 export const OverImage: Story = {
+  globals: { theme: "dark" }, // a dark image needs dark-theme ink for text outside the glass
   parameters: { backgrounds: { default: "image-backdrop" } },
   render: () => (
     <RadioGroup aria-label="Theme" defaultValue="auto">

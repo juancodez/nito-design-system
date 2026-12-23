@@ -19,7 +19,7 @@ const meta: Meta<typeof Checkbox> = {
     docs: {
       description: {
         component: [
-          "Nito Checkbox — tri-state selection. Contract: `contracts/components/Checkbox/Checkbox.contract.json` v0.1.0.",
+          "Nito Checkbox — tri-state selection. Contract: `contracts/components/Checkbox/Checkbox.contract.json`.",
           "**Gold metallic rim when checked** — reinforces 'ON' (unlike Input which keeps chrome on focus).",
           "**Mixed state is visual only** — set programmatically for parent checkboxes summarizing children. Clicking a mixed checkbox resolves to checked.",
           "Native `<label>` wraps the input — clicking label or box both toggle. No htmlFor plumbing needed.",
@@ -54,7 +54,7 @@ export const Invalid: Story = {
   render: (args) => (
     <div style={{ display: "inline-flex", flexDirection: "column", gap: 6 }}>
       <Checkbox {...args} />
-      <span id="tos-error" style={{ color: "#f87171", fontSize: 13, fontFamily: "Outfit, system-ui, sans-serif" }}>
+      <span id="tos-error" style={{ color: "var(--nito-danger-9)", fontSize: 13, fontFamily: "Outfit, system-ui, sans-serif" }}>
         You must accept the terms to continue.
       </span>
     </div>
@@ -109,6 +109,7 @@ export const FormRow: Story = {
 };
 
 export const OverImage: Story = {
+  globals: { theme: "dark" }, // a dark image needs dark-theme ink for text outside the glass
   parameters: { backgrounds: { default: "image-backdrop" } },
   render: () => (
     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -118,3 +119,5 @@ export const OverImage: Story = {
     </div>
   ),
 };
+
+export const Uncontrolled: Story = { args: { children: "Toggles without a checked prop", checked: undefined, defaultChecked: false } };

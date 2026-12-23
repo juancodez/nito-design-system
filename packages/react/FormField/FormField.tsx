@@ -21,7 +21,7 @@ export interface FormFieldProps {
 
 /**
  * Wraps any form control (Input, Select, Checkbox, Switch, etc.) with a label,
- * hint, and error. Wires aria-describedby + aria-invalid automatically.
+ * hint, and error. Wires the accessible name, aria-describedby, invalid and required.
  */
 export function FormField({
   label,
@@ -35,6 +35,7 @@ export function FormField({
 }: FormFieldProps) {
   const autoId = useId();
   const id = idProp ?? autoId;
+  const labelId = `${id}-field-label`;
   const hintId = hint ? `${id}-hint` : undefined;
   const errorId = error ? `${id}-error` : undefined;
   const describedBy = [hintId, errorId].filter(Boolean).join(" ") || undefined;
@@ -44,22 +45,24 @@ export function FormField({
   const enhancedControl = isValidElement(control)
     ? cloneElement(control as ReactElement<any>, {
         id,
-        "aria-describedby": describedBy,
-        "aria-invalid": error ? true : (control.props as any)["aria-invalid"],
-        invalid: error ? true : (control.props as any).invalid,
+        // Named by reference, not only <label for>: a radiogroup is a <div>, which `for` cannot name.
+        "aria-labelledby": (control.props as any)["aria-labelledby"] ?? labelId,
+        "aria-describedby":
+          [(control.props as any)["aria-describedby"], describedBy].filter(Boolean).join(" ") || undefined,
+        ...(error && (typeof control.type === "string" ? { "aria-invalid": true } : { invalid: true })),
         required: required ?? (control.props as any).required,
       })
     : control;
 
   return (
     <div data-part="root" className={[styles.root, className].filter(Boolean).join(" ")}>
-      <label htmlFor={id} data-part="label" className={styles.label}>
+      <label id={labelId} htmlFor={id} data-part="label" className={styles.label}>
         {label}
         {required && <span className={styles.required} aria-hidden="true"> *</span>}
         {optional && <span className={styles.optional}> (optional)</span>}
       </label>
       {enhancedControl}
-      {hint && !error && (
+      {hint && (
         <span id={hintId} data-part="hint" className={styles.hint}>{hint}</span>
       )}
       {error && (

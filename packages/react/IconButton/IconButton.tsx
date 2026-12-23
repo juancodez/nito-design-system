@@ -49,7 +49,8 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
       data-variant={variant}
       className={[styles.root, className].filter(Boolean).join(" ")}
       onClick={(event) => {
-        if (blocked) return;
+        // Loading keeps the button focusable, so a native submit has to be cancelled here.
+        if (blocked) return event.preventDefault();
         onPress?.(event);
       }}
       {...rest}
@@ -63,7 +64,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
 
 function Spinner() {
   return (
-    <svg className={styles.spinner} viewBox="0 0 16 16" width="1em" height="1em" role="img" aria-label="Loading">
+    <svg className={styles.spinner} viewBox="0 0 16 16" width="1em" height="1em">
       <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeDasharray="28 10" />
     </svg>
   );

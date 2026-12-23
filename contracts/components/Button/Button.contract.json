@@ -1,7 +1,7 @@
 {
   "$schema": "../../component.schema.json",
   "name": "Button",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "tier": 1,
 
   "_doc": "v0.3.0 — API unchanged; paint recipe upgraded to the gradient-under-inset technique (ADR 012). Metallic is now a 9-stop gradient + ::before plate + ::after shimmer, not a flat colored border. Proves the contract abstraction: consumers see no API change, identity goes from 'colored rim' to 'metallic material'.",
@@ -87,7 +87,7 @@
     "loading": {
       "type": "boolean",
       "default": false,
-      "description": "Action in progress. Spinner replaces iconStart at the same iconSize; aria-busy=true; button stays focusable but blocks activation."
+      "description": "Action in progress. Spinner replaces iconStart at the same iconSize; aria-busy=true; button stays focusable but blocks activation, including native form submit."
     },
     "fullWidth": {
       "type": "boolean",
@@ -284,11 +284,11 @@
       "icon-size":      "20"
     },
 
-    "whenAxis.variant=neutral":  { "intent-color": "var(--nito-action-neutral)" },
-    "whenAxis.variant=success":  { "intent-color": "var(--nito-action-success)" },
-    "whenAxis.variant=warning":  { "intent-color": "var(--nito-action-warning)" },
-    "whenAxis.variant=danger":   { "intent-color": "var(--nito-action-danger)" },
-    "whenAxis.variant=brand":    { "intent-color": "var(--nito-action-brand)", "note": "Consumer-overridable; defaults to chrome metallic — Nito has no brand color per ADR 007." }
+    "whenAxis.variant=neutral":  { "note": "The hierarchy's own metal, unchanged." },
+    "whenAxis.variant=success":  { "rim": "var(--nito-locked-metal-success-gradient)", "primary-wash": "var(--nito-success-3)", "tertiary-color": "var(--nito-success-9)" },
+    "whenAxis.variant=warning":  { "rim": "var(--nito-locked-metal-warning-gradient)", "primary-wash": "var(--nito-warning-3)", "tertiary-color": "var(--nito-warning-9)" },
+    "whenAxis.variant=danger":   { "rim": "var(--nito-locked-metal-danger-gradient)", "primary-wash": "var(--nito-danger-3)", "tertiary-color": "var(--nito-danger-9)" },
+    "whenAxis.variant=brand":    { "note": "Same as neutral — Nito has no brand color per ADR 007." }
   },
 
   "a11y": {
@@ -331,9 +331,7 @@
     "needsReview": [
       "Drift speed (8s) and amplitude (background-position 0→100%) are first-pass. On a page with 6+ buttons, cumulative motion may be distracting. Consider per-page `--nito-motion-drift: 0s` opt-out or a `density='calm'` preset.",
       "Shimmer streak is uniformly white at 0.45 alpha. On gold rim it reads neutral; on chrome rim it should probably be warmer. Consider two shimmer gradients (--nito-shimmer-warm, --nito-shimmer-cool) keyed to hierarchy.",
-      "`--nito-text-interactive` on plate contrast — glass plate is rgba(26,26,31,0.78) over the gold gradient. White text reads 12.9:1 against the darkest gradient stop, 2.1:1 against the lightest. Worst-ground-wins says fail. Need `scripts/contrast-pairs.mjs` to measure the actual plate color as rendered (semi-transparent over gradient), not the plate alone.",
-      "Tertiary has no glass at all — on a page with glass surfaces around it, tertiary Button looks disconnected. May need a `tertiary-on-glass` variant that inherits the parent's glass role. Open.",
-      "Light theme (data-theme='light') plate/bevel values exist in nito.preview.css but have not been visually audited. Likely need further tuning once Klaro consumes Nito and we see real screens."
+      "Tertiary has no glass at all — on a page with glass surfaces around it, tertiary Button looks disconnected. May need a `tertiary-on-glass` variant that inherits the parent's glass role. Open."
     ],
     "source": "Hand-written. Future BELLA-style extraction from the shipped React component is possible once Layer 4 token pipeline + scripts/spec-build.mjs land."
   },
@@ -342,5 +340,7 @@
     "_doc": "Populated in Layer 6. Will carry a `mismatch` block (stolen from BELLA) when code and Figma can disagree."
   },
 
-  "notes": "This contract is the first conformance test of Layer 2 tokens AND the first test of the v0.2 schema. Any missing var() reference the Layer-4 implementer hits should go into meta.needsReview — do not invent a token to fill the gap."
+  "notes": "This contract is the first conformance test of Layer 2 tokens AND the first test of the v0.2 schema. Any missing var() reference the Layer-4 implementer hits should go into meta.needsReview — do not invent a token to fill the gap.",
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"dark":{"text":6.26},"light":{"text":5.91}}} } }
 }

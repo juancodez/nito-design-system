@@ -62,13 +62,10 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
   const effectiveVariant: Variant = invalid ? "danger" : variant;
 
   // Mixed/indeterminate must be set via property; HTML has no attribute for it.
+  // Runs every render because the browser clears it on each click.
   useEffect(() => {
     if (internalRef.current) internalRef.current.indeterminate = mixed;
-  }, [mixed]);
-
-  // Current state for data-attrs (works for both controlled and uncontrolled).
-  const isChecked = checked ?? internalRef.current?.checked ?? defaultChecked ?? false;
-  const dataChecked = mixed ? "mixed" : isChecked ? "true" : "false";
+  });
 
   return (
     <label
@@ -76,7 +73,6 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
       data-part="root"
       data-size={size}
       data-variant={effectiveVariant}
-      data-checked={dataChecked}
       data-disabled={disabled || undefined}
       className={[styles.root, className].filter(Boolean).join(" ")}
     >
@@ -93,32 +89,31 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
         aria-invalid={invalid || variant === "danger" || undefined}
         aria-required={required || undefined}
         aria-label={ariaLabel}
-        aria-labelledby={ariaLabelledBy}
+        aria-labelledby={ariaLabelledBy && children ? `${ariaLabelledBy} ${id}-label` : ariaLabelledBy}
         aria-describedby={ariaDescribedBy}
         data-part="input"
         className={styles.input}
         onChange={(e) => onChange?.(e.target.checked, e)}
       />
       <span data-part="box" className={styles.box} aria-hidden="true">
-        {mixed ? (
-          <svg className={styles.mixedBar} viewBox="0 0 16 16" width="60%" height="60%">
-            <rect x="3" y="7" width="10" height="2" rx="1" fill="currentColor" />
-          </svg>
-        ) : isChecked ? (
-          <svg className={styles.tick} viewBox="0 0 16 16" width="70%" height="70%">
-            <path
-              d="M3.5 8.5 L7 12 L13 5"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        ) : null}
+        {/* Both marks always render; CSS shows one from the input's own :checked / :indeterminate
+            state, so uncontrolled use and form reset stay correct. */}
+        <svg data-part="mixed-bar" className={styles.mixedBar} viewBox="0 0 16 16" width="60%" height="60%">
+          <rect x="3" y="7" width="10" height="2" rx="1" fill="currentColor" />
+        </svg>
+        <svg data-part="tick" className={styles.tick} viewBox="0 0 16 16" width="70%" height="70%">
+          <path
+            d="M3.5 8.5 L7 12 L13 5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
       </span>
       {children && (
-        <span data-part="label" className={styles.label}>
+        <span id={`${id}-label`} data-part="label" className={styles.label}>
           {children}
         </span>
       )}

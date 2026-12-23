@@ -1,5 +1,5 @@
-/* Nito Button — v0.2.0.
- * Contract: contracts/components/Button/Button.contract.json v0.3.0
+/* Nito Button.
+ * Contract: contracts/components/Button/Button.contract.json
  * Technique: ADR 012 — metallic rim via gradient-under-inset.
  *
  * Layer anatomy (z-index):
@@ -18,38 +18,38 @@
   /* Layout */
   display: inline-flex;
   align-items: center;
-  gap: var(--nito-space-2, 8px);
+  gap: var(--nito-space-2);
 
-  min-block-size: var(--nito-space-touch-target, 44px);
-  padding-block: var(--nito-space-3, 12px);
-  padding-inline: var(--nito-space-4, 16px);
+  min-block-size: var(--nito-space-touch-target);
+  padding-block: var(--nito-space-3);
+  padding-inline: var(--nito-space-4);
 
   border: none;
-  border-radius: var(--nito-radius-3, 12px);
+  border-radius: var(--nito-radius-3);
 
   /* THE METALLIC — goes on the root directly. ::before covers all but
    * --nito-locked-edge-medium of it, so the gradient peeks around as the rim. */
   background: var(--nito-locked-metal-gold-gradient);
   background-size: 220% 100%;
   background-position: 0% 50%;
-  animation: nito-metal-drift var(--nito-motion-drift, 8s) var(--nito-ease-in-out, ease-in-out) infinite;
+  animation: nito-metal-drift var(--nito-motion-drift) var(--nito-ease-in-out) infinite;
 
   /* Typography */
-  color: var(--nito-text-interactive, #f5f5f8);
-  font-family: var(--nito-type-family-sans, "Outfit", system-ui, sans-serif);
-  font-size: var(--nito-type-body, 16px);
-  font-weight: var(--nito-type-weight-600, 600);
+  color: var(--nito-text-interactive);
+  font-family: var(--nito-type-family-sans);
+  font-size: var(--nito-type-body);
+  font-weight: var(--nito-type-weight-600);
   line-height: 1.25;
   white-space: nowrap;
 
   /* Depth */
-  box-shadow: var(--nito-shadow-rest, 0 8px 22px rgba(0, 0, 0, 0.16));
+  box-shadow: var(--nito-shadow-rest);
 
   cursor: pointer;
   user-select: none;
   transition:
-    transform var(--nito-motion-default, 200ms) var(--nito-ease-glass),
-    box-shadow var(--nito-motion-default, 200ms) ease-out;
+    transform var(--nito-motion-default) var(--nito-ease-glass),
+    box-shadow var(--nito-motion-default) ease-out;
 }
 
 /* THE PLATE — covers the metallic except for the rim thickness.
@@ -57,16 +57,16 @@
 .root::before {
   content: "";
   position: absolute;
-  inset: var(--nito-locked-edge-medium, 1.5px);
+  inset: var(--nito-locked-edge-medium);
   z-index: 0;
   border-radius: inherit;
-  background: var(--nito-glass-plate-medium, rgba(26, 26, 31, 0.78));
+  background-color: var(--nito-glass-plate-medium);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   box-shadow:
-    var(--nito-bevel-top, inset 0 1px 0 rgba(255, 255, 255, 0.28)),
-    var(--nito-bevel-bottom, inset 0 -1px 0 rgba(0, 0, 0, 0.16));
-  transition: background var(--nito-motion-default, 200ms) ease-out;
+    var(--nito-bevel-top),
+    var(--nito-bevel-bottom);
+  transition: background-color var(--nito-motion-default) ease-out;
   pointer-events: none;
 }
 
@@ -82,9 +82,9 @@
   background: linear-gradient(
     100deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.0) 35%,
-    rgba(255, 255, 255, 0.45) 50%,
-    rgba(255, 255, 255, 0.0) 65%,
+    transparent 35%,
+    var(--nito-shimmer) 50%,
+    transparent 65%,
     transparent 100%
   );
   transform: translateX(-140%) skewX(-18deg);
@@ -93,8 +93,8 @@
   opacity: 0;
   pointer-events: none;
   transition:
-    transform var(--nito-motion-shimmer, 2.4s) var(--nito-ease-in-out, ease-in-out),
-    opacity var(--nito-motion-default, 200ms) ease-out;
+    transform var(--nito-motion-shimmer) var(--nito-ease-in-out),
+    opacity var(--nito-motion-default) ease-out;
 }
 
 /* Content sits above pseudo-layers */
@@ -131,14 +131,14 @@
 
 /* ---- SIZE ---- */
 .root[data-size="s"] {
-  padding-block: var(--nito-space-2, 8px);
-  padding-inline: var(--nito-space-3, 12px);
-  font-size: var(--nito-type-body-sm, 14px);
+  padding-block: var(--nito-space-2);
+  padding-inline: var(--nito-space-3);
+  font-size: var(--nito-type-body-sm);
 }
 .root[data-size="l"] {
-  padding-block: var(--nito-space-4, 16px);
-  padding-inline: var(--nito-space-5, 20px);
-  font-size: var(--nito-type-body-lg, 18px);
+  padding-block: var(--nito-space-4);
+  padding-inline: var(--nito-space-5);
+  font-size: var(--nito-type-body-lg);
 }
 
 /* ---- FULL WIDTH ---- */
@@ -146,13 +146,27 @@
   inline-size: 100%;
 }
 
+/* ---- VARIANT — intent picks the metal, hierarchy picks how much of it ----
+ * brand keeps the default metal (ADR 007: Nito has no brand color). */
+.root[data-variant="success"]:not([data-hierarchy="tertiary"], :disabled) { background-image: var(--nito-locked-metal-success-gradient); }
+.root[data-variant="warning"]:not([data-hierarchy="tertiary"], :disabled) { background-image: var(--nito-locked-metal-warning-gradient); }
+.root[data-variant="danger"]:not([data-hierarchy="tertiary"], :disabled)  { background-image: var(--nito-locked-metal-danger-gradient); }
+
+.root[data-hierarchy="primary"][data-variant="success"]:not(:disabled)::before { background-image: linear-gradient(var(--nito-success-3), var(--nito-success-3)); }
+.root[data-hierarchy="primary"][data-variant="warning"]:not(:disabled)::before { background-image: linear-gradient(var(--nito-warning-3), var(--nito-warning-3)); }
+.root[data-hierarchy="primary"][data-variant="danger"]:not(:disabled)::before { background-image: linear-gradient(var(--nito-danger-3), var(--nito-danger-3)); }
+
+.root[data-hierarchy="tertiary"][data-variant="success"]:not(:disabled) { color: var(--nito-success-9); }
+.root[data-hierarchy="tertiary"][data-variant="warning"]:not(:disabled) { color: var(--nito-warning-9); }
+.root[data-hierarchy="tertiary"][data-variant="danger"]:not(:disabled)  { color: var(--nito-danger-9); }
+
 /* ---- HOVER ---- */
 .root:hover:not(:disabled):not([aria-busy="true"]) {
   transform: translateY(-1px);
-  box-shadow: var(--nito-shadow-hover, 0 10px 28px rgba(0, 0, 0, 0.22));
+  box-shadow: var(--nito-shadow-hover);
 }
 .root:hover:not(:disabled):not([aria-busy="true"])::before {
-  background: var(--nito-glass-plate-medium-hover, rgba(34, 34, 40, 0.78));
+  background-color: var(--nito-glass-plate-medium-hover);
 }
 .root:hover:not(:disabled):not([aria-busy="true"])::after {
   transform: translateX(260%) skewX(-18deg);
@@ -166,17 +180,17 @@
 
 /* ---- FOCUS — double ring via box-shadow (follows border-radius) ---- */
 .root:focus-visible {
-  outline: none;
+  outline: 2px solid transparent;
   box-shadow:
-    0 0 0 2px var(--nito-focus-gold-inner, #fbe6a8),
-    0 0 0 5px var(--nito-focus-gold-outer, rgba(251, 230, 168, 0.4)),
-    var(--nito-shadow-rest, 0 8px 22px rgba(0, 0, 0, 0.16));
+    0 0 0 2px var(--nito-focus-gold-inner),
+    0 0 0 5px var(--nito-focus-gold-outer),
+    var(--nito-shadow-rest);
 }
 .root[data-hierarchy="secondary"]:focus-visible {
   box-shadow:
-    0 0 0 2px var(--nito-focus-chrome-inner, #ffffff),
-    0 0 0 5px var(--nito-focus-chrome-outer, rgba(255, 255, 255, 0.4)),
-    var(--nito-shadow-rest, 0 8px 22px rgba(0, 0, 0, 0.16));
+    0 0 0 2px var(--nito-focus-chrome-inner),
+    0 0 0 5px var(--nito-focus-chrome-outer),
+    var(--nito-shadow-rest);
 }
 
 /* ---- DISABLED — NEVER opacity on whole element (loses WCAG contrast) ---- */
@@ -186,12 +200,14 @@
   animation: none;
 }
 .root:disabled {
-  background: var(--nito-metal-disabled, #44444a);
-  color: var(--nito-text-disabled, #6a6a74);
+  color: var(--nito-text-disabled);
   box-shadow: none;
 }
+.root:disabled:not([data-hierarchy="tertiary"]) {
+  background: var(--nito-metal-disabled);
+}
 .root:disabled::before {
-  background: var(--nito-glass-plate-disabled, rgba(26, 26, 31, 0.9));
+  background: var(--nito-glass-plate-disabled);
   box-shadow: none;
 }
 .root:disabled::after {
@@ -209,11 +225,11 @@
   color: inherit;
 }
 .root[data-size="s"] .iconStart,
-.root[data-size="s"] .iconEnd { font-size: 16px; }
+.root[data-size="s"] .iconEnd { font-size: var(--nito-icon-s); }
 .root[data-size="m"] .iconStart,
-.root[data-size="m"] .iconEnd { font-size: 18px; }
+.root[data-size="m"] .iconEnd { font-size: var(--nito-icon-m); }
 .root[data-size="l"] .iconStart,
-.root[data-size="l"] .iconEnd { font-size: 20px; }
+.root[data-size="l"] .iconEnd { font-size: var(--nito-icon-l); }
 
 .label {
   white-space: nowrap;
@@ -243,8 +259,12 @@
 /* ---- REDUCED TRANSPARENCY (ADR 004: identity preserved) ---- */
 @media (prefers-reduced-transparency: reduce) {
   .root::before {
-    background: var(--nito-glass-plate-medium-reduced, rgba(26, 26, 31, 0.94));
+    background: var(--nito-glass-plate-medium-reduced);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
+}
+
+@media (forced-colors: active) {
+  .root { border: 1px solid ButtonText; }
 }

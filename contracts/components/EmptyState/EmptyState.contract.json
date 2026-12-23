@@ -1,7 +1,7 @@
 {
   "$schema": "../../component.schema.json",
   "name": "EmptyState",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "tier": 3,
   "_doc": "Composition pattern — icon + title + description + action. Visible when a list/screen has no data.",
   "intent": {
@@ -23,6 +23,7 @@
   "props": {
     "icon":            { "type": "node" },
     "title":           { "type": "node" },
+    "headingLevel":    { "type": "number", "default": 3, "description": "2–6. Match the surrounding document outline." },
     "description":     { "type": "node" },
     "action":          { "type": "node" },
     "secondaryAction": { "type": "node" }
@@ -40,11 +41,13 @@
     }
   },
   "a11y": {
-    "role": "N/A (semantic h3 + p)",
+    "role": "N/A (semantic heading + p)",
     "focus": "action buttons",
     "hitArea": "N/A",
     "keyboard": { "default": "Tab reaches actions" },
     "aria": { "hidden": "icon is aria-hidden; title/description announced via native semantics" }
   },
-  "meta": { "needsReview": ["Icon sizing fixed at 48px; may need size axis for dense/sparse contexts."] }
+  "meta": { "needsReview": ["Icon sizing fixed at 48px; may need size axis for dense/sparse contexts."] },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"dark":{"text":8.77,"icon":6.33},"light":{"text":8.54,"icon":4.98}}} } }
 }

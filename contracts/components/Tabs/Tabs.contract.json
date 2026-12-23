@@ -1,7 +1,7 @@
 {
   "$schema": "../../component.schema.json",
   "name": "Tabs",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "tier": 3,
   "_doc": "Tabs + TabList + Tab + TabPanel composable pattern. Selected tab paints the gold metallic rectangle (first component using gold as a fill instead of a rim).",
   "intent": {
@@ -54,9 +54,11 @@
   "a11y": {
     "role": "tablist + tab + tabpanel",
     "focus": "roving tabindex on tabs",
-    "hitArea": "tabs ≥32px tall",
+    "hitArea": "tabs ≥44px tall",
     "keyboard": { "ArrowKeys": "cycle", "Home/End": "ends", "Tab": "exit tablist" },
     "aria": { "selected": "aria-selected", "controls": "aria-controls pointing to panel", "labelledby": "panel aria-labelledby points to tab" }
   },
-  "meta": { "needsReview": ["No manual-activation mode (where Arrow moves focus but doesn't select; Space selects). Deferred."] }
+  "meta": { "needsReview": ["No manual-activation mode (where Arrow moves focus but doesn't select; Space selects). Deferred."] },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"dark":{"text":8.3},"light":{"text":7.95}}} } }
 }

@@ -1,7 +1,7 @@
 {
   "$schema": "../../component.schema.json",
   "name": "Radio",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "tier": 2,
   "_doc": "One option in a mutually-exclusive group. Fase 1 #3b. Member-of RadioGroup (which owns selection + name). Visual: circular metallic (16/20/24px circle with gold when selected + inner dot). Shares the selection-primitive recipe with Checkbox — difference: circle not square, aria-checked true/false only (no mixed).",
 
@@ -38,8 +38,8 @@
   },
 
   "axes": {
-    "size":    { "values": ["s", "m", "l"], "default": "m" },
-    "variant": { "values": ["neutral", "danger"], "default": "neutral" }
+    "size":    { "values": ["s", "m", "l"], "default": "m", "description": "Set on RadioGroup." },
+    "variant": { "values": ["neutral", "danger"], "default": "neutral", "description": "Set on RadioGroup, through invalid." }
   },
 
   "props": {

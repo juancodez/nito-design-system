@@ -1,5 +1,5 @@
-/* Nito IconButton — v0.1.0.
- * Contract: contracts/components/IconButton/IconButton.contract.json v0.1.0
+/* Nito IconButton.
+ * Contract: contracts/components/IconButton/IconButton.contract.json
  * Shares ADR 012 metallic recipe with Button. Differences:
  *   - square aspect (no padding for text)
  *   - size xs/s shrink visible square; pointer-target extension keeps WCAG 2.5.5 floor
@@ -16,70 +16,62 @@
   justify-content: center;
 
   /* Square by default — size axis sets the box */
-  inline-size: var(--nito-space-touch-target, 44px);
-  block-size: var(--nito-space-touch-target, 44px);
+  inline-size: var(--nito-space-touch-target);
+  block-size: var(--nito-space-touch-target);
 
   border: none;
-  border-radius: var(--nito-radius-3, 12px);
+  border-radius: var(--nito-radius-3);
 
   /* DEFAULT = chrome (secondary). Primary overrides below. */
   background: var(--nito-locked-metal-chrome-gradient);
   background-size: 220% 100%;
   background-position: 0% 50%;
   background-origin: border-box;
-  animation: nito-metal-drift var(--nito-motion-drift, 8s) var(--nito-ease-in-out, ease-in-out) infinite;
+  animation: nito-metal-drift var(--nito-motion-drift) var(--nito-ease-in-out) infinite;
 
-  color: var(--nito-text-interactive, #f5f5f8);
+  color: var(--nito-text-interactive);
   cursor: pointer;
   user-select: none;
-  box-shadow: var(--nito-shadow-rest, 0 8px 22px rgba(0, 0, 0, 0.16));
+  box-shadow: var(--nito-shadow-rest);
   transition:
-    transform var(--nito-motion-default, 200ms) var(--nito-ease-glass),
-    box-shadow var(--nito-motion-default, 200ms) ease-out;
+    transform var(--nito-motion-default) var(--nito-ease-glass),
+    box-shadow var(--nito-motion-default) ease-out;
 }
 
 /* THE PLATE — covers metallic except rim */
 .root::before {
   content: "";
   position: absolute;
-  inset: var(--nito-locked-edge-medium, 1.5px);
+  inset: var(--nito-locked-edge-medium);
   z-index: 0;
   border-radius: inherit;
-  background: var(--nito-glass-plate-medium, rgba(26, 26, 31, 0.78));
+  background-color: var(--nito-glass-plate-medium);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   box-shadow:
-    var(--nito-bevel-top, inset 0 1px 0 rgba(255, 255, 255, 0.28)),
-    var(--nito-bevel-bottom, inset 0 -1px 0 rgba(0, 0, 0, 0.16));
-  transition: background var(--nito-motion-default, 200ms) ease-out;
+    var(--nito-bevel-top),
+    var(--nito-bevel-bottom);
+  transition: background-color var(--nito-motion-default) ease-out;
   pointer-events: none;
 }
 
-/* THE SHIMMER — hover-only sweep */
+/* THE SHIMMER — hover-only sweep. Moves its background, not itself: the root cannot clip
+ * (overflow is visible for the pointer target), so a moving layer would leak past the edge. */
 .root::after {
   content: "";
   position: absolute;
-  inset-block: 2px;
-  left: 0;
+  inset: var(--nito-locked-edge-medium);
   z-index: 1;
-  width: 40%;
   border-radius: inherit;
-  background: linear-gradient(
-    100deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0) 35%,
-    rgba(255, 255, 255, 0.45) 50%,
-    rgba(255, 255, 255, 0) 65%,
-    transparent 100%
-  );
-  transform: translateX(-140%) skewX(-18deg);
-  filter: blur(2px);
+  background: linear-gradient(100deg, transparent 35%, var(--nito-shimmer) 50%, transparent 65%) no-repeat;
+  background-size: 300% 100%;
+  background-position: 150% 0;
   mix-blend-mode: screen;
   opacity: 0;
   pointer-events: none;
   transition:
-    transform var(--nito-motion-shimmer, 2.4s) var(--nito-ease-in-out, ease-in-out),
-    opacity var(--nito-motion-default, 200ms) ease-out;
+    background-position var(--nito-motion-shimmer) var(--nito-ease-in-out),
+    opacity var(--nito-motion-default) ease-out;
 }
 
 /* ---- HIERARCHY ---- */
@@ -106,7 +98,7 @@
 .root[data-size="xs"] {
   inline-size: 32px;
   block-size: 32px;
-  border-radius: calc(var(--nito-radius-3, 12px) * 0.75); /* keep proportion */
+  border-radius: calc(var(--nito-radius-3) * 0.75); /* keep proportion */
 }
 .root[data-size="s"] {
   inline-size: 36px;
@@ -119,36 +111,46 @@
 .root[data-size="l"] {
   inline-size: 52px;
   block-size: 52px;
-  border-radius: calc(var(--nito-radius-3, 12px) * 1.15);
+  border-radius: calc(var(--nito-radius-3) * 1.15);
 }
 
-/* Pointer-target extension for sub-44 sizes (WCAG 2.5.5).
- * Adds an invisible hit area beyond the visible square. */
-.root[data-size="xs"]::before,
-.root[data-size="s"]::before {
-  /* plate stays visible-only */
+/* xs/s draw smaller than 44px; this invisible square keeps the pointer target at 44px.
+ * Neighbours need a gap of at least 6px so targets do not overlap. */
+.root[data-size="xs"] .icon::after,
+.root[data-size="s"] .icon::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: var(--nito-space-touch-target);
+  block-size: var(--nito-space-touch-target);
+  transform: translate(-50%, -50%);
 }
-.root[data-size="xs"],
-.root[data-size="s"] {
-  /* Use outline:hit-area overflow via a boxed shadow trick — or simpler:
-     wrap the pointer target via ::after only if size<44.
-     ponytail: for now, just enlarge via explicit pseudo. */
-}
-.root[data-size="xs"] {
-  /* Visible 32x32 with a 6px invisible extension via padding on parent inline-flex container.
-     Simpler: just document that at xs, callers should ensure 6px gap around IconButton. */
-}
+
+/* ---- VARIANT — intent picks the metal, hierarchy picks how much of it ----
+ * brand keeps the default metal (ADR 007: Nito has no brand color). */
+.root[data-variant="success"]:not([data-hierarchy="tertiary"], :disabled) { background-image: var(--nito-locked-metal-success-gradient); }
+.root[data-variant="warning"]:not([data-hierarchy="tertiary"], :disabled) { background-image: var(--nito-locked-metal-warning-gradient); }
+.root[data-variant="danger"]:not([data-hierarchy="tertiary"], :disabled)  { background-image: var(--nito-locked-metal-danger-gradient); }
+
+.root[data-hierarchy="primary"][data-variant="success"]:not(:disabled)::before { background-image: linear-gradient(var(--nito-success-3), var(--nito-success-3)); }
+.root[data-hierarchy="primary"][data-variant="warning"]:not(:disabled)::before { background-image: linear-gradient(var(--nito-warning-3), var(--nito-warning-3)); }
+.root[data-hierarchy="primary"][data-variant="danger"]:not(:disabled)::before { background-image: linear-gradient(var(--nito-danger-3), var(--nito-danger-3)); }
+
+.root[data-hierarchy="tertiary"][data-variant="success"]:not(:disabled) { color: var(--nito-success-9); }
+.root[data-hierarchy="tertiary"][data-variant="warning"]:not(:disabled) { color: var(--nito-warning-9); }
+.root[data-hierarchy="tertiary"][data-variant="danger"]:not(:disabled)  { color: var(--nito-danger-9); }
 
 /* ---- HOVER ---- */
 .root:hover:not(:disabled):not([aria-busy="true"]) {
   transform: translateY(-1px);
-  box-shadow: var(--nito-shadow-hover, 0 10px 28px rgba(0, 0, 0, 0.22));
+  box-shadow: var(--nito-shadow-hover);
 }
 .root:hover:not(:disabled):not([aria-busy="true"])::before {
-  background: var(--nito-glass-plate-medium-hover, rgba(34, 34, 40, 0.78));
+  background-color: var(--nito-glass-plate-medium-hover);
 }
 .root:hover:not(:disabled):not([aria-busy="true"])::after {
-  transform: translateX(260%) skewX(-18deg);
+  background-position: -50% 0;
   opacity: 1;
 }
 
@@ -159,17 +161,17 @@
 
 /* ---- FOCUS ---- */
 .root:focus-visible {
-  outline: none;
+  outline: 2px solid transparent;
   box-shadow:
-    0 0 0 2px var(--nito-focus-chrome-inner, #ffffff),
-    0 0 0 5px var(--nito-focus-chrome-outer, rgba(255, 255, 255, 0.4)),
-    var(--nito-shadow-rest, 0 8px 22px rgba(0, 0, 0, 0.16));
+    0 0 0 2px var(--nito-focus-chrome-inner),
+    0 0 0 5px var(--nito-focus-chrome-outer),
+    var(--nito-shadow-rest);
 }
 .root[data-hierarchy="primary"]:focus-visible {
   box-shadow:
-    0 0 0 2px var(--nito-focus-gold-inner, #fbe6a8),
-    0 0 0 5px var(--nito-focus-gold-outer, rgba(251, 230, 168, 0.4)),
-    var(--nito-shadow-rest, 0 8px 22px rgba(0, 0, 0, 0.16));
+    0 0 0 2px var(--nito-focus-gold-inner),
+    0 0 0 5px var(--nito-focus-gold-outer),
+    var(--nito-shadow-rest);
 }
 
 /* ---- DISABLED ---- */
@@ -179,12 +181,14 @@
   animation: none;
 }
 .root:disabled {
-  background: var(--nito-metal-disabled, #44444a);
-  color: var(--nito-text-disabled, #6a6a74);
+  color: var(--nito-text-disabled);
   box-shadow: none;
 }
+.root:disabled:not([data-hierarchy="tertiary"]) {
+  background: var(--nito-metal-disabled);
+}
 .root:disabled::before {
-  background: var(--nito-glass-plate-disabled, rgba(26, 26, 31, 0.9));
+  background: var(--nito-glass-plate-disabled);
   box-shadow: none;
 }
 .root:disabled::after {
@@ -199,12 +203,12 @@
   align-items: center;
   justify-content: center;
   color: inherit;
-  font-size: 20px; /* m default */
+  font-size: var(--nito-icon-l); /* m default */
   line-height: 1;
 }
-.root[data-size="xs"] .icon { font-size: 16px; }
-.root[data-size="s"] .icon { font-size: 18px; }
-.root[data-size="l"] .icon { font-size: 24px; }
+.root[data-size="xs"] .icon { font-size: var(--nito-icon-s); }
+.root[data-size="s"] .icon { font-size: var(--nito-icon-m); }
+.root[data-size="l"] .icon { font-size: var(--nito-icon-xl); }
 .icon svg {
   width: 1em;
   height: 1em;
@@ -235,8 +239,12 @@
 
 @media (prefers-reduced-transparency: reduce) {
   .root::before {
-    background: var(--nito-glass-plate-medium-reduced, rgba(26, 26, 31, 0.94));
+    background: var(--nito-glass-plate-medium-reduced);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
+}
+
+@media (forced-colors: active) {
+  .root { border: 1px solid ButtonText; }
 }

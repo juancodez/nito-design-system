@@ -1,5 +1,5 @@
-/* Nito Checkbox — v0.1.0.
- * Contract: contracts/components/Checkbox/Checkbox.contract.json v0.1.0
+/* Nito Checkbox.
+ * Contract: contracts/components/Checkbox/Checkbox.contract.json
  * ADR 012 metallic recipe adapted for a selection toggle:
  *   - Chrome rim at rest; GOLD rim when checked OR mixed (warm metal = ON)
  *   - No shimmer (form control, like Input)
@@ -7,20 +7,22 @@
  */
 
 .root {
+  position: relative; /* contains the hidden input so focusing it never scrolls the page */
+  min-block-size: var(--nito-space-target-min);
   display: inline-flex;
   align-items: center;
-  gap: var(--nito-space-2, 8px);
+  gap: var(--nito-space-2);
   cursor: pointer;
   user-select: none;
-  color: var(--nito-text-interactive, #f5f5f8);
-  font-family: var(--nito-type-family-sans, "Outfit", system-ui, sans-serif);
-  font-size: var(--nito-type-body, 16px);
-  font-weight: var(--nito-type-weight-500, 500);
+  color: var(--nito-text-interactive);
+  font-family: var(--nito-type-family-sans);
+  font-size: var(--nito-type-body);
+  font-weight: var(--nito-type-weight-500);
   line-height: 1.25;
 }
 .root[data-disabled] {
   cursor: not-allowed;
-  color: var(--nito-text-disabled, #6a6a74);
+  color: var(--nito-text-disabled);
 }
 
 /* ---- Native input: visually hidden, focus-reachable ---- */
@@ -45,15 +47,15 @@
 
   inline-size: var(--nito-checkbox-size, 20px);
   block-size: var(--nito-checkbox-size, 20px);
-  border-radius: 6px;
+  border-radius: var(--nito-radius-1);
 
   background: var(--nito-locked-metal-chrome-gradient);
   background-size: 220% 100%;
   background-position: 0% 50%;
-  animation: nito-metal-drift var(--nito-motion-drift, 8s) var(--nito-ease-in-out, ease-in-out) infinite;
+  animation: nito-metal-drift var(--nito-motion-drift) var(--nito-ease-in-out) infinite;
 
-  box-shadow: var(--nito-shadow-rest, 0 4px 10px rgba(0, 0, 0, 0.14));
-  transition: box-shadow var(--nito-motion-default, 200ms) ease-out;
+  box-shadow: var(--nito-shadow-rest);
+  transition: box-shadow var(--nito-motion-default) ease-out;
 
   display: inline-flex;
   align-items: center;
@@ -63,63 +65,63 @@
 .box::before {
   content: "";
   position: absolute;
-  inset: var(--nito-locked-edge-medium, 1.5px);
+  inset: var(--nito-locked-edge-medium);
   z-index: 0;
   border-radius: inherit;
-  background: var(--nito-glass-plate-medium, rgba(26, 26, 31, 0.78));
+  background: var(--nito-glass-plate-medium);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   box-shadow:
-    var(--nito-bevel-top, inset 0 1px 0 rgba(255, 255, 255, 0.28)),
-    var(--nito-bevel-bottom, inset 0 -1px 0 rgba(0, 0, 0, 0.16));
+    var(--nito-bevel-top),
+    var(--nito-bevel-bottom);
   pointer-events: none;
 }
 
 /* ---- SIZE ---- */
 .root[data-size="s"] {
-  font-size: var(--nito-type-body-sm, 14px);
+  font-size: var(--nito-type-body-sm);
 }
 .root[data-size="s"] .box {
   inline-size: 16px;
   block-size: 16px;
-  border-radius: 5px;
+  border-radius: var(--nito-radius-1);
 }
 .root[data-size="l"] {
-  font-size: var(--nito-type-body-lg, 18px);
+  font-size: var(--nito-type-body-lg);
 }
 .root[data-size="l"] .box {
   inline-size: 24px;
   block-size: 24px;
-  border-radius: 7px;
+  border-radius: var(--nito-radius-1);
 }
 
 /* ---- CHECKED + MIXED — gold rim ---- */
-.root[data-checked="true"] .box,
-.root[data-checked="mixed"] .box {
+.input:checked + .box,
+.input:indeterminate + .box {
   background: var(--nito-locked-metal-gold-gradient);
   background-size: 220% 100%;
 }
 
 /* ---- VARIANT=DANGER / INVALID ---- */
 .root[data-variant="danger"] .box {
-  background: var(--nito-locked-metal-danger-gradient, var(--nito-locked-metal-chrome-gradient));
+  background: var(--nito-locked-metal-danger-gradient);
 }
 
 /* ---- FOCUS — ring on the box when the hidden input has focus-visible ---- */
 .input:focus-visible + .box {
   box-shadow:
-    0 0 0 2px var(--nito-focus-gold-inner, #fbe6a8),
-    0 0 0 5px var(--nito-focus-gold-outer, rgba(251, 230, 168, 0.4)),
-    var(--nito-shadow-rest, 0 4px 10px rgba(0, 0, 0, 0.14));
+    0 0 0 2px var(--nito-focus-gold-inner),
+    0 0 0 5px var(--nito-focus-gold-outer),
+    var(--nito-shadow-rest);
 }
 
 /* ---- DISABLED ---- */
 .input:disabled + .box {
-  background: var(--nito-metal-disabled, #44444a);
+  background: var(--nito-metal-disabled);
   animation: none;
 }
 .input:disabled + .box::before {
-  background: var(--nito-glass-plate-disabled, rgba(26, 26, 31, 0.9));
+  background: var(--nito-glass-plate-disabled);
 }
 
 /* ---- TICK + MIXED BAR ---- */
@@ -127,8 +129,16 @@
 .mixedBar {
   position: relative;
   z-index: 2;
-  color: var(--nito-text-interactive, #f5f5f8);
+  color: var(--nito-text-interactive);
+  display: none;
+}
+.input:checked:not(:indeterminate) + .box .tick,
+.input:indeterminate + .box .mixedBar {
   display: block;
+}
+.input:disabled + .box .tick,
+.input:disabled + .box .mixedBar {
+  color: var(--nito-text-disabled);
 }
 
 /* ---- LABEL ---- */
@@ -146,8 +156,22 @@
 }
 @media (prefers-reduced-transparency: reduce) {
   .box::before {
-    background: var(--nito-glass-plate-medium-reduced, rgba(26, 26, 31, 0.94));
+    background: var(--nito-glass-plate-medium-reduced);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
+}
+
+/* Touch: full 44px target without loosening the layout for mouse users */
+@media (pointer: coarse) {
+  .root { min-block-size: var(--nito-space-touch-target); }
+}
+
+/* Forced colors drop gradients and shadows — draw the control with system colors */
+@media (forced-colors: active) {
+  .box { border: 1px solid ButtonText; }
+  .input:checked + .box { border-color: Highlight; }
+  .input:focus-visible + .box { outline: 2px solid Highlight; outline-offset: 2px; }
+  .tick, .mixedBar { color: Highlight; }
+  .input:disabled + .box { border-color: GrayText; }
 }

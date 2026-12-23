@@ -1,7 +1,7 @@
 {
   "$schema": "../../component.schema.json",
   "name": "DatePicker",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "tier": 3,
   "_doc": "Trigger + floating calendar panel. Zero deps. Month-grid keyboard nav (WAI-ARIA 'grid' pattern lite): arrow keys move day, PageUp/Dn move month, Home/End jump to month edges. Monday-first week. Selected date paints a gold tile.",
 
@@ -53,6 +53,8 @@
     "placeholder":  { "type": "string", "default": "Select date" },
     "disabled":     { "type": "boolean", "default": false },
     "invalid":      { "type": "boolean", "default": false },
+    "required":     { "type": "boolean", "default": false },
+    "weekStartsOn": { "type": "number", "default": 1, "description": "0 = Sunday … 6 = Saturday." },
     "format":       { "type": "node", "description": "Intl.DateTimeFormatOptions for the trigger label." },
     "locale":       { "type": "string", "description": "BCP-47 locale tag; defaults to browser locale." }
   },
@@ -65,7 +67,7 @@
     "invalid":       { "kind": "authored",  "control": "consumer" }
   },
 
-  "dismisses": { "state": "open", "on": ["escape", "outside-press"] },
+  "dismisses": { "state": "open", "on": ["escape", "outside-press", "focus-leave"] },
 
   "anatomy": {
     "root": {
@@ -82,15 +84,15 @@
   },
 
   "a11y": {
-    "role": "button (trigger) + dialog (panel) + grid (day grid)",
-    "focus": "double-ring on trigger; focused day has outline inside grid",
-    "hitArea": "trigger ≥44x44; days aspect-ratio 1:1 with min ~32x32 at m",
+    "role": "combobox (trigger) + dialog (panel) + grid (day grid)",
+    "focus": "double-ring on trigger; DOM focus moves into the grid on open, follows the arrow keys, and returns to the trigger on close",
+    "hitArea": "trigger ≥44x44; days and month buttons 36x36",
     "keyboard": {
-      "Space/Enter on trigger": "open",
+      "Space/Enter/ArrowDown on trigger": "open",
       "ArrowLeft/Right": "day ±1",
       "ArrowUp/Down":    "day ±7 (previous/next week)",
-      "PageUp/Down":     "month ±1",
-      "Home/End":        "start/end of current month",
+      "PageUp/Down":     "month ±1, same day (clamped); with Shift, year ±1",
+      "Home/End":        "start/end of the week",
       "Enter/Space on day": "commit",
       "Escape":          "close"
     },
@@ -99,18 +101,19 @@
       "haspopup": "aria-haspopup='dialog'",
       "selected": "aria-selected on committed day",
       "current":  "aria-current='date' on today",
-      "disabled": "aria-disabled on out-of-range days"
+      "disabled": "aria-disabled on out-of-range days — focusable, not committable", "day": "aria-label carries the full localized date", "month": "month label is aria-live=polite and names the grid"
     }
   },
 
   "meta": {
     "needsReview": [
-      "Monday-first week hard-coded. Locales where week starts Sunday (US) will misalign. Needs weekStartsOn prop.",
       "No type-ahead for jumping to a specific year (e.g. typing '2030' doesn't jump).",
       "No year picker or decade view — only month nav. Long jumps need many PageUp/Down presses.",
-      "Day label shows digit only; screen reader announces just the number. Should be announced via aria-label with full date ('December 20, 2026').",
-      "Panel doesn't flip above on viewport bottom overflow — same limitation as Select; add floating-ui later."
+      "Day cells and month buttons are 36px: above the WCAG 2.2 AA minimum (24px) but below Nito's own 44px target (accessibility.md DR7). A 7-column grid at 44px needs a wider panel — decide with a touch layout.",
+      "UI strings ('Choose date', 'Previous month', 'Next month') are English only; dates and weekdays follow `locale`."
     ],
     "source": "Hand-written; no deps."
-  }
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":4.97,"icon":4.98},"dark":{"text":4.83,"icon":5.3}}} } }
 }

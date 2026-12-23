@@ -2,7 +2,7 @@
 
 > Signature liquid-glass identity you can't accidentally break, with edges and density you can tune without leaving the system.
 
-Nito is a **contract-first, AI-ready design system** with a locked glass + metallic visual identity. 14 components, all rendering live in Storybook, all passing WCAG 2.1 AA + 2.2 AA.
+Nito is a **contract-first, AI-ready design system** with a locked glass + metallic visual identity. 15 components, all rendering live in Storybook, checked against WCAG 2.2 AA in both themes.
 
 ![Nito Button hierarchies](apps/storybook/screenshots/dark-hierarchies.png)
 
@@ -13,7 +13,7 @@ Nito is a **contract-first, AI-ready design system** with a locked glass + metal
 - **Dual glass from day 1.** Light + dark modes behave fundamentally differently. ([ADR 002](docs/ADR/002-dual-glass-theming.md))
 - **Metallic rim technique.** 9-stop gradient + ::before plate inset — the "border" is a sliver of a 9-stop gradient, not a flat colored line. ([ADR 012](docs/ADR/012-metallic-rim-via-gradient-under-inset.md))
 
-## What's in the box (14 components)
+## What's in the box (15 components)
 
 | Phase | Components |
 |---|---|
@@ -26,8 +26,7 @@ Plus a **Patterns** story set demonstrating: Login form, Signup, Settings with T
 ## Run Storybook
 
 ```bash
-cd apps/storybook
-npm install          # ~45s first time
+npm install          # once, from the repository root
 npm run storybook    # opens http://localhost:6006
 ```
 
@@ -43,33 +42,48 @@ contracts/                   THE PRODUCT
   brand.md                   Layer 1 output
   prop-canon.json            axes registry + glossary
   component.schema.json      JSON Schema for every contract
-  components/<Name>/         one contract per component (14 of them)
-  conformance/               shared behaviors (dismissal, linear-navigation)
+  components/<Name>/         one contract per component (15 of them)
+  conformance/               shared behaviors (dismissal, linear-navigation, overlay-positioning)
 
-tokens/                      DTCG primitives → variables
-  nito.preview.css           starter tokens (pending Style Dictionary)
+tokens/                      DTCG JSON → variables.css (npm run tokens)
+  primitives.json            raw ramps
+  semantic.json              decisions, dark + light
+  variables.css              GENERATED, never hand-edit
 
 packages/
-  react/<Name>/              React implementation (14 components)
+  react/<Name>/              React implementation (15 components)
 
 apps/
   storybook/                 workbench + published docs
 
 docs/
-  ADR/                       12 Architecture Decision Records
+  ADR/                       13 Architecture Decision Records
   design/                    12 design records (accessibility, glass, metallic, etc.)
 
 scripts/
-  a11y-check.mjs             axe-core audit — 0 WCAG violations across ~100 stories
+  build-tokens.mjs           JSON → variables.css
+  contracts-check.mjs        contracts valid, match the code, no raw values
+  a11y-check.mjs             axe-core, every story, both themes, popups open
+  contrast-pairs.mjs         contrast measured on rendered pixels
+  behavior-check.mjs         keyboard and focus tests
 
 discovery-framework/         reusable DS questionnaire (fork for future DS)
 ```
 
-## A11y
+## Checks
 
-Every component passes `node scripts/a11y-check.mjs` — WCAG 2.1 AA + 2.2 AA via axe-core 4.10, run against every story headlessly. See [AGENTS.md](AGENTS.md) for the per-component gate.
+```bash
+npm run storybook    # in one terminal; the browser checks read it
+npm run check        # in another: tokens, types, contracts, a11y, behavior, contrast
+```
 
-The audit records 0 violations across 14 components. Incomplete findings (color-contrast through transparent glass over gradients) are explicitly deferred to a future `scripts/contrast-pairs.mjs`.
+The browser checks use your installed Chrome (set `CHROME_PATH` for another Chromium).
+
+- **axe-core** runs WCAG 2.0–2.2 A + AA rules on every story, in dark and light, at rest and with popups open. Stories are read from Storybook's index, so a new one is covered automatically.
+- **Contrast** is measured on rendered pixels, because axe cannot judge text on glass over moving metal. Worst ratios are recorded, dated, in each contract. ([ADR 013](docs/ADR/013-measured-contrast-and-token-pipeline.md))
+- **Behavior** drives real key presses: focus traps, grid navigation, type-ahead, timers.
+
+Not covered: hover-state contrast, and testing with real screen readers. Open points per component are in each contract's `meta.needsReview`.
 
 ## Methodology
 
@@ -87,10 +101,9 @@ See [`references/Patterns-of-DS-and-References.md`](references/Patterns-of-DS-an
 
 ## What's next (not v1 yet)
 
-- `scripts/contrast-pairs.mjs` — measure contrast through semi-transparent plate
-- Style Dictionary pipeline (replace `tokens/nito.preview.css`)
-- Light theme tuning
-- Viewport-flip positioning for Select / DatePicker panels (floating-ui)
+- Screen reader pass (NVDA, VoiceOver)
+- CI running `npm run check`
+- A build step so `@nito/react` can be published
 - Figma parity (Layer 6)
 - Governance + v1 release (Layer 7)
 

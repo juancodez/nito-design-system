@@ -1,4 +1,13 @@
-import { forwardRef, type ReactNode } from "react";
+import {
+  forwardRef,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ForwardedRef,
+  type ReactElement,
+  type ReactNode,
+} from "react";
 import styles from "./Table.module.css";
 
 type Size = "s" | "m" | "l";
@@ -37,8 +46,26 @@ function TableInner<T>(
     className,
     "aria-label": ariaLabel,
   }: TableProps<T>,
-  ref: React.ForwardedRef<HTMLDivElement>,
+  ref: ForwardedRef<HTMLDivElement>,
 ) {
+  const captionId = useId();
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const [scrolls, setScrolls] = useState(false);
+
+  // A scrolling container must be reachable by keyboard; a non-scrolling one should not be a tab stop.
+  useEffect(() => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const observer = new ResizeObserver(() =>
+      setScrolls(el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight),
+    );
+    observer.observe(el);
+    if (el.firstElementChild) observer.observe(el.firstElementChild);
+    return () => observer.disconnect();
+  }, []);
+
+  const name = { "aria-label": ariaLabel, "aria-labelledby": !ariaLabel && caption ? captionId : undefined };
+
   return (
     <div
       ref={ref}
@@ -46,8 +73,14 @@ function TableInner<T>(
       data-size={size}
       className={[styles.root, className].filter(Boolean).join(" ")}
     >
+      <div
+        ref={scrollerRef}
+        data-part="scroller"
+        className={styles.scroller}
+        {...(scrolls && { tabIndex: 0, role: "region", ...name })}
+      >
       <table className={styles.table} aria-label={ariaLabel}>
-        {caption && <caption className={styles.caption}>{caption}</caption>}
+        {caption && <caption id={captionId} className={styles.caption}>{caption}</caption>}
         <thead data-part="head" data-sticky={stickyHeader || undefined} className={styles.head}>
           <tr>
             {columns.map((col) => (
@@ -75,7 +108,22 @@ function TableInner<T>(
                 key={rowKey(row, i)}
                 data-part="row"
                 data-clickable={onRowClick ? true : undefined}
-                onClick={onRowClick ? () => onRowClick(row, i) : undefined}
+                tabIndex={onRowClick ? 0 : undefined}
+                onClick={
+                  onRowClick &&
+                  ((e) => {
+                    // A control inside the row handles its own click.
+                    if (!(e.target as Element).closest("a, button, input, select, textarea, label")) onRowClick(row, i);
+                  })
+                }
+                onKeyDown={
+                  onRowClick &&
+                  ((e) => {
+                    if (e.target !== e.currentTarget || (e.key !== "Enter" && e.key !== " ")) return;
+                    e.preventDefault();
+                    onRowClick(row, i);
+                  })
+                }
                 className={styles.row}
               >
                 {columns.map((col) => (
@@ -93,10 +141,11 @@ function TableInner<T>(
           )}
         </tbody>
       </table>
+      </div>
     </div>
   );
 }
 
 export const Table = forwardRef(TableInner) as <T>(
-  props: TableProps<T> & { ref?: React.ForwardedRef<HTMLDivElement> },
-) => React.ReactElement;
+  props: TableProps<T> & { ref?: ForwardedRef<HTMLDivElement> },
+) => ReactElement;

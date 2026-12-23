@@ -5,17 +5,17 @@ Workbench for Nito components. BELLA-pattern: Storybook 8 + Vite + a11y addon + 
 ## Run
 
 ```bash
-cd apps/storybook
-npm install          # first time, ~45s
+# from the repository root
+npm install          # first time
 npm run storybook    # opens http://localhost:6006
 ```
 
 ## What loads
 
-- **Stories**: every `*.stories.tsx` under `packages/react/` (currently just `Button`).
-- **Tokens**: `tokens/nito.preview.css` is loaded globally via `.storybook/preview.ts`. Starter values; replace with the generated `tokens/variables.css` when Style Dictionary emits it.
+- **Stories**: every `*.stories.tsx` under `packages/react/`.
+- **Tokens**: the generated `tokens/variables.css` is loaded globally via `.storybook/preview.ts`. Change the JSON and run `npm run tokens`.
 - **Themes**: `data-theme="dark"` (default) and `data-theme="light"` toggle via the Themes addon.
-- **Backgrounds**: `nito-dark` / `nito-light` / `image-backdrop` (to test glass over images).
+- **Backgrounds**: the canvas follows the theme; `image-backdrop` tests glass over images.
 - **a11y**: axe-core via `@storybook/addon-a11y`.
 
 ## Build
