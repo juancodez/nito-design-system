@@ -1,0 +1,19 @@
+import { forwardRef, type HTMLAttributes, type ReactNode } from "react";
+import { cx } from "../internal/cx";
+import styles from "./Stat.module.css";
+
+export interface StatProps extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
+  label: ReactNode;
+  value: ReactNode;
+  detail?: ReactNode;
+}
+
+export const Stat = forwardRef<HTMLDivElement, StatProps>(function Stat({ label, value, detail, className, ...rest }, ref) {
+  return (
+    <div ref={ref} {...rest} data-part="root" className={cx(styles.root, className)}>
+      <p data-part="label" className={styles.label}>{label}</p>
+      <p data-part="value" className={styles.value}>{value}</p>
+      {detail && <div data-part="detail" className={styles.detail}>{detail}</div>}
+    </div>
+  );
+});

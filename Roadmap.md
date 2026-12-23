@@ -6,6 +6,40 @@ Date-by-date log of everything done, what was achieved, why decisions were taken
 
 ---
 
+## 2026-12-23 (part 6) — Third wave: 51 components
+
+### Done
+
+- **25 new components**, each with contract, changelog, code and stories. List and reasons in [ADR 017](docs/ADR/017-third-component-wave.md).
+- **Changed:** Table can stack on narrow screens (0.3.0), Toast limits how many show (0.3.0), Link, Card and Breadcrumb work with a router (0.2.0). Dialog and Drawer share one modal.
+- **Portal** rebuilt on the new components. Most of its own CSS is gone.
+- **Landing page:** counts components from the contracts, shows the new choices and menu, uses CodeBlock.
+
+### Fixed in the checks
+
+- Storybook's random reloads: it reloads itself when a story is replaced before it finishes. The checks now wait for it.
+- `check:contrast` measured the invisible number inside a range input. It also photographs only the area with text now.
+- `check:a11y` names the stories that need review when there are few.
+
+### Why
+
+The portal had to write its own navigation, text styles and layout. Any product would, and each would differ.
+
+### Known gaps
+
+- No person has tested with a screen reader.
+- Focus visibility, reduced motion, forced colors and hover contrast are not automated.
+- Select and DatePicker still measure their panel once per open.
+- Skills folders are empty (Layer 5).
+
+### What's next
+
+1. CI for `npm run check`.
+2. NVDA + VoiceOver pass over the portal.
+3. A build step so `@nito/react` can be published.
+
+---
+
 ## 2026-12-23 (part 5) — Nito compared with its references
 
 ### Done

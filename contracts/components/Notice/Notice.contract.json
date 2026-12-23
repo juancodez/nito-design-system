@@ -1,0 +1,135 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "Notice",
+  "version": "0.1.0",
+  "tier": 3,
+  "intent": {
+    "purpose": "A message that belongs to this page and stays until it is solved or dismissed.",
+    "behaviour": [
+      "Sits in the page and takes space.",
+      "An icon and the words carry the meaning; color only supports them."
+    ],
+    "notFor": [
+      "The result of an action. Use Toast.",
+      "An error in one field. Use FormField."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Say what happened and what to do.",
+      "Pass role='status', or role='alert' if urgent, when it appears after the page loaded."
+    ],
+    "donts": [
+      {
+        "case": "'Saved'",
+        "useInstead": "Toast",
+        "why": "It is over in a moment."
+      }
+    ],
+    "related": [
+      {
+        "component": "Toast",
+        "relation": "alternative",
+        "difference": "Toast floats and leaves by itself."
+      },
+      {
+        "component": "EmptyState",
+        "relation": "similar",
+        "difference": "EmptyState replaces missing content."
+      }
+    ]
+  },
+  "axes": {
+    "variant": {
+      "values": [
+        "neutral",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "default": "neutral"
+    }
+  },
+  "props": {
+    "onDismiss": {
+      "type": "function",
+      "description": "Shows the close button. The consumer removes the Notice."
+    },
+    "dismissLabel": {
+      "type": "string",
+      "default": "Dismiss"
+    }
+  },
+  "states": {
+    "focus-visible": {
+      "kind": "intrinsic",
+      "control": "internal",
+      "description": "Keyboard focus. 2px ring, 3:1 against the ground."
+    }
+  },
+  "slots": {
+    "title": {
+      "accepts": "text",
+      "part": "title",
+      "required": true
+    },
+    "children": {
+      "accepts": "text",
+      "part": "body"
+    },
+    "action": {
+      "accepts": "Button or Link",
+      "part": "action"
+    }
+  },
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "div",
+      "paints": {
+        "background": "var(--nito-glass-plate-strong)",
+        "tint": "var(--nito-info-3)",
+        "border-radius": "var(--nito-radius-3)",
+        "border": "var(--nito-hairline)"
+      },
+      "parts": {
+        "icon": {
+          "part": "icon",
+          "element": "span"
+        },
+        "title": {
+          "part": "title",
+          "element": "p"
+        },
+        "body": {
+          "part": "body",
+          "element": "div"
+        },
+        "action": {
+          "part": "action",
+          "element": "div"
+        },
+        "dismiss": {
+          "part": "dismiss",
+          "element": "span",
+          "description": "Holds an IconButton."
+        }
+      }
+    }
+  },
+  "a11y": {
+    "role": "none by default; role is passed through",
+    "focus": "action and dismiss",
+    "hitArea": "dismiss 44x44",
+    "keyboard": {
+      "Enter / Space": "act or dismiss"
+    }
+  },
+  "meta": {
+    "needsReview": [
+      "Where focus goes after dismissing is left to the consumer."
+    ]
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":9.73,"icon":5.36},"dark":{"text":9.04,"icon":5.28}}} } }
+}

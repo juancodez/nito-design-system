@@ -275,6 +275,24 @@ Every architectural decision in Nito traces back to at least one reference. This
 
 ---
 
+## The rest of a general-purpose set (2026-12-23)
+
+**Decision:** 25 more components, chosen by comparing CHIP's list with ours and with what the client portal had to build by hand.
+
+**Sources:**
+- **CHIP** — which components a complete set has. Its product screens were left out.
+- **Ariakit** — keyboard and focus behavior of Menu, Combobox, Popover and Tooltip; state exposed as data attributes.
+- **Elisa Castro** — order: primitives, then compounds, then patterns.
+- **Cristian Morales (weave)** — contract and changelog before code.
+- **Diana Wolosin** — guidance that names what to use instead.
+- **Our portal** — [`docs/test-site-findings.md`](../docs/test-site-findings.md).
+
+**Why:** Each product was going to write its own navigation, text styles and layout, and forget density in some of them.
+
+**Where in Nito:** [ADR 017](../docs/ADR/017-third-component-wave.md), `contracts/components/`, `packages/react/internal/useFloating.ts`
+
+---
+
 ## Reference index
 
 | Reference | Role | Key patterns borrowed |

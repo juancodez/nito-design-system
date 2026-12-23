@@ -1,0 +1,142 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "Pagination",
+  "version": "0.1.0",
+  "tier": 3,
+  "intent": {
+    "purpose": "Moves through a long list one page at a time.",
+    "behaviour": [
+      "Shows the first, last and current page with its neighbours; gaps become an ellipsis.",
+      "Previous and next are disabled at the ends.",
+      "In a narrow container the numbers give way to '3 / 12'."
+    ],
+    "notFor": [
+      "Steps of a form. Use Steps.",
+      "A list short enough to show whole."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Keep the page in the address, so Back works."
+    ],
+    "donts": [
+      {
+        "case": "Two pages",
+        "useInstead": "none",
+        "why": "Show everything on one."
+      }
+    ],
+    "related": [
+      {
+        "component": "Steps",
+        "relation": "similar",
+        "difference": "Steps have names and an order to finish."
+      }
+    ]
+  },
+  "axes": {},
+  "props": {
+    "page": {
+      "type": "number",
+      "description": "From 1."
+    },
+    "pageCount": {
+      "type": "number"
+    },
+    "onChange": {
+      "type": "function",
+      "description": "(page) => void"
+    },
+    "previousLabel": {
+      "type": "string",
+      "default": "Previous page"
+    },
+    "nextLabel": {
+      "type": "string",
+      "default": "Next page"
+    },
+    "pageLabel": {
+      "type": "function",
+      "description": "(page) => string. Name of a page button. Defaults to 'Page 3'."
+    }
+  },
+  "states": {
+    "hover": {
+      "kind": "intrinsic",
+      "control": "internal"
+    },
+    "focus-visible": {
+      "kind": "intrinsic",
+      "control": "internal",
+      "description": "Keyboard focus. 2px ring, 3:1 against the ground."
+    },
+    "disabled": {
+      "kind": "intrinsic",
+      "control": "consumer"
+    }
+  },
+  "slots": {},
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "nav",
+      "parts": {
+        "list": {
+          "part": "list",
+          "element": "ul",
+          "parts": {
+            "page": {
+              "part": "page",
+              "element": "button",
+              "paints": {
+                "border-radius": "var(--nito-radius-2)",
+                "current": "var(--nito-locked-metal-gold-fill)",
+                "current-color": "var(--nito-text-on-gold)"
+              }
+            },
+            "gap": {
+              "part": "gap",
+              "element": "span",
+              "paints": {
+                "color": "var(--nito-text-dim)"
+              }
+            }
+          }
+        },
+        "previous": {
+          "part": "previous",
+          "element": "span",
+          "description": "Holds an IconButton."
+        },
+        "next": {
+          "part": "next",
+          "element": "span",
+          "description": "Holds an IconButton."
+        },
+        "position": {
+          "part": "position",
+          "element": "span",
+          "description": "'3 / 12', in place of the list when the container is narrow."
+        }
+      }
+    }
+  },
+  "a11y": {
+    "role": "navigation",
+    "focus": "each button",
+    "hitArea": "36px with a mouse, 44px on touch",
+    "keyboard": {
+      "Enter / Space": "go to the page"
+    },
+    "aria": {
+      "page": "aria-current=page"
+    }
+  },
+  "meta": {
+    "needsReview": [
+      "Buttons, not links: pages cannot be opened in a new tab."
+    ]
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":8.87,"icon":15.84},"dark":{"text":8.87,"icon":15.93}}} } }
+}

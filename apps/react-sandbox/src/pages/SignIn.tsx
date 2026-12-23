@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Button, Card, Checkbox, FormField, Input } from "@nito/react";
+import { Button, Card, Checkbox, FormField, Heading, Input, Stack, Text } from "@nito/react";
 
 export function SignIn({ onSignIn }: { onSignIn: () => void }) {
   const [email, setEmail] = useState("ines@harbour.example");
@@ -26,9 +26,10 @@ export function SignIn({ onSignIn }: { onSignIn: () => void }) {
     <main className="signin">
       <div className="signin-inner">
         <p className="brand"><span className="brand-dot" aria-hidden="true" />Marea</p>
-        <h1>See where your projects stand</h1>
+        <Heading level={1}>See where your projects stand</Heading>
         <Card>
-          <form className="stack" noValidate onSubmit={submit}>
+          <form noValidate onSubmit={submit}>
+            <Stack>
             <FormField label="Email" required error={tried && errors.email}>
               <Input type="email" autoComplete="off" value={email} onChange={(e) => setEmail(e.target.value)} />
             </FormField>
@@ -37,9 +38,10 @@ export function SignIn({ onSignIn }: { onSignIn: () => void }) {
             </FormField>
             <Checkbox defaultChecked>Keep me signed in on this device</Checkbox>
             <Button type="submit" fullWidth loading={busy}>Sign in</Button>
+            </Stack>
           </form>
         </Card>
-        <p className="foot">This is a demo. Any email and code work, and nothing is sent.</p>
+        <Text size="s" dim>This is a demo. Any email and code work, and nothing is sent.</Text>
       </div>
     </main>
   );

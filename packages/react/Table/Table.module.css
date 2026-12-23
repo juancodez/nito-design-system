@@ -113,6 +113,22 @@
 .root[data-size="l"] .th,
 .root[data-size="l"] .td { padding: calc(var(--nito-space-4) * var(--nito-density)) calc(var(--nito-space-5) * var(--nito-density)); }
 
+/* Stacked: below 40rem of its own width, a row reads as a block of "header, value" lines. */
+.cellLabel { display: none; }
+.root[data-stacked] { container-type: inline-size; }
+@container (max-width: 40rem) {
+  .root[data-stacked] .table,
+  .root[data-stacked] .body,
+  .root[data-stacked] .row,
+  .root[data-stacked] .caption { display: block; }
+  .root[data-stacked] .head { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+  .root[data-stacked] .row { padding-block: calc(var(--nito-space-2) * var(--nito-density)); border-block-end: 1px solid var(--nito-hairline); }
+  .root[data-stacked] .row:last-child { border-block-end: 0; }
+  .root[data-stacked] .td { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: baseline; gap: calc(var(--nito-space-3) * var(--nito-density)); padding-block: calc(var(--nito-space-1) * var(--nito-density)); border: 0; text-align: start; }
+  .cellLabel { display: block; color: var(--nito-text-dim); font-size: var(--nito-type-body-sm); }
+  .cellValue { min-inline-size: 0; overflow-wrap: anywhere; }
+}
+
 @keyframes nito-metal-drift {
   0%, 100% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }

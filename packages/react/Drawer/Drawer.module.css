@@ -1,0 +1,57 @@
+/* Nito Drawer. Contract: contracts/components/Drawer/Drawer.contract.json. Behaves like Dialog (useModal). */
+
+.root {
+  --_from: 100% 0;
+  position: fixed;
+  inset: 0;
+  z-index: var(--nito-z-dialog);
+  display: flex;
+  justify-content: flex-end;
+  overflow: hidden;
+  background: var(--nito-scrim);
+  animation: nito-drawer-scrim var(--nito-motion-panel) var(--nito-ease-standard-out);
+}
+.root:dir(rtl) { --_from: -100% 0; }
+.root[data-placement="start"] { --_from: -100% 0; justify-content: flex-start; }
+.root[data-placement="start"]:dir(rtl) { --_from: 100% 0; }
+.root[data-placement="bottom"] { --_from: 0 100%; align-items: flex-end; justify-content: stretch; }
+
+.panel {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  inline-size: min(100% - var(--nito-space-7), var(--nito-size-container-m));
+  block-size: 100%;
+  border: solid transparent;
+  border-width: 0;
+  border-inline-start-width: var(--nito-locked-edge-strong);
+  /* The metal edge sits on the side that faces the page. */
+  background: linear-gradient(var(--nito-glass-plate-strong-reduced), var(--nito-glass-plate-strong-reduced)) padding-box, var(--nito-locked-metal-chrome-gradient) border-box;
+  box-shadow: var(--nito-shadow-dialog);
+  color: var(--nito-text-interactive);
+  font-family: var(--nito-type-family-sans);
+  font-weight: var(--nito-type-weight-500);
+  animation: nito-drawer-in var(--nito-motion-default) var(--nito-ease-standard-out);
+}
+.panel:focus { outline: none; }
+.root[data-placement="start"] .panel { border-inline-width: 0 var(--nito-locked-edge-strong); }
+.root[data-placement="bottom"] .panel {
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: 85dvh;
+  border-width: var(--nito-locked-edge-strong) 0 0;
+  border-radius: var(--nito-radius-5) var(--nito-radius-5) 0 0;
+}
+
+.header { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--nito-space-3) * var(--nito-density)); padding: calc(var(--nito-space-4) * var(--nito-density)) calc(var(--nito-space-5) * var(--nito-density)); }
+.title { margin: 0; font-size: var(--nito-type-heading-sm); font-weight: var(--nito-type-weight-600); line-height: var(--nito-type-leading-heading-sm); overflow-wrap: anywhere; }
+.description { margin: 0 0 calc(var(--nito-space-4) * var(--nito-density)); color: var(--nito-text-dim); }
+.body { flex: 1; overflow: auto; padding: calc(var(--nito-space-1) * var(--nito-density)) calc(var(--nito-space-5) * var(--nito-density)) calc(var(--nito-space-5) * var(--nito-density)); line-height: var(--nito-type-leading-body); }
+.footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: calc(var(--nito-space-3) * var(--nito-density)); padding: calc(var(--nito-space-4) * var(--nito-density)) calc(var(--nito-space-5) * var(--nito-density)); border-block-start: 1px solid var(--nito-hairline); }
+
+@keyframes nito-drawer-scrim { from { background: transparent; } }
+@keyframes nito-drawer-in { from { translate: var(--_from); } }
+
+@media (prefers-reduced-motion: reduce) { .root, .panel { animation: none; } }
+@media (prefers-reduced-transparency: reduce) { .root { background: var(--nito-scrim-reduced); } }
+@media (forced-colors: active) { .panel { border-color: CanvasText; } }

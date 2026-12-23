@@ -168,6 +168,12 @@ const tests = {
     const link = page.getByRole("link", { name: "WCAG 2.2 (opens in a new tab)" });
     assert.deepEqual([await link.getAttribute("target"), await link.getAttribute("rel")], ["_blank", "noopener"]);
   }],
+  "Link: a router can draw it, and nothing reloads": ["primitives-link--with-router", async (page) => {
+    await page.evaluate(() => { window.stillHere = true; });
+    await page.getByRole("link", { name: "invoices" }).click();
+    await page.getByText("You are at /invoices").waitFor();
+    assert.equal(await page.evaluate(() => window.stillHere), true);
+  }],
   "Card: a linked card is one link covering all of it": ["primitives-card--linked", async (page) => {
     assert.equal(await page.getByRole("link").count(), 2);
     const box = await page.locator("[data-linked]").first().boundingBox();
@@ -202,6 +208,165 @@ const tests = {
     await keys(page, "Tab", "Tab", "Enter");
     await page.waitForFunction(() => document.querySelectorAll("details")[1].open);
     assert.deepEqual(await open(), [false, true, false]);
+  }],
+  "Tooltip: focus opens it, Escape hides it, touch does not open it": ["primitives-tooltip--adds-to-the-name", async (page) => {
+    const tip = page.getByRole("tooltip"), button = page.getByRole("button");
+    await keys(page, "Tab");
+    assert.equal(await tip.count(), 1);
+    assert.equal(await button.evaluate((b) => document.getElementById(b.getAttribute("aria-describedby"))?.textContent), "Also removes its 4 files");
+    await keys(page, "Escape");
+    assert.equal(await tip.count(), 0);
+    assert.equal((await active(page)).label, "Delete project");
+    await button.dispatchEvent("pointerover", { pointerType: "touch" });
+    await page.waitForTimeout(500);
+    assert.equal(await tip.count(), 0, "touch");
+    await button.hover();
+    await tip.waitFor();
+    await tip.hover();
+    await page.waitForTimeout(250);
+    assert.equal(await tip.count(), 1, "stays while the pointer is on it");
+    await page.mouse.move(0, 0);
+    await tip.waitFor({ state: "detached" });
+  }],
+  "Tooltip: the same words are not read twice": ["primitives-tooltip--default", async (page) => {
+    await keys(page, "Tab");
+    assert.equal(await page.getByRole("tooltip").count(), 1);
+    assert.equal(await page.getByRole("button").getAttribute("aria-describedby"), null);
+  }],
+  "Popover: focus goes in, Escape brings it back, leaving closes": ["primitives-popover--default", async (page) => {
+    await keys(page, "Tab", "Enter");
+    assert.equal((await active(page)).role, "input");
+    await keys(page, "Escape");
+    assert.equal(await page.getByRole("dialog").count(), 0);
+    assert.equal((await active(page)).text, "Rename");
+    await keys(page, "Enter");
+    await page.mouse.click(4, 4);
+    assert.equal(await page.getByRole("dialog").count(), 0, "press outside");
+  }],
+  "Popover: follows its button while a container scrolls": ["primitives-popover--in-scrolling-box", async (page) => {
+    await page.getByRole("button", { name: "Details" }).click();
+    const gap = () => page.evaluate(() => document.querySelector("[role=dialog]").getBoundingClientRect().top - document.querySelector("[aria-haspopup]").getBoundingClientRect().bottom);
+    const before = await gap();
+    await page.getByRole("region").evaluate((b) => b.scrollTo(0, 30));
+    await page.waitForTimeout(100);
+    assert.ok(Math.abs((await gap()) - before) < 1, `gap went from ${before} to ${await gap()}`);
+  }],
+  "Menu: arrows wrap, typing jumps, disabled is skipped, choosing returns focus": ["primitives-menu--default", async (page) => {
+    await keys(page, "Tab", "ArrowDown");
+    assert.deepEqual([(await active(page)).role, (await active(page)).text], ["menuitem", "Rename"]);
+    await keys(page, "ArrowDown", "ArrowDown");
+    assert.equal((await active(page)).text, "Delete project");
+    await keys(page, "ArrowDown");
+    assert.equal((await active(page)).text, "Rename");
+    await keys(page, "s");
+    assert.equal((await active(page)).text, "Show files");
+    await keys(page, "End", "Enter");
+    assert.equal(await page.getByRole("menu").count(), 0);
+    assert.equal((await active(page)).label, "Project actions");
+    await keys(page, "ArrowUp");
+    assert.equal((await active(page)).text, "Delete project", "ArrowUp opens on the last item");
+    await keys(page, "Escape");
+    assert.equal((await active(page)).label, "Project actions");
+  }],
+  "Combobox: typing filters without accents, Enter commits, leaving restores": ["primitives-combobox--default", async (page) => {
+    const field = page.getByRole("combobox", { name: "City" });
+    await keys(page, "Tab");
+    await page.keyboard.type("bogota");
+    assert.deepEqual(await page.getByRole("option").allTextContents(), ["Bogotá"]);
+    await keys(page, "Enter");
+    assert.equal(await field.inputValue(), "Bogotá");
+    await field.fill("zzz");
+    assert.equal(await page.getByRole("status").textContent(), "No matches");
+    await keys(page, "Tab");
+    assert.equal(await field.inputValue(), "Bogotá");
+    await field.fill("oslo");
+    await keys(page, "Enter");
+    assert.equal(await page.getByRole("listbox").count(), 1, "a disabled option cannot be chosen");
+    await keys(page, "Escape");
+    assert.equal(await field.inputValue(), "Bogotá");
+    await field.fill("");
+    await keys(page, "Tab");
+    assert.equal(await field.inputValue(), "", "emptying clears the choice");
+  }],
+  "Combobox: the list fits on a short screen": ["primitives-combobox--default", async (page) => {
+    await page.setViewportSize({ width: 480, height: 380 });
+    await page.getByRole("combobox").click();
+    const { top, bottom } = await page.locator("[data-part=panel]").evaluate((n) => n.getBoundingClientRect().toJSON());
+    assert.ok(top >= 0 && bottom <= 380, `panel spans ${top} to ${bottom}`);
+    await keys(page, "ArrowUp");
+    assert.ok(await page.locator("[data-highlighted]").evaluate((o) => o.getBoundingClientRect().bottom <= o.parentElement.getBoundingClientRect().bottom + 1), "last option scrolls into view");
+  }],
+  "Drawer: Tab stays inside, Escape and the scrim close, focus returns": ["primitives-drawer--end", async (page) => {
+    const opener = page.getByRole("button", { name: "Edit client" });
+    await opener.click();
+    assert.equal((await active(page)).role, "input", "starts in the content, not on Close");
+    for (let i = 0; i < 6; i++) {
+      await keys(page, "Tab");
+      assert.ok((await active(page)).inDialog);
+    }
+    await keys(page, "Escape");
+    assert.equal(await page.getByRole("dialog").count(), 0);
+    assert.equal((await active(page)).text, "Edit client");
+    await opener.click();
+    await page.mouse.click(4, 400);
+    assert.equal(await page.getByRole("dialog").count(), 0);
+  }],
+  "AppShell: the skip link comes first and leads to the page": ["primitives-appshell--sidebar", async (page) => {
+    await keys(page, "Tab");
+    assert.equal((await active(page)).text, "Skip to content");
+    await keys(page, "Enter");
+    assert.equal((await active(page)).role, "main");
+    assert.equal(await page.locator("[aria-current=page]").count(), 1);
+  }],
+  "Pagination: reaching the end keeps focus": ["primitives-pagination--near-the-end", async (page) => {
+    await page.getByRole("button", { name: "Next page" }).press("Enter");
+    assert.equal(await page.getByRole("button", { name: "Next page" }).isDisabled(), true);
+    assert.equal((await active(page)).label, "Page 12");
+    assert.equal(await page.locator("[aria-current=page]").textContent(), "12");
+  }],
+  "Slider: keys move it and the unit is spoken": ["primitives-slider--default", async (page) => {
+    const slider = page.getByRole("slider", { name: "Budget" });
+    await keys(page, "Tab", "ArrowRight");
+    assert.deepEqual([await slider.inputValue(), await slider.getAttribute("aria-valuetext")], ["4500", "€4,500"]);
+    assert.equal(await page.locator("output").textContent(), "€4,500");
+    await keys(page, "Home");
+    assert.equal(await slider.inputValue(), "500");
+  }],
+  "SegmentedControl: one tab stop, arrows choose": ["primitives-segmentedcontrol--default", async (page) => {
+    await keys(page, "Tab", "ArrowRight");
+    assert.equal(await page.getByRole("radio", { name: "Year" }).isChecked(), true);
+    await keys(page, "Tab");
+    assert.notEqual((await active(page)).role, "input");
+  }],
+  "CheckboxGroup: takes the field label and toggles one at a time": ["primitives-checkboxgroup--default", async (page) => {
+    const group = page.getByRole("group", { name: "What do you need?" });
+    await group.getByRole("checkbox", { name: "Print" }).press("Space");
+    assert.deepEqual(await group.getByRole("checkbox").evaluateAll((all) => all.map((c) => c.checked)), [true, true, false, false]);
+  }],
+  "FilterChip: says whether it is on": ["primitives-filterchip--default", async (page) => {
+    await keys(page, "Tab", "Space");
+    assert.equal(await page.getByRole("button", { name: /In progress/ }).getAttribute("aria-pressed"), "false");
+  }],
+  "CodeBlock: copies, and says so": ["primitives-codeblock--long-line", async (page) => {
+    await page.evaluate(() => Object.defineProperty(navigator, "clipboard", { value: { writeText: async (t) => { window.copied = t; } } }));
+    await page.getByRole("button", { name: "Copy" }).click();
+    await page.getByRole("status").getByText("Copied").waitFor({ state: "attached" });
+    assert.match(await page.evaluate(() => window.copied), /^git clone .*my-design-system$/);
+  }],
+  "Table: stacked keeps its rows and headers for screen readers": ["primitives-table--stacked", async (page) => {
+    assert.equal(await page.getByRole("columnheader").count(), 4);
+    assert.equal(await page.getByRole("row").count(), 4);
+    const cell = page.getByRole("cell", { name: "Acme Corp" });
+    assert.ok((await cell.textContent()).startsWith("Customer"));
+    assert.equal(await cell.locator("[data-part=cell-label]").isVisible(), true);
+  }],
+  "Toast: a phone shows one at a time, the older one comes back": ["primitives-toast--interactive", async (page) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.getByRole("button", { name: "Persistent" }).click();
+    await page.getByRole("button", { name: "Danger" }).click();
+    assert.deepEqual(await page.locator("[data-part=title]").allTextContents(), ["Delete failed"]);
+    await page.getByLabel("Dismiss notification").click();
+    assert.deepEqual(await page.locator("[data-part=title]").allTextContents(), ["Persistent"]);
   }],
 };
 

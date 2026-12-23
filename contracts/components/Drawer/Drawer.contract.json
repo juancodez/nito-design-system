@@ -1,0 +1,155 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "Drawer",
+  "version": "0.1.0",
+  "tier": 3,
+  "extends": [
+    "dismissal"
+  ],
+  "intent": {
+    "purpose": "A panel from the edge for details or a longer form, without leaving the page.",
+    "behaviour": [
+      "Modal: focus stays inside, the page behind does not scroll, Escape and the scrim close it.",
+      "Focus returns to what opened it."
+    ],
+    "notFor": [
+      "A short question. Use Dialog.",
+      "The main navigation. Use AppShell."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Use end for details of something on the page, bottom on phones."
+    ],
+    "donts": [
+      {
+        "case": "Confirming a deletion",
+        "useInstead": "Dialog",
+        "why": "A question belongs in the middle."
+      },
+      {
+        "case": "Content people compare with the page",
+        "useInstead": "none",
+        "why": "The scrim covers the page."
+      }
+    ],
+    "related": [
+      {
+        "component": "Dialog",
+        "relation": "alternative",
+        "difference": "Dialog sits in the middle and stays short."
+      }
+    ]
+  },
+  "axes": {
+    "placement": {
+      "values": [
+        "bottom",
+        "start",
+        "end"
+      ],
+      "default": "end"
+    }
+  },
+  "props": {
+    "open": {
+      "type": "boolean"
+    },
+    "onOpenChange": {
+      "type": "function",
+      "description": "(open) => void"
+    },
+    "closeLabel": {
+      "type": "string",
+      "default": "Close"
+    }
+  },
+  "states": {
+    "open": {
+      "kind": "authored",
+      "control": "consumer"
+    },
+    "focus-visible": {
+      "kind": "intrinsic",
+      "control": "internal",
+      "description": "Keyboard focus. 2px ring, 3:1 against the ground."
+    }
+  },
+  "slots": {
+    "title": {
+      "accepts": "text",
+      "part": "title",
+      "required": true
+    },
+    "description": {
+      "accepts": "text",
+      "part": "description"
+    },
+    "children": {
+      "accepts": "any",
+      "part": "body"
+    },
+    "footer": {
+      "accepts": "Buttons",
+      "part": "footer"
+    }
+  },
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "div",
+      "paints": {
+        "background": "var(--nito-scrim)",
+        "z-index": "var(--nito-z-dialog)"
+      },
+      "parts": {
+        "panel": {
+          "part": "panel",
+          "element": "div",
+          "paints": {
+            "background": "var(--nito-glass-plate-strong)",
+            "edge": "var(--nito-locked-metal-chrome-gradient)",
+            "box-shadow": "var(--nito-shadow-dialog)"
+          },
+          "parts": {
+            "title": {
+              "part": "title",
+              "element": "h2"
+            },
+            "description": {
+              "part": "description",
+              "element": "p"
+            },
+            "body": {
+              "part": "body",
+              "element": "div"
+            },
+            "footer": {
+              "part": "footer",
+              "element": "div"
+            }
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "role": "dialog, modal",
+    "focus": "trapped; first control in the content",
+    "hitArea": "44x44 close button",
+    "keyboard": {
+      "Escape": "close",
+      "Tab": "cycles inside"
+    },
+    "aria": {
+      "panel": "aria-modal, named by title"
+    }
+  },
+  "meta": {
+    "needsReview": [
+      "Cannot be dragged closed on phones."
+    ]
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":9.02,"icon":16.89},"dark":{"text":7.97,"icon":15.76}}} } }
+}

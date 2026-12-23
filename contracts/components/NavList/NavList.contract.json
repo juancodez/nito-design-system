@@ -1,0 +1,128 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "NavList",
+  "version": "0.1.0",
+  "tier": 3,
+  "intent": {
+    "purpose": "The places someone can go, with the current one marked.",
+    "behaviour": [
+      "A list of links. The current one has aria-current=page.",
+      "Follows the frame: AppShell turns it on its side on narrow screens."
+    ],
+    "notFor": [
+      "Actions. Use Menu or Button.",
+      "Sections of one page that swap in place. Use Tabs."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Mark exactly one item as current.",
+      "Keep labels to one or two words.",
+      "Give a count its words with VisuallyHidden: '2 waiting for you'.",
+      "On a page below an item, such as one project, pass aria-current='true' instead of current."
+    ],
+    "donts": [
+      {
+        "case": "Switching a view without changing the address",
+        "useInstead": "Tabs",
+        "why": "Tabs change content, links change place."
+      }
+    ],
+    "related": [
+      {
+        "component": "Tabs",
+        "relation": "similar",
+        "difference": "Tabs do not navigate."
+      },
+      {
+        "component": "Breadcrumb",
+        "relation": "similar",
+        "difference": "Breadcrumb shows depth, not siblings."
+      }
+    ]
+  },
+  "axes": {
+    "orientation": {
+      "values": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "vertical"
+    }
+  },
+  "props": {},
+  "states": {
+    "hover": {
+      "kind": "intrinsic",
+      "control": "internal"
+    },
+    "focus-visible": {
+      "kind": "intrinsic",
+      "control": "internal",
+      "description": "Keyboard focus. 2px ring, 3:1 against the ground."
+    }
+  },
+  "slots": {
+    "children": {
+      "accepts": "NavItem",
+      "part": "root",
+      "required": true,
+      "description": "NavItem takes href, current, icon and count (a number or a Badge)."
+    }
+  },
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "nav",
+      "parts": {
+        "item": {
+          "part": "item",
+          "element": "a",
+          "paints": {
+            "border-radius": "var(--nito-radius-2)",
+            "current": "var(--nito-overlay-accent)",
+            "current-color": "var(--nito-text-accent)"
+          },
+          "parts": {
+            "icon": {
+              "part": "icon",
+              "element": "span"
+            },
+            "label": {
+              "part": "label",
+              "element": "span"
+            },
+            "count": {
+              "part": "count",
+              "element": "span",
+              "paints": {
+                "color": "var(--nito-text-dim)"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "role": "navigation",
+    "focus": "each link",
+    "hitArea": "44px tall",
+    "keyboard": {
+      "Tab": "next link",
+      "Enter": "go"
+    },
+    "aria": {
+      "root": "aria-label required",
+      "item": "aria-current=page"
+    }
+  },
+  "rules": {
+    "one-current": "At most one NavItem is current."
+  },
+  "meta": {
+    "needsReview": []
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":5.79,"icon":5.79},"dark":{"text":9.2,"icon":9.2}}} } }
+}

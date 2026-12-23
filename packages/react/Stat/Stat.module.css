@@ -1,0 +1,6 @@
+/* Nito Stat. Contract: contracts/components/Stat/Stat.contract.json */
+
+.root { min-inline-size: 0; color: var(--nito-text-interactive); font-family: var(--nito-type-family-sans); font-weight: var(--nito-type-weight-500); }
+.label, .detail { margin: 0; color: var(--nito-text-dim); font-size: var(--nito-type-body-sm); line-height: var(--nito-type-leading-body); }
+.value { margin: 0; font-size: var(--nito-type-display-sm); font-weight: var(--nito-type-weight-600); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; line-height: var(--nito-type-leading-display-sm); overflow-wrap: anywhere; }
+.detail { margin-block-start: calc(var(--nito-space-1) * var(--nito-density)); }

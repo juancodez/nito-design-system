@@ -1,0 +1,41 @@
+/* Nito Notice. Contract: contracts/components/Notice/Notice.contract.json */
+
+.root {
+  --_tint: var(--nito-info-3);
+  --_ink: var(--nito-text-interactive);
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--nito-space-3) * var(--nito-density));
+  inline-size: 100%;
+  padding: calc(var(--nito-space-4) * var(--nito-density));
+  border: 1px solid var(--nito-hairline);
+  border-radius: var(--nito-radius-3);
+  background: linear-gradient(var(--_tint), var(--_tint)), var(--nito-glass-plate-strong);
+  color: var(--nito-text-interactive);
+  font-family: var(--nito-type-family-sans);
+  font-size: var(--nito-type-body);
+  font-weight: var(--nito-type-weight-500);
+  line-height: var(--nito-type-leading-body);
+}
+.root[data-variant="success"] { --_tint: var(--nito-success-3); --_ink: var(--nito-success-9); }
+.root[data-variant="warning"] { --_tint: var(--nito-warning-3); --_ink: var(--nito-warning-9); }
+.root[data-variant="danger"]  { --_tint: var(--nito-danger-3);  --_ink: var(--nito-danger-9); }
+
+.icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--nito-size-box-l);
+  block-size: var(--nito-size-box-l);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 var(--nito-locked-edge-medium) var(--_ink);
+  color: var(--_ink);
+}
+.content { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; }
+.title { margin: 0; font-weight: var(--nito-type-weight-600); }
+.body { margin-block-start: calc(var(--nito-space-1) * var(--nito-density)); }
+.action { margin-block-start: calc(var(--nito-space-3) * var(--nito-density)); }
+/* The 44px button lines up with the first line without making the notice taller. */
+.dismiss { flex: none; margin: calc(-1 * var(--nito-space-2) * var(--nito-density)); }

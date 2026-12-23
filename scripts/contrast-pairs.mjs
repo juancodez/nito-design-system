@@ -61,7 +61,7 @@ const collectInk = () => {
     range.selectNodeContents(n);
     push(n.parentElement, clipped(n.parentElement, range.getBoundingClientRect()), getComputedStyle(n.parentElement).color, "text", n.textContent);
   }
-  for (const i of document.querySelectorAll("input[data-part=field],textarea[data-part=field]")) {
+  for (const i of document.querySelectorAll("input[data-part=field]:not([type=range]),textarea[data-part=field]")) {
     const color = getComputedStyle(i, i.value ? null : "::placeholder").color;
     const cs = getComputedStyle(i), r = i.getBoundingClientRect();
     // Content box only: the padding reaches over the metal rim, where no text is ever drawn.
@@ -72,14 +72,14 @@ const collectInk = () => {
   return out;
 };
 
-const measure = async ({ png, ink }) => {
+const measure = async ({ png, ink, clip }) => {
   const bmp = await createImageBitmap(await (await fetch("data:image/png;base64," + png)).blob());
   const ctx = new OffscreenCanvas(bmp.width, bmp.height).getContext("2d");
   ctx.drawImage(bmp, 0, 0);
   const lin = (c) => ((c /= 255) <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
   const lum = (r, g, b) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
   return ink.map((t) => {
-    const [x, y, w, h] = t.rect.map(Math.round);
+    const [x, y, w, h] = t.rect.map((n, i) => Math.round(n) - (i === 0 ? clip.x : i === 1 ? clip.y : 0));
     const px = ctx.getImageData(x, y, Math.max(w, 1), Math.max(h, 1)).data;
     const c = t.color.match(/[\d.]+/g).map(Number);
     const a = (c[3] ?? 1) * t.opacity;
@@ -111,6 +111,12 @@ await pool(browser, stories.flatMap((s) => THEMES.map((theme) => ({ ...s, theme 
     await openStory(page, id, theme);
     for await (const state of states(page, id)) {
       const ink = await page.evaluate(collectInk);
+      if (!ink.length) continue;
+      // Photograph only where there is ink: the same pixels, a fraction of the work.
+      const edge = (side, size) => [Math.floor(Math.min(...ink.map((t) => t.rect[side]))) - 1, Math.ceil(Math.max(...ink.map((t) => t.rect[side] + t.rect[size]))) + 1];
+      const [[left, right], [top, bottom]] = [edge(0, 2), edge(1, 3)];
+      const clip = { x: Math.max(0, left), y: Math.max(0, top) };
+      Object.assign(clip, { width: Math.min(1280, right) - clip.x, height: Math.min(1200, bottom) - clip.y });
       const hide = await page.addStyleTag({
         content: `*,*::before,*::after,*::placeholder{color:transparent!important;-webkit-text-fill-color:transparent!important;caret-color:transparent!important;text-decoration-color:transparent!important;transition:none!important}svg{visibility:hidden!important}textarea{resize:none!important}` /* the resize grip is a control, not ground */,
       });
@@ -119,8 +125,8 @@ await pool(browser, stories.flatMap((s) => THEMES.map((theme) => ({ ...s, theme 
         await page.evaluate((t) => document.getAnimations().forEach((a) => {
           if (a.effect.getComputedTiming().iterations === Infinity) { a.pause(); a.currentTime = t; } else a.finish();
         }), phase);
-        const png = (await page.screenshot()).toString("base64");
-        const ratios = await page.evaluate(measure, { png, ink });
+        const png = (await page.screenshot({ clip })).toString("base64");
+        const ratios = await page.evaluate(measure, { png, ink, clip });
         ratios.forEach((ratio, i) => {
           measured++;
           const t = ink[i];
@@ -182,7 +188,10 @@ if (process.argv.includes("--write") && !REDUCED && !failures.size) {
     json = json.replace(/,\s*"\$extensions": \{ "nito": \{ "a11y": .*\} \} \}\s*\}\s*$/, "\n}\n");
     json = json.trimEnd().replace(/\s*\}$/, "") + block;
     JSON.parse(json);
-    writeFileSync(file, json);
+    // Windows locks a file for a moment while a dev server reads it.
+    for (let tries = 0; ; tries++) {
+      try { writeFileSync(file, json); break; } catch (e) { if (tries === 5) throw e; await new Promise((r) => setTimeout(r, 200)); }
+    }
   }
   console.log("Recorded in contracts.");
 }

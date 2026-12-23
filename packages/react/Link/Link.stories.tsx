@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { LinkProvider } from "../internal/anchor";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Link } from "./Link";
 
@@ -28,4 +30,16 @@ export const Sizes: Story = {
       {(["s", "m", "l"] as const).map((size) => <Link key={size} href="#x" hierarchy="secondary" size={size} external>Open report</Link>)}
     </div>
   ),
+};
+
+/** A router draws the link, so the page does not reload. Works for Card, Breadcrumb, NavItem and MenuItem too. */
+export const WithRouter: Story = {
+  render: function WithRouter() {
+    const [path, setPath] = useState("/projects");
+    return (
+      <LinkProvider render={({ href = "", onClick, ...rest }) => <a href={href} {...rest} onClick={(e) => { onClick?.(e); e.preventDefault(); setPath(href); }} />}>
+        <p>You are at {path}. Go to <Link href="/invoices">invoices</Link>.</p>
+      </LinkProvider>
+    );
+  },
 };

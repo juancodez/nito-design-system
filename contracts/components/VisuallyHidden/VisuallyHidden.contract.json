@@ -1,0 +1,61 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "VisuallyHidden",
+  "version": "0.1.0",
+  "tier": 1,
+  "intent": {
+    "purpose": "Words for screen readers only, where the screen already says it another way.",
+    "behaviour": [
+      "Takes no space and is read in place."
+    ],
+    "notFor": [
+      "Hiding something from everyone. Use the hidden attribute.",
+      "Links and buttons: keyboard users would lose sight of the focus."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Prefer words everyone can see."
+    ],
+    "donts": [
+      {
+        "case": "The name of an icon-only button",
+        "useInstead": "IconButton",
+        "why": "aria-label is enough, and Tooltip shows it to everyone."
+      }
+    ],
+    "related": [
+      {
+        "component": "Text",
+        "relation": "alternative",
+        "difference": "Text is visible."
+      }
+    ]
+  },
+  "axes": {},
+  "props": {},
+  "states": {},
+  "slots": {
+    "children": {
+      "accepts": "text",
+      "part": "root",
+      "required": true
+    }
+  },
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "span"
+    }
+  },
+  "a11y": {
+    "role": "none",
+    "focus": "none",
+    "hitArea": "N/A"
+  },
+  "meta": {
+    "needsReview": []
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":5.97},"dark":{"text":6.89}}} } }
+}

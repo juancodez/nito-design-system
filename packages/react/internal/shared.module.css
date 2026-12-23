@@ -55,3 +55,60 @@
 @media (forced-colors: active) {
   .surface { border: 1px solid CanvasText; }
 }
+
+/* A panel in the top layer, placed by useFloating. Undoes the browser's own popover style. */
+.floating {
+  box-sizing: border-box;
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: calc(var(--nito-space-1) * var(--nito-density));
+  max-inline-size: calc(100vw - 2 * var(--nito-space-4));
+  max-block-size: min(var(--_room, 100dvh), 100dvh - 2 * var(--nito-space-4)); /* --_room: set by useFloating */
+  overflow: auto;
+  z-index: var(--nito-z-popover);
+  border: 1px solid var(--nito-hairline);
+  border-radius: var(--nito-radius-3);
+  background: var(--nito-glass-plate-strong);
+  backdrop-filter: blur(var(--nito-locked-blur-strong));
+  -webkit-backdrop-filter: blur(var(--nito-locked-blur-strong));
+  box-shadow: var(--nito-shadow-panel), var(--nito-bevel-top);
+  color: var(--nito-text-interactive);
+  font-family: var(--nito-type-family-sans);
+  font-size: var(--nito-type-body);
+  font-weight: var(--nito-type-weight-500);
+  line-height: var(--nito-type-leading-control);
+  text-align: start;
+  animation: nito-floating-in var(--nito-motion-panel) var(--nito-ease-standard-out);
+}
+@keyframes nito-floating-in { from { opacity: 0; transform: scale(0.98); } }
+
+/* One line in a floating list: a Menu item, a Combobox option. */
+.row {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--nito-space-2) * var(--nito-density));
+  inline-size: 100%;
+  min-block-size: var(--nito-size-control-s);
+  padding: calc(var(--nito-space-2) * var(--nito-density)) calc(var(--nito-space-3) * var(--nito-density));
+  border: 0;
+  border-radius: var(--nito-radius-2);
+  background: transparent;
+  color: var(--nito-text-interactive);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+.row[aria-disabled="true"] { color: var(--nito-text-disabled); cursor: not-allowed; }
+
+@media (pointer: coarse) {
+  .row { min-block-size: var(--nito-space-touch-target); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .floating { animation: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .floating { background: var(--nito-glass-plate-strong-reduced); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}

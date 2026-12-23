@@ -1,0 +1,81 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "Skeleton",
+  "version": "0.1.0",
+  "tier": 1,
+  "intent": {
+    "purpose": "Holds the place of content that is loading, in its shape.",
+    "behaviour": [
+      "Hidden from screen readers.",
+      "A light passes over it; with reduced motion it stands still."
+    ],
+    "notFor": [
+      "Waiting for an action. Use Button's loading or Spinner."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Match the size of what will come, so nothing jumps.",
+      "Put aria-busy on the region that is loading, and say it is loading once in words."
+    ],
+    "donts": [
+      {
+        "case": "A wait under half a second",
+        "useInstead": "none",
+        "why": "A flash is worse than nothing."
+      }
+    ],
+    "related": [
+      {
+        "component": "Spinner",
+        "relation": "alternative",
+        "difference": "Spinner says 'working' when the shape is unknown."
+      }
+    ]
+  },
+  "axes": {},
+  "props": {
+    "shape": {
+      "type": "enum",
+      "default": "text",
+      "values": [
+        "text",
+        "box",
+        "circle"
+      ]
+    },
+    "lines": {
+      "type": "number",
+      "default": 1,
+      "description": "For text. The last line is shorter."
+    }
+  },
+  "states": {},
+  "slots": {},
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "span",
+      "paints": {
+        "background": "var(--nito-overlay-accent)"
+      },
+      "parts": {
+        "line": {
+          "part": "line",
+          "element": "span",
+          "paints": {
+            "border-radius": "var(--nito-radius-1)"
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "role": "none; aria-hidden",
+    "focus": "none",
+    "hitArea": "N/A"
+  },
+  "meta": {
+    "needsReview": []
+  }
+}

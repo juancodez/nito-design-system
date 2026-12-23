@@ -1,0 +1,140 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "FilterChip",
+  "version": "0.1.0",
+  "tier": 2,
+  "intent": {
+    "purpose": "Turns one filter of a list on or off.",
+    "behaviour": [
+      "A toggle button. On: gold rim and a tick, so it does not rely on color.",
+      "Can show how many items it matches."
+    ],
+    "notFor": [
+      "Labels nobody presses. Use Tag or Badge.",
+      "Exactly one of several. Use SegmentedControl."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Place chips in a Stack that wraps, with a visible name for the group."
+    ],
+    "donts": [
+      {
+        "case": "Submitting something",
+        "useInstead": "Button",
+        "why": "A chip changes what is shown, nothing else."
+      }
+    ],
+    "related": [
+      {
+        "component": "Tag",
+        "relation": "similar",
+        "difference": "Tag labels a thing; it can only be removed."
+      },
+      {
+        "component": "Checkbox",
+        "relation": "similar",
+        "difference": "Checkbox belongs in forms."
+      }
+    ]
+  },
+  "axes": {
+    "size": {
+      "values": [
+        "s",
+        "m"
+      ],
+      "default": "m"
+    }
+  },
+  "props": {
+    "pressed": {
+      "type": "boolean",
+      "description": "Controlled state."
+    },
+    "defaultPressed": {
+      "type": "boolean",
+      "default": false
+    },
+    "onChange": {
+      "type": "function",
+      "description": "(pressed) => void"
+    },
+    "count": {
+      "type": "number"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "states": {
+    "pressed": {
+      "kind": "authored",
+      "control": "shared",
+      "aria": "aria-pressed"
+    },
+    "hover": {
+      "kind": "intrinsic",
+      "control": "internal"
+    },
+    "focus-visible": {
+      "kind": "intrinsic",
+      "control": "internal",
+      "description": "Keyboard focus. 2px ring, 3:1 against the ground."
+    },
+    "disabled": {
+      "kind": "intrinsic",
+      "control": "consumer"
+    }
+  },
+  "slots": {
+    "children": {
+      "accepts": "text",
+      "part": "label",
+      "required": true
+    }
+  },
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "button",
+      "paints": {
+        "background": "var(--nito-locked-metal-chrome-gradient)",
+        "pressed": "var(--nito-locked-metal-gold-gradient)",
+        "plate": "var(--nito-glass-plate-strong)",
+        "border-radius": "var(--nito-radius-full)"
+      },
+      "parts": {
+        "check": {
+          "part": "check",
+          "element": "svg"
+        },
+        "label": {
+          "part": "label",
+          "element": "span"
+        },
+        "count": {
+          "part": "count",
+          "element": "span",
+          "paints": {
+            "color": "var(--nito-text-dim)"
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "role": "button with aria-pressed",
+    "focus": "the chip",
+    "hitArea": "32px with a mouse, 44px on touch",
+    "keyboard": {
+      "Enter / Space": "toggle"
+    }
+  },
+  "meta": {
+    "needsReview": []
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":7.44,"icon":13.16},"dark":{"text":5.91,"icon":10.09}}} } }
+}

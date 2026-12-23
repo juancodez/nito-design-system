@@ -1,7 +1,7 @@
 {
   "$schema": "../../component.schema.json",
   "name": "Table",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "tier": 3,
   "_doc": "Elisa Fase 2 'Tabla'. Headless-ish data table — consumer passes columns + rows + rowKey. Zero data mgmt (no built-in sort/filter/paginate in v0.1 — those come as adjacent components or in v0.2).",
 
@@ -30,7 +30,8 @@
       { "case": "Table for layout", "useInstead": "CSS grid or flex", "why": "Tables imply tabular data to assistive tech." }
     ],
     "related": [
-      { "component": "Dialog", "relation": "alternative", "difference": "For row-detail, open a Dialog on row click." }
+      { "component": "Dialog", "relation": "alternative", "difference": "For row-detail, open a Dialog on row click." },
+      { "component": "DescriptionList", "relation": "alternative", "difference": "DescriptionList describes one thing." }
     ]
   },
   "axes": {
@@ -42,6 +43,7 @@
     "rowKey":       { "type": "function", "description": "(row, index) => string | number" },
     "caption":      { "type": "node" },
     "stickyHeader": { "type": "boolean", "default": false },
+    "stacked":      { "type": "boolean", "default": false, "description": "Below 40rem of its own width, each row becomes a block with its header beside every value. For tables people read on a phone." },
     "onRowClick":   { "type": "function" },
     "emptyMessage": { "type": "node", "default": "No data" }
   },
@@ -57,7 +59,7 @@
         "headerCell": { "part": "header-cell", "element": "th" },
         "body":       { "part": "body", "element": "tbody" },
         "row":        { "part": "row", "element": "tr" },
-        "cell":       { "part": "cell", "element": "td" }
+        "cell":       { "part": "cell", "element": "td", "parts": { "cellLabel": { "part": "cell-label", "element": "span", "description": "The header again, shown only when stacked. Hidden from screen readers, which still have the header cells." } } }
       }
     }
   },
@@ -72,7 +74,7 @@
     "needsReview": [
       "No sortable columns in v0.1. Column config could take `sortable: true` + an onSort callback; sorts are consumer-managed (headless pattern).",
       "No row selection. Future: `selectable: 'single' | 'multi'` + Checkbox in first column.",
-      "No pagination. Put your own controls below the table; Pagination is not built yet.",
+      "No built-in pagination. Slice the rows and put a Pagination below the table.",
       "Clickable rows keep role=row, so a screen reader does not announce them as actionable. Put a real link or button in the first cell when the row action is the only way to reach something."
     ],
     "source": "Hand-written, no deps."

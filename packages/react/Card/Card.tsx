@@ -1,4 +1,5 @@
 import { forwardRef, type HTMLAttributes, type ReactNode } from "react";
+import { Anchor } from "../internal/anchor";
 import { cx } from "../internal/cx";
 import shared from "../internal/shared.module.css";
 import styles from "./Card.module.css";
@@ -26,7 +27,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
         <div className={styles.header}>
           {title && (
             <Heading data-part="title" className={styles.title}>
-              {href ? <a href={href} className={styles.link}>{title}</a> : title}
+              {href ? <Anchor href={href} className={styles.link}>{title}</Anchor> : title}
             </Heading>
           )}
           {description && <p data-part="description" className={styles.description}>{description}</p>}

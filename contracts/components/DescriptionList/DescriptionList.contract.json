@@ -1,0 +1,89 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "DescriptionList",
+  "version": "0.1.0",
+  "tier": 1,
+  "intent": {
+    "purpose": "Pairs names with values: the facts about one thing.",
+    "behaviour": [
+      "horizontal puts the value beside its name, vertical below."
+    ],
+    "notFor": [
+      "Several things with the same facts. Use Table.",
+      "One big number. Use Stat."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Keep names to one or two words."
+    ],
+    "donts": [
+      {
+        "case": "A list of invoices",
+        "useInstead": "Table",
+        "why": "People compare rows."
+      }
+    ],
+    "related": [
+      {
+        "component": "Table",
+        "relation": "alternative",
+        "difference": "Table compares many things."
+      },
+      {
+        "component": "Stat",
+        "relation": "similar",
+        "difference": "Stat shows one value large."
+      }
+    ]
+  },
+  "axes": {
+    "orientation": {
+      "values": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "vertical"
+    }
+  },
+  "props": {
+    "items": {
+      "type": "node",
+      "description": "{ term, description }[]"
+    }
+  },
+  "states": {},
+  "slots": {},
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "dl",
+      "parts": {
+        "term": {
+          "part": "term",
+          "element": "dt",
+          "paints": {
+            "color": "var(--nito-text-dim)"
+          }
+        },
+        "description": {
+          "part": "description",
+          "element": "dd",
+          "paints": {
+            "color": "var(--nito-text-interactive)"
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "role": "native dl, dt and dd",
+    "focus": "none",
+    "hitArea": "N/A"
+  },
+  "meta": {
+    "needsReview": []
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":8.95},"dark":{"text":9.2}}} } }
+}

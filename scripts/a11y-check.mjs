@@ -50,5 +50,5 @@ await browser.close();
 
 for (const f of failures.sort()) console.log("✖ " + f);
 console.log(`\n${stories.length} stories, ${audits} audits, ${failures.length} failures`);
-for (const [rule, ids] of Object.entries(incomplete)) console.log(`  needs review — ${rule}: ${ids.size} stories`);
+for (const [rule, ids] of Object.entries(incomplete)) console.log(`  needs review — ${rule}: ${ids.size} stories${ids.size <= 5 ? ` (${[...ids].join(", ")})` : ""}`);
 process.exit(failures.length || !audits ? 1 : 0);

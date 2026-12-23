@@ -1,0 +1,157 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "Menu",
+  "version": "0.1.0",
+  "tier": 3,
+  "extends": [
+    "dismissal",
+    "linear-navigation",
+    "overlay-positioning"
+  ],
+  "intent": {
+    "purpose": "A short list of actions behind one button.",
+    "behaviour": [
+      "Opens on press or ArrowDown, with focus on the first item.",
+      "Arrows move and wrap; typing jumps to an item.",
+      "Choosing an item closes it and returns focus to the button."
+    ],
+    "notFor": [
+      "Choosing a value. Use Select.",
+      "Site navigation. Use NavList."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Seven items or fewer.",
+      "Put the dangerous item last, after a MenuSeparator."
+    ],
+    "donts": [
+      {
+        "case": "One or two actions",
+        "useInstead": "Button",
+        "why": "Hiding them costs a press for nothing."
+      },
+      {
+        "case": "Form controls inside",
+        "useInstead": "Popover",
+        "why": "A menu may only hold menu items."
+      }
+    ],
+    "related": [
+      {
+        "component": "Select",
+        "relation": "similar",
+        "difference": "Select holds a value; Menu does something."
+      },
+      {
+        "component": "Popover",
+        "relation": "similar",
+        "difference": "Popover can hold anything."
+      }
+    ]
+  },
+  "axes": {
+    "placement": {
+      "values": [
+        "top",
+        "top-start",
+        "top-end",
+        "bottom",
+        "bottom-start",
+        "bottom-end"
+      ],
+      "default": "bottom-start"
+    }
+  },
+  "props": {},
+  "states": {
+    "open": {
+      "kind": "authored",
+      "control": "shared",
+      "description": "The panel is shown.",
+      "aria": "aria-expanded=true"
+    },
+    "hover": {
+      "kind": "intrinsic",
+      "control": "internal"
+    },
+    "focus-visible": {
+      "kind": "intrinsic",
+      "control": "internal",
+      "description": "Keyboard focus. 2px ring, 3:1 against the ground."
+    }
+  },
+  "slots": {
+    "trigger": {
+      "accepts": "Button or IconButton",
+      "part": "root",
+      "required": true
+    },
+    "children": {
+      "accepts": "MenuItem and MenuSeparator",
+      "part": "root",
+      "required": true,
+      "description": "MenuItem takes onPress or href, icon, variant (neutral or danger) and disabled."
+    }
+  },
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "div",
+      "paints": {
+        "background": "var(--nito-glass-plate-strong)",
+        "backdrop-filter": "blur(var(--nito-locked-blur-strong))",
+        "border-radius": "var(--nito-radius-3)",
+        "box-shadow": "var(--nito-shadow-panel)",
+        "z-index": "var(--nito-z-popover)"
+      },
+      "parts": {
+        "item": {
+          "part": "item",
+          "element": "button",
+          "paints": {
+            "border-radius": "var(--nito-radius-2)",
+            "highlight": "var(--nito-overlay-accent)"
+          },
+          "parts": {
+            "icon": {
+              "part": "icon",
+              "element": "span"
+            }
+          }
+        },
+        "separator": {
+          "part": "separator",
+          "element": "div",
+          "paints": {
+            "border": "var(--nito-hairline)"
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "role": "menu, with menuitem and separator",
+    "focus": "moves to the items",
+    "hitArea": "items 36px with a mouse, 44px on touch",
+    "keyboard": {
+      "ArrowDown / ArrowUp": "next / previous, wraps",
+      "Home / End": "first / last",
+      "letters": "jump to a matching item",
+      "Enter / Space": "choose",
+      "Escape": "close and return focus",
+      "Tab": "close and move on"
+    },
+    "aria": {
+      "trigger": "aria-expanded, aria-haspopup=menu",
+      "root": "named by the trigger"
+    }
+  },
+  "meta": {
+    "needsReview": [
+      "No submenus or checkable items."
+    ]
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":6.41,"icon":6.41},"dark":{"text":6.26,"icon":6.26}}} } }
+}

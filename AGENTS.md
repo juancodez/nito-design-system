@@ -4,7 +4,7 @@
 
 Guidance for coding agents (Claude Code, Cursor, etc.) working in this repository. This is the single source — the root [`CLAUDE.md`](./CLAUDE.md) only imports it, so every agent reads the same file.
 
-**Status:** v0 — Layers 1–4 complete for 26 components, Layer 5 nearly. Layers 6–7 pending.
+**Status:** v0 — Layers 1–4 complete for 51 components, Layer 5 nearly. Layers 6–7 pending.
 
 ---
 
@@ -30,7 +30,7 @@ Articulated Purpose → Standards → Required Behavior → Contracts → Compon
 
 ```
 NITO_DS_BRIEF.md             the master brief — read first
-contracts/                   THE PRODUCT — brand, axes, schema, 26 component contracts
+contracts/                   THE PRODUCT — brand, axes, schema, 51 component contracts
   brand.md                   Layer 1 output: values → visual decisions
   prop-canon.json            axes registry + value glossary
   component.schema.json      JSON Schema validating every contract
@@ -101,7 +101,7 @@ references/                  research + 7 reference repos (do not modify)
 
 - ✅ Layer 1 — Brand Contract (`contracts/brand.md` + ADRs 001–003)
 - ✅ Layer 2 — Tokens (`docs/design/` + `tokens/*.json` → `variables.css`)
-- ✅ Layer 3 — Component Contracts (26 in `contracts/components/*`)
+- ✅ Layer 3 — Component Contracts (51 in `contracts/components/*`)
 - ✅ Layer 4 — Code (`packages/react/`; `packages/wc/` not started)
 - ⏳ Layer 5 — Storybook, `docs/quality.md`, `docs/taste.md` done; skills pending
 - ⏸ Layer 6 — Figma Parity

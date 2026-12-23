@@ -1,0 +1,118 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "CheckboxGroup",
+  "version": "0.1.0",
+  "tier": 2,
+  "intent": {
+    "purpose": "Picks any number of options under one question.",
+    "behaviour": [
+      "The group carries the name; each option is a Checkbox.",
+      "Holds an array of chosen values."
+    ],
+    "notFor": [
+      "One yes or no. Use Checkbox.",
+      "Exactly one of several. Use RadioGroup."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Wrap it in a FormField: the label names the group.",
+      "Say in the hint how many may be chosen."
+    ],
+    "donts": [
+      {
+        "case": "Settings that apply at once",
+        "useInstead": "Switch",
+        "why": "Checkboxes wait for a submit."
+      }
+    ],
+    "related": [
+      {
+        "component": "Checkbox",
+        "relation": "contains",
+        "difference": "One option."
+      },
+      {
+        "component": "RadioGroup",
+        "relation": "alternative",
+        "difference": "RadioGroup allows only one."
+      }
+    ]
+  },
+  "axes": {
+    "size": {
+      "values": [
+        "s",
+        "m",
+        "l"
+      ],
+      "default": "m"
+    },
+    "orientation": {
+      "values": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "vertical"
+    }
+  },
+  "props": {
+    "options": {
+      "type": "node",
+      "description": "{ value, label, disabled? }[]"
+    },
+    "defaultValue": {
+      "type": "node",
+      "description": "string[]"
+    },
+    "onChange": {
+      "type": "function",
+      "description": "(values) => void"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "invalid": {
+      "type": "boolean",
+      "default": false
+    },
+    "required": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shown by FormField. The form has to check it: browsers cannot require one of several."
+    }
+  },
+  "states": {
+    "disabled": {
+      "kind": "intrinsic",
+      "control": "consumer"
+    }
+  },
+  "slots": {},
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "div"
+    }
+  },
+  "a11y": {
+    "role": "group",
+    "focus": "each checkbox",
+    "hitArea": "see Checkbox",
+    "keyboard": {
+      "Tab": "next option",
+      "Space": "toggle"
+    },
+    "aria": {
+      "root": "aria-labelledby, aria-describedby"
+    }
+  },
+  "meta": {
+    "needsReview": [
+      "No 'select all'. Build it with a Checkbox and mixed."
+    ]
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":5.41,"icon":10.54},"dark":{"text":6.26,"icon":10.97}}} } }
+}

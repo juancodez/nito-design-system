@@ -1,0 +1,15 @@
+/* Nito Heading. Contract: contracts/components/Heading/Heading.contract.json */
+
+.root {
+  margin: 0;
+  color: var(--nito-text-interactive);
+  font-family: var(--nito-type-family-sans);
+  font-size: var(--nito-type-heading);
+  font-weight: var(--nito-type-weight-600);
+  line-height: var(--nito-type-leading-heading);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.root[data-size="s"] { font-size: var(--nito-type-body-lg); line-height: var(--nito-type-leading-heading-sm); }
+.root[data-size="m"] { font-size: var(--nito-type-heading-sm); line-height: var(--nito-type-leading-heading-sm); }
+.root[data-size="xl"] { font-size: var(--nito-type-heading-lg); line-height: var(--nito-type-leading-heading-lg); letter-spacing: -0.02em; }

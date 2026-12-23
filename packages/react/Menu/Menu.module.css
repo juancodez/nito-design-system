@@ -1,0 +1,15 @@
+/* Nito Menu. Contract: contracts/components/Menu/Menu.contract.json */
+
+.root { min-inline-size: var(--nito-size-rail); inline-size: max-content; }
+.root:focus { outline: none; }
+.item:focus { outline: none; background: var(--nito-overlay-accent); }
+.item:focus-visible { outline: var(--nito-focus-width) solid var(--nito-focus-chrome-inner); outline-offset: calc(-1 * var(--nito-focus-offset)); }
+.item[data-variant="danger"] { color: var(--nito-danger-9); }
+.item[data-variant="danger"]:focus { background: var(--nito-danger-3); }
+.item[aria-disabled="true"] { color: var(--nito-text-disabled); }
+.icon { display: inline-flex; font-size: var(--nito-icon-s); }
+.separator { margin: calc(var(--nito-space-1) * var(--nito-density)) 0; border-block-start: 1px solid var(--nito-hairline); }
+
+@media (forced-colors: active) {
+  .item:focus { outline: var(--nito-focus-width) solid Highlight; outline-offset: calc(-1 * var(--nito-focus-offset)); }
+}

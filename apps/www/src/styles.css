@@ -22,7 +22,7 @@ h3 { font-size: var(--nito-type-heading-sm); font-weight: var(--nito-type-weight
 p { color: var(--nito-text-dim); text-wrap: pretty; }
 a { color: var(--nito-text-interactive); text-underline-offset: 0.2em; text-decoration-color: var(--nito-text-accent); text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 0.125em; }
-a:focus-visible, .code:focus-visible {
+a:focus-visible {
   outline: var(--nito-focus-width) solid var(--nito-focus-chrome-inner);
   outline-offset: var(--nito-focus-offset);
   border-radius: var(--nito-radius-1);
@@ -52,12 +52,6 @@ a:focus-visible, .code:focus-visible {
 .row-end { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--nito-space-3); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nito-space-3); }
 
-.code {
-  margin: 0; padding: var(--nito-space-5); overflow-x: auto;
-  border: 1px solid var(--nito-hairline); border-radius: var(--nito-radius-3);
-  background: var(--nito-overlay-subtle); color: var(--nito-text-interactive);
-  font: var(--nito-type-body-sm)/1.7 ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
-}
 
 /* ---- Hero ---- */
 .hero {

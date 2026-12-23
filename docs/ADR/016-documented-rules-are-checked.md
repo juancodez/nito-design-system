@@ -17,7 +17,7 @@ We compared Nito with its references (CHIP, BELLA, weave) and with its own recor
 4. **Shadows are allowed as `--nito-shadow-*` tokens.** The old rule forbade them all while the identity used them.
 5. **Touch targets are 44px from a 360px screen up.** Seven 44px days do not fit on 320px, where they shrink. With a mouse the visual size stays.
 6. **Controls never exceed their container and fill a FormField.** Outside one they keep `--nito-size-field`.
-7. **Panels move sideways to stay on screen.** `useAnchoredPanel` measures once per open. It does not follow scroll.
+7. **Panels move sideways to stay on screen.** `useAnchoredPanel` measures once per open. It does not follow scroll. Newer panels do ([ADR 017](./017-third-component-wave.md)).
 8. **The apps are checked for staying on the system**, after CHIP's guard.
 9. **Contracts and types must agree in both directions**, contracts hold no copied values, and guidance may not send people to a component that does not exist without saying so.
 10. **Each component has a `CHANGELOG.md`** whose top entry is the contract's version.

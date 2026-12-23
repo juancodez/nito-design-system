@@ -1,0 +1,89 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "StatusDot",
+  "version": "0.1.0",
+  "tier": 1,
+  "intent": {
+    "purpose": "The state of something in a dense list: a dot and a word.",
+    "behaviour": [
+      "The word is required: the dot alone would be color only."
+    ],
+    "notFor": [
+      "A label that should stand out. Use Badge."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Use the same word for the same state everywhere."
+    ],
+    "donts": [
+      {
+        "case": "A category such as 'Print'",
+        "useInstead": "Tag",
+        "why": "A category is not a state."
+      }
+    ],
+    "related": [
+      {
+        "component": "Badge",
+        "relation": "alternative",
+        "difference": "Badge has a plate and draws more attention."
+      }
+    ]
+  },
+  "axes": {
+    "variant": {
+      "values": [
+        "neutral",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "default": "neutral"
+    }
+  },
+  "props": {},
+  "states": {},
+  "slots": {
+    "children": {
+      "accepts": "text",
+      "part": "label",
+      "required": true
+    }
+  },
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "span",
+      "parts": {
+        "dot": {
+          "part": "dot",
+          "element": "span",
+          "paints": {
+            "neutral": "var(--nito-text-dim)",
+            "success": "var(--nito-success-9)",
+            "warning": "var(--nito-warning-9)",
+            "danger": "var(--nito-danger-9)"
+          }
+        },
+        "label": {
+          "part": "label",
+          "element": "span",
+          "paints": {
+            "color": "var(--nito-text-interactive)"
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "role": "none",
+    "focus": "none",
+    "hitArea": "N/A"
+  },
+  "meta": {
+    "needsReview": []
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":15.84},"dark":{"text":15.93}}} } }
+}

@@ -1,0 +1,106 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "Tooltip",
+  "version": "0.1.0",
+  "tier": 3,
+  "extends": [
+    "overlay-positioning"
+  ],
+  "intent": {
+    "purpose": "Shows sighted people the words behind an icon-only control.",
+    "behaviour": [
+      "Opens on hover after a short wait, and at once on keyboard focus.",
+      "Stays while the pointer is on it. Escape hides it without closing a dialog around it.",
+      "Does not open on touch: there is no hover."
+    ],
+    "notFor": [
+      "Anything someone needs to finish a task. Put it on the page.",
+      "Links or buttons. Use Popover."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Repeat the control's aria-label, word for word."
+    ],
+    "donts": [
+      {
+        "case": "An explanation of a form field",
+        "useInstead": "FormField",
+        "why": "A hint is always visible and works on touch."
+      },
+      {
+        "case": "A title on a disabled button",
+        "useInstead": "Text",
+        "why": "Disabled buttons get no focus, so the tooltip never opens."
+      }
+    ],
+    "related": [
+      {
+        "component": "Popover",
+        "relation": "similar",
+        "difference": "Popover opens on press and can hold controls."
+      }
+    ]
+  },
+  "axes": {
+    "placement": {
+      "values": [
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ],
+      "default": "top"
+    }
+  },
+  "props": {
+    "label": {
+      "type": "string",
+      "description": "The words. Same as the trigger's aria-label."
+    }
+  },
+  "states": {
+    "open": {
+      "kind": "authored",
+      "control": "internal"
+    }
+  },
+  "slots": {
+    "children": {
+      "accepts": "one focusable element, e.g. IconButton",
+      "part": "root",
+      "required": true
+    }
+  },
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "div",
+      "paints": {
+        "background": "var(--nito-glass-plate-strong)",
+        "border-radius": "var(--nito-radius-2)",
+        "color": "var(--nito-text-interactive)",
+        "box-shadow": "var(--nito-shadow-control)",
+        "z-index": "var(--nito-z-popover)"
+      }
+    }
+  },
+  "a11y": {
+    "role": "tooltip",
+    "focus": "stays on the trigger",
+    "hitArea": "N/A",
+    "keyboard": {
+      "Escape": "hide"
+    },
+    "aria": {
+      "describedby": "on the trigger, only when the label differs from its aria-label, so nothing is read twice"
+    }
+  },
+  "meta": {
+    "needsReview": [
+      "Screen magnifier use is untested."
+    ]
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"icon":9.83,"text":16.89},"dark":{"icon":9.04,"text":15.59}}} } }
+}

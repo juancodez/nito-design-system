@@ -27,6 +27,8 @@ export interface TableProps<T> {
   caption?: ReactNode;
   size?: Size;
   stickyHeader?: boolean;
+  /** In a narrow container, each row becomes a block with the header beside every value. */
+  stacked?: boolean;
   onRowClick?: (row: T, index: number) => void;
   emptyMessage?: ReactNode;
   className?: string;
@@ -41,6 +43,7 @@ function TableInner<T>(
     caption,
     size = "m",
     stickyHeader = false,
+    stacked = false,
     onRowClick,
     emptyMessage = "No data",
     className,
@@ -66,10 +69,14 @@ function TableInner<T>(
 
   const name = { "aria-label": ariaLabel, "aria-labelledby": !ariaLabel && caption ? captionId : undefined };
 
+  // Stacking takes display: table away, and browsers drop the table semantics with it.
+  const role = (name: string) => (stacked ? name : undefined);
+
   return (
     <div
       ref={ref}
       data-part="root"
+      data-stacked={stacked || undefined}
       data-size={size}
       className={[styles.root, className].filter(Boolean).join(" ")}
     >
@@ -79,14 +86,15 @@ function TableInner<T>(
         className={styles.scroller}
         {...(scrolls && { tabIndex: 0, role: "region", ...name })}
       >
-      <table className={styles.table} aria-label={ariaLabel}>
+      <table role={role("table")} className={styles.table} aria-label={ariaLabel}>
         {caption && <caption id={captionId} className={styles.caption}>{caption}</caption>}
-        <thead data-part="head" data-sticky={stickyHeader || undefined} className={styles.head}>
-          <tr>
+        <thead role={role("rowgroup")} data-part="head" data-sticky={stickyHeader || undefined} className={styles.head}>
+          <tr role={role("row")}>
             {columns.map((col) => (
               <th
                 key={col.key}
                 scope="col"
+                role={role("columnheader")}
                 data-part="header-cell"
                 data-align={col.align || "start"}
                 style={col.width ? { width: col.width } : undefined}
@@ -97,15 +105,16 @@ function TableInner<T>(
             ))}
           </tr>
         </thead>
-        <tbody data-part="body" className={styles.body}>
+        <tbody role={role("rowgroup")} data-part="body" className={styles.body}>
           {rows.length === 0 ? (
-            <tr>
-              <td colSpan={columns.length} className={styles.empty}>{emptyMessage}</td>
+            <tr role={role("row")}>
+              <td role={role("cell")} colSpan={columns.length} className={styles.empty}>{emptyMessage}</td>
             </tr>
           ) : (
             rows.map((row, i) => (
               <tr
                 key={rowKey(row, i)}
+                role={role("row")}
                 data-part="row"
                 data-clickable={onRowClick ? true : undefined}
                 tabIndex={onRowClick ? 0 : undefined}
@@ -129,11 +138,13 @@ function TableInner<T>(
                 {columns.map((col) => (
                   <td
                     key={col.key}
+                    role={role("cell")}
                     data-part="cell"
                     data-align={col.align || "start"}
                     className={styles.td}
                   >
-                    {col.cell(row, i)}
+                    {stacked && <span data-part="cell-label" className={styles.cellLabel} aria-hidden="true">{col.header}</span>}
+                    {stacked ? <span className={styles.cellValue}>{col.cell(row, i)}</span> : col.cell(row, i)}
                   </td>
                 ))}
               </tr>

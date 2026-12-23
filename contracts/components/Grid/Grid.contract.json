@@ -1,0 +1,106 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "Grid",
+  "version": "0.1.0",
+  "tier": 1,
+  "intent": {
+    "purpose": "Lines things up in as many equal columns as fit.",
+    "behaviour": [
+      "Columns are at least as wide as size asks, and never wider than the container.",
+      "No breakpoints to set."
+    ],
+    "notFor": [
+      "A single row or column. Use Stack.",
+      "Data with headers. Use Table."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Use as='ul' when the things are a list."
+    ],
+    "donts": [
+      {
+        "case": "A form with two fields side by side",
+        "useInstead": "Stack",
+        "why": "Fields rarely need equal columns."
+      }
+    ],
+    "related": [
+      {
+        "component": "Stack",
+        "relation": "alternative",
+        "difference": "Stack makes one line."
+      }
+    ]
+  },
+  "axes": {
+    "size": {
+      "values": [
+        "s",
+        "m",
+        "l"
+      ],
+      "default": "m"
+    }
+  },
+  "props": {
+    "as": {
+      "type": "enum",
+      "default": "div",
+      "values": [
+        "div",
+        "section",
+        "ul",
+        "ol"
+      ],
+      "description": "The element."
+    },
+    "gap": {
+      "type": "enum",
+      "default": 5,
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "description": "Step of the spacing scale."
+    }
+  },
+  "states": {},
+  "slots": {
+    "children": {
+      "accepts": "any",
+      "part": "root",
+      "required": true
+    }
+  },
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "div",
+      "paints": {
+        "column-s": "var(--nito-size-rail)",
+        "column-m": "var(--nito-size-panel)",
+        "column-l": "var(--nito-size-container-s)"
+      }
+    }
+  },
+  "a11y": {
+    "role": "from the element",
+    "focus": "none",
+    "hitArea": "N/A"
+  },
+  "meta": {
+    "needsReview": []
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":8.98},"dark":{"text":8.09}}} } }
+}

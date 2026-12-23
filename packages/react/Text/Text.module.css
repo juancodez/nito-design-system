@@ -1,0 +1,20 @@
+/* Nito Text. Contract: contracts/components/Text/Text.contract.json */
+
+.root {
+  margin: 0;
+  color: var(--nito-text-interactive);
+  font-family: var(--nito-type-family-sans);
+  font-size: var(--nito-type-body);
+  font-style: normal;
+  font-weight: var(--nito-type-weight-500);
+  line-height: var(--nito-type-leading-body);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.root[data-size="xs"] { font-size: var(--nito-type-caption); line-height: var(--nito-type-leading-caption); }
+.root[data-size="s"] { font-size: var(--nito-type-body-sm); }
+.root[data-size="l"] { font-size: var(--nito-type-body-lg); }
+.root[data-dim] { color: var(--nito-text-dim); }
+.root[data-strong], strong.root { font-weight: var(--nito-type-weight-600); }
+.root[data-truncate] { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+em.root { font-style: italic; }

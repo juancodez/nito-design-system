@@ -32,6 +32,7 @@
   },
   "type": {
     "family-sans": { "$type": "fontFamily", "$value": "\"Outfit\", system-ui, -apple-system, sans-serif" },
+    "family-mono": { "$type": "fontFamily", "$value": "ui-monospace, \"Cascadia Code\", Menlo, Consolas, monospace" },
     "caption": { "$type": "dimension", "$value": "0.75rem" },
     "label": { "$type": "dimension", "$value": "0.8125rem" },
     "body-sm": { "$type": "dimension", "$value": "0.875rem" },

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Badge, Button, DatePicker, Dialog, Divider, FormField, Select, Table, TextArea, useToast } from "@nito/react";
+import { Badge, Button, DatePicker, DescriptionList, Dialog, Divider, FormField, Heading, Select, Stack, Table, Text, TextArea, useToast } from "@nito/react";
 import { INVOICES, INVOICE_STATUS, money, shortDate, type Invoice, type InvoiceStatus } from "../data";
 
 export function Invoices() {
@@ -15,11 +15,11 @@ export function Invoices() {
 
   return (
     <>
-      <div className="stack-s">
-        <h1 tabIndex={-1}>Invoices</h1>
-        <p className="lede">{money(owed)} open in total. Invoice {late.map((i) => i.id).join(", ")} is overdue.</p>
-      </div>
-      <div className="stack-l">
+      <Stack gap={2}>
+        <Heading level={1} tabIndex={-1}>Invoices</Heading>
+        <Text size="l" dim className="measure">{money(owed)} open in total. Invoice {late.map((i) => i.id).join(", ")} is overdue.</Text>
+      </Stack>
+      <Stack gap={6}>
         <div className="filters filters-start">
           <FormField label="Status">
             <Select value={status} onChange={(v) => setStatus(v as InvoiceStatus | "all")} options={[{ value: "all", label: "All" }, ...Object.entries(INVOICE_STATUS).map(([value, s]) => ({ value, label: s.label }))]} />
@@ -28,6 +28,7 @@ export function Invoices() {
           {(since || status !== "all") && <Button hierarchy="tertiary" onPress={() => { setSince(null); setStatus("all"); }}>Clear filters</Button>}
         </div>
         <Table
+          stacked
           aria-label="Invoices"
           rows={rows}
           rowKey={(i) => i.id}
@@ -41,7 +42,7 @@ export function Invoices() {
             { key: "total", header: "Total", align: "end", cell: (i) => money(i.total) },
           ]}
         />
-      </div>
+      </Stack>
       <Dialog
         open={!!open}
         onOpenChange={(o) => !o && close()}
@@ -55,15 +56,11 @@ export function Invoices() {
         }
       >
         {open && (
-          <div className="stack">
-            <dl className="rows">
-              <div><dt>Issued</dt><dd>{shortDate(open.issued)}</dd></div>
-              <div><dt>Due</dt><dd>{shortDate(open.due)}</dd></div>
-              <div><dt>Total</dt><dd>{money(open.total)}</dd></div>
-            </dl>
+          <Stack>
+            <DescriptionList orientation="horizontal" items={[{ term: "Issued", description: shortDate(open.issued) }, { term: "Due", description: shortDate(open.due) }, { term: "Total", description: money(open.total) }]} />
             <Divider />
             <FormField label="Something not right?" optional><TextArea rows={3} value={question} onChange={(e) => setQuestion(e.target.value)} /></FormField>
-          </div>
+          </Stack>
         )}
       </Dialog>
     </>

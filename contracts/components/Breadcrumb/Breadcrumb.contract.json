@@ -1,14 +1,15 @@
 {
   "$schema": "../../component.schema.json",
   "name": "Breadcrumb",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "tier": 3,
   "_doc": "Part of Fase 3 'Navegación' (ADR 011).",
   "intent": {
     "purpose": "Shows where the current page sits in the hierarchy and offers the way back up.",
     "behaviour": [
       "An ordered list of Links; the last item is the current page and is not a link.",
-      "Wraps on narrow screens instead of hiding levels."
+      "Wraps on narrow screens instead of hiding levels.",
+      "Moves without reloading the page when a LinkProvider passes the router's own link."
     ],
     "notFor": [
       "Browser history.",
