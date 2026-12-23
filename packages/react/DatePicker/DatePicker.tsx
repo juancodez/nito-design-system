@@ -1,4 +1,5 @@
-import { forwardRef, useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { forwardRef, useEffect, useId, useRef, useState, type KeyboardEvent, type MutableRefObject } from "react";
+import { useAnchoredPanel } from "../internal/useAnchoredPanel";
 import styles from "./DatePicker.module.css";
 
 type Size = "s" | "m" | "l";
@@ -13,18 +14,19 @@ export interface DatePickerProps {
   placeholder?: string;
   disabled?: boolean;
   invalid?: boolean;
+  required?: boolean;
   size?: Size;
   variant?: Variant;
   format?: Intl.DateTimeFormatOptions;
   locale?: string;
+  /** 0 = Sunday … 6 = Saturday. */
+  weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6;
   id?: string;
   "aria-label"?: string;
   "aria-labelledby"?: string;
   "aria-describedby"?: string;
   className?: string;
 }
-
-const DAY_NAMES_EN = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
 
 const CalendarIcon = () => (
   <svg viewBox="0 0 16 16" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -40,22 +42,20 @@ const ChevronRight = () => (
 );
 
 const startOfMonth = (d: Date) => new Date(d.getFullYear(), d.getMonth(), 1);
-const addMonths = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth() + n, 1);
-const isSameDay = (a: Date, b: Date) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
-const isBefore = (a: Date, b: Date) => a.getTime() < b.getTime();
-const isAfter = (a: Date, b: Date) => a.getTime() > b.getTime();
+const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+/** Same day n months away, clamped to that month's length (Jan 31 + 1 → Feb 28). */
+const addMonths = (d: Date, n: number) => {
+  const lastDay = new Date(d.getFullYear(), d.getMonth() + n + 1, 0).getDate();
+  return new Date(d.getFullYear(), d.getMonth() + n, Math.min(d.getDate(), lastDay));
+};
+/** Comparable calendar day; ignores time so minDate/maxDate are inclusive. */
+const dayKey = (d: Date) => d.getFullYear() * 10000 + d.getMonth() * 100 + d.getDate();
 
-function buildMonthGrid(viewDate: Date): Date[] {
-  // Monday-first week; 6 rows × 7 cols = 42 cells.
-  const firstOfMonth = startOfMonth(viewDate);
-  const dayOfWeek = (firstOfMonth.getDay() + 6) % 7; // 0=Mon ... 6=Sun
-  const gridStart = new Date(firstOfMonth);
-  gridStart.setDate(firstOfMonth.getDate() - dayOfWeek);
-  return Array.from({ length: 42 }, (_, i) => {
-    const d = new Date(gridStart);
-    d.setDate(gridStart.getDate() + i);
-    return d;
-  });
+/** 6 weeks × 7 days covering the month. */
+function buildMonthGrid(viewDate: Date, weekStartsOn: number): Date[][] {
+  const first = startOfMonth(viewDate);
+  const start = addDays(first, -((first.getDay() - weekStartsOn + 7) % 7));
+  return Array.from({ length: 6 }, (_, week) => Array.from({ length: 7 }, (_, day) => addDays(start, week * 7 + day)));
 }
 
 export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(function DatePicker(
@@ -68,10 +68,12 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(functio
     placeholder = "Select date",
     disabled = false,
     invalid = false,
+    required = false,
     size = "m",
     variant = "neutral",
     format = { year: "numeric", month: "short", day: "numeric" },
     locale,
+    weekStartsOn = 1,
     id: idProp,
     "aria-label": ariaLabel,
     "aria-labelledby": ariaLabelledBy,
@@ -82,82 +84,77 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(functio
 ) {
   const autoId = useId();
   const id = idProp ?? autoId;
-  const gridId = `${id}-grid`;
+  const panelId = `${id}-panel`;
+  const monthId = `${id}-month`;
 
   const isControlled = value !== undefined;
   const [internalValue, setInternalValue] = useState<Date | null | undefined>(defaultValue);
   const currentValue = isControlled ? value : internalValue;
 
   const [open, setOpen] = useState(false);
-  const [viewDate, setViewDate] = useState<Date>(() => startOfMonth(currentValue ?? new Date()));
+  // The focused day drives the visible month, so the two cannot disagree.
   const [focusedDate, setFocusedDate] = useState<Date>(() => currentValue ?? new Date());
+  // Set when the keyboard (or opening) moved the day, so DOM focus follows; month buttons keep theirs.
+  const moveDomFocus = useRef(false);
   const rootRef = useRef<HTMLDivElement>(null);
-  const triggerRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const placement = useAnchoredPanel(rootRef, panelRef, open, () => setOpen(false));
   const effectiveVariant: Variant = invalid ? "danger" : variant;
 
   useEffect(() => {
-    if (!open) return;
-    const handler = (e: Event) => {
-      if (rootRef.current && !rootRef.current.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
-  }, [open]);
+    if (!open || !moveDomFocus.current) return;
+    moveDomFocus.current = false;
+    panelRef.current?.querySelector<HTMLElement>("[data-focused]")?.focus();
+  }, [open, focusedDate]);
 
-  useEffect(() => {
-    if (open) {
-      const anchor = currentValue ?? new Date();
-      setViewDate(startOfMonth(anchor));
-      setFocusedDate(anchor);
-    }
-  }, [open, currentValue]);
-
-  const display = currentValue
-    ? new Intl.DateTimeFormat(locale, format).format(currentValue)
-    : placeholder;
-
-  const isDisabled = (d: Date) => {
-    if (minDate && isBefore(d, minDate)) return true;
-    if (maxDate && isAfter(d, maxDate)) return true;
-    return false;
+  const openPanel = () => {
+    moveDomFocus.current = true;
+    setFocusedDate(currentValue ?? new Date());
+    setOpen(true);
   };
+  const closeToTrigger = () => {
+    triggerRef.current?.focus();
+    setOpen(false);
+  };
+
+  const display = currentValue ? new Intl.DateTimeFormat(locale, format).format(currentValue) : placeholder;
+
+  const isDisabled = (d: Date) =>
+    (minDate !== undefined && dayKey(d) < dayKey(minDate)) || (maxDate !== undefined && dayKey(d) > dayKey(maxDate));
 
   const commit = (d: Date) => {
     if (isDisabled(d)) return;
     if (!isControlled) setInternalValue(d);
     onChange?.(d);
-    setOpen(false);
-    requestAnimationFrame(() => triggerRef.current?.focus());
-  };
-
-  const moveFocus = (deltaDays: number) => {
-    const next = new Date(focusedDate);
-    next.setDate(focusedDate.getDate() + deltaDays);
-    setFocusedDate(next);
-    if (next.getMonth() !== viewDate.getMonth() || next.getFullYear() !== viewDate.getFullYear()) {
-      setViewDate(startOfMonth(next));
-    }
+    closeToTrigger();
   };
 
   const handleGridKey = (e: KeyboardEvent<HTMLDivElement>) => {
-    switch (e.key) {
-      case "ArrowLeft":  e.preventDefault(); moveFocus(-1); break;
-      case "ArrowRight": e.preventDefault(); moveFocus(1); break;
-      case "ArrowUp":    e.preventDefault(); moveFocus(-7); break;
-      case "ArrowDown":  e.preventDefault(); moveFocus(7); break;
-      case "PageUp":     e.preventDefault(); { const next = addMonths(viewDate, -1); setViewDate(next); setFocusedDate(next); } break;
-      case "PageDown":   e.preventDefault(); { const next = addMonths(viewDate, 1); setViewDate(next); setFocusedDate(next); } break;
-      case "Home":       e.preventDefault(); { const m = startOfMonth(focusedDate); setFocusedDate(m); } break;
-      case "End":        e.preventDefault(); { const m = new Date(focusedDate.getFullYear(), focusedDate.getMonth() + 1, 0); setFocusedDate(m); } break;
-      case "Enter":
-      case " ":          e.preventDefault(); commit(focusedDate); break;
-      case "Escape":     e.preventDefault(); setOpen(false); break;
-    }
+    const weekday = (focusedDate.getDay() - weekStartsOn + 7) % 7;
+    const moves: Record<string, () => Date> = {
+      ArrowLeft: () => addDays(focusedDate, -1),
+      ArrowRight: () => addDays(focusedDate, 1),
+      ArrowUp: () => addDays(focusedDate, -7),
+      ArrowDown: () => addDays(focusedDate, 7),
+      Home: () => addDays(focusedDate, -weekday),
+      End: () => addDays(focusedDate, 6 - weekday),
+      PageUp: () => addMonths(focusedDate, e.shiftKey ? -12 : -1),
+      PageDown: () => addMonths(focusedDate, e.shiftKey ? 12 : 1),
+    };
+    const move = moves[e.key];
+    if (!move) return; // Enter and Space activate the focused day natively
+    e.preventDefault();
+    moveDomFocus.current = true;
+    setFocusedDate(move());
   };
 
-  const monthLabel = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(viewDate);
-  const grid = buildMonthGrid(viewDate);
-  const today = new Date();
+  const monthLabel = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(focusedDate);
+  const dayLabel = new Intl.DateTimeFormat(locale, { dateStyle: "full" });
+  const weekdayLong = new Intl.DateTimeFormat(locale, { weekday: "long" });
+  const weekdayShort = new Intl.DateTimeFormat(locale, { weekday: "short" });
+  const weeks = buildMonthGrid(focusedDate, weekStartsOn);
+  const today = dayKey(new Date());
 
   return (
     <div
@@ -166,18 +163,22 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(functio
       data-size={size}
       data-variant={effectiveVariant}
       data-open={open || undefined}
+      data-placement={open ? placement : undefined}
       className={[styles.root, className].filter(Boolean).join(" ")}
     >
       <button
         ref={(node) => {
           triggerRef.current = node;
           if (typeof ref === "function") ref(node);
-          else if (ref) (ref as React.MutableRefObject<HTMLButtonElement | null>).current = node;
+          else if (ref) (ref as MutableRefObject<HTMLButtonElement | null>).current = node;
         }}
         id={id}
         type="button"
+        role="combobox"
         aria-haspopup="dialog"
         aria-expanded={open}
+        aria-controls={open ? panelId : undefined}
+        aria-required={required || undefined}
         aria-invalid={invalid || variant === "danger" || undefined}
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelledBy}
@@ -186,62 +187,81 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(functio
         data-part="trigger"
         data-placeholder={!currentValue || undefined}
         className={styles.trigger}
-        onClick={() => !disabled && setOpen((o) => !o)}
+        onClick={() => (open ? setOpen(false) : openPanel())}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowDown" && !open) {
+            e.preventDefault();
+            openPanel();
+          }
+        }}
       >
-        <span className={styles.value}>{display}</span>
+        <span data-part="value" className={styles.value}>{display}</span>
         <span className={styles.icon} aria-hidden="true"><CalendarIcon /></span>
       </button>
 
       {open && (
-        <div data-part="panel" role="dialog" aria-label="Choose date" className={styles.panel}>
-          <div className={styles.header}>
-            <button type="button" className={styles.navBtn} aria-label="Previous month" onClick={() => { const next = addMonths(viewDate, -1); setViewDate(next); setFocusedDate(next); }}>
+        <div
+          ref={panelRef}
+          id={panelId}
+          data-part="panel"
+          role="dialog"
+          aria-label="Choose date"
+          className={styles.panel}
+          onKeyDown={(e) => {
+            if (e.key !== "Escape") return;
+            e.preventDefault();
+            e.stopPropagation(); // an enclosing Dialog must not close too
+            closeToTrigger();
+          }}
+        >
+          <div data-part="header" className={styles.header}>
+            <button type="button" className={styles.navBtn} aria-label="Previous month" onClick={() => setFocusedDate(addMonths(focusedDate, -1))}>
               <ChevronLeft />
             </button>
-            <span className={styles.monthLabel}>{monthLabel}</span>
-            <button type="button" className={styles.navBtn} aria-label="Next month" onClick={() => { const next = addMonths(viewDate, 1); setViewDate(next); setFocusedDate(next); }}>
+            <span id={monthId} aria-live="polite" className={styles.monthLabel}>{monthLabel}</span>
+            <button type="button" className={styles.navBtn} aria-label="Next month" onClick={() => setFocusedDate(addMonths(focusedDate, 1))}>
               <ChevronRight />
             </button>
           </div>
-          <div className={styles.dayNames} aria-hidden="true">
-            {DAY_NAMES_EN.map((d) => <span key={d}>{d}</span>)}
-          </div>
-          <div
-            role="grid"
-            id={gridId}
-            tabIndex={0}
-            aria-label={monthLabel}
-            className={styles.grid}
-            onKeyDown={handleGridKey}
-          >
-            {grid.map((d) => {
-              const inMonth = d.getMonth() === viewDate.getMonth();
-              const selected = currentValue && isSameDay(d, currentValue);
-              const focused = isSameDay(d, focusedDate);
-              const isToday = isSameDay(d, today);
-              const disabledCell = isDisabled(d);
-              return (
-                <button
-                  key={d.toISOString()}
-                  type="button"
-                  role="gridcell"
-                  tabIndex={focused ? 0 : -1}
-                  aria-selected={selected || undefined}
-                  aria-current={isToday ? "date" : undefined}
-                  aria-disabled={disabledCell || undefined}
-                  disabled={disabledCell}
-                  data-selected={selected || undefined}
-                  data-focused={focused || undefined}
-                  data-today={isToday || undefined}
-                  data-outside={!inMonth || undefined}
-                  className={styles.day}
-                  onClick={() => commit(d)}
-                  onFocus={() => setFocusedDate(d)}
-                >
-                  {d.getDate()}
-                </button>
-              );
-            })}
+          <div role="grid" data-part="grid" aria-labelledby={monthId} className={styles.grid} onKeyDown={handleGridKey}>
+            <div role="row" className={styles.week}>
+              {weeks[0].map((d) => (
+                <span key={d.getDay()} role="columnheader" aria-label={weekdayLong.format(d)} className={styles.dayName}>
+                  {weekdayShort.format(d).slice(0, 2)}
+                </span>
+              ))}
+            </div>
+            {weeks.map((week) => (
+              <div key={dayKey(week[0])} role="row" className={styles.week}>
+                {week.map((d) => {
+                  const selected = !!currentValue && dayKey(d) === dayKey(currentValue);
+                  const focused = dayKey(d) === dayKey(focusedDate);
+                  const isToday = dayKey(d) === today;
+                  return (
+                    <button
+                      key={dayKey(d)}
+                      type="button"
+                      role="gridcell"
+                      tabIndex={focused ? 0 : -1}
+                      aria-label={dayLabel.format(d)}
+                      aria-selected={selected}
+                      aria-current={isToday ? "date" : undefined}
+                      // Not `disabled`: arrow keys pass over out-of-range days and must be able to land on them.
+                      aria-disabled={isDisabled(d) || undefined}
+                      data-part="day"
+                      data-selected={selected || undefined}
+                      data-focused={focused || undefined}
+                      data-today={isToday || undefined}
+                      data-outside={d.getMonth() !== focusedDate.getMonth() || undefined}
+                      className={styles.day}
+                      onClick={() => commit(d)}
+                    >
+                      {d.getDate()}
+                    </button>
+                  );
+                })}
+              </div>
+            ))}
           </div>
         </div>
       )}

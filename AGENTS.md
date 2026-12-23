@@ -4,7 +4,7 @@
 
 Guidance for coding agents (Claude Code, Cursor, etc.) working in this repository. This is the single source — the root [`CLAUDE.md`](./CLAUDE.md) only imports it, so every agent reads the same file.
 
-**Status:** v0 — Layer 1 (Brand) complete. Layers 2–7 pending.
+**Status:** v0 — Layers 1–4 complete for 15 components, Layer 5 partly. Layers 6–7 pending.
 
 ---
 
@@ -30,23 +30,23 @@ Articulated Purpose → Standards → Required Behavior → Contracts → Compon
 
 ```
 NITO_DS_BRIEF.md             the master brief — read first
-contracts/                   THE PRODUCT — brand, axes, schema, 30 component contracts
+contracts/                   THE PRODUCT — brand, axes, schema, 15 component contracts
   brand.md                   Layer 1 output: values → visual decisions
   prop-canon.json            axes registry + value glossary
   component.schema.json      JSON Schema validating every contract
   components/<Name>/         one folder per component
   conformance/               shared behaviors (dismissal, linear-navigation, overlay-positioning)
 tokens/                      DTCG JSON → variables.css (generated)
-  primitives.json            raw ramps: color (OKLCH), space, type, radius, motion
+  primitives.json            raw ramps: space, type, radius, motion
   semantic.json              decisions: action/bg/text + locked glass/metallic + light & dark
   variables.css              GENERATED — never hand-edit
 packages/                    PLATFORM IMPLEMENTATIONS
-  behavior/                  framework-agnostic TS hooks
-  react/                     React 18+ (priority)
-  wc/                        Web Components (agnosticism validator)
+  react/                     React 18+; internal/ holds shared hooks
+  behavior/, wc/             planned, empty
 apps/
   storybook/                 CSF3 + a11y addon + designs addon
-  react-sandbox/             Vite dev playground
+  www/                       landing page (Vite); reads contracts and tokens directly
+  react-sandbox/             planned, empty
 docs/
   design/                    design records (principles, not values)
   ADR/                       Architecture Decision Records (numeric, never deleted)
@@ -84,9 +84,10 @@ references/                  research + 7 reference repos (do not modify)
 | Understand the brand | [`contracts/brand.md`](./contracts/brand.md) |
 | Design a screen | [`docs/design/README.md`](./docs/design/README.md) — index to 11 design records |
 | Write a component contract | `contracts/components/README.md` (pending) + [`contracts/component.schema.json`](./contracts/component.schema.json) |
-| Name a prop or value | `contracts/prop-canon.json` (pending) |
-| Write a token | [`tokens/README.md`](./tokens/README.md) (pending) + DTCG spec |
+| Name a prop or value | [`contracts/prop-canon.json`](./contracts/prop-canon.json) |
+| Write a token | `tokens/primitives.json` + `tokens/semantic.json`, then `npm run tokens` ([ADR 013](./docs/ADR/013-measured-contrast-and-token-pipeline.md)) |
 | Understand an architectural decision | [`docs/ADR/`](./docs/ADR/) — index by number |
+| Change the website | `apps/www/src/`, then `npm run check:www` with `npm run www` running |
 | See where decisions come from | [`references/Patterns-of-DS-and-References.md`](./references/Patterns-of-DS-and-References.md) |
 | Catalog of patterns from references | [`references/Patterns-Design-Systems.md`](./references/Patterns-Design-Systems.md) |
 | Start a new DS from scratch (fork) | [`discovery-framework/README.md`](./discovery-framework/README.md) |
@@ -96,10 +97,10 @@ references/                  research + 7 reference repos (do not modify)
 ## Build status
 
 - ✅ Layer 1 — Brand Contract (`contracts/brand.md` + ADRs 001–003)
-- ⏳ Layer 2 — Tokens (`docs/design/` + `tokens/*.json`) — in progress
-- ⏸ Layer 3 — Component Contracts (`contracts/components/*`)
-- ⏸ Layer 4 — Code (`packages/react/`, `packages/wc/`)
-- ⏸ Layer 5 — Storybook + AI-Readiness (`docs/quality.md`, `docs/taste.md`, skills)
+- ✅ Layer 2 — Tokens (`docs/design/` + `tokens/*.json` → `variables.css`)
+- ✅ Layer 3 — Component Contracts (15 in `contracts/components/*`)
+- ✅ Layer 4 — Code (`packages/react/`; `packages/wc/` not started)
+- ⏳ Layer 5 — Storybook done; AI-readiness (`docs/quality.md`, `docs/taste.md`, skills) pending
 - ⏸ Layer 6 — Figma Parity
 - ⏸ Layer 7 — Governance (SEMVER, deprecation, contribution)
 
@@ -116,13 +117,14 @@ references/                  research + 7 reference repos (do not modify)
 
 ## Per-component gates — MANDATORY
 
-> **MANDATORY — Every component is "done" only when a11y + contrast checks pass.**
-> Before marking a component complete in Roadmap:
-> 1. Run `node scripts/a11y-check.mjs` (extended with the component's story ids). Must report **0 WCAG violations**.
-> 2. Any axe `incomplete` (color-contrast punts, bypass, etc.) must be explicitly recorded in `meta.needsReview` on the contract with a plan to resolve.
-> 3. Compute contrast ratios against every background the component sits on (worst-ground-wins per `docs/design/accessibility.md`). When `scripts/contrast-pairs.mjs` exists, it runs this; until then, measure by hand and record in the contract's `$extensions.nito.a11y` block with the date measured.
+> **MANDATORY — Every component is "done" only when `npm run check` passes.**
+> Storybook must be running (`npm run storybook`). Every browser check takes a story-id filter, e.g. `npm run check:a11y -- select`.
+> 1. `check:contracts` — the contract validates, the code matches it, no undefined tokens or raw values.
+> 2. `check:a11y` — **0 WCAG violations**. Its `color-contrast` "needs review" is expected on glass; step 3 decides those. Any other `incomplete` goes into `meta.needsReview` with a plan.
+> 3. `check:contrast` — worst rendered pixel ≥ 4.5:1 text, 3:1 icons. Record it with `npm run check:contrast -- --write` (all stories), which updates `$extensions.nito.a11y`.
+> 4. `check:behavior` — add a test there for any keyboard or focus behavior you add.
 >
-> A component that renders beautifully but has unmeasured contrast is **not done**. This rule exists because axe + Storybook's a11y addon catch the easy things; the glass+metallic identity sits on top of the hard ones.
+> A component that renders beautifully but has unmeasured contrast is **not done**. axe catches the easy things; the glass+metallic identity sits on top of the hard ones.
 
 ## Session discipline — MANDATORY
 

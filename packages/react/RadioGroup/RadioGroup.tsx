@@ -19,12 +19,15 @@ export interface RadioGroupProps {
   onChange?: (nextValue: string, event: ChangeEvent<HTMLInputElement>) => void;
   name?: string;
   disabled?: boolean;
+  required?: boolean;
+  invalid?: boolean;
   size?: Size;
   orientation?: Orientation;
   children: ReactNode;
   id?: string;
   "aria-label"?: string;
   "aria-labelledby"?: string;
+  "aria-describedby"?: string;
   className?: string;
 }
 
@@ -34,6 +37,8 @@ interface RadioContextValue {
   onChange: (value: string, event: ChangeEvent<HTMLInputElement>) => void;
   size: Size;
   groupDisabled: boolean;
+  groupRequired: boolean;
+  groupInvalid: boolean;
 }
 
 export const RadioGroupContext = createContext<RadioContextValue | null>(null);
@@ -53,12 +58,15 @@ export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function R
     onChange,
     name,
     disabled = false,
+    required = false,
+    invalid = false,
     size = "m",
     orientation = "vertical",
     children,
     id,
     "aria-label": ariaLabel,
     "aria-labelledby": ariaLabelledBy,
+    "aria-describedby": ariaDescribedBy,
     className,
   },
   ref,
@@ -84,7 +92,10 @@ export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function R
       role="radiogroup"
       aria-label={ariaLabel}
       aria-labelledby={ariaLabelledBy}
+      aria-describedby={ariaDescribedBy}
       aria-orientation={orientation}
+      aria-required={required || undefined}
+      aria-invalid={invalid || undefined}
       aria-disabled={disabled || undefined}
       data-part="root"
       data-orientation={orientation}
@@ -98,6 +109,8 @@ export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function R
           onChange: handleChange,
           size,
           groupDisabled: disabled,
+          groupRequired: required,
+          groupInvalid: invalid,
         }}
       >
         {children}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nito Design System</title>
+    <meta name="description" content="Fifteen React components in glass and metal. The look is locked, the edges and spacing are yours." />
+    <meta property="og:title" content="Nito Design System" />
+    <meta property="og:description" content="Fifteen React components in glass and metal. The look is locked, the edges and spacing are yours." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="%SITE%/" />
+    <meta property="og:image" content="%SITE%/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      // Before first paint, so the page never flashes the wrong theme.
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("nito-theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

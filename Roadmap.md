@@ -6,7 +6,89 @@ Date-by-date log of everything done, what was achieved, why decisions were taken
 
 ---
 
-## 2026-12-20 (today) — part 7 (PROJECT COMPLETE — Fase 2 + Fase 3 shipped)
+## 2026-12-23 (part 2) — Landing page
+
+### Done
+
+- **`apps/www`**: landing page built with the real `@nito/react` components. Wordmark is a WebGL surface that reflects the locked chrome and gold tokens; it falls back to a CSS gradient and holds still under reduced motion.
+- The tuner sets the open radius and space tokens live. The contrast table and contract excerpt are read from `contracts/` at build time, so they cannot drift.
+- **`npm run build:site`** puts the page and Storybook (`/storybook/`) in one folder; `vercel.json` uses it.
+- **`npm run check:www`**: axe on both themes, desktop and phone, every tab and the dialog.
+- Storybook now loads Outfit (typography.md DR1); before, it only appeared if installed on the machine.
+
+### Bugs the page exposed
+
+- Button `fullWidth` left its label at the start edge; now centred (0.4.1).
+- Dialog's `<header>`/`<footer>` were announced as page landmarks; now plain elements (0.2.1).
+
+### Why
+
+- Links on the page are not Buttons, because Button's contract rules navigation out. The page draws the rim itself until Nito has a Link component.
+
+### Known gaps
+
+- Heading and display sizes from typography.md are not tokens yet; the page defines its own two.
+- `--nito-density` is documented in radius-and-density.md but not implemented. The page tunes the space tokens instead.
+
+### What's next
+
+1. Link component (contract first).
+2. Type-scale tokens for headings and display.
+
+---
+
+## 2026-12-23 — Accessibility and technical-debt pass
+
+### Done
+
+- **Measured contrast for the first time** (`scripts/contrast-pairs.mjs`). axe had marked text on glass "needs review" and we had counted that as passing. First run: 255 failures. Now 0 across all stories in dark and light, with the worst ratio recorded in each contract.
+- **Rewrote the a11y gate.** The old script had a fixed story list that missed all of Fase 3, never opened a popup, barely touched light theme, and exited 0 on audit errors. Now 108 stories, 266 audits, both themes, popups open: 0 violations.
+- **Added keyboard tests** (`scripts/behavior-check.mjs`, 14) and a **contract gate** (`scripts/contracts-check.mjs`).
+- **Fixed component bugs:**
+  - Dialog stole focus on every keystroke in a controlled field; now also portaled, stack-aware and really trapped.
+  - Uncontrolled Checkbox never showed its tick. A loading submit Button still submitted its form.
+  - `variant` on Button/IconButton painted nothing, so destructive buttons were gold.
+  - DatePicker: focus moves into the grid, full-date labels, `weekStartsOn`, inclusive min/max.
+  - Select: type-ahead, scrolling highlight. Both panels flip up near the viewport bottom.
+  - Table: rows work from the keyboard, wide tables scroll, `stickyHeader` sticks.
+  - Toast: timer pauses on hover/focus, danger persists, announcements are reliable.
+  - FormField names RadioGroup, Select and DatePicker; RadioGroup and Switch gained `required` and `invalid`.
+- **Token pipeline:** JSON → generated `variables.css`; `nito.preview.css` removed. No raw colors or drifted fallbacks left in component CSS.
+- **Workspace:** root `package.json` with npm workspaces, `npm run typecheck` works, `@nito/react` has an entry point.
+- Contracts bumped one minor version, resolved review items removed. New `overlay-positioning` conformance contract. ADR 013.
+
+### Achieved
+
+`npm run check` proves the claims the README makes. The system has 15 components; earlier entries said 14.
+
+### Why
+
+- Pixel measurement instead of computed colors: the ground is a blurred plate over a moving gradient, so only the rendered result is true.
+- A small generator instead of Style Dictionary: one output platform does not justify the dependency yet.
+- Details in ADR 013.
+
+### Behavior changes for consumers
+
+- Toast default duration 4s → 6s; danger toasts stay until dismissed.
+- DatePicker Home/End go to the week's edges, as the APG grid pattern has it.
+- Checkbox no longer sets `data-checked`; style from `:checked` / `:indeterminate`.
+
+### Known gaps
+
+- No screen reader has been used on this yet. Hover contrast and forced-colors mode are styled but not measured.
+- 7:1 body text (accessibility.md DR1) is not met everywhere; AA is.
+- Calendar days are 36px, below Nito's own 44px target.
+
+### What's next
+
+1. NVDA + VoiceOver pass over Select, DatePicker, Dialog, Toast.
+2. CI for `npm run check`.
+3. Library build for `@nito/react`.
+4. Layer 6 (Figma parity).
+
+---
+
+## 2026-12-20 — part 7 (PROJECT COMPLETE — Fase 2 + Fase 3 shipped)
 
 ### Done
 

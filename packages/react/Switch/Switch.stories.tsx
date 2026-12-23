@@ -17,7 +17,7 @@ const meta: Meta<typeof Switch> = {
     docs: {
       description: {
         component: [
-          "Nito Switch — hardware-style on/off toggle. Contract: `contracts/components/Switch/Switch.contract.json` v0.1.0.",
+          "Nito Switch — hardware-style on/off toggle. Contract: `contracts/components/Switch/Switch.contract.json`.",
           "Takes effect IMMEDIATELY — no Save button. Use Checkbox for commit-later.",
           "Track chrome at OFF; gold at ON. Thumb slides with the glass spring easing.",
         ].join("\n\n"),
@@ -73,6 +73,7 @@ export const SettingsPanel: Story = {
 };
 
 export const OverImage: Story = {
+  globals: { theme: "dark" }, // a dark image needs dark-theme ink for text outside the glass
   parameters: { backgrounds: { default: "image-backdrop" } },
   render: () => (
     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>

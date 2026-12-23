@@ -1,7 +1,7 @@
 {
   "$schema": "../../component.schema.json",
   "name": "Toast",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "tier": 3,
   "_doc": "Non-blocking notification via <ToastProvider> + useToast() hook. Kinds: info/success/warning/danger. Live-region with polite/assertive per kind. Auto-dismiss or persistent.",
   "intent": {
@@ -28,7 +28,7 @@
     "title":       { "type": "node" },
     "description": { "type": "node" },
     "kind":        { "type": "enum", "values": ["info","success","warning","danger"], "default": "info" },
-    "duration":    { "type": "number", "default": 4000, "description": "ms; 0 = persistent" }
+    "duration":    { "type": "number", "default": 6000, "description": "ms; 0 = persistent. danger defaults to 0. The timer stops while the toast is hovered or focused." }
   },
   "states": {
     "visible":    { "kind": "intrinsic", "control": "internal" },
@@ -38,7 +38,7 @@
     "root": {
       "part": "root", "element": "div[role=region]",
       "parts": {
-        "toast":    { "part": "toast", "element": "div[role=status|alert]" },
+        "toast":    { "part": "toast", "element": "div, inside a persistent [role=status] or [role=alert] stack" },
         "icon":     { "part": "icon", "element": "div" },
         "title":    { "part": "title", "element": "div" },
         "closeBtn": { "part": "close-btn", "element": "button" }
@@ -47,10 +47,12 @@
   },
   "a11y": {
     "role": "region (container) + status|alert per kind",
-    "focus": "close button focusable",
-    "hitArea": "N/A for container; close ≥22px",
+    "focus": "close button focusable; dismissing moves focus to the region, never to <body>",
+    "hitArea": "N/A for container; close 24px, 44px on touch",
     "keyboard": { "default": "Tab reaches close button" },
-    "aria": { "live": "polite (info/success) or assertive (warning/danger)", "label": "region aria-label='Notifications'" }
+    "aria": { "live": "polite (info/success) or assertive (warning/danger); both live regions exist before the first toast", "label": "region aria-label='Notifications'" }
   },
-  "meta": { "needsReview": ["No position variants (bottom-right only). Future: top-right, top-center, etc.", "No action button support in v0.1 (undo link, etc.)."] }
+  "meta": { "needsReview": ["No position variants (bottom-right only). Future: top-right, top-center, etc.", "No action button support in v0.1 (undo link, etc.)."] },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":5.4,"icon":9.26},"dark":{"text":5.3,"icon":9.2}}} } }
 }

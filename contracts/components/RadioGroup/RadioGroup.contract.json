@@ -1,7 +1,7 @@
 {
   "$schema": "../../component.schema.json",
   "name": "RadioGroup",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "tier": 2,
   "_doc": "Container for Radio members. Owns the shared name, the value, and the WAI-ARIA roving-tabindex. Fase 1 #3b (shipped alongside Radio).",
 
@@ -48,7 +48,10 @@
     "disabled":     { "type": "boolean", "default": false, "description": "Disables all Radios." },
     "children":     { "type": "node", "description": "Radio components." },
     "aria-label":   { "type": "string" },
-    "aria-labelledby": { "type": "string" }
+    "aria-labelledby": { "type": "string" },
+    "aria-describedby": { "type": "string" },
+    "required":     { "type": "boolean", "default": false },
+    "invalid":      { "type": "boolean", "default": false, "description": "aria-invalid on the group; danger rim on every Radio." }
   },
 
   "states": {
@@ -90,9 +93,10 @@
   "meta": {
     "needsReview": [
       "Roving tabindex implementation: setting tabindex on child Radios requires knowing which is selected. Current impl reads context from React — works, but if a consumer sets tabindex manually it'll fight. Likely OK for v0.1.",
-      "Horizontal orientation with long labels wraps unpredictably. May need `flex-wrap: nowrap` + overflow story later.",
-      "Required state of the group (one radio must be selected to submit a form) requires `required` on at least one Radio OR group-level required prop + validation logic. Deferred to FormField integration."
+      "Horizontal orientation with long labels wraps unpredictably. May need `flex-wrap: nowrap` + overflow story later."
     ],
     "source": "Hand-written. First component to use the 'collection + member' selection pattern from weave's schema."
-  }
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"dark":{"text":10.25},"light":{"text":10.25}}} } }
 }

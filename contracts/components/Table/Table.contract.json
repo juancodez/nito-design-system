@@ -1,7 +1,7 @@
 {
   "$schema": "../../component.schema.json",
   "name": "Table",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "tier": 3,
   "_doc": "Elisa Fase 2 'Tabla'. Headless-ish data table — consumer passes columns + rows + rowKey. Zero data mgmt (no built-in sort/filter/paginate in v0.1 — those come as adjacent components or in v0.2).",
 
@@ -63,19 +63,20 @@
   },
   "a11y": {
     "role": "table (implicit from <table>)",
-    "focus": "N/A for cells in v0.1; rows get focus-visible when onRowClick",
+    "focus": "N/A for cells in v0.1; rows are tab stops when onRowClick is set; the scroller is one only while it overflows",
     "hitArea": "cells ≥32px tall",
-    "keyboard": { "default": "Native table navigation; row keyboard trigger for clickable rows not yet implemented" },
-    "aria": { "label": "aria-label required if no visible heading" }
+    "keyboard": { "default": "Native table navigation", "Enter/Space on row": "onRowClick", "Arrow keys on scroller": "scroll" },
+    "aria": { "label": "aria-label or caption required; either also names the scroll region" }
   },
   "meta": {
     "needsReview": [
       "No sortable columns in v0.1. Column config could take `sortable: true` + an onSort callback; sorts are consumer-managed (headless pattern).",
       "No row selection. Future: `selectable: 'single' | 'multi'` + Checkbox in first column.",
       "No pagination. Pair with a future Pagination component below the table.",
-      "onRowClick fires on click but not on Enter/Space from keyboard. If rows are interactive, they should be <button> or carry tabindex + role=button. Deferred.",
-      "Mobile / narrow viewport: tables overflow horizontally. Needs an 'overflow-x: auto' wrapper or a card-mode breakpoint."
+      "Clickable rows keep role=row, so a screen reader does not announce them as actionable. Put a real link or button in the first cell when the row action is the only way to reach something."
     ],
     "source": "Hand-written, no deps."
-  }
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":4.97},"dark":{"text":4.62}}} } }
 }

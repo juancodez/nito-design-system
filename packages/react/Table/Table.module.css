@@ -1,81 +1,95 @@
-/* Nito Table — v0.1.0. Glass container, metallic rim, zebra on hover. */
+/* Nito Table. Glass container, metallic rim, zebra on hover. */
 
 .root {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border-radius: var(--nito-radius-3, 12px);
+  border-radius: var(--nito-radius-3);
   background: var(--nito-locked-metal-chrome-gradient);
   background-size: 220% 100%;
-  animation: nito-metal-drift var(--nito-motion-drift, 8s) var(--nito-ease-in-out, ease-in-out) infinite;
-  box-shadow: var(--nito-shadow-rest, 0 8px 22px rgba(0, 0, 0, 0.16));
+  animation: nito-metal-drift var(--nito-motion-drift) var(--nito-ease-in-out) infinite;
+  box-shadow: var(--nito-shadow-rest);
   inline-size: 100%;
 }
 .root::before {
   content: "";
   position: absolute;
-  inset: var(--nito-locked-edge-medium, 1.5px);
+  inset: var(--nito-locked-edge-medium);
   z-index: 0;
   border-radius: inherit;
-  background: var(--nito-glass-plate-medium, rgba(26, 26, 31, 0.9));
+  background: var(--nito-glass-plate-strong); /* data-dense text needs a calmer ground than a button label */
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   box-shadow: var(--nito-bevel-top), var(--nito-bevel-bottom);
   pointer-events: none;
 }
 
-.table {
+/* Owns overflow so wide tables scroll inside the rim. Set --nito-table-max-block-size
+ * to make the body scroll under a sticky header. */
+.scroller {
   position: relative;
   z-index: 1;
+  overflow: auto;
+  max-block-size: var(--nito-table-max-block-size, none);
+  border-radius: inherit;
+}
+.scroller:focus-visible,
+.row:focus-visible {
+  outline: 2px solid var(--nito-focus-gold-inner);
+  outline-offset: -3px;
+}
+
+.table {
   inline-size: 100%;
   border-collapse: collapse;
-  color: var(--nito-text-interactive, #f5f5f8);
-  font-family: var(--nito-type-family-sans, "Outfit", system-ui, sans-serif);
-  font-size: var(--nito-type-body, 16px);
+  color: var(--nito-text-interactive);
+  font-family: var(--nito-type-family-sans);
+  font-size: var(--nito-type-body);
 }
 
 .caption {
   text-align: start;
-  padding: var(--nito-space-3, 12px) var(--nito-space-4, 16px);
-  color: var(--nito-text-dim, #a6a6b0);
-  font-size: 13px;
+  padding: var(--nito-space-3) var(--nito-space-4);
+  color: var(--nito-text-dim);
+  font-size: var(--nito-type-label);
 }
 
 .head {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--nito-overlay-subtle);
 }
 .head[data-sticky] {
   position: sticky;
   inset-block-start: 0;
   z-index: 2;
+  background: var(--nito-glass-plate-strong);
 }
 
 .th {
-  padding: var(--nito-space-3, 12px) var(--nito-space-4, 16px);
+  padding: var(--nito-space-3) var(--nito-space-4);
   text-align: start;
-  font-weight: var(--nito-type-weight-600, 600);
-  font-size: 13px;
+  font-weight: var(--nito-type-weight-600);
+  font-size: var(--nito-type-label);
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--nito-text-dim, #a6a6b0);
-  border-block-end: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--nito-text-dim);
+  border-block-end: 1px solid var(--nito-hairline);
 }
 .th[data-align="center"] { text-align: center; }
 .th[data-align="end"]    { text-align: end; }
 
 .td {
-  padding: var(--nito-space-3, 12px) var(--nito-space-4, 16px);
-  border-block-end: 1px solid rgba(255, 255, 255, 0.05);
+  padding: var(--nito-space-3) var(--nito-space-4);
+  border-block-end: 1px solid var(--nito-hairline);
   text-align: start;
 }
 .td[data-align="center"] { text-align: center; }
 .td[data-align="end"]    { text-align: end; }
 
 .row {
-  transition: background 120ms ease-out;
+  transition: background var(--nito-motion-fast) ease-out;
 }
 .row:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--nito-overlay-subtle);
 }
 .row[data-clickable] {
   cursor: pointer;
@@ -85,19 +99,19 @@
 }
 
 .empty {
-  padding: var(--nito-space-5, 24px);
+  padding: var(--nito-space-5);
   text-align: center;
-  color: var(--nito-text-dim, #a6a6b0);
+  color: var(--nito-text-dim);
 }
 
 /* Sizes */
-.root[data-size="s"] .table { font-size: var(--nito-type-body-sm, 14px); }
+.root[data-size="s"] .table { font-size: var(--nito-type-body-sm); }
 .root[data-size="s"] .th,
-.root[data-size="s"] .td { padding: var(--nito-space-2, 8px) var(--nito-space-3, 12px); }
+.root[data-size="s"] .td { padding: var(--nito-space-2) var(--nito-space-3); }
 
-.root[data-size="l"] .table { font-size: var(--nito-type-body-lg, 18px); }
+.root[data-size="l"] .table { font-size: var(--nito-type-body-lg); }
 .root[data-size="l"] .th,
-.root[data-size="l"] .td { padding: var(--nito-space-4, 16px) var(--nito-space-5, 20px); }
+.root[data-size="l"] .td { padding: var(--nito-space-4) var(--nito-space-5); }
 
 @keyframes nito-metal-drift {
   0%, 100% { background-position: 0% 50%; }
@@ -111,6 +125,6 @@
   .root::before {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    background: var(--nito-glass-plate-medium-reduced, rgba(26, 26, 31, 0.98));
+    background: var(--nito-glass-plate-medium-reduced);
   }
 }

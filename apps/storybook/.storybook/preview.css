@@ -1,0 +1,10 @@
+/* The canvas follows the theme toggle, so light stories really render on a light ground. */
+body.sb-show-main {
+  background: var(--nito-bg-canvas);
+  color: var(--nito-text-interactive);
+  font-family: var(--nito-type-family-sans);
+}
+.docs-story {
+  background: var(--nito-bg-canvas);
+  color: var(--nito-text-interactive);
+}

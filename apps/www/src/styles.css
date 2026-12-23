@@ -1,0 +1,191 @@
+/* Landing page only. Values come from Nito tokens; the display sizes below follow
+ * docs/design/typography.md, which the token files do not carry yet. */
+:root {
+  --www-heading: 1.375rem;
+  --www-display: clamp(2rem, 1.3rem + 2.6vw, 3.25rem);
+  --www-gutter: clamp(1.25rem, 4vw, 4rem);
+  --www-width: 74rem;
+  --www-section: clamp(5rem, 11vw, 9rem);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; background: var(--nito-bg-canvas); }
+body {
+  margin: 0;
+  background: var(--nito-bg-canvas);
+  color: var(--nito-text-interactive);
+  font-family: var(--nito-type-family-sans);
+  font-size: var(--nito-type-body-lg);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p { margin: 0; }
+h1, h2 { font-size: var(--www-display); font-weight: var(--nito-type-weight-600); line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
+h3 { font-size: var(--www-heading); font-weight: var(--nito-type-weight-600); line-height: 1.3; }
+p { color: var(--nito-text-dim); text-wrap: pretty; }
+a { color: var(--nito-text-interactive); text-underline-offset: 0.2em; text-decoration-color: var(--nito-text-accent); text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, .code:focus-visible {
+  outline: 2px solid var(--nito-focus-chrome-inner);
+  outline-offset: 3px;
+  border-radius: var(--nito-radius-1);
+}
+
+.skip { position: absolute; inset-block-start: var(--nito-space-2); inset-inline-start: var(--nito-space-2); z-index: 20; padding: var(--nito-space-3) var(--nito-space-4); background: var(--nito-bg-canvas); transform: translateY(-200%); }
+.skip:focus { transform: none; }
+
+/* ---- Header ---- */
+.header {
+  position: sticky; inset-block-start: 0; z-index: 10;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  padding: var(--nito-space-2) var(--www-gutter);
+  background: var(--nito-glass-plate-medium);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  font-size: var(--nito-type-body); font-weight: var(--nito-type-weight-500);
+}
+.header a { display: inline-flex; align-items: center; min-block-size: var(--nito-space-touch-target); text-decoration: none; }
+.header a:hover { text-decoration: underline; text-decoration-color: var(--nito-text-accent); }
+.header nav { display: flex; gap: var(--nito-space-6); }
+.brand { justify-self: start; font-size: var(--www-heading); font-weight: var(--nito-type-weight-600); }
+.header-end { justify-self: end; display: flex; align-items: center; gap: var(--nito-space-5); }
+
+/* ---- Link that looks like a Button (ADR 012 rim) ---- */
+.link-button {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-block-size: 52px; padding-inline: var(--nito-space-6);
+  border-radius: var(--nito-radius-3);
+  background: var(--nito-locked-metal-chrome-gradient); background-size: 220% 100%;
+  box-shadow: var(--nito-shadow-rest);
+  font-weight: var(--nito-type-weight-600); text-decoration: none; white-space: nowrap;
+  transition: transform var(--nito-motion-default) var(--nito-ease-glass), box-shadow var(--nito-motion-default) ease-out;
+}
+.link-button[data-hierarchy="primary"] { background-image: var(--nito-locked-metal-gold-gradient); }
+.link-button::before {
+  content: ""; position: absolute; inset: var(--nito-locked-edge-medium); z-index: -1;
+  border-radius: calc(var(--nito-radius-3) - var(--nito-locked-edge-medium));
+  background: var(--nito-glass-plate-medium);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--nito-bevel-top), var(--nito-bevel-bottom);
+}
+.link-button:hover { transform: translateY(-1px); box-shadow: var(--nito-shadow-hover); }
+.link-button:hover::before { background: var(--nito-glass-plate-medium-hover); }
+.link-button:active { transform: scale(0.985); }
+.link-button:focus-visible { border-radius: var(--nito-radius-3); }
+.link-button[data-hierarchy="primary"]:focus-visible { outline-color: var(--nito-focus-gold-inner); }
+
+/* ---- Panel: strong glass, chrome rim. No overflow clipping, pickers open out of it. ---- */
+.panel {
+  --nito-input-inline-size: 100%; --nito-select-inline-size: 100%; --nito-datepicker-inline-size: 100%;
+  position: relative; isolation: isolate;
+  padding: var(--nito-locked-edge-medium);
+  border-radius: calc(var(--nito-radius-3) * 1.5);
+  background: var(--nito-locked-metal-chrome-gradient);
+  box-shadow: var(--nito-shadow-panel);
+}
+.panel-body {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: calc(var(--nito-radius-3) * 1.5 - var(--nito-locked-edge-medium));
+  background: var(--nito-glass-plate-strong);
+  box-shadow: var(--nito-bevel-top), var(--nito-bevel-bottom);
+}
+
+.nowrap { white-space: nowrap; }
+.stack { display: flex; flex-direction: column; gap: var(--nito-space-4); }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: var(--nito-space-4); }
+.row-end { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--nito-space-3); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nito-space-3); }
+
+.code {
+  margin: 0; padding: var(--nito-space-5); overflow-x: auto;
+  border: 1px solid var(--nito-hairline); border-radius: var(--nito-radius-3);
+  background: var(--nito-overlay-subtle); color: var(--nito-text-interactive);
+  font: var(--nito-type-body-sm)/1.7 ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+}
+
+/* ---- Hero ---- */
+.hero {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 44rem) minmax(0, 1fr);
+  gap: var(--nito-space-6);
+  max-inline-size: 100rem; margin-inline: auto;
+  padding: clamp(2rem, 7vh, 5rem) var(--www-gutter) 0;
+}
+.hero-copy { grid-column: 2; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.hero-copy .lede { max-inline-size: 34rem; margin-block: var(--nito-space-5) var(--nito-space-6); }
+.hero-side { grid-row: 1; inline-size: 18.5rem; align-self: end; }
+.hero-left { grid-column: 1; justify-self: start; transform: translateY(5rem); }
+.hero-right { grid-column: 3; justify-self: end; transform: translateY(-1rem); }
+
+.mark { position: relative; inline-size: min(100%, 38rem); margin-block-end: var(--nito-space-5); }
+.mark-canvas { display: block; inline-size: 100%; block-size: auto; opacity: 0; aspect-ratio: 2.3; }
+.mark-fallback {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font-size: clamp(7rem, 24vw, 17rem); font-weight: var(--nito-type-weight-600); line-height: 1;
+  background: var(--nito-locked-metal-chrome-gradient); background-clip: text; -webkit-background-clip: text; color: transparent;
+}
+.mark[data-live] .mark-canvas { opacity: 1; aspect-ratio: auto; }
+.mark[data-live] .mark-fallback { visibility: hidden; }
+
+/* ---- Sections ---- */
+.section { max-inline-size: calc(var(--www-width) + 2 * var(--www-gutter)); margin-inline: auto; padding: var(--www-section) var(--www-gutter) 0; }
+.section-head { display: flex; flex-direction: column; gap: var(--nito-space-4); max-inline-size: 40rem; margin-block-end: clamp(2rem, 5vw, 3.5rem); }
+.section-head p { max-inline-size: 34rem; }
+.section-head .note { font-size: var(--nito-type-body); }
+
+.tune { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+.tune-controls { display: flex; flex-direction: column; gap: var(--nito-space-6); }
+.tune-preview h3 { margin-block-end: var(--nito-space-5); }
+.tune-preview .panel-body { transition: padding var(--nito-motion-default) ease-out; }
+
+.piece { padding-block-start: var(--nito-space-6); min-block-size: 17rem; }
+.piece-row { display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; gap: var(--nito-space-4); }
+
+.measured, .agents { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+.measured .section-head { position: sticky; inset-block-start: 6rem; margin: 0; }
+.agents .section-head { margin: 0; }
+
+.start .panel-body { padding: clamp(1.5rem, 6vw, 4.5rem); display: grid; gap: var(--nito-space-5); }
+.start p { max-inline-size: 36rem; }
+
+.footer {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--nito-space-4) var(--nito-space-6);
+  max-inline-size: calc(var(--www-width) + 2 * var(--www-gutter)); margin: var(--www-section) auto 0; padding: var(--nito-space-6) var(--www-gutter) calc(var(--nito-space-6) * 2);
+  font-size: var(--nito-type-body);
+}
+.footer nav { display: flex; flex-wrap: wrap; gap: var(--nito-space-5); }
+
+/* ---- Narrower ---- */
+@media (max-width: 84rem) {
+  .hero { grid-template-columns: repeat(2, minmax(0, 1fr)); max-inline-size: 52rem; }
+  .hero-copy { grid-column: 1 / -1; margin-block-end: var(--nito-space-6); }
+  .hero-side { grid-row: 2; inline-size: auto; justify-self: stretch; align-self: start; transform: none; }
+  .hero-left { grid-column: 1; }
+  .hero-right { grid-column: 2; }
+}
+@media (max-width: 56rem) {
+  .header { grid-template-columns: 1fr auto; }
+  .header nav { display: none; }
+  .tune, .measured, .agents { grid-template-columns: minmax(0, 1fr); }
+  .measured .section-head { position: static; }
+}
+@media (max-width: 40rem) {
+  body { font-size: var(--nito-type-body); }
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero-left, .hero-right { grid-column: 1; }
+  .hero-right { display: none; }
+  .hero-left { grid-row: 2; }
+  .header-end { gap: var(--nito-space-4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .link-button, .tune-preview .panel-body { transition: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .header { background: var(--nito-glass-plate-strong-reduced); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .panel-body { background: var(--nito-glass-plate-strong-reduced); }
+  .link-button::before { background: var(--nito-glass-plate-medium-reduced); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+@media (forced-colors: active) {
+  .link-button, .panel { border: 1px solid ButtonText; }
+}

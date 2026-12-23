@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Dialog } from "./Dialog";
 import { Button } from "../Button/Button";
 import { Input } from "../Input/Input";
+import { Select } from "../Select/Select";
 
 const meta: Meta<typeof Dialog> = {
   title: "Primitives/Dialog",
@@ -93,7 +94,7 @@ export const Large: Story = {
 export const AlwaysOpen: Story = {
   render: () => (
     <div style={{ padding: 40, minBlockSize: "70vh" }}>
-      <p style={{ color: "#f5f5f8", fontFamily: "Outfit, system-ui, sans-serif" }}>Dialog is always open for screenshot capture.</p>
+      <p style={{ color: "var(--nito-text-interactive)", fontFamily: "Outfit, system-ui, sans-serif" }}>Dialog is always open for screenshot capture.</p>
       <Dialog
         open={true}
         onOpenChange={() => {}}
@@ -110,4 +111,21 @@ export const AlwaysOpen: Story = {
       </Dialog>
     </div>
   ),
+};
+
+/** Controlled field: every keystroke re-renders the parent with a new onOpenChange. */
+export const WithControlledForm: Story = {
+  render: () => {
+    const [open, setOpen] = useState(false);
+    const [name, setName] = useState("");
+    return (
+      <div style={{ padding: 40 }}>
+        <Button onPress={() => setOpen(true)}>Rename project</Button>
+        <Dialog open={open} onOpenChange={(next) => setOpen(next)} title="Rename project" footer={<Button onPress={() => setOpen(false)}>Save name</Button>}>
+          <Input aria-label="Project name" value={name} onChange={(e) => setName(e.target.value)} />
+          <Select aria-label="Visibility" options={[{ value: "team", label: "Team" }, { value: "private", label: "Private" }]} />
+        </Dialog>
+      </div>
+    );
+  },
 };

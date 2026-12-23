@@ -1,11 +1,11 @@
 import {
   forwardRef,
-  useCallback,
   useEffect,
   useId,
   useRef,
   type ReactNode,
 } from "react";
+import { createPortal } from "react-dom";
 import styles from "./Dialog.module.css";
 
 type Size = "s" | "m" | "l";
@@ -31,6 +31,12 @@ const CloseIcon = () => (
   </svg>
 );
 
+const FOCUSABLE =
+  "a[href], button:not(:disabled), input:not(:disabled):not([type='hidden']), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex='-1'])";
+
+// Only the topmost dialog reacts to Escape and Tab.
+const openPanels: HTMLElement[] = [];
+
 export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
   {
     open,
@@ -53,43 +59,45 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
   const titleId = `${id}-title`;
   const descId = `${id}-description`;
   const panelRef = useRef<HTMLDivElement>(null);
-  const prevFocusRef = useRef<HTMLElement | null>(null);
 
-  const close = useCallback(() => onOpenChange?.(false), [onOpenChange]);
+  // Latest props, read by the effect below without re-running it. Re-running on every parent
+  // render would restore and re-steal focus on each keystroke in a controlled field.
+  const latest = useRef({ closeOnEscape, onOpenChange });
+  useEffect(() => {
+    latest.current = { closeOnEscape, onOpenChange };
+  });
+  const close = () => latest.current.onOpenChange?.(false);
 
   // Focus trap + body scroll lock + remember/restore focus.
   useEffect(() => {
-    if (!open) return;
-    prevFocusRef.current = document.activeElement as HTMLElement | null;
+    const panel = panelRef.current;
+    if (!open || !panel) return;
+    const opener = document.activeElement as HTMLElement | null;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    openPanels.push(panel);
 
-    // Focus first focusable in panel.
-    requestAnimationFrame(() => {
-      if (!panelRef.current) return;
-      const first = panelRef.current.querySelector<HTMLElement>(
-        "button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])",
-      );
-      (first ?? panelRef.current).focus();
-    });
+    const focusables = () => Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE));
+
+    // Content first, then the close button. An autoFocus child already has focus by now.
+    if (!panel.contains(document.activeElement)) {
+      const all = focusables();
+      (all.find((el) => !el.hasAttribute("data-dialog-close")) ?? all[0] ?? panel).focus();
+    }
+
+    const isTopmost = () => openPanels[openPanels.length - 1] === panel;
 
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && closeOnEscape) {
+      if (!isTopmost()) return;
+      if (e.key === "Escape" && latest.current.closeOnEscape) {
         e.preventDefault();
-        close();
-        return;
-      }
-      if (e.key === "Tab" && panelRef.current) {
-        const focusables = Array.from(
-          panelRef.current.querySelectorAll<HTMLElement>(
-            "button:not(:disabled), [href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex='-1'])",
-          ),
-        ).filter((el) => !el.hasAttribute("disabled"));
-        if (focusables.length === 0) return;
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
-        const active = document.activeElement as HTMLElement | null;
-        if (e.shiftKey && active === first) {
+        latest.current.onOpenChange?.(false);
+      } else if (e.key === "Tab") {
+        const all = focusables();
+        const first = all[0] ?? panel;
+        const last = all[all.length - 1] ?? panel;
+        const active = document.activeElement;
+        if (e.shiftKey && (active === first || active === panel)) {
           e.preventDefault();
           last.focus();
         } else if (!e.shiftKey && active === last) {
@@ -98,18 +106,25 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
         }
       }
     };
+    // Catches focus that leaves some other way (e.g. a radio group sitting last in the panel).
+    const handleFocusIn = (e: FocusEvent) => {
+      if (isTopmost() && !panel.contains(e.target as Node)) (focusables()[0] ?? panel).focus();
+    };
     document.addEventListener("keydown", handleKey);
+    document.addEventListener("focusin", handleFocusIn);
 
     return () => {
       document.removeEventListener("keydown", handleKey);
+      document.removeEventListener("focusin", handleFocusIn);
+      openPanels.splice(openPanels.indexOf(panel), 1);
       document.body.style.overflow = previousOverflow;
-      prevFocusRef.current?.focus?.();
+      opener?.focus();
     };
-  }, [open, closeOnEscape, close]);
+  }, [open]);
 
   if (!open) return null;
 
-  return (
+  return createPortal(
     <div
       ref={ref}
       data-part="root"
@@ -131,12 +146,12 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
         className={styles.panel}
         tabIndex={-1}
       >
-        <header data-part="header" className={styles.header}>
-          <h2 id={titleId} className={styles.title}>{title}</h2>
-          <button type="button" className={styles.closeBtn} aria-label="Close dialog" onClick={close}>
+        <div data-part="header" className={styles.header}>
+          <h2 id={titleId} data-part="title" className={styles.title}>{title}</h2>
+          <button type="button" className={styles.closeBtn} aria-label="Close dialog" data-part="close-btn" data-dialog-close="" onClick={close}>
             <CloseIcon />
           </button>
-        </header>
+        </div>
         {description && (
           <p id={descId} data-part="description" className={styles.description}>{description}</p>
         )}
@@ -144,10 +159,10 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
           {children}
         </div>
         {footer && (
-          <footer data-part="footer" className={styles.footer}>{footer}</footer>
+          <div data-part="footer" className={styles.footer}>{footer}</div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 });
-

@@ -3,6 +3,7 @@ import {
   forwardRef,
   useCallback,
   useContext,
+  useEffect,
   useId,
   useRef,
   useState,
@@ -18,8 +19,7 @@ interface TabsContextValue {
   setValue: (v: string) => void;
   orientation: Orientation;
   baseId: string;
-  registerTab: (value: string) => void;
-  tabValues: string[];
+  registerTab: (value: string) => () => void;
 }
 const TabsContext = createContext<TabsContextValue | null>(null);
 function useTabs() {
@@ -49,6 +49,7 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
 
   const registerTab = useCallback((v: string) => {
     setTabValues((prev) => (prev.includes(v) ? prev : [...prev, v]));
+    return () => setTabValues((prev) => prev.filter((x) => x !== v));
   }, []);
 
   const setValue = useCallback(
@@ -60,7 +61,7 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
   );
 
   return (
-    <TabsContext.Provider value={{ value: current || tabValues[0] || "", setValue, orientation, baseId, registerTab, tabValues }}>
+    <TabsContext.Provider value={{ value: current || tabValues[0] || "", setValue, orientation, baseId, registerTab }}>
       <div
         ref={ref}
         data-part="root"
@@ -72,6 +73,10 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
     </TabsContext.Provider>
   );
 });
+
+// Ids are referenced by space-separated ARIA attributes, so a value may not contribute spaces.
+const idFor = (baseId: string, kind: "tab" | "panel", value: string) =>
+  `${baseId}-${kind}-${encodeURIComponent(value)}`;
 
 export function TabList({ "aria-label": ariaLabel, children }: { "aria-label"?: string; children: ReactNode }) {
   const { orientation } = useTabs();
@@ -112,15 +117,16 @@ export function TabList({ "aria-label": ariaLabel, children }: { "aria-label"?: 
 
 export function Tab({ value, disabled, children }: { value: string; disabled?: boolean; children: ReactNode }) {
   const { value: selected, setValue, baseId, registerTab } = useTabs();
-  useState(() => { registerTab(value); return 0; });
+  // Enabled tabs register so an uncontrolled <Tabs> without defaultValue selects the first one.
+  useEffect(() => (disabled ? undefined : registerTab(value)), [disabled, registerTab, value]);
   const isSelected = selected === value;
   return (
     <button
       type="button"
       role="tab"
-      id={`${baseId}-tab-${value}`}
+      id={idFor(baseId, "tab", value)}
       aria-selected={isSelected}
-      aria-controls={`${baseId}-panel-${value}`}
+      aria-controls={idFor(baseId, "panel", value)}
       tabIndex={isSelected ? 0 : -1}
       disabled={disabled}
       data-part="tab"
@@ -140,8 +146,8 @@ export function TabPanel({ value, children }: { value: string; children: ReactNo
   return (
     <div
       role="tabpanel"
-      id={`${baseId}-panel-${value}`}
-      aria-labelledby={`${baseId}-tab-${value}`}
+      id={idFor(baseId, "panel", value)}
+      aria-labelledby={idFor(baseId, "tab", value)}
       hidden={!active}
       tabIndex={0}
       data-part="panel"

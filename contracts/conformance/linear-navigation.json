@@ -8,5 +8,6 @@
     "Home": "first item",
     "End": "last item"
   },
-  "wrap": false
+  "wrap": false,
+  "_override": "These are defaults. A component's own collection.navigation block wins — Tabs and RadioGroup wrap, as the APG recommends for them."
 }

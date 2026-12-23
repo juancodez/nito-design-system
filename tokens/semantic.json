@@ -1,0 +1,352 @@
+{
+  "$description": "Decisions with dark ($value) and light ($extensions.nito.light) values. `locked.*` is Nito's identity (ADR 001). Gradients and shadows are stored as CSS strings, not DTCG composite objects.",
+  "locked": {
+    "metal-gold-gradient": { "$type": "gradient", "$value": "linear-gradient(105deg, #2a1d05 0%, #7c5f1e 14%, #f4dc9a 26%, #6a4f14 38%, #1a1204 50%, #b4883a 64%, #fbe6a8 75%, #4a3410 87%, #2a1d05 100%)" },
+    "metal-chrome-gradient": { "$type": "gradient", "$value": "linear-gradient(105deg, #111 0%, #737373 14%, #fafafa 26%, #525252 38%, #0a0a0a 50%, #a3a3a3 64%, #ffffff 75%, #404040 87%, #111 100%)" },
+    "edge-subtle": { "$type": "dimension", "$value": "1px" },
+    "edge-medium": { "$type": "dimension", "$value": "1.5px" },
+    "edge-strong": { "$type": "dimension", "$value": "2px" },
+    "metal-danger-gradient": { "$type": "gradient", "$value": "linear-gradient(105deg, #2a0505 0%, #7c1e1e 14%, #f49a9a 26%, #6a1414 38%, #1a0404 50%, #b43a3a 64%, #fba8a8 75%, #4a1010 87%, #2a0505 100%)" },
+    "metal-success-gradient": { "$type": "gradient", "$value": "linear-gradient(105deg, #052a0f 0%, #1e7c3d 14%, #9af4b5 26%, #146a2d 38%, #041a08 50%, #3ab45c 64%, #a8fbbd 75%, #104a1e 87%, #052a0f 100%)" },
+    "metal-gold-fill": {
+      "$type": "gradient",
+      "$value": "linear-gradient(105deg, #c9a04e 0%, #f4dc9a 28%, #d9b566 50%, #fbe6a8 74%, #c9a04e 100%)",
+      "$description": "Gold as a FILL behind text. The 9-stop rim gradient has near-black stops, so no ink passes on all of it. ADR 013."
+    },
+    "metal-warning-gradient": { "$type": "gradient", "$value": "linear-gradient(105deg, #2a1205 0%, #7c3f1e 14%, #f4bd9a 26%, #6a3214 38%, #1a0b04 50%, #b4653a 64%, #fbc9a8 75%, #4a2410 87%, #2a1205 100%)" }
+  },
+  "glass": {
+    "plate-medium": {
+      "$type": "color",
+      "$value": "rgba(26, 26, 31, 0.78)",
+      "$extensions": {
+        "nito": {
+          "light": "rgba(255, 255, 255, 0.72)"
+        }
+      }
+    },
+    "plate-medium-hover": {
+      "$type": "color",
+      "$value": "rgba(34, 34, 40, 0.78)",
+      "$extensions": {
+        "nito": {
+          "light": "rgba(255, 255, 255, 0.8)"
+        }
+      }
+    },
+    "plate-medium-reduced": {
+      "$type": "color",
+      "$value": "rgba(26, 26, 31, 0.94)",
+      "$extensions": {
+        "nito": {
+          "light": "rgba(255, 255, 255, 0.95)"
+        }
+      }
+    },
+    "plate-disabled": {
+      "$type": "color",
+      "$value": "rgba(26, 26, 31, 0.9)",
+      "$extensions": {
+        "nito": {
+          "light": "rgba(255, 255, 255, 0.5)"
+        }
+      }
+    },
+    "plate-strong": {
+      "$type": "color",
+      "$value": "rgba(26, 26, 31, 0.94)",
+      "$description": "Strong role: surfaces that float over arbitrary content (dialog, popover panels, toast).",
+      "$extensions": {
+        "nito": {
+          "light": "rgba(255, 255, 255, 0.95)"
+        }
+      }
+    },
+    "plate-strong-reduced": {
+      "$type": "color",
+      "$value": "rgba(26, 26, 31, 0.99)",
+      "$extensions": {
+        "nito": {
+          "light": "rgba(255, 255, 255, 0.99)"
+        }
+      }
+    }
+  },
+  "bevel": {
+    "top": {
+      "$type": "shadow",
+      "$value": "inset 0 1px 0 rgba(255, 255, 255, 0.28)",
+      "$extensions": {
+        "nito": {
+          "light": "inset 0 1px 0 rgba(255, 255, 255, 0.6)"
+        }
+      }
+    },
+    "bottom": {
+      "$type": "shadow",
+      "$value": "inset 0 -1px 0 rgba(0, 0, 0, 0.16)",
+      "$extensions": {
+        "nito": {
+          "light": "inset 0 -1px 0 rgba(0, 0, 0, 0.08)"
+        }
+      }
+    }
+  },
+  "shadow": {
+    "rest": { "$type": "shadow", "$value": "0 8px 22px rgba(0, 0, 0, 0.16), 0 2px 4px rgba(0, 0, 0, 0.08)" },
+    "hover": { "$type": "shadow", "$value": "0 10px 28px rgba(0, 0, 0, 0.22), 0 3px 6px rgba(0, 0, 0, 0.12)" },
+    "control": { "$type": "shadow", "$value": "0 4px 10px rgba(0, 0, 0, 0.14)" },
+    "thumb": { "$type": "shadow", "$value": "0 2px 4px rgba(0, 0, 0, 0.25)" },
+    "panel": {
+      "$type": "shadow",
+      "$value": "0 12px 40px rgba(0, 0, 0, 0.36)",
+      "$extensions": {
+        "nito": {
+          "light": "0 12px 40px rgba(0, 0, 0, 0.18)"
+        }
+      }
+    },
+    "dialog": {
+      "$type": "shadow",
+      "$value": "0 24px 64px rgba(0, 0, 0, 0.5)",
+      "$extensions": {
+        "nito": {
+          "light": "0 24px 64px rgba(0, 0, 0, 0.28)"
+        }
+      }
+    }
+  },
+  "focus": {
+    "gold-inner": {
+      "$type": "color",
+      "$value": "#fbe6a8",
+      "$description": "Dark gold in light mode: pale gold is ~1.2:1 on a light ground.",
+      "$extensions": {
+        "nito": {
+          "light": "#6a4f14"
+        }
+      }
+    },
+    "gold-outer": {
+      "$type": "color",
+      "$value": "rgba(251, 230, 168, 0.4)",
+      "$extensions": {
+        "nito": {
+          "light": "rgba(106, 79, 20, 0.35)"
+        }
+      }
+    },
+    "chrome-inner": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$extensions": {
+        "nito": {
+          "light": "#1a1a1f"
+        }
+      }
+    },
+    "chrome-outer": {
+      "$type": "color",
+      "$value": "rgba(255, 255, 255, 0.4)",
+      "$extensions": {
+        "nito": {
+          "light": "rgba(26, 26, 31, 0.3)"
+        }
+      }
+    }
+  },
+  "metal": {
+    "disabled": {
+      "$type": "gradient",
+      "$value": "linear-gradient(105deg, #2a2a30 0%, #44444a 50%, #2a2a30 100%)",
+      "$extensions": {
+        "nito": {
+          "light": "linear-gradient(105deg, #c8c8ce 0%, #dedee3 50%, #c8c8ce 100%)"
+        }
+      }
+    }
+  },
+  "danger": {
+    "3": {
+      "$type": "color",
+      "$value": "rgba(248, 113, 113, 0.12)",
+      "$extensions": {
+        "nito": {
+          "light": "rgba(185, 28, 28, 0.1)"
+        }
+      }
+    },
+    "7": {
+      "$type": "color",
+      "$value": "rgba(248, 113, 113, 0.4)",
+      "$extensions": {
+        "nito": {
+          "light": "rgba(185, 28, 28, 0.35)"
+        }
+      }
+    },
+    "9": {
+      "$type": "color",
+      "$value": "#f87171",
+      "$extensions": {
+        "nito": {
+          "light": "#b91c1c"
+        }
+      }
+    }
+  },
+  "success": {
+    "3": {
+      "$type": "color",
+      "$value": "rgba(74, 222, 128, 0.18)",
+      "$extensions": {
+        "nito": {
+          "light": "rgba(22, 101, 52, 0.1)"
+        }
+      }
+    },
+    "9": {
+      "$type": "color",
+      "$value": "#4ade80",
+      "$extensions": {
+        "nito": {
+          "light": "#166534"
+        }
+      }
+    }
+  },
+  "text": {
+    "interactive": {
+      "$type": "color",
+      "$value": "#f5f5f8",
+      "$extensions": {
+        "nito": {
+          "light": "#1a1a1f"
+        }
+      }
+    },
+    "dim": {
+      "$type": "color",
+      "$value": "#bcbcc6",
+      "$extensions": {
+        "nito": {
+          "light": "#46464e"
+        }
+      }
+    },
+    "disabled": {
+      "$type": "color",
+      "$value": "#6a6a74",
+      "$extensions": {
+        "nito": {
+          "light": "#9a9aa4"
+        }
+      }
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "#fbe6a8",
+      "$description": "Selected text inside panels.",
+      "$extensions": {
+        "nito": {
+          "light": "#6a4f14"
+        }
+      }
+    },
+    "on-gold": {
+      "$type": "color",
+      "$value": "#1a1a1f",
+      "$description": "Ink on the gold fill, both modes."
+    }
+  },
+  "bg": {
+    "canvas": {
+      "$type": "color",
+      "$value": "#1a1a1f",
+      "$description": "Page ground.",
+      "$extensions": {
+        "nito": {
+          "light": "#f5f5f0"
+        }
+      }
+    }
+  },
+  "overlay": {
+    "subtle": {
+      "$type": "color",
+      "$value": "rgba(255, 255, 255, 0.04)",
+      "$extensions": {
+        "nito": {
+          "light": "rgba(0, 0, 0, 0.03)"
+        }
+      }
+    },
+    "hover": {
+      "$type": "color",
+      "$value": "rgba(255, 255, 255, 0.08)",
+      "$extensions": {
+        "nito": {
+          "light": "rgba(0, 0, 0, 0.06)"
+        }
+      }
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "rgba(251, 230, 168, 0.14)",
+      "$extensions": {
+        "nito": {
+          "light": "rgba(124, 95, 30, 0.14)"
+        }
+      }
+    }
+  },
+  "hairline": {
+    "_": {
+      "$type": "color",
+      "$value": "rgba(255, 255, 255, 0.1)",
+      "$extensions": {
+        "nito": {
+          "light": "rgba(0, 0, 0, 0.12)"
+        }
+      }
+    }
+  },
+  "scrim": {
+    "_": { "$type": "color", "$value": "rgba(0, 0, 0, 0.55)" },
+    "reduced": { "$type": "color", "$value": "rgba(0, 0, 0, 0.75)" }
+  },
+  "shimmer": {
+    "_": { "$type": "color", "$value": "rgba(255, 255, 255, 0.45)" }
+  },
+  "warning": {
+    "3": {
+      "$type": "color",
+      "$value": "rgba(251, 191, 36, 0.18)",
+      "$extensions": {
+        "nito": {
+          "light": "rgba(146, 64, 14, 0.1)"
+        }
+      }
+    },
+    "9": {
+      "$type": "color",
+      "$value": "#fbbf24",
+      "$extensions": {
+        "nito": {
+          "light": "#92400e"
+        }
+      }
+    }
+  },
+  "info": {
+    "3": {
+      "$type": "color",
+      "$value": "rgba(166, 166, 176, 0.18)",
+      "$extensions": {
+        "nito": {
+          "light": "rgba(74, 74, 82, 0.1)"
+        }
+      }
+    }
+  }
+}

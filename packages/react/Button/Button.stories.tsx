@@ -21,7 +21,7 @@ const meta: Meta<typeof Button> = {
     docs: {
       description: {
         component: [
-          "Nito Button — the first primitive. Contract: `contracts/components/Button/Button.contract.json` v0.2.0.",
+          "Nito Button — the first primitive. Contract: `contracts/components/Button/Button.contract.json`.",
           "**Hierarchy carries emphasis, not color.** primary = gold edge, secondary = chrome edge, tertiary = no glass.",
           "One `hierarchy='primary'` per view — enforced by lint in CI (not yet).",
           "`loading` swaps iconStart to Spinner at the same size — width does not change.",
@@ -115,6 +115,7 @@ export const AllSizes: Story = {
 };
 
 export const OverImage: Story = {
+  globals: { theme: "dark" }, // a dark image needs dark-theme ink for text outside the glass
   parameters: {
     backgrounds: { default: "image-backdrop" },
     docs: { description: { story: "Glass surfaces must hold identity over image backdrops — check the metallic edge is still readable." } },
@@ -124,6 +125,18 @@ export const OverImage: Story = {
       <Button hierarchy="tertiary">Back</Button>
       <Button hierarchy="secondary">Cancel</Button>
       <Button hierarchy="primary">Save changes</Button>
+    </div>
+  ),
+};
+
+export const VariantMatrix: Story = {
+  render: () => (
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(3, max-content)", gap: 12 }}>
+      {(["success", "warning", "danger"] as const).flatMap((variant) =>
+        (["primary", "secondary", "tertiary"] as const).map((hierarchy) => (
+          <Button key={variant + hierarchy} variant={variant} hierarchy={hierarchy}>{`${variant} ${hierarchy}`}</Button>
+        )),
+      )}
     </div>
   ),
 };

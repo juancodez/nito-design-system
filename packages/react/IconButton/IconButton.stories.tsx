@@ -49,7 +49,7 @@ const meta: Meta<typeof IconButton> = {
     docs: {
       description: {
         component: [
-          "Nito IconButton — Button's icon-only cousin. Contract: `contracts/components/IconButton/IconButton.contract.json` v0.1.0.",
+          "Nito IconButton — Button's icon-only cousin. Contract: `contracts/components/IconButton/IconButton.contract.json`.",
           "**aria-label is REQUIRED** at the TypeScript type level — that's what Button couldn't enforce and why IconButton exists.",
           "Default hierarchy is **secondary** (chrome edge), not primary. An icon-only control almost never deserves the view's primary emphasis.",
           "At size='xs' the visible square shrinks to 32×32; consumers must ensure ≥6px gap around for WCAG 2.5.5 pointer target.",
@@ -97,7 +97,7 @@ export const AllSizes: Story = {
 
 export const Toolbar: Story = {
   render: () => (
-    <div style={{ display: "flex", gap: 4, padding: 4, borderRadius: 8, background: "rgba(255,255,255,0.04)" }}>
+    <div style={{ display: "flex", gap: 4, padding: 4, borderRadius: 8, background: "var(--nito-overlay-subtle)" }}>
       <IconButton aria-label="Search" icon={<SearchIcon />} size="xs" hierarchy="tertiary" />
       <IconButton aria-label="Settings" icon={<GearIcon />} size="xs" hierarchy="tertiary" />
       <IconButton aria-label="Delete" icon={<TrashIcon />} size="xs" hierarchy="tertiary" variant="danger" />
@@ -110,6 +110,7 @@ export const Toolbar: Story = {
 };
 
 export const OverImage: Story = {
+  globals: { theme: "dark" }, // a dark image needs dark-theme ink for text outside the glass
   parameters: { backgrounds: { default: "image-backdrop" } },
   render: () => (
     <div style={{ display: "flex", gap: 8 }}>

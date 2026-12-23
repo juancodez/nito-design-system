@@ -30,9 +30,9 @@ export const Controlled: Story = {
   render: () => {
     const [d, setD] = useState<Date | null>(null);
     return (
-      <div style={{ display: "flex", flexDirection: "column", gap: 10, fontFamily: "Outfit, system-ui, sans-serif", color: "#f5f5f8" }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 10, fontFamily: "Outfit, system-ui, sans-serif", color: "var(--nito-text-interactive)" }}>
         <DatePicker aria-label="Travel date" value={d} onChange={setD} />
-        <span style={{ fontSize: 13, color: "#a6a6b0" }}>Selected: {d ? d.toDateString() : "none"}</span>
+        <span style={{ fontSize: 13, color: "var(--nito-text-dim)" }}>Selected: {d ? d.toDateString() : "none"}</span>
       </div>
     );
   },
@@ -51,6 +51,9 @@ export const Invalid: Story = {
 };
 
 export const OverImage: Story = {
+  globals: { theme: "dark" }, // a dark image needs dark-theme ink for text outside the glass
   parameters: { backgrounds: { default: "image-backdrop" } },
   args: { defaultValue: new Date() },
 };
+
+export const SundayFirstGerman: Story = { args: { locale: "de-DE", weekStartsOn: 0, defaultValue: new Date(2026, 11, 20) } };

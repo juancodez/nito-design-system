@@ -1,16 +1,16 @@
-/* Nito RadioGroup — v0.1.0.
+/* Nito RadioGroup.
  * Pure layout container for Radio children. Visual lives on the Radios themselves.
  */
 
 .root {
   display: flex;
   flex-direction: column;
-  gap: var(--nito-space-3, 12px);
+  gap: var(--nito-space-3);
 }
 
 .root[data-orientation="horizontal"] {
   flex-direction: row;
-  gap: var(--nito-space-4, 16px);
+  gap: var(--nito-space-4);
   flex-wrap: wrap;
 }
 

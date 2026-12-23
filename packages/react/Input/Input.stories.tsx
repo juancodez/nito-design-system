@@ -36,7 +36,7 @@ const meta: Meta<typeof Input> = {
     docs: {
       description: {
         component: [
-          "Nito Input — the first form primitive. Contract: `contracts/components/Input/Input.contract.json` v0.1.0.",
+          "Nito Input — the first form primitive. Contract: `contracts/components/Input/Input.contract.json`.",
           "**No visible label by design** — labeling is `FormField`'s job. Use `aria-label` for standalone inputs.",
           "**Rim stays chrome on focus** — the gold goes to the FOCUS RING, not the rim. Form controls that light up gold-on-focus read as 'pressable', which an input is not.",
           "`variant='danger'` or `invalid=true` swaps the rim to danger-metal + sets `aria-invalid=true`. Always pair with text explaining the error (color alone fails WCAG 1.4.1).",
@@ -68,7 +68,7 @@ export const Invalid: Story = {
   render: (args) => (
     <div style={{ display: "inline-flex", flexDirection: "column", gap: 6 }}>
       <Input {...args} />
-      <span id="email-error" style={{ color: "#f87171", fontSize: 13, fontFamily: "Outfit, system-ui, sans-serif" }}>
+      <span id="email-error" style={{ color: "var(--nito-danger-9)", fontSize: 13, fontFamily: "Outfit, system-ui, sans-serif" }}>
         Please enter a valid email address.
       </span>
     </div>
@@ -110,6 +110,7 @@ export const FormRow: Story = {
 };
 
 export const OverImage: Story = {
+  globals: { theme: "dark" }, // a dark image needs dark-theme ink for text outside the glass
   parameters: { backgrounds: { default: "image-backdrop" } },
   render: () => (
     <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>

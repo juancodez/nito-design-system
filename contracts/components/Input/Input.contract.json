@@ -1,7 +1,7 @@
 {
   "$schema": "../../component.schema.json",
   "name": "Input",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "tier": 2,
 
   "_doc": "First form primitive (Fase 1 #2 per ADR 011). Container, not pressable. Inherits the ADR 012 metallic recipe with two deliberate departures: (1) rim stays chrome at rest — gold edges would read as 'pressable', which an input is NOT; (2) no hover shimmer — form controls shimmering on hover is user-hostile. Focus gets a gold ring (emphasis without changing the rim). Variant=danger paints the rim red for inline validation visuals.",
@@ -200,9 +200,6 @@
 
   "meta": {
     "needsReview": [
-      "`--nito-locked-metal-danger-gradient` and `--nito-locked-metal-success-gradient` are not yet in nito.preview.css — need to add 9-stop red + green gradients mirroring gold/chrome recipe.",
-      "`--nito-text-dim` token is referenced for placeholder + icon color but not yet defined. Add to preview.css.",
-      "Placeholder contrast is the single most common input a11y failure. Need to measure once scripts/contrast-pairs.mjs exists. Likely needs text-dim at ≥4.5:1 against plate — may require raising lightness to #a0a0a8 or similar.",
       "Icon slots inside input are new — Button + IconButton use them, but there the icon IS the content. Here they're decorative within an interactive text field. aria-hidden on them is correct; but if an icon IS interactive (clear button, password toggle), that becomes a nested IconButton — need composition story.",
       "Number inputs on desktop browsers show spinner controls that collide with iconEnd. Likely need `type='number'` + MozAppearance:textfield + webkit-appearance:none in CSS to remove native spinners when iconEnd is present. Not addressed in v0.1.",
       "The chrome rim stays chrome on focus (intentional — see rules.focusRingNotRim), but if a consumer explicitly wants gold-on-focus (primary action feel), there's no escape hatch. Consider opt-in `focusRimWarm` prop in a future version."
@@ -210,5 +207,7 @@
     "source": "Hand-written following Button + IconButton patterns. Confirms the schema can carry a form primitive (container, not pressable) without changes."
   },
 
-  "figma": { "_doc": "Populated in Layer 6." }
+  "figma": { "_doc": "Populated in Layer 6." },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":4.75,"icon":5.19},"dark":{"text":4.75,"icon":5.22}}} } }
 }

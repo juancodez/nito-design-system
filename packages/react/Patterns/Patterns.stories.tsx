@@ -52,7 +52,7 @@ export const Formularios_LoginForm: Story = {
     const pwError = submitted && password.length < 8 ? "Password must be at least 8 characters." : undefined;
     return (
       <div style={{ padding: 40, maxWidth: 400 }}>
-        <h2 style={{ color: "#f5f5f8", fontFamily: "Outfit, system-ui, sans-serif", margin: 0, marginBottom: 20 }}>Sign in</h2>
+        <h2 style={{ color: "var(--nito-text-interactive)", fontFamily: "Outfit, system-ui, sans-serif", margin: 0, marginBottom: 20 }}>Sign in</h2>
         <form onSubmit={(e) => { e.preventDefault(); setSubmitted(true); }} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
           <FormField label="Email" required error={emailError}>
             <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
@@ -74,7 +74,7 @@ export const Formularios_LoginForm: Story = {
 export const Formularios_SignupMulti: Story = {
   render: () => (
     <div style={{ padding: 40, maxWidth: 480 }}>
-      <h2 style={{ color: "#f5f5f8", fontFamily: "Outfit, system-ui, sans-serif", margin: 0, marginBottom: 20 }}>Create your account</h2>
+      <h2 style={{ color: "var(--nito-text-interactive)", fontFamily: "Outfit, system-ui, sans-serif", margin: 0, marginBottom: 20 }}>Create your account</h2>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
         <FormField label="First name" required><Input placeholder="Juan" /></FormField>
         <FormField label="Last name" required><Input placeholder="Gomez-Vara" /></FormField>
@@ -136,14 +136,14 @@ export const Navegacion_Settings: Story = {
         </TabPanel>
         <TabPanel value="billing">
           <div style={{ marginTop: 20 }}>
-            <p style={{ color: "#a6a6b0", fontFamily: "Outfit, system-ui, sans-serif" }}>Current plan: Pro — $19/mo</p>
+            <p style={{ color: "var(--nito-text-dim)", fontFamily: "Outfit, system-ui, sans-serif" }}>Current plan: Pro — $19/mo</p>
             <div style={{ marginTop: 12 }}><Button hierarchy="secondary">Manage subscription</Button></div>
           </div>
         </TabPanel>
         <TabPanel value="team">Team members — invite, roles, permissions.</TabPanel>
         <TabPanel value="danger">
           <div style={{ marginTop: 20 }}>
-            <p style={{ color: "#a6a6b0", fontFamily: "Outfit, system-ui, sans-serif" }}>Permanently delete your account and all data.</p>
+            <p style={{ color: "var(--nito-text-dim)", fontFamily: "Outfit, system-ui, sans-serif" }}>Permanently delete your account and all data.</p>
             <div style={{ marginTop: 12 }}><Button variant="danger" hierarchy="secondary">Delete account</Button></div>
           </div>
         </TabPanel>
@@ -158,7 +158,7 @@ export const Navegacion_Settings: Story = {
 export const EstadosVacios_EmptyTable: Story = {
   render: () => (
     <div style={{ padding: 40, inlineSize: 800 }}>
-      <h2 style={{ color: "#f5f5f8", fontFamily: "Outfit, system-ui, sans-serif", margin: 0, marginBottom: 16 }}>Invoices</h2>
+      <h2 style={{ color: "var(--nito-text-interactive)", fontFamily: "Outfit, system-ui, sans-serif", margin: 0, marginBottom: 16 }}>Invoices</h2>
       <Table
         aria-label="Invoices"
         rowKey={(r: any) => r.id}
@@ -205,7 +205,7 @@ function ConfirmationFlow() {
   const [dialogOpen, setDialogOpen] = useState(false);
   return (
     <div style={{ padding: 40 }}>
-      <h2 style={{ color: "#f5f5f8", fontFamily: "Outfit, system-ui, sans-serif", margin: 0, marginBottom: 16 }}>Account settings</h2>
+      <h2 style={{ color: "var(--nito-text-interactive)", fontFamily: "Outfit, system-ui, sans-serif", margin: 0, marginBottom: 16 }}>Account settings</h2>
       <div style={{ display: "flex", gap: 10 }}>
         <Button onPress={() => toast({ kind: "success", title: "Saved", description: "Your changes are safe." })}>Save</Button>
         <Button variant="danger" hierarchy="secondary" onPress={() => setDialogOpen(true)}>Delete account</Button>
@@ -245,12 +245,12 @@ export const Confirmaciones_Flow: Story = {
  * ============================================================ */
 export const Showcase: Story = {
   render: () => (
-    <div style={{ padding: 40, minHeight: "100vh", color: "#f5f5f8", fontFamily: "Outfit, system-ui, sans-serif" }}>
-      <h1 style={{ margin: 0, marginBottom: 20 }}>Nito Design System — 14 components</h1>
-      <p style={{ color: "#a6a6b0", marginBottom: 30 }}>Fase 1 primitives + Fase 2 compounds + Fase 3 patterns. All AA passing.</p>
+    <div style={{ padding: 40, minHeight: "100vh", color: "var(--nito-text-interactive)", fontFamily: "Outfit, system-ui, sans-serif" }}>
+      <h1 style={{ margin: 0, marginBottom: 20 }}>Nito Design System — 15 components</h1>
+      <p style={{ color: "var(--nito-text-dim)", marginBottom: 30 }}>Fase 1 primitives + Fase 2 compounds + Fase 3 patterns.</p>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 40 }}>
         <div>
-          <h3>Form primitives</h3>
+          <h2>Form primitives</h2>
           <div style={{ display: "flex", flexDirection: "column", gap: 10, maxWidth: 320 }}>
             <FormField label="Email"><Input type="email" placeholder="you@example.com" /></FormField>
             <FormField label="Plan">
@@ -262,7 +262,7 @@ export const Showcase: Story = {
           </div>
         </div>
         <div>
-          <h3>Actions</h3>
+          <h2>Actions</h2>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 20 }}>
             <Button hierarchy="tertiary">Back</Button>
             <Button hierarchy="secondary">Cancel</Button>
@@ -270,7 +270,7 @@ export const Showcase: Story = {
             <Button variant="danger" hierarchy="secondary">Delete</Button>
             <IconButton aria-label="Close" icon={<CloseIcon />} />
           </div>
-          <h3>Radio</h3>
+          <h2>Radio</h2>
           <RadioGroup aria-label="Size" defaultValue="m" orientation="horizontal">
             <Radio value="s">Small</Radio>
             <Radio value="m">Medium</Radio>

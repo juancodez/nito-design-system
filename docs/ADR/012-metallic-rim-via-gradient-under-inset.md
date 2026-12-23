@@ -132,7 +132,7 @@ Per ADR 004, identity is preserved. The ::before loses `backdrop-filter` and bum
 | Artifact | Path |
 |---|---|
 | Reference inspiration | 21st.dev / beui.dev `MetallicButton` (`starc007/button-metallic`) |
-| Token values | `tokens/nito.preview.css` — `--nito-locked-metal-{gold,chrome}-gradient`, `--nito-glass-plate-*`, `--nito-bevel-*` |
+| Token values | `tokens/semantic.json` → generated `tokens/variables.css` — `--nito-locked-metal-{gold,chrome}-gradient`, `--nito-glass-plate-*`, `--nito-bevel-*` |
 | Technique implementation | `packages/react/Button/Button.module.css` — the first component to use it |
 | Visual-regression basis | `apps/storybook/screenshots/*.png` captured 2026-12-20 after this ADR |
 | Supersedes | Button v0.2.0's flat `border-color: var(--nito-locked-metal-*)` approach |

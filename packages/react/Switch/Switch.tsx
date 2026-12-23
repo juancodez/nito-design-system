@@ -9,6 +9,8 @@ export interface SwitchProps {
   defaultChecked?: boolean;
   onChange?: (nextChecked: boolean, event: ChangeEvent<HTMLInputElement>) => void;
   disabled?: boolean;
+  required?: boolean;
+  invalid?: boolean;
   size?: Size;
   variant?: Variant;
   children?: ReactNode;
@@ -16,6 +18,7 @@ export interface SwitchProps {
   name?: string;
   "aria-label"?: string;
   "aria-labelledby"?: string;
+  "aria-describedby"?: string;
   className?: string;
 }
 
@@ -25,6 +28,8 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
     defaultChecked,
     onChange,
     disabled = false,
+    required = false,
+    invalid = false,
     size = "m",
     variant = "neutral",
     children,
@@ -32,6 +37,7 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
     name,
     "aria-label": ariaLabel,
     "aria-labelledby": ariaLabelledBy,
+    "aria-describedby": ariaDescribedBy,
     className,
   },
   ref,
@@ -45,6 +51,7 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
       data-part="root"
       data-size={size}
       data-variant={variant}
+      data-invalid={invalid || undefined}
       data-disabled={disabled || undefined}
       className={[styles.root, className].filter(Boolean).join(" ")}
     >
@@ -58,7 +65,10 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
         disabled={disabled}
         name={name}
         aria-label={ariaLabel}
-        aria-labelledby={ariaLabelledBy}
+        aria-labelledby={ariaLabelledBy && children ? `${ariaLabelledBy} ${id}-label` : ariaLabelledBy}
+        aria-describedby={ariaDescribedBy}
+        aria-invalid={invalid || undefined}
+        required={required}
         data-part="input"
         className={styles.input}
         onChange={(e) => onChange?.(e.target.checked, e)}
@@ -67,7 +77,7 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
         <span data-part="thumb" className={styles.thumb} />
       </span>
       {children && (
-        <span data-part="label" className={styles.label}>
+        <span id={`${id}-label`} data-part="label" className={styles.label}>
           {children}
         </span>
       )}

@@ -7,7 +7,9 @@ import {
   useState,
   type KeyboardEvent,
   type MouseEvent,
+  type MutableRefObject,
 } from "react";
+import { useAnchoredPanel } from "../internal/useAnchoredPanel";
 import styles from "./Select.module.css";
 
 type Size = "s" | "m" | "l";
@@ -79,7 +81,10 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
   );
 
   const rootRef = useRef<HTMLDivElement>(null);
-  const triggerRef = useRef<HTMLButtonElement>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const typeahead = useRef({ text: "", at: 0 });
+  const placement = useAnchoredPanel(rootRef, panelRef, open, () => setOpen(false));
   const effectiveVariant: Variant = invalid ? "danger" : variant;
   const selectedOption = options.find((o) => o.value === currentValue);
   const displayLabel = selectedOption?.label ?? placeholder;
@@ -90,30 +95,33 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
     (node: HTMLButtonElement | null) => {
       triggerRef.current = node;
       if (typeof ref === "function") ref(node);
-      else if (ref) (ref as React.MutableRefObject<HTMLButtonElement | null>).current = node;
+      else if (ref) (ref as MutableRefObject<HTMLButtonElement | null>).current = node;
     },
     [ref],
   );
 
-  // Dismiss on outside-press.
-  useEffect(() => {
-    if (!open) return;
-    const handler = (e: Event) => {
-      if (rootRef.current && !rootRef.current.contains(e.target as Node)) {
-        setOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
-  }, [open]);
+  const openPanel = () => {
+    const idx = options.findIndex((o) => o.value === currentValue);
+    setHighlightedIndex(idx >= 0 ? idx : nextEnabledIndex(options, -1, 1));
+    setOpen(true);
+  };
 
-  // Reset highlight to selected when opening.
+  // aria-activedescendant does not scroll; keep the highlighted option visible.
   useEffect(() => {
-    if (open) {
-      const idx = options.findIndex((o) => o.value === currentValue);
-      setHighlightedIndex(idx >= 0 ? idx : nextEnabledIndex(options, -1, 1));
-    }
-  }, [open, currentValue, options]);
+    if (open) panelRef.current?.querySelector("[data-highlighted]")?.scrollIntoView({ block: "nearest" });
+  }, [open, highlightedIndex]);
+
+  const handleTypeahead = (char: string, at: number) => {
+    const buffer = typeahead.current;
+    buffer.text = at - buffer.at > 500 ? char : buffer.text + char;
+    buffer.at = at;
+    const query = buffer.text.toLowerCase();
+    const matches = (o: SelectOption) => !o.disabled && o.label.toLowerCase().startsWith(query);
+    // A fresh single character moves on from the current option, so repeating it cycles.
+    const from = Math.max(highlightedIndex, 0) + (query.length === 1 ? 1 : 0);
+    const found = options.map((_, i) => (from + i) % options.length).find((i) => matches(options[i]));
+    if (found !== undefined) setHighlightedIndex(found);
+  };
 
   const commit = useCallback(
     (index: number) => {
@@ -130,10 +138,19 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
 
   const handleTriggerKey = (e: KeyboardEvent<HTMLButtonElement>) => {
     if (disabled) return;
+    const typing =
+      e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey &&
+      (e.key !== " " || (open && typeahead.current.text !== "" && e.timeStamp - typeahead.current.at < 500));
+    if (typing) {
+      e.preventDefault();
+      if (!open) openPanel();
+      handleTypeahead(e.key, e.timeStamp);
+      return;
+    }
     if (!open) {
       if (e.key === "Enter" || e.key === " " || e.key === "ArrowDown" || e.key === "ArrowUp") {
         e.preventDefault();
-        setOpen(true);
+        openPanel();
       }
       return;
     }
@@ -162,6 +179,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
         break;
       case "Escape":
         e.preventDefault();
+        e.stopPropagation(); // an enclosing Dialog must not close too
         setOpen(false);
         break;
       case "Tab":
@@ -184,10 +202,11 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
       data-size={size}
       data-variant={effectiveVariant}
       data-open={open || undefined}
+      data-placement={open ? placement : undefined}
       className={[styles.root, className].filter(Boolean).join(" ")}
     >
       {/* Hidden native input to carry value for form submission */}
-      {name && <input type="hidden" name={name} value={currentValue ?? ""} />}
+      {name && <input type="hidden" name={name} value={currentValue ?? ""} disabled={disabled} />}
 
       <button
         ref={setTriggerRef}
@@ -196,7 +215,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
         role="combobox"
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-controls={listboxId}
+        aria-controls={open ? listboxId : undefined}
         aria-activedescendant={open ? highlightedId : undefined}
         aria-invalid={invalid || variant === "danger" || undefined}
         aria-required={required || undefined}
@@ -207,7 +226,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
         data-part="trigger"
         data-placeholder={showPlaceholder || undefined}
         className={styles.trigger}
-        onClick={() => !disabled && setOpen((o) => !o)}
+        onClick={() => (open ? setOpen(false) : openPanel())}
         onKeyDown={handleTriggerKey}
       >
         <span data-part="value" className={styles.value}>{displayLabel}</span>
@@ -217,14 +236,15 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
       </button>
 
       {open && (
-        <div data-part="panel" className={styles.panel}>
+        <div ref={panelRef} data-part="panel" className={styles.panel}>
           <ul
             id={listboxId}
             role="listbox"
             data-part="listbox"
             className={styles.listbox}
             tabIndex={-1}
-            aria-labelledby={ariaLabelledBy ?? id}
+            aria-label={ariaLabel}
+            aria-labelledby={ariaLabel ? undefined : ariaLabelledBy ?? id}
           >
             {options.map((option, index) => {
               const isSelected = option.value === currentValue;

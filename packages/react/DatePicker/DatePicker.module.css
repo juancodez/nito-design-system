@@ -1,10 +1,10 @@
-/* Nito DatePicker — v0.1.0. Trigger + floating calendar panel. */
+/* Nito DatePicker. Trigger + floating calendar panel. */
 
 .root {
   position: relative;
   display: inline-block;
   inline-size: var(--nito-datepicker-inline-size, 240px);
-  font-family: var(--nito-type-family-sans, "Outfit", system-ui, sans-serif);
+  font-family: var(--nito-type-family-sans);
 }
 
 /* Trigger — same recipe as Input/Select */
@@ -16,28 +16,28 @@
   align-items: center;
   gap: var(--nito-space-2);
   inline-size: 100%;
-  min-block-size: var(--nito-space-touch-target, 44px);
-  padding-inline: var(--nito-space-3, 12px);
-  padding-block: var(--nito-space-3, 12px);
+  min-block-size: var(--nito-space-touch-target);
+  padding-inline: var(--nito-space-3);
+  padding-block: var(--nito-space-3);
   border: none;
-  border-radius: var(--nito-radius-3, 12px);
+  border-radius: var(--nito-radius-3);
   background: var(--nito-locked-metal-chrome-gradient);
   background-size: 220% 100%;
-  animation: nito-metal-drift var(--nito-motion-drift, 8s) var(--nito-ease-in-out, ease-in-out) infinite;
-  color: var(--nito-text-interactive, #f5f5f8);
+  animation: nito-metal-drift var(--nito-motion-drift) var(--nito-ease-in-out) infinite;
+  color: var(--nito-text-interactive);
   font: inherit;
-  font-weight: var(--nito-type-weight-500, 500);
+  font-weight: var(--nito-type-weight-500);
   text-align: start;
   cursor: pointer;
-  box-shadow: var(--nito-shadow-rest, 0 8px 22px rgba(0, 0, 0, 0.16));
-  transition: box-shadow 200ms ease-out;
+  box-shadow: var(--nito-shadow-rest);
+  transition: box-shadow var(--nito-motion-default) ease-out;
 }
 .trigger::before {
   content: "";
   position: absolute;
-  inset: var(--nito-locked-edge-medium, 1.5px);
+  inset: var(--nito-locked-edge-medium);
   border-radius: inherit;
-  background: var(--nito-glass-plate-medium, rgba(26, 26, 31, 0.78));
+  background: var(--nito-glass-plate-medium);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   box-shadow: var(--nito-bevel-top), var(--nito-bevel-bottom);
@@ -46,10 +46,10 @@
 }
 .root[data-variant="danger"] .trigger { background: var(--nito-locked-metal-danger-gradient); }
 .trigger:focus-visible {
-  outline: none;
+  outline: 2px solid transparent;
   box-shadow:
-    0 0 0 2px var(--nito-focus-gold-inner, #fbe6a8),
-    0 0 0 5px var(--nito-focus-gold-outer, rgba(251, 230, 168, 0.4)),
+    0 0 0 2px var(--nito-focus-gold-inner),
+    0 0 0 5px var(--nito-focus-gold-outer),
     var(--nito-shadow-rest);
 }
 .trigger:disabled {
@@ -60,111 +60,112 @@
 }
 
 .value { position: relative; z-index: 2; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.trigger[data-placeholder] .value { color: var(--nito-text-dim, #a6a6b0); }
-.icon { position: relative; z-index: 2; color: var(--nito-text-dim, #a6a6b0); display: inline-flex; font-size: 18px; }
+.trigger[data-placeholder] .value { color: var(--nito-text-dim); }
+.icon { position: relative; z-index: 2; color: var(--nito-text-dim); display: inline-flex; font-size: var(--nito-icon-m); }
 
 /* Panel */
+.root[data-placement="top"] .panel {
+  inset-block: auto calc(100% + var(--nito-space-1));
+}
 .panel {
   position: absolute;
-  inset-block-start: calc(100% + 6px);
+  inset-block-start: calc(100% + var(--nito-space-1));
   inset-inline-start: 0;
   z-index: 100;
   min-inline-size: 280px;
-  padding: var(--nito-space-3, 12px);
-  border-radius: var(--nito-radius-3, 12px);
-  background: var(--nito-glass-plate-medium, rgba(26, 26, 31, 0.94));
+  padding: var(--nito-space-3);
+  border-radius: var(--nito-radius-3);
+  background: var(--nito-glass-plate-strong);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   box-shadow:
-    0 12px 40px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: var(--nito-text-interactive, #f5f5f8);
-  animation: nito-panel-in 180ms var(--nito-ease-glass);
+    var(--nito-shadow-panel),
+    var(--nito-bevel-top);
+  border: 1px solid var(--nito-hairline);
+  color: var(--nito-text-interactive);
+  animation: nito-panel-in var(--nito-motion-panel) var(--nito-ease-glass);
 }
 
 .header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-block-end: var(--nito-space-2, 8px);
+  margin-block-end: var(--nito-space-2);
 }
 .monthLabel {
-  font-weight: var(--nito-type-weight-600, 600);
-  font-size: 15px;
+  font-weight: var(--nito-type-weight-600);
+  font-size: var(--nito-type-body);
   text-transform: capitalize;
 }
 .navBtn {
-  inline-size: 28px;
-  block-size: 28px;
-  border-radius: 8px;
+  inline-size: 36px;
+  block-size: 36px;
+  border-radius: var(--nito-radius-2);
   border: none;
   background: transparent;
-  color: var(--nito-text-interactive, #f5f5f8);
+  color: var(--nito-text-interactive);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
-  transition: background 120ms ease-out;
+  font-size: var(--nito-type-body-sm);
+  transition: background var(--nito-motion-fast) ease-out;
 }
-.navBtn:hover { background: rgba(255, 255, 255, 0.08); }
+.navBtn:hover { background: var(--nito-overlay-hover); }
 .navBtn:focus-visible {
-  outline: 2px solid var(--nito-focus-gold-inner, #fbe6a8);
+  outline: 2px solid var(--nito-focus-gold-inner);
   outline-offset: 1px;
 }
 
-.dayNames {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 2px;
-  margin-block-end: 4px;
-}
-.dayNames span {
+.dayName {
   text-align: center;
-  font-size: 12px;
-  color: var(--nito-text-dim, #a6a6b0);
-  padding-block: 4px;
+  font-size: var(--nito-type-caption);
+  color: var(--nito-text-dim);
+  padding-block: var(--nito-space-1);
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 2px;
+  gap: var(--nito-space-half);
 }
-.grid:focus-visible { outline: none; }
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--nito-space-half);
+}
 
 .day {
   aspect-ratio: 1 / 1;
   border: none;
   background: transparent;
-  color: var(--nito-text-interactive, #f5f5f8);
+  color: var(--nito-text-interactive);
   font: inherit;
-  font-size: 13px;
-  border-radius: 8px;
+  font-size: var(--nito-type-label);
+  border-radius: var(--nito-radius-2);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background 100ms ease-out;
+  transition: background var(--nito-motion-fast) ease-out;
 }
-.day:hover:not(:disabled) { background: rgba(255, 255, 255, 0.08); }
-.day[data-outside] { color: var(--nito-text-dim, #a6a6b0); opacity: 0.55; }
+.day:hover:not([aria-disabled]):not([data-selected]) { background: var(--nito-overlay-hover); }
+.day[data-outside] { color: var(--nito-text-dim); }
 .day[data-today] {
-  outline: 1px solid rgba(251, 230, 168, 0.5);
+  outline: 1px solid var(--nito-text-accent);
   outline-offset: -2px;
 }
 .day[data-selected] {
-  background: var(--nito-locked-metal-gold-gradient);
-  color: #1a1a1f;
-  font-weight: var(--nito-type-weight-600, 600);
+  background: var(--nito-locked-metal-gold-fill);
+  color: var(--nito-text-on-gold);
+  font-weight: var(--nito-type-weight-600);
 }
-.day[data-focused]:focus-visible {
-  outline: 2px solid var(--nito-focus-gold-inner, #fbe6a8);
+.day:focus-visible {
+  outline: 2px solid var(--nito-focus-gold-inner);
   outline-offset: 1px;
 }
-.day:disabled {
-  color: var(--nito-text-disabled, #6a6a74);
+.day[aria-disabled] {
+  color: var(--nito-text-disabled);
+  text-decoration: line-through;
   cursor: not-allowed;
 }
 
@@ -188,5 +189,10 @@
     -webkit-backdrop-filter: none;
   }
   .trigger::before { background: var(--nito-glass-plate-medium-reduced); }
-  .panel { background: rgba(26, 26, 31, 0.98); }
+  .panel { background: var(--nito-glass-plate-strong-reduced); }
+}
+
+@media (forced-colors: active) {
+  .trigger { border: 1px solid ButtonText; }
+  .day[data-selected] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
 }

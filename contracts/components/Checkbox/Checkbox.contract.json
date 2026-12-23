@@ -1,7 +1,7 @@
 {
   "$schema": "../../component.schema.json",
   "name": "Checkbox",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "tier": 2,
 
   "_doc": "Tri-state selection control (unchecked/checked/mixed). Fase 1 #3a per ADR 011. Wraps native <input type='checkbox'> in a <label> so clicking label or box both toggle. Metallic recipe shifts: chrome rim at rest, GOLD rim when checked — here the warm metal reinforces 'ON' (unlike Input where rim stays chrome because input is not pressable). Mixed state shows a horizontal bar (minus) instead of a tick.",
@@ -100,7 +100,7 @@
           "paints": {
             "position": "relative", "isolation": "isolate", "overflow": "hidden",
             "inline-size": "var(--nito-checkbox-size, 20px)", "block-size": "var(--nito-checkbox-size, 20px)",
-            "border-radius": "6px",
+            "border-radius": "var(--nito-radius-1)",
             "background": "var(--nito-locked-metal-chrome-gradient)",
             "background-size": "220% 100%",
             "animation": "nito-metal-drift var(--nito-motion-drift) var(--nito-ease-in-out) infinite",
@@ -161,7 +161,6 @@
 
   "meta": {
     "needsReview": [
-      "Mixed state visual (horizontal bar inside gold plate) is new — needs visual audit for readability at s/m/l sizes.",
       "Tick SVG stroke width and shape — starter is a 2px stroke check; may need tuning per size (thinner at s, thicker at l).",
       "Hit area at size='s' (16px box): the label text extends the click target, but if someone uses Checkbox without children + without aria-label, the control becomes a 16px box which fails WCAG 2.5.5. Need lint or runtime warning when children is empty + no aria-label.",
       "Label text wrapping: if label is long and wraps to multiple lines, the box should align to the FIRST line, not vertically-center across lines. Current 'align-items: center' flex may break this.",
@@ -170,5 +169,7 @@
     "source": "Hand-written following Input pattern. First selection primitive; Radio and Switch will share the recipe."
   },
 
-  "figma": { "_doc": "Populated in Layer 6." }
+  "figma": { "_doc": "Populated in Layer 6." },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":5.36,"icon":10.84},"dark":{"text":6.26,"icon":11.31}}} } }
 }

@@ -1,7 +1,7 @@
 {
   "$schema": "../../component.schema.json",
   "name": "Select",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "tier": 3,
   "_doc": "First compound component (Fase 2 #1 per ADR 011). Trigger + floating listbox. Dismissal + linear-navigation conformance. The trigger mirrors Input's visual recipe (chrome rim + glass plate) with a chevron iconEnd; the panel is a floating glass card with a role=listbox and its options. Not a native <select> — the identity requires custom paint, and ADR 005 says Nito owns the visual surface.",
 
@@ -12,7 +12,8 @@
       "Arrow Up/Down moves the HIGHLIGHTED option (not yet committed).",
       "Enter commits the highlighted option and closes the panel.",
       "Escape closes without committing.",
-      "Click outside the panel closes without committing.",
+      "Click outside the panel, or focus leaving it, closes without committing.",
+      "Typing jumps to the next option starting with those letters (500ms buffer); it opens a closed panel.",
       "Click on an option commits it and closes.",
       "Home/End jump to first/last option.",
       "Opening the panel places the HIGHLIGHT on the currently-selected option (or the first option if none selected).",
@@ -53,7 +54,7 @@
     "variant": { "values": ["neutral", "danger"], "default": "neutral", "description": "danger paints the trigger rim with danger-metal for inline validation. Options list rim stays chrome." }
   },
 
-  "extends": ["dismissal", "linear-navigation"],
+  "extends": ["dismissal", "linear-navigation", "overlay-positioning"],
 
   "props": {
     "value":        { "type": "string", "description": "Controlled selected value (option id)." },
@@ -84,7 +85,7 @@
 
   "dismisses": {
     "state": "open",
-    "on": ["escape", "outside-press"],
+    "on": ["escape", "outside-press", "focus-leave"],
     "_doc": "Trigger button itself is inside the region; click on trigger toggles, not dismisses."
   },
 
@@ -108,12 +109,13 @@
   "a11y": {
     "role": "combobox (trigger) + listbox (panel)",
     "focus": "double-ring-around-trigger (gold)",
-    "hitArea": "trigger ≥44x44 at m",
+    "hitArea": "trigger ≥44x44 at every size",
     "keyboard": {
       "Space/Enter on trigger": "open panel",
       "Space/Enter on highlighted option": "commit + close",
       "ArrowUp/Down": "move highlight (not selection)",
       "Home/End": "first/last option",
+      "Printable characters": "type-ahead",
       "Escape": "close without commit",
       "Tab": "close + move focus forward (standard combobox pattern)"
     },
@@ -129,12 +131,11 @@
 
   "meta": {
     "needsReview": [
-      "CSS positioning (position: absolute, inset-block-start: 100%+4px) won't handle viewport overflow — a Select near the bottom of the viewport may clip its panel. Add floating-ui later if this bites in a real consumer app.",
       "aria-activedescendant pattern keeps focus on the trigger but moves highlight via arrow keys. Some older screen readers prefer roving tabindex on options. We pick activedescendant for simpler state management.",
-      "No type-ahead search in v0.1. Typing 'J' should jump to first option starting with J per common Select behavior. Add when a consumer complains.",
-      "Panel max-height not set — long option lists will overflow. Add max-block-size + overflow-y:auto before shipping to real consumers.",
       "Mobile: tapping the trigger shows our custom panel, NOT the OS native picker. iOS/Android native pickers are more familiar but can't carry the Nito visual. Open question; likely acceptable for v0.1."
     ],
     "source": "Hand-written. First compound component; exercises dismissal + linear-navigation conformance contracts for the first time."
-  }
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":4.84,"icon":5.14},"dark":{"text":4.83,"icon":5.3}}} } }
 }

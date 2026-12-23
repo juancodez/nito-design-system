@@ -8,14 +8,15 @@ export interface RadioProps {
   disabled?: boolean;
   id?: string;
   "aria-label"?: string;
+  "aria-describedby"?: string;
   className?: string;
 }
 
 export const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
-  { value, children, disabled: ownDisabled = false, id: idProp, "aria-label": ariaLabel, className },
+  { value, children, disabled: ownDisabled = false, id: idProp, "aria-label": ariaLabel, "aria-describedby": ariaDescribedBy, className },
   ref,
 ) {
-  const { name, value: groupValue, onChange, size, groupDisabled } = useRadioGroup();
+  const { name, value: groupValue, onChange, size, groupDisabled, groupRequired, groupInvalid } = useRadioGroup();
   const autoId = useId();
   const id = idProp ?? autoId;
   const checked = groupValue === value;
@@ -26,6 +27,7 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
       htmlFor={id}
       data-part="root"
       data-size={size}
+      data-variant={groupInvalid ? "danger" : "neutral"}
       data-checked={checked || undefined}
       data-disabled={disabled || undefined}
       className={[styles.root, className].filter(Boolean).join(" ")}
@@ -38,7 +40,9 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
         value={value}
         checked={checked}
         disabled={disabled}
+        required={groupRequired}
         aria-label={ariaLabel}
+        aria-describedby={ariaDescribedBy}
         data-part="input"
         className={styles.input}
         onChange={(e) => onChange(value, e)}

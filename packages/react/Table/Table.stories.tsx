@@ -27,13 +27,13 @@ const StatusBadge = ({ s }: { s: Invoice["status"] }) => (
     fontSize: 12,
     fontWeight: 500,
     background:
-      s === "Paid"    ? "rgba(74, 222, 128, 0.14)" :
-      s === "Pending" ? "rgba(251, 230, 168, 0.14)" :
-                        "rgba(248, 113, 113, 0.14)",
+      s === "Paid"    ? "var(--nito-success-3)" :
+      s === "Pending" ? "var(--nito-warning-3)" :
+                        "var(--nito-danger-3)",
     color:
-      s === "Paid"    ? "#4ade80" :
-      s === "Pending" ? "#fbe6a8" :
-                        "#f87171",
+      s === "Paid"    ? "var(--nito-success-9)" :
+      s === "Pending" ? "var(--nito-warning-9)" :
+                        "var(--nito-danger-9)",
   }}>{s}</span>
 );
 
@@ -130,6 +130,7 @@ export const Empty: Story = {
 };
 
 export const OverImage: Story = {
+  globals: { theme: "dark" }, // a dark image needs dark-theme ink for text outside the glass
   parameters: { backgrounds: { default: "image-backdrop" } },
   render: () => (
     <div style={{ padding: 20, inlineSize: 700 }}>
@@ -141,6 +142,23 @@ export const OverImage: Story = {
           { key: "id", header: "Invoice", cell: (r) => r.id },
           { key: "customer", header: "Customer", cell: (r) => r.customer },
           { key: "amount", header: "Amount", align: "end", cell: (r) => `€${r.amount.toFixed(2)}` },
+        ]}
+      />
+    </div>
+  ),
+};
+
+export const StickyScroll: Story = {
+  render: () => (
+    <div style={{ inlineSize: 420, ["--nito-table-max-block-size" as string]: "220px" }}>
+      <Table
+        aria-label="Log entries"
+        stickyHeader
+        rows={Array.from({ length: 20 }, (_, i) => i + 1)}
+        rowKey={(n) => n}
+        columns={[
+          { key: "n", header: "Entry", cell: (n) => n },
+          { key: "m", header: "Message", cell: (n) => `Event number ${n}` },
         ]}
       />
     </div>

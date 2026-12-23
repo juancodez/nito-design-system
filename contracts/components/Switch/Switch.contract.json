@@ -1,7 +1,7 @@
 {
   "$schema": "../../component.schema.json",
   "name": "Switch",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "tier": 2,
   "_doc": "Hardware-style on/off toggle. Fase 1 #4 — completes Elisa's Fase 1. Different anatomy from Checkbox (track + thumb, not box + tick). role='switch'. Chrome track when OFF, gold track when ON. Thumb is a metallic pill that slides across.",
 
@@ -48,6 +48,8 @@
     "onChange":       { "type": "function", "description": "Fires with (nextChecked, event)." },
     "disabled":       { "type": "boolean", "default": false },
     "children":       { "type": "node", "description": "Label; clicking toggles." },
+    "required":       { "type": "boolean", "default": false },
+    "invalid":        { "type": "boolean", "default": false, "description": "aria-invalid; danger rim in either position." },
     "id":             { "type": "string" }
   },
 
@@ -81,7 +83,7 @@
     "role": "switch (via role='switch' on the native checkbox input)",
     "focus": "double-ring-around-track (gold)",
     "hitArea": "label expands click target; track ≥40x24 at m",
-    "keyboard": { "Space": "toggle", "Enter": "toggle", "Tab": "focus next" },
+    "keyboard": { "Space": "toggle", "Tab": "focus next" },
     "contrast": { "track-off": "3:1 non-text", "track-on": "3:1 non-text", "focus": "3:1 double ring" },
     "aria": { "checked": "aria-checked true/false", "role": "role=switch explicitly" }
   },
@@ -94,5 +96,7 @@
       "Thumb at OFF currently sits flush-left with the track padding. At tiny sizes this may look awkward; needs visual audit."
     ],
     "source": "Hand-written. Closes Fase 1."
-  }
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"dark":{"text":10.25},"light":{"text":10.25}}} } }
 }

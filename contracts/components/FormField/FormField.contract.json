@@ -1,7 +1,7 @@
 {
   "$schema": "../../component.schema.json",
   "name": "FormField",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "tier": 3,
   "_doc": "Wrapper: label + child control + hint + error. Auto-wires id, aria-describedby, aria-invalid. Child must be a single React element (Input/Select/Checkbox/Switch/etc).",
   "intent": {
@@ -60,8 +60,12 @@
     "role": "N/A (wrapper)",
     "focus": "inherits from child",
     "hitArea": "N/A",
-    "keyboard": { "default": "label click focuses child (native <label for>)" },
-    "aria": { "describedby": "wires hint + error IDs to child aria-describedby", "invalid": "sets aria-invalid when error present" }
+    "keyboard": { "default": "label click focuses child (native <label for>)", "group": "a RadioGroup child is named by aria-labelledby; its label is not clickable" },
+    "aria": { "describedby": "wires hint + error IDs to child aria-describedby, keeping any the child already has", "labelledby": "names the child by the label's id", "invalid": "Nito children get invalid, native ones aria-invalid" }
   },
-  "meta": { "needsReview": ["Only supports single child — grouped fields (RadioGroup is a group, Checkbox-group) need different pattern."] }
+  "meta": { "needsReview": [
+      "Checkbox groups have no component yet: several Checkboxes under one label need a CheckboxGroup (fieldset semantics)."
+    ] },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":4.97,"icon":5.19},"dark":{"text":4.75,"icon":5.39}}} } }
 }

@@ -1,7 +1,7 @@
 {
   "$schema": "../../component.schema.json",
   "name": "IconButton",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "tier": 1,
 
   "_doc": "Button's icon-only cousin. Exists SO Button can enforce 'no icon-only use' at the type level: Button requires text children; IconButton requires aria-label. Both share the metallic recipe (ADR 012). IconButton adds xs size for compact chrome (toolbars, dense tables). Fase 1b per ADR 011.",
@@ -118,15 +118,15 @@
         "border":        "none",
         "border-radius": "var(--nito-radius-3)",
         "box-shadow":    "var(--nito-shadow-rest)",
-        "overflow":      "hidden",
+        "overflow":      "visible",
         "isolation":     "isolate",
         "position":      "relative",
         "color":         "var(--nito-text-interactive)"
       },
       "pseudo": {
-        "_doc": "Same recipe as Button per ADR 012. Plate + shimmer.",
+        "_doc": "Same recipe as Button per ADR 012, except the shimmer moves its background instead of itself: the root cannot clip, because the pointer-target extension overflows it.",
         "::before": { "part": "plate",   "paints": { "inset": "var(--nito-locked-edge-medium)", "background": "var(--nito-glass-plate-medium)", "backdrop-filter": "blur(10px)", "box-shadow": "var(--nito-bevel-top), var(--nito-bevel-bottom)", "border-radius": "inherit" }},
-        "::after":  { "part": "shimmer", "paints": { "width": "40%", "inset-block": "2px", "transform-rest": "translateX(-140%) skewX(-18deg)", "transform-hover": "translateX(260%) skewX(-18deg)", "opacity-rest": "0", "opacity-hover": "1", "mix-blend-mode": "screen" }}
+        "::after":  { "part": "shimmer", "paints": { "inset": "var(--nito-locked-edge-medium)", "background-position-rest": "150% 0", "background-position-hover": "-50% 0", "opacity-rest": "0", "opacity-hover": "1", "mix-blend-mode": "screen" }}
       },
       "parts": {
         "icon": {
@@ -188,14 +188,15 @@
 
   "meta": {
     "needsReview": [
-      "Pointer-target extension via pseudo-element overflow is described but not yet proven — needs manual pointer test at xs size on a dense toolbar.",
       "Tooltip pairing is 'should' not 'must' — no mechanism enforces it. Possible future rule: lint for IconButton outside Tooltip wrapper.",
       "Focus ring at xs size (32×32) may clip visually since the 5px outer ring extends past the pointer-target overflow. Needs visual audit.",
-      "contrast for icon color against glass plate over gradient — same open issue as Button's text contrast. Awaits scripts/contrast-pairs.mjs.",
-      "Default hierarchy is 'secondary' here but 'primary' on Button. Documented but consumers may trip. Consider a lint 'hierarchy' prop audit when IconButton is explicitly set to primary — likely a misuse."
+      "Default hierarchy is 'secondary' here but 'primary' on Button. Documented but consumers may trip. Consider a lint 'hierarchy' prop audit when IconButton is explicitly set to primary — likely a misuse.",
+      "xs and s extend their pointer target to 44px with an invisible pseudo-element. Neighbours closer than ~6px get overlapping targets; no lint catches that yet."
     ],
     "source": "Hand-written following Button v0.3.0 pattern. First component after Button; validates the schema can carry a second component without changes."
   },
 
-  "figma": { "_doc": "Populated in Layer 6." }
+  "figma": { "_doc": "Populated in Layer 6." },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"icon":5.5},"dark":{"icon":5.65}}} } }
 }

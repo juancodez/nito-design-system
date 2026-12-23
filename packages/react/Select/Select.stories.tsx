@@ -41,7 +41,7 @@ const meta: Meta<typeof Select> = {
     docs: {
       description: {
         component: [
-          "Nito Select — first compound component. Contract: `contracts/components/Select/Select.contract.json` v0.1.0.",
+          "Nito Select — first compound component. Contract: `contracts/components/Select/Select.contract.json`.",
           "Trigger reuses Input's metallic recipe (chrome rim + glass plate). Panel is its own floating glass card.",
           "ARIA combobox + listbox pattern with aria-activedescendant. Keyboard: Space/Enter opens; arrows highlight; Enter commits; Escape or outside-click closes.",
         ].join("\n\n"),
@@ -62,9 +62,9 @@ export const Controlled: Story = {
   render: () => {
     const [value, setValue] = useState("free");
     return (
-      <div style={{ display: "flex", flexDirection: "column", gap: 10, fontFamily: "Outfit, system-ui, sans-serif", color: "#f5f5f8" }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 10, fontFamily: "Outfit, system-ui, sans-serif", color: "var(--nito-text-interactive)" }}>
         <Select aria-label="Plan" options={PLANS} value={value} onChange={setValue} />
-        <span style={{ fontSize: 13, color: "#a6a6b0" }}>Selected: {value}</span>
+        <span style={{ fontSize: 13, color: "var(--nito-text-dim)" }}>Selected: {value}</span>
       </div>
     );
   },
@@ -94,7 +94,7 @@ export const Invalid: Story = {
   render: (args) => (
     <div style={{ display: "inline-flex", flexDirection: "column", gap: 6 }}>
       <Select {...args} />
-      <span id="plan-error" style={{ color: "#f87171", fontSize: 13, fontFamily: "Outfit, system-ui, sans-serif" }}>
+      <span id="plan-error" style={{ color: "var(--nito-danger-9)", fontSize: 13, fontFamily: "Outfit, system-ui, sans-serif" }}>
         Please select a plan to continue.
       </span>
     </div>
@@ -121,6 +121,7 @@ export const FormRow: Story = {
 };
 
 export const OverImage: Story = {
+  globals: { theme: "dark" }, // a dark image needs dark-theme ink for text outside the glass
   parameters: { backgrounds: { default: "image-backdrop" } },
   args: { defaultValue: "pro" },
 };
