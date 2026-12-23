@@ -1,7 +1,7 @@
 {
   "$schema": "../../component.schema.json",
   "name": "Input",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "tier": 2,
 
   "_doc": "First form primitive (Fase 1 #2 per ADR 011). Container, not pressable. Inherits the ADR 012 metallic recipe with two deliberate departures: (1) rim stays chrome at rest — gold edges would read as 'pressable', which an input is NOT; (2) no hover shimmer — form controls shimmering on hover is user-hostile. Focus gets a gold ring (emphasis without changing the rim). Variant=danger paints the rim red for inline validation visuals.",
@@ -64,6 +64,7 @@
       }
     ],
     "related": [
+      {"component": "SearchField", "relation": "similar", "difference": "Adds a clear button and the search role. PasswordInput and NumberInput do the same for their type."},
       { "component": "FormField", "relation": "contained-by", "difference": "FormField wraps Input with label + hint + error rendering." },
       { "component": "TextArea",  "relation": "similar",      "difference": "Multi-line variant; same visual recipe, different HTML element." },
       { "component": "Select",    "relation": "alternative",  "difference": "Choose from fixed options, not free text entry." }
@@ -87,16 +88,16 @@
     "value":        { "type": "string", "description": "Controlled value. Omit for uncontrolled (uses defaultValue)." },
     "defaultValue": { "type": "string", "description": "Uncontrolled initial value. Omit when using value." },
     "placeholder":  { "type": "string", "description": "Shown when empty. NOT a label — see guidance.donts." },
-    "type":         { "type": "enum", "values": ["text", "email", "password", "search", "url", "tel", "number"], "default": "text" },
+    "type":         { "description": "Native input type.", "type": "enum", "values": ["text", "email", "password", "search", "url", "tel", "number"], "default": "text" },
     "invalid":      { "type": "boolean", "default": false, "description": "Marks input as failing validation. Sets aria-invalid=true + applies variant=danger visual regardless of variant prop." },
-    "disabled":     { "type": "boolean", "default": false },
+    "disabled":     { "description": "Cannot be used, and looks it.", "type": "boolean", "default": false },
     "readOnly":     { "type": "boolean", "default": false, "description": "Keeps focus, blocks edits. Native HTML behavior." },
     "required":     { "type": "boolean", "default": false, "description": "Native HTML required; maps to aria-required." },
     "iconStart":    { "type": "node", "description": "Icon at start of input (inside the plate). For search magnifiers, avatar marks, format hints." },
     "iconEnd":      { "type": "node", "description": "Icon at end of input. For clear buttons, password visibility toggles, validation status indicators." },
     "onChange":     { "type": "function", "description": "Fires on every keystroke. Receives native change event." },
-    "onFocus":      { "type": "function" },
-    "onBlur":       { "type": "function" }
+    "onFocus":      { "description": "Native focus handler.", "type": "function" },
+    "onBlur":       { "description": "Native blur handler.", "type": "function" }
   },
 
   "states": {
@@ -110,7 +111,8 @@
 
   "slots": {
     "iconStart": { "accepts": "Icon", "required": false, "part": "icon-start" },
-    "iconEnd":   { "accepts": "Icon", "required": false, "part": "icon-end" }
+    "iconEnd":   { "accepts": "Icon", "required": false, "part": "icon-end", "description": "Decorative: units, validation status. A button goes in action." },
+    "action":    { "accepts": "button", "required": false, "description": "A button that works on this field. It draws its own focus ring, inside the field." }
   },
 
   "anatomy": {

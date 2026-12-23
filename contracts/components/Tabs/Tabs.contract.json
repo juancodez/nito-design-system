@@ -25,11 +25,11 @@
   "axes": { "orientation": { "values": ["horizontal", "vertical"], "default": "horizontal" } },
   "extends": ["linear-navigation"],
   "props": {
-    "value":        { "type": "string" },
-    "defaultValue": { "type": "string" },
-    "onChange":     { "type": "function" },
-    "orientation":  { "type": "enum", "values": ["horizontal","vertical"], "default": "horizontal" },
-    "children":     { "type": "node" }
+    "value":        { "description": "Controlled chosen tab.", "type": "string" },
+    "defaultValue": { "description": "Value to begin with, when the component keeps its own state.", "type": "string" },
+    "onChange":     { "description": "(value) => void", "type": "function" },
+    "orientation":  { "description": "Direction the tabs run in.", "type": "enum", "values": ["horizontal","vertical"], "default": "horizontal" },
+    "children":     { "description": "TabList and one TabPanel for each Tab.", "type": "node" }
   },
   "states": {
     "selected":      { "kind": "intrinsic", "control": "shared", "aria": "aria-selected" },

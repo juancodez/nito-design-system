@@ -1,5 +1,5 @@
 /** Shared by the browser checks: finds every story, visits it, and puts it in its interesting states. */
-import { availableParallelism } from "node:os";
+import { availableParallelism, freemem } from "node:os";
 import { chromium } from "playwright-core";
 
 export const BASE = process.env.STORYBOOK_URL ?? "http://localhost:6006";
@@ -67,7 +67,7 @@ export async function* states(page, id) {
     await page.evaluate(() => { window.setTimeout = window.nitoSetTimeout; });
   } else if (/primitives-tooltip/.test(id)) {
     await page.keyboard.press("Tab"); // keyboard focus opens it at once
-  } else if (/primitives-(dialog|drawer)/.test(id) && !(await page.locator("[role=dialog]").count())) {
+  } else if (/primitives-(dialog|drawer|alertdialog|commandpalette)/.test(id) && !(await page.locator("[role=dialog], [role=alertdialog]").count())) {
     await page.locator("#storybook-root button").first().click();
   } else return;
   await page.waitForTimeout(350); // entrance animation
@@ -78,8 +78,8 @@ export async function* states(page, id) {
  *  the caller rethrows, pool() repeats the job on a fresh load, and a second time counts as a failure. */
 export const reloaded = (job, e) => !job.repeated && /context was destroyed|interrupted by another navigation|reading 'once'|already running/.test(e.message);
 
-/** Runs `work(page, job)` over all jobs, a few pages in parallel, each page staying in one theme. */
-export async function pool(browser, jobs, work, contextOptions = {}, size = Math.max(4, Math.min(10, availableParallelism() - 2))) {
+/** Runs `work(page, job)` over all jobs, a few pages in parallel (fewer when memory is short: a starved Storybook dies), each page staying in one theme. */
+export async function pool(browser, jobs, work, contextOptions = {}, size = Math.max(2, Math.min(10, availableParallelism() - 2, Math.floor(freemem() / 250e6)))) {
   const queues = Object.groupBy(jobs, (j) => j.theme);
   await Promise.all(
     Array.from({ length: size }, async (_, worker) => {

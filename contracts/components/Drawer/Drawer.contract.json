@@ -53,6 +53,7 @@
   },
   "props": {
     "open": {
+      "description": "Controlled open state.",
       "type": "boolean"
     },
     "onOpenChange": {
@@ -60,6 +61,7 @@
       "description": "(open) => void"
     },
     "closeLabel": {
+      "description": "Accessible name of the close button.",
       "type": "string",
       "default": "Close"
     }

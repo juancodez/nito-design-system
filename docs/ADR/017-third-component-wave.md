@@ -4,6 +4,7 @@
 **Date:** 2026-12-23
 **Extends:** ADR 011, 015
 **Amends:** ADR 016 decision 7, ADR 011 on Kbd, typography DR6
+**Amended by:** [ADR 018](./018-fourth-component-wave-and-agents.md) on TimePicker, range and multiple choice
 
 ## Context
 

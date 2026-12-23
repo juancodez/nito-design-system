@@ -1,0 +1,189 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "DateRangePicker",
+  "version": "0.1.0",
+  "tier": 3,
+  "extends": [
+    "dismissal"
+  ],
+  "intent": {
+    "purpose": "Pick a first and a last day.",
+    "behaviour": [
+      "The first press sets one end, the second the other. Either order works.",
+      "The days between are tinted while choosing and after.",
+      "The same day twice is a range of one day.",
+      "Closing before the second press keeps the old range."
+    ],
+    "notFor": [
+      "One date. Use DatePicker.",
+      "Common periods like 'last 30 days'. Use Select, with this one behind 'Custom'."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Set minDate and maxDate when only some days are possible.",
+      "Wrap it in a FormField."
+    ],
+    "donts": [
+      {
+        "case": "Two dates that do not depend on each other",
+        "useInstead": "DatePicker",
+        "why": "Use one for each."
+      }
+    ],
+    "related": [
+      {
+        "component": "DatePicker",
+        "relation": "similar",
+        "difference": "One date. Same trigger, calendar and keys."
+      }
+    ]
+  },
+  "axes": {
+    "size": {
+      "values": [
+        "s",
+        "m",
+        "l"
+      ],
+      "default": "m"
+    }
+  },
+  "props": {
+    "value": {
+      "type": "node",
+      "description": "Controlled { start, end } | null."
+    },
+    "defaultValue": {
+      "type": "node",
+      "description": "{ start, end } to begin with."
+    },
+    "onChange": {
+      "type": "function",
+      "description": "(range) => void. Called once both ends are chosen."
+    },
+    "minDate": {
+      "type": "node",
+      "description": "First day that can be chosen."
+    },
+    "maxDate": {
+      "type": "node",
+      "description": "Last day that can be chosen."
+    },
+    "placeholder": {
+      "type": "string",
+      "default": "Select dates",
+      "description": "Shown while nothing is chosen."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Cannot be used or submitted."
+    },
+    "invalid": {
+      "type": "boolean",
+      "default": false,
+      "description": "Failed validation. FormField sets it with its error."
+    },
+    "required": {
+      "type": "boolean",
+      "default": false,
+      "description": "Must be filled in. FormField sets it."
+    },
+    "format": {
+      "type": "node",
+      "description": "Intl.DateTimeFormatOptions for the field."
+    },
+    "locale": {
+      "type": "string",
+      "description": "BCP-47 tag. The browser's when left out."
+    },
+    "weekStartsOn": {
+      "type": "number",
+      "default": 1,
+      "description": "0 = Sunday to 6 = Saturday."
+    }
+  },
+  "states": {
+    "open": {
+      "kind": "authored",
+      "control": "shared",
+      "description": "The panel is shown.",
+      "aria": "aria-expanded=true"
+    },
+    "disabled": {
+      "kind": "intrinsic",
+      "control": "consumer"
+    },
+    "focus-visible": {
+      "kind": "intrinsic",
+      "control": "internal",
+      "description": "Keyboard focus. 2px ring, 3:1 against the ground."
+    }
+  },
+  "slots": {},
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "div",
+      "parts": {
+        "trigger": {
+          "part": "trigger",
+          "element": "button"
+        },
+        "panel": {
+          "part": "panel",
+          "element": "div",
+          "paints": {
+            "background": "var(--nito-glass-plate-strong)",
+            "border-radius": "var(--nito-radius-3)"
+          }
+        },
+        "grid": {
+          "part": "grid",
+          "element": "div"
+        },
+        "day": {
+          "part": "day",
+          "element": "button",
+          "paints": {
+            "ends": "var(--nito-locked-metal-gold-fill)",
+            "between": "var(--nito-overlay-accent)"
+          }
+        },
+        "hint": {
+          "part": "hint",
+          "element": "p",
+          "paints": {
+            "color": "var(--nito-text-dim)"
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "role": "combobox, dialog and grid",
+    "focus": "moves into the calendar, follows the arrows, returns to the field",
+    "hitArea": "44px field; days as in DatePicker",
+    "keyboard": {
+      "Arrows": "day and week",
+      "Home / End": "start / end of the week",
+      "PageUp / PageDown": "month; with Shift, year",
+      "Enter / Space": "set an end",
+      "Escape": "close, keep the old range"
+    },
+    "aria": {
+      "grid": "aria-multiselectable",
+      "day": "aria-selected on every day of the range",
+      "hint": "aria-live=polite"
+    }
+  },
+  "meta": {
+    "needsReview": [
+      "Dates follow locale; 'Previous month', 'Next month' and the panel's hints are English only.",
+      "Only one month is visible, so a range across months needs paging."
+    ]
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":4.97,"icon":5.2},"dark":{"text":4.9,"icon":5.3}}} } }
+}

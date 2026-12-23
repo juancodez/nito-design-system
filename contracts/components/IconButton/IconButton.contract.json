@@ -86,9 +86,9 @@
       "type": "node",
       "description": "REQUIRED. The icon SVG. Consumer-supplied per ADR 005; Nito paints it with hierarchy's metallic treatment."
     },
-    "disabled": { "type": "boolean", "default": false },
+    "disabled": { "description": "Cannot be used, and looks it.", "type": "boolean", "default": false },
     "loading":  { "type": "boolean", "default": false, "description": "Spinner replaces icon; aria-busy=true; clicks blocked." },
-    "type":     { "type": "enum", "values": ["button", "submit", "reset"], "default": "button" },
+    "type":     { "description": "Native button type.", "type": "enum", "values": ["button", "submit", "reset"], "default": "button" },
     "onPress":  { "type": "function", "description": "Fires on click + Enter + Space; not when disabled or loading." }
   },
 

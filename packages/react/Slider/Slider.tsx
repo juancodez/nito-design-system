@@ -4,16 +4,25 @@ import styles from "./Slider.module.css";
 
 export interface SliderProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "onChange" | "value" | "defaultValue" | "size" | "type"> {
   value?: number;
+  /** min when left out. */
   defaultValue?: number;
+  /** (value) => void */
   onChange?: (value: number) => void;
+  /** Lowest value. */
   min?: number;
+  /** Highest value. */
   max?: number;
+  /** Size of one step. */
   step?: number;
+  /** (value) => string. Also sets aria-valuetext. */
   formatValue?: (value: number) => string;
+  /** Cannot be used, and looks it. */
   disabled?: boolean;
+  /** Failed validation. FormField sets it with its error. */
   invalid?: boolean;
 }
 
+/** Sets a number where the rough position matters more than the exact value. */
 export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
   { value, defaultValue, onChange, min = 0, max = 100, step = 1, formatValue, disabled = false, invalid = false, className, ...rest },
   ref,

@@ -3,11 +3,13 @@ import { cx } from "../internal/cx";
 import styles from "./Divider.module.css";
 
 export interface DividerProps extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
+  /** Direction the parts flow in. */
   orientation?: "horizontal" | "vertical";
   /** Words in the line. Horizontal only. */
   label?: string;
 }
 
+/** Marks a change of subject where space alone is not enough. */
 export const Divider = forwardRef<HTMLDivElement, DividerProps>(function Divider(
   { orientation = "horizontal", label, className, ...rest },
   ref,

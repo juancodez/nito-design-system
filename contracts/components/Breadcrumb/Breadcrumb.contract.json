@@ -53,6 +53,7 @@
       "description": "Array<{ label, href? }>, top level first. href is ignored on the last item."
     },
     "aria-label": {
+      "description": "Accessible name of the navigation.",
       "type": "string",
       "default": "Breadcrumb"
     }

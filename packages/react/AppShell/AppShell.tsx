@@ -3,16 +3,20 @@ import { cx } from "../internal/cx";
 import styles from "./AppShell.module.css";
 
 export interface AppShellProps extends HTMLAttributes<HTMLDivElement> {
+  /** Where it sits. Floating panels move when there is no room. */
   placement?: "top" | "start";
   brand: ReactNode;
   /** A NavList. */
   nav: ReactNode;
   actions?: ReactNode;
   children: ReactNode;
+  /** Id of the main area, where the skip link leads. */
   mainId?: string;
+  /** Text of the skip link. */
   skipLabel?: string;
 }
 
+/** The frame of a product: name, navigation, account and the page itself. */
 export const AppShell = forwardRef<HTMLDivElement, AppShellProps>(function AppShell(
   { placement = "start", brand, nav, actions, children, mainId = "main", skipLabel = "Skip to content", className, ...rest },
   ref,

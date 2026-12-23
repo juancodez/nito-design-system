@@ -14,13 +14,8 @@ export default meta;
 type Story = StoryObj<typeof FormField>;
 
 export const Default: Story = {
-  render: () => (
-    <div style={{ inlineSize: "min(320px, 100vw - 2rem)" }}>
-      <FormField label="Email address" hint="We'll never share your email.">
-        <Input type="email" placeholder="you@example.com" />
-      </FormField>
-    </div>
-  ),
+  args: { label: "Email address", hint: "We'll never share your email.", children: <Input type="email" placeholder="you@example.com" /> },
+  decorators: [(Field) => <div style={{ inlineSize: "min(320px, 100vw - 2rem)" }}><Field /></div>],
 };
 
 export const Required: Story = {

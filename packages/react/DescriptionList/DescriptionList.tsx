@@ -7,10 +7,13 @@ export interface DescriptionListItem {
   description: ReactNode;
 }
 export interface DescriptionListProps extends Omit<HTMLAttributes<HTMLDListElement>, "children"> {
+  /** { term, description }[] */
   items: DescriptionListItem[];
+  /** Direction the parts flow in. */
   orientation?: "horizontal" | "vertical";
 }
 
+/** Pairs names with values: the facts about one thing. */
 export const DescriptionList = forwardRef<HTMLDListElement, DescriptionListProps>(function DescriptionList(
   { items, orientation = "vertical", className, ...rest },
   ref,

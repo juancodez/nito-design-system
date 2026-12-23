@@ -41,6 +41,7 @@
       "description": "From 1."
     },
     "pageCount": {
+      "description": "How many pages there are.",
       "type": "number"
     },
     "onChange": {
@@ -48,10 +49,12 @@
       "description": "(page) => void"
     },
     "previousLabel": {
+      "description": "Accessible name of the back button.",
       "type": "string",
       "default": "Previous page"
     },
     "nextLabel": {
+      "description": "Accessible name of the forward button.",
       "type": "string",
       "default": "Next page"
     },

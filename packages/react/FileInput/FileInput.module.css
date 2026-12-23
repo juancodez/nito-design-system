@@ -1,0 +1,37 @@
+/* Nito FileInput. Contract: contracts/components/FileInput/FileInput.contract.json */
+
+.root { display: grid; gap: calc(var(--nito-space-2) * var(--nito-density)); font-family: var(--nito-type-family-sans); color: var(--nito-text-interactive); }
+.area {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: calc(var(--nito-space-1) * var(--nito-density));
+  padding: calc(var(--nito-space-5) * var(--nito-density)) calc(var(--nito-space-4) * var(--nito-density));
+  border: 1px dashed var(--nito-text-dim);
+  border-radius: var(--nito-radius-3);
+  background: var(--nito-glass-plate-strong);
+  text-align: center;
+  transition: border-color var(--nito-motion-fast) var(--nito-ease-standard-out);
+}
+.area:hover:not([data-disabled]), .area[data-dragging] { border-color: var(--nito-text-accent); }
+.area[data-dragging] { background: linear-gradient(var(--nito-overlay-accent), var(--nito-overlay-accent)), var(--nito-glass-plate-strong); }
+.area[data-invalid] { border-color: var(--nito-danger-9); }
+.area:has(:focus-visible) { outline: var(--nito-focus-width) solid var(--nito-focus-gold-inner); outline-offset: var(--nito-focus-offset); }
+.area[data-disabled] { background: var(--nito-glass-plate-disabled); color: var(--nito-text-disabled); cursor: not-allowed; }
+/* Covers the area, so a press anywhere is a press on the native input. */
+.input { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; margin: 0; opacity: 0; font-size: 0; cursor: pointer; }
+.input::file-selector-button { cursor: inherit; }
+.input:disabled { cursor: not-allowed; }
+.icon { color: var(--nito-text-accent); font-size: var(--nito-icon-l); }
+.label { font-size: var(--nito-type-body); font-weight: var(--nito-type-weight-600); line-height: var(--nito-type-leading-body); }
+.hint { color: var(--nito-text-dim); font-size: var(--nito-type-body-sm); line-height: var(--nito-type-leading-body); }
+.area[data-disabled] .icon, .area[data-disabled] .hint { color: inherit; }
+.refused { margin: 0; color: var(--nito-danger-9); font-size: var(--nito-type-body-sm); font-weight: var(--nito-type-weight-500); overflow-wrap: anywhere; }
+.list { display: grid; margin: 0; padding: 0; list-style: none; }
+.file { display: flex; align-items: center; gap: calc(var(--nito-space-2) * var(--nito-density)); padding-inline-start: calc(var(--nito-space-3) * var(--nito-density)); font-size: var(--nito-type-body-sm); }
+.file + .file { border-block-start: 1px solid var(--nito-hairline); }
+.name { flex: 1; min-inline-size: 0; font-weight: var(--nito-type-weight-500); overflow-wrap: anywhere; }
+.size { flex: none; color: var(--nito-text-dim); font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) { .area { transition: none; } }
+@media (prefers-reduced-transparency: reduce) { .area:not([data-disabled]) { background-color: var(--nito-glass-plate-strong-reduced); } }

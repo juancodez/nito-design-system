@@ -11,11 +11,14 @@ const MenuContext = createContext<() => void>(() => {});
 export interface MenuProps {
   /** A Button or IconButton. */
   trigger: ReactElement;
+  /** MenuItem takes onPress or href, icon, variant (neutral or danger) and disabled. */
   children: ReactNode;
+  /** Where it sits. Floating panels move when there is no room. */
   placement?: "top" | "top-start" | "top-end" | "bottom" | "bottom-start" | "bottom-end";
   className?: string;
 }
 
+/** A short list of actions behind one button. */
 export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu({ trigger, children, placement = "bottom-start", className }, ref) {
   const autoId = useId();
   const triggerId = trigger.props.id ?? `${autoId}-trigger`;
@@ -92,6 +95,7 @@ export interface MenuItemProps {
   children: ReactNode;
 }
 
+/** One action or link in a Menu. */
 export function MenuItem({ onPress, href, icon, variant = "neutral", disabled = false, children }: MenuItemProps) {
   const close = useContext(MenuContext);
   const props = {
@@ -116,4 +120,5 @@ export function MenuItem({ onPress, href, icon, variant = "neutral", disabled = 
   return href !== undefined && !disabled ? <Anchor href={href} data-part="item" {...props}>{content}</Anchor> : <button type="button" data-part="item" {...props}>{content}</button>;
 }
 
+/** A line between groups of actions. */
 export const MenuSeparator = () => <div role="separator" data-part="separator" className={styles.separator} />;

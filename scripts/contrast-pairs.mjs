@@ -33,7 +33,7 @@ const collectInk = () => {
   }));
   const minimum = (el, color, kind, large) => {
     if (kind === "icon") return 3;
-    const accent = kind === "placeholder" || accents.has(color) || el.closest("a,button,summary,[role=option],[role=tab]");
+    const accent = kind === "placeholder" || accents.has(color) || el.closest("a,button,summary,[role=option],[role=tab],[role=treeitem]");
     return accent ? (large ? 3 : 4.5) : large ? 4.5 : 7;
   };
   const push = (el, r, color, kind, text) => {

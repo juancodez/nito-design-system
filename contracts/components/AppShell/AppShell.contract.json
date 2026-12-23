@@ -46,10 +46,12 @@
   },
   "props": {
     "mainId": {
+      "description": "Id of the main area, where the skip link leads.",
       "type": "string",
       "default": "main"
     },
     "skipLabel": {
+      "description": "Text of the skip link.",
       "type": "string",
       "default": "Skip to content"
     }

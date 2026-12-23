@@ -1,0 +1,128 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "Tree",
+  "version": "0.1.0",
+  "tier": 3,
+  "intent": {
+    "purpose": "Shows things inside things: folders, categories, teams.",
+    "behaviour": [
+      "A press on a branch selects it and opens or closes it.",
+      "Arrows move, open and close. Typing jumps to a name."
+    ],
+    "notFor": [
+      "Site navigation. Use NavList.",
+      "One level of sections. Use Accordion."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Keep it to about four levels.",
+      "Name it: 'Project files'."
+    ],
+    "donts": [
+      {
+        "case": "Columns of data with children",
+        "useInstead": "Table",
+        "why": "A tree has one column."
+      },
+      {
+        "case": "Choosing several",
+        "useInstead": "none",
+        "why": "Tree selects one."
+      }
+    ],
+    "related": [
+      {
+        "component": "NavList",
+        "relation": "alternative",
+        "difference": "Links to pages."
+      },
+      {
+        "component": "Accordion",
+        "relation": "alternative",
+        "difference": "Opens sections of content."
+      }
+    ]
+  },
+  "axes": {},
+  "props": {
+    "items": {
+      "type": "node",
+      "description": "{ id, label, icon?, children? }[]"
+    },
+    "selected": {
+      "type": "string",
+      "description": "Controlled id."
+    },
+    "defaultSelected": {
+      "type": "string",
+      "description": "Id selected to begin with."
+    },
+    "onSelect": {
+      "type": "function",
+      "description": "(id) => void"
+    },
+    "defaultExpanded": {
+      "type": "node",
+      "description": "Ids open to begin with."
+    }
+  },
+  "states": {
+    "expanded": {
+      "kind": "authored",
+      "control": "internal",
+      "aria": "aria-expanded"
+    },
+    "selected": {
+      "kind": "authored",
+      "control": "shared",
+      "aria": "aria-selected"
+    },
+    "focus-visible": {
+      "kind": "intrinsic",
+      "control": "internal",
+      "description": "Keyboard focus. 2px ring, 3:1 against the ground."
+    }
+  },
+  "slots": {},
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "ul",
+      "parts": {
+        "item": {
+          "part": "item",
+          "element": "li",
+          "paints": {
+            "border-radius": "var(--nito-radius-2)",
+            "selected": "var(--nito-overlay-accent)"
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "role": "tree",
+    "focus": "one item at a time (roving tabindex)",
+    "hitArea": "rows 36px with a mouse, 44px on touch",
+    "keyboard": {
+      "ArrowDown / ArrowUp": "next / previous visible",
+      "ArrowRight": "open, then first child; mirrored right to left",
+      "ArrowLeft": "close, then parent; mirrored right to left",
+      "Home / End": "first / last visible",
+      "Enter / Space": "select",
+      "Letters": "jump to a name"
+    },
+    "aria": {
+      "name": "aria-label, required",
+      "structure": "a flat list with aria-level, aria-posinset and aria-setsize"
+    }
+  },
+  "meta": {
+    "needsReview": [
+      "Every item is in the page. Thousands of them would need loading on demand."
+    ]
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":5.79,"icon":8.95},"dark":{"text":9.58,"icon":9.2}}} } }
+}

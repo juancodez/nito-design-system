@@ -1,11 +1,12 @@
 {
   "name": "@nito/react",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "license": "MIT",
+  "types": "./index.ts",
   "exports": {
-    ".": "./index.ts"
+    ".": { "types": "./index.ts", "default": "./index.ts" }
   },
   "sideEffects": ["**/*.css"],
   "peerDependencies": {

@@ -1,0 +1,18 @@
+/* Nito CommandPalette. Contract: contracts/components/CommandPalette/CommandPalette.contract.json. Backdrop and panel are Dialog's. */
+
+.root.root { align-items: flex-start; padding-block-start: 12vh; }
+.panel.panel { display: flex; flex-direction: column; overflow: hidden; inline-size: min(100%, var(--nito-size-container-l)); max-block-size: 70vh; }
+.field { flex: none; display: flex; align-items: center; gap: calc(var(--nito-space-2) * var(--nito-density)); padding: calc(var(--nito-space-3) * var(--nito-density)); border-block-end: 1px solid var(--nito-hairline); }
+.field .input { flex: 1; inline-size: auto; min-inline-size: 0; }
+.listbox { min-block-size: 0; overflow: auto; padding: calc(var(--nito-space-2) * var(--nito-density)); }
+.group { padding: calc(var(--nito-space-3) * var(--nito-density)) calc(var(--nito-space-3) * var(--nito-density)) calc(var(--nito-space-1) * var(--nito-density)); color: var(--nito-text-dim); font-size: var(--nito-type-body-sm); font-weight: var(--nito-type-weight-600); }
+.option { font-weight: var(--nito-type-weight-500); }
+.option[data-highlighted] { background: var(--nito-overlay-accent); }
+.icon { display: inline-flex; flex: none; color: var(--nito-text-dim); font-size: var(--nito-icon-m); }
+.label { flex: 1; min-inline-size: 0; }
+.keys { display: inline-flex; flex: none; gap: calc(var(--nito-space-1) * var(--nito-density)); }
+.empty { margin: 0; padding: calc(var(--nito-space-5) * var(--nito-density)); color: var(--nito-text-dim); text-align: center; }
+
+@media (forced-colors: active) {
+  .option[data-highlighted] { outline: var(--nito-focus-width) solid Highlight; outline-offset: calc(-1 * var(--nito-focus-offset)); }
+}

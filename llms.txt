@@ -1,0 +1,92 @@
+# Nito Design System
+
+> React components in liquid glass and metal. The look is locked, edges and spacing are yours. 65 components, each with a JSON contract that says what it is for, when to use something else, and which values exist.
+
+Rules that matter most:
+
+- Read a component's contract before you use it. Never invent a prop or a value.
+- Every color, size and duration is a `var(--nito-*)` token. Never override `--nito-locked-*`.
+- Put every form control in a FormField, or give it an `aria-label`. One primary action per view.
+- Names from other libraries: Alert is `Notice`, Banner is `Notice`, Callout is `Notice`, Snackbar is `Toast`, Autocomplete is `Combobox`, TagsInput is `MultiSelect`, Dropdown is `Menu`, DropdownMenu is `Menu`, Box is `Stack`, Flex is `Stack`, HStack is `Stack`, VStack is `Stack`, Container is `AppShell`, Calendar is `DatePicker`, Chip is `Tag`, Pill is `Badge`, Toggle is `Switch`, ConfirmDialog is `AlertDialog`, Modal is `Dialog`, ModalHeader is `Dialog`, Sheet is `Drawer`, Counter is `NumberInput`, Stepper is `Steps`, Dropzone is `FileInput`, FileUpload is `FileInput`, Separator is `Divider`, Loader is `Spinner`, ProgressBar is `Progress`, TextField is `Input`, Textarea is `TextArea`, Typography is `Text`, Title is `Heading`, Sidebar is `NavList`, TreeView is `Tree`, DataTable is `Table`. Props: spacing is `gap`, alignItems is `align`, justifyContent is `justify`, direction is `orientation`, color is `variant`, severity is `variant`, tone is `variant`, status is `variant`, isInvalid is `invalid`, isDisabled is `disabled`, isLoading is `loading`, isOpen is `open`, onClose is `onOpenChange`, onClick is `onPress`, fullwidth is `fullWidth`.
+
+## Start here
+
+- [AGENTS.md](https://github.com/juancodez/nito-design-system/blob/main/AGENTS.md): rules and commands for coding agents
+- [Component map](https://github.com/juancodez/nito-design-system/blob/main/.ai/maps/components.md): every component with its props and what to use instead
+- [Component manifest](https://github.com/juancodez/nito-design-system/blob/main/.ai/maps/components.json): the same for tools
+- [Quality rules](https://github.com/juancodez/nito-design-system/blob/main/docs/quality.md): what is checked, and by which command
+- [Tokens](https://github.com/juancodez/nito-design-system/blob/main/tokens/variables.css): every CSS variable
+- [Storybook](https://nito-design-system.vercel.app/storybook/): every component live
+
+## Components
+
+- [Accordion](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/Accordion/Accordion.contract.json): Lets people open only the parts they need, when most will need few of them.
+- [AlertDialog](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/AlertDialog/AlertDialog.contract.json): Asks someone to confirm one action before it happens.
+- [AppShell](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/AppShell/AppShell.contract.json): The frame of a product: name, navigation, account and the page itself.
+- [Avatar](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/Avatar/Avatar.contract.json): Stands for a person or team with their picture, or their initials when there is none.
+- [AvatarGroup](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/AvatarGroup/AvatarGroup.contract.json): Shows who is part of something, in little space.
+- [Badge](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/Badge/Badge.contract.json): Names the state of the thing next to it: paid, overdue, draft. Read, never operated.
+- [Breadcrumb](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/Breadcrumb/Breadcrumb.contract.json): Shows where the current page sits in the hierarchy and offers the way back up.
+- [Button](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/Button/Button.contract.json): Runs an action when chosen. Nito's Button is the only primitive with a glass surface + metallic edge whose rank is read by the eye before the label is read — hierarchy is CARRIED by chrome vs gold, not by color.
+- [Card](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/Card/Card.contract.json): Groups the content and actions of one thing, so several things can sit side by side and still be told apart.
+- [Checkbox](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/Checkbox/Checkbox.contract.json): A single on/off choice, with the option of a third 'mixed' state for parent checkboxes that aggregate children in different states. One Checkbox = one independent decision.
+- [CheckboxGroup](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/CheckboxGroup/CheckboxGroup.contract.json): Picks any number of options under one question.
+- [CodeBlock](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/CodeBlock/CodeBlock.contract.json): Code to read and copy.
+- [Combobox](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/Combobox/Combobox.contract.json): Pick one option from a long list by typing part of its name.
+- [CommandPalette](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/CommandPalette/CommandPalette.contract.json): Finds and runs any command from the keyboard.
+- [DatePicker](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/DatePicker/DatePicker.contract.json): Pick a single calendar date. For a first and a last day use DateRangePicker, for time of day TimePicker.
+- [DateRangePicker](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/DateRangePicker/DateRangePicker.contract.json): Pick a first and a last day.
+- [DescriptionList](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/DescriptionList/DescriptionList.contract.json): Pairs names with values: the facts about one thing.
+- [Dialog](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/Dialog/Dialog.contract.json): Interrupt the user flow to require a decision or present important info that needs full attention.
+- [Divider](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/Divider/Divider.contract.json): Marks a change of subject where space alone is not enough.
+- [Drawer](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/Drawer/Drawer.contract.json): A panel from the edge for details or a longer form, without leaving the page.
+- [EmptyState](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/EmptyState/EmptyState.contract.json): Show something meaningful when the natural content is empty — help the user understand why + what to do next.
+- [FileInput](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/FileInput/FileInput.contract.json): Takes files from someone's device, chosen or dropped.
+- [FilterChip](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/FilterChip/FilterChip.contract.json): Turns one filter of a list on or off.
+- [FormField](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/FormField/FormField.contract.json): Provide the surrounding chrome (label + hint + error) that every form control needs. Keeps the controls themselves label-free so they're composable.
+- [Grid](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/Grid/Grid.contract.json): Lines things up in as many equal columns as fit.
+- [Heading](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/Heading/Heading.contract.json): A title, with its level and its size chosen separately.
+- [IconButton](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/IconButton/IconButton.contract.json): Runs an action represented by a single icon, with no visible text label. The icon IS the control; aria-label is the only accessible name.
+- [Input](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/Input/Input.contract.json): A single-line text entry control. The one control for free-form short text — email, name, search terms, URLs, numbers. The form building-block every consumer needs on day one.
+- [Kbd](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/Kbd/Kbd.contract.json): Shows a key to press.
+- [Link](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/Link/Link.contract.json): Takes the person to another place: a page, a section, a file. The address is real, so it can be copied, bookmarked and opened in a new tab.
+- [Menu](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/Menu/Menu.contract.json): A short list of actions behind one button.
+- [MultiSelect](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/MultiSelect/MultiSelect.contract.json): Pick several options from a long list by typing.
+- [NavList](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/NavList/NavList.contract.json): The places someone can go, with the current one marked.
+- [Notice](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/Notice/Notice.contract.json): A message that belongs to this page and stays until it is solved or dismissed.
+- [NumberInput](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/NumberInput/NumberInput.contract.json): Sets an exact number by typing or in steps.
+- [Pagination](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/Pagination/Pagination.contract.json): Moves through a long list one page at a time.
+- [PasswordInput](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/PasswordInput/PasswordInput.contract.json): Takes a password, and lets people check what they typed.
+- [Popover](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/Popover/Popover.contract.json): Holds a few controls or a short explanation next to the button that opens it.
+- [Progress](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/Progress/Progress.contract.json): Shows how much of a known piece of work is done.
+- [Radio](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/Radio/Radio.contract.json): One of a set of mutually exclusive options. Must live inside a RadioGroup (which owns the name attribute and selection) — a lone Radio is a usage error.
+- [RadioGroup](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/RadioGroup/RadioGroup.contract.json): Group of mutually exclusive Radio options. Owns the selection and the keyboard navigation pattern (arrow keys follow focus + select).
+- [SearchField](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/SearchField/SearchField.contract.json): Searches or narrows down a list by text.
+- [SegmentedControl](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/SegmentedControl/SegmentedControl.contract.json): Picks one of a few options that are all in view.
+- [Select](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/Select/Select.contract.json): Pick one option from a known set of 2-~12. More than that — reach for Combobox (search + filter). Fewer than 2 — reach for Switch or Checkbox.
+- [Skeleton](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/Skeleton/Skeleton.contract.json): Holds the place of content that is loading, in its shape.
+- [Slider](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/Slider/Slider.contract.json): Sets a number where the rough position matters more than the exact value.
+- [Spinner](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/Spinner/Spinner.contract.json): Says that something is on its way when nobody can tell how long it takes.
+- [Stack](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/Stack/Stack.contract.json): Puts things in a row or column with even spacing that follows density.
+- [Stat](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/Stat/Stat.contract.json): One number worth seeing first, with its name.
+- [StatusDot](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/StatusDot/StatusDot.contract.json): The state of something in a dense list: a dot and a word.
+- [Steps](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/Steps/Steps.contract.json): Shows how far along a fixed sequence someone is.
+- [Switch](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/Switch/Switch.contract.json): An on/off setting that takes effect immediately — notifications, dark mode, airplane mode. Feels like a hardware switch. Immediate commitment.
+- [Table](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/Table/Table.contract.json): Render tabular data with consistent spacing, metallic rim, zebra-on-hover, and basic a11y (native <table>, <th scope>, caption).
+- [Tabs](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/Tabs/Tabs.contract.json): Switch between sibling views without changing route.
+- [Tag](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/Tag/Tag.contract.json): Labels something with a category the person chose, and lets them take it off again.
+- [Text](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/Text/Text.contract.json): Running text in Nito's type scale.
+- [TextArea](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/TextArea/TextArea.contract.json): Collects text that may run over several lines: a message, a description, notes.
+- [TimePicker](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/TimePicker/TimePicker.contract.json): Pick a time of day.
+- [Timestamp](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/Timestamp/Timestamp.contract.json): Says when something happened, in the reader's language.
+- [Toast](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/Toast/Toast.contract.json): Give feedback for user actions (saved, failed, warning) without blocking the flow. Alternative to Dialog for non-blocking confirmations.
+- [ToggleButton](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/ToggleButton/ToggleButton.contract.json): Switches a tool or a view option on and off.
+- [Toolbar](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/Toolbar/Toolbar.contract.json): Groups the tools for one thing into a single Tab stop.
+- [Tooltip](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/Tooltip/Tooltip.contract.json): Shows sighted people the words behind an icon-only control.
+- [Tree](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/Tree/Tree.contract.json): Shows things inside things: folders, categories, teams.
+- [VisuallyHidden](https://github.com/juancodez/nito-design-system/blob/main/contracts/components/VisuallyHidden/VisuallyHidden.contract.json): Words for screen readers only, where the screen already says it another way.
+
+## Optional
+
+- [Decisions](https://github.com/juancodez/nito-design-system/tree/main/docs/ADR): why things are the way they are
+- [Changelog](https://github.com/juancodez/nito-design-system/blob/main/CHANGELOG.md)

@@ -6,6 +6,7 @@ export interface KbdProps extends HTMLAttributes<HTMLElement> {
   children: ReactNode;
 }
 
+/** Shows a key to press. */
 export const Kbd = forwardRef<HTMLElement, KbdProps>(function Kbd({ className, ...rest }, ref) {
   return <kbd ref={ref} {...rest} data-part="root" className={cx(styles.root, className)} />;
 });

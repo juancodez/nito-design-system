@@ -6,17 +6,22 @@ import { useModal } from "../internal/useModal";
 import styles from "./Drawer.module.css";
 
 export interface DrawerProps {
+  /** Controlled open state. */
   open: boolean;
+  /** (open) => void */
   onOpenChange?: (open: boolean) => void;
   title: ReactNode;
   description?: ReactNode;
   children?: ReactNode;
   footer?: ReactNode;
+  /** Where it sits. Floating panels move when there is no room. */
   placement?: "start" | "end" | "bottom";
+  /** Accessible name of the close button. */
   closeLabel?: string;
   className?: string;
 }
 
+/** A panel from the edge for details or a longer form, without leaving the page. */
 export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
   { open, onOpenChange, title, description, children, footer, placement = "end", closeLabel = "Close", className },
   ref,
@@ -31,7 +36,7 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
       <div ref={panelRef} role="dialog" aria-modal="true" aria-labelledby={`${id}-title`} aria-describedby={description ? `${id}-description` : undefined} tabIndex={-1} data-part="panel" className={styles.panel}>
         <div className={styles.header}>
           <h2 id={`${id}-title`} data-part="title" className={styles.title}>{title}</h2>
-          <IconButton hierarchy="tertiary" aria-label={closeLabel} data-dialog-close="" onPress={close} icon={<svg viewBox="0 0 16 16" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="m12 4-8 8M4 4l8 8" /></svg>} />
+          <IconButton hierarchy="tertiary" aria-label={closeLabel} data-dialog-close="" onPress={close} icon={<svg aria-hidden="true" viewBox="0 0 16 16" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="m12 4-8 8M4 4l8 8" /></svg>} />
         </div>
         <div data-part="body" className={styles.body}>
           {description && <p id={`${id}-description`} data-part="description" className={styles.description}>{description}</p>}

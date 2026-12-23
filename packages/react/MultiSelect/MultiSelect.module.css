@@ -1,0 +1,17 @@
+/* Nito MultiSelect. Contract: contracts/components/MultiSelect/MultiSelect.contract.json. The field is Input's. */
+
+.root { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(var(--nito-space-2) * var(--nito-density)); inline-size: var(--nito-input-inline-size, var(--nito-size-field)); max-inline-size: 100%; }
+.root .input { inline-size: 100%; }
+
+.panel { display: flex; flex-direction: column; overflow: hidden; max-block-size: min(var(--nito-size-panel), var(--_room, 100dvh)); }
+.listbox { min-block-size: 0; overflow: auto; margin: 0; padding: 0; list-style: none; }
+.option { flex: none; }
+.option[data-highlighted] { background: var(--nito-overlay-accent); }
+.option[aria-selected="true"] { color: var(--nito-text-accent); font-weight: var(--nito-type-weight-600); }
+.label { flex: 1; min-inline-size: 0; }
+.empty { margin: 0; padding: calc(var(--nito-space-2) * var(--nito-density)) calc(var(--nito-space-3) * var(--nito-density)); color: var(--nito-text-dim); }
+.chosen { display: flex; flex-wrap: wrap; gap: calc(var(--nito-space-2) * var(--nito-density)); margin: 0; padding: 0; list-style: none; }
+
+@media (forced-colors: active) {
+  .option[data-highlighted] { outline: var(--nito-focus-width) solid Highlight; outline-offset: calc(-1 * var(--nito-focus-offset)); }
+}

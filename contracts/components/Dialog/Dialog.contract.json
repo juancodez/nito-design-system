@@ -31,6 +31,7 @@
       { "case": "Dialog with a disable-close option and no action", "useInstead": "Give the user a way out", "why": "Trapping users is a WCAG/UX failure." }
     ],
     "related": [
+      {"component": "AlertDialog", "relation": "similar", "difference": "Asks to confirm one action. Dialog holds any content."},
       { "component": "Toast",    "relation": "alternative", "difference": "Toast = non-blocking; Dialog = blocking." }
     ]
   },
@@ -38,13 +39,13 @@
   "extends": ["dismissal"],
   "props": {
     "open":             { "type": "boolean", "description": "Controlled open state." },
-    "onOpenChange":     { "type": "function" },
-    "title":            { "type": "node" },
+    "onOpenChange":     { "description": "(open) => void. Called by Escape, the backdrop and the close button.", "type": "function" },
+    "title":            { "description": "Heading, and the accessible name.", "type": "node" },
     "description":      { "type": "node", "description": "Optional sub-heading; wired to aria-describedby." },
-    "children":         { "type": "node" },
+    "children":         { "description": "The content.", "type": "node" },
     "footer":           { "type": "node", "description": "Action buttons area." },
-    "closeOnBackdrop":  { "type": "boolean", "default": true },
-    "closeOnEscape":    { "type": "boolean", "default": true }
+    "closeOnBackdrop":  { "description": "A press outside closes it.", "type": "boolean", "default": true },
+    "closeOnEscape":    { "description": "Escape closes it.", "type": "boolean", "default": true }
   },
   "states": {
     "open":   { "kind": "intrinsic", "control": "shared", "aria": "aria-modal=true" },

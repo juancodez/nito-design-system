@@ -1,0 +1,20 @@
+{
+  "_doc": "Names people and models bring from other libraries, and what Nito calls the same thing. npm run maps fails when a target does not exist. Add a name when an agent guesses it.",
+  "components": {
+    "Alert": "Notice", "Banner": "Notice", "Callout": "Notice", "Snackbar": "Toast",
+    "Autocomplete": "Combobox", "TagsInput": "MultiSelect", "Dropdown": "Menu", "DropdownMenu": "Menu",
+    "Box": "Stack", "Flex": "Stack", "HStack": "Stack", "VStack": "Stack", "Container": "AppShell",
+    "Calendar": "DatePicker", "Chip": "Tag", "Pill": "Badge", "Toggle": "Switch",
+    "ConfirmDialog": "AlertDialog", "Modal": "Dialog", "ModalHeader": "Dialog", "Sheet": "Drawer",
+    "Counter": "NumberInput", "Stepper": "Steps", "Dropzone": "FileInput", "FileUpload": "FileInput",
+    "Separator": "Divider", "Loader": "Spinner", "ProgressBar": "Progress",
+    "TextField": "Input", "Textarea": "TextArea", "Typography": "Text", "Title": "Heading",
+    "Sidebar": "NavList", "TreeView": "Tree", "DataTable": "Table"
+  },
+  "props": {
+    "spacing": "gap", "alignItems": "align", "justifyContent": "justify", "direction": "orientation",
+    "color": "variant", "severity": "variant", "tone": "variant", "status": "variant",
+    "isInvalid": "invalid", "isDisabled": "disabled", "isLoading": "loading", "isOpen": "open",
+    "onClose": "onOpenChange", "onClick": "onPress", "fullwidth": "fullWidth"
+  }
+}

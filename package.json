@@ -1,7 +1,7 @@
 {
   "name": "nito-design-system",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "license": "MIT",
   "workspaces": ["packages/react", "apps/storybook", "apps/www", "apps/react-sandbox"],
@@ -12,8 +12,11 @@
     "build-storybook": "npm run build-storybook -w @nito/storybook",
     "www": "npm run dev -w @nito/www",
     "portal": "npm run dev -w @nito/react-sandbox",
-    "build:site": "npm run build -w @nito/www && npm run build -w @nito/react-sandbox -- --outDir ../www/dist/portal --emptyOutDir && npm run build-storybook -w @nito/storybook -- -o ../www/dist/storybook",
+    "build:site": "npm run build -w @nito/www && npm run build -w @nito/react-sandbox -- --outDir ../www/dist/portal --emptyOutDir && npm run build-storybook -w @nito/storybook -- -o ../www/dist/storybook && node -e \"fs.copyFileSync('llms.txt', 'apps/www/dist/llms.txt')\"",
     "typecheck": "tsc --noEmit -p apps/storybook/tsconfig.json && tsc --noEmit -p apps/www/tsconfig.json && tsc --noEmit -p apps/react-sandbox/tsconfig.json",
+    "maps": "node scripts/build-maps.mjs",
+    "mcp": "node scripts/mcp-server.mjs",
+    "check:agents": "node scripts/build-maps.mjs --check && node scripts/mcp-check.mjs",
     "check:contracts": "node scripts/contracts-check.mjs",
     "check:system": "node scripts/system-check.mjs",
     "check:contrast": "node scripts/contrast-pairs.mjs",
@@ -23,7 +26,7 @@
     "check:layout": "node scripts/layout-check.mjs",
     "check:www": "node scripts/www-check.mjs",
     "check:portal": "node scripts/portal-check.mjs",
-    "check": "npm run typecheck && npm run check:tokens && npm run check:contracts && npm run check:system && npm run check:contrast && npm run check:contrast:reduced && npm run check:a11y && npm run check:layout && npm run check:behavior"
+    "check": "npm run typecheck && npm run check:tokens && npm run check:contracts && npm run check:agents && npm run check:system && npm run check:contrast && npm run check:contrast:reduced && npm run check:a11y && npm run check:layout && npm run check:behavior"
   },
   "devDependencies": {
     "ajv": "^8.17.1",

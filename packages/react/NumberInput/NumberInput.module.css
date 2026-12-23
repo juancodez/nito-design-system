@@ -1,0 +1,5 @@
+/* Nito NumberInput. Contract: contracts/components/NumberInput/NumberInput.contract.json. Field and buttons are Input's and IconButton's. */
+
+.root { position: relative; display: flex; align-items: center; gap: calc(var(--nito-space-2) * var(--nito-density)); inline-size: var(--nito-input-inline-size, var(--nito-size-field)); max-inline-size: 100%; }
+.root .input { flex: 1; inline-size: auto; min-inline-size: 0; }
+.root .input input { text-align: center; font-variant-numeric: tabular-nums; }

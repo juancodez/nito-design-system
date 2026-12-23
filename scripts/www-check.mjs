@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/** axe-core over the landing page: both themes, at 1440, 1024, 768 and 320px, every example tab and the dialog.
+/** axe-core over the landing page: both themes, at 1440, 1024, 768 and 320px, every example tab, the dialog and the component search.
  *  Usage: npm run check:www   Needs the page running (npm run www), or set WWW_URL. */
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -22,6 +22,7 @@ await Promise.all(
     await page.waitForSelector("h1");
     await page.evaluate(axeSource);
     const audit = async (state) => {
+      await page.evaluate(() => scrollTo(0, 0)); // a button half under the sticky header counts as a small one, wherever the page stopped
       const result = await page.evaluate(() => window.axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] }));
       audits++;
       for (const v of result.violations) failures.push(`${where} [${state}] ${v.id}: ${v.help}\n    ${v.nodes.slice(0, 2).map((n) => n.html.slice(0, 160)).join("\n    ")}`);
@@ -30,13 +31,18 @@ await Promise.all(
     await audit("rest");
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     if (overflow > 0) failures.push(`${where} scrolls sideways by ${overflow}px`);
-    for (const tab of ["Content", "Choices", "Feedback", "Actions", "Empty states"]) {
+    for (const tab of ["Content", "Choices", "Files", "Feedback", "Actions", "Empty states"]) {
       await page.getByRole("tab", { name: tab }).click();
       await audit(tab);
     }
     await page.getByRole("tab", { name: "Feedback" }).click();
     await page.getByRole("button", { name: "Delete invoice" }).click();
     await audit("dialog");
+    await page.keyboard.press("Escape");
+    await page.keyboard.press("Control+k");
+    await page.getByRole("combobox", { name: "Find a component" }).fill("modal");
+    if (await page.getByRole("option", { name: "Dialog", exact: true }).count() !== 1) failures.push(`${where} the search does not find Dialog for "modal"`);
+    await audit("find");
     await context.close();
   })),
 );

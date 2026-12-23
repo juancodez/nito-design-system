@@ -4,7 +4,7 @@
  *   - No shimmer (::after omitted) — form controls don't shimmer on hover
  *   - Rim stays chrome on focus — the gold goes to the FOCUS RING, not the rim
  *   - variant='danger' / invalid swaps rim to danger-metal
- *   - :focus-within on root (parent-of-native-input) lights up the ring
+ *   - :has(.field:focus) on root lights up the ring
  */
 
 .root {
@@ -70,15 +70,15 @@
   font-size: var(--nito-type-body-lg);
 }
 
-/* ---- FOCUS (via :focus-within on the parent since the input is a child) ---- */
-.root:focus-within {
+/* ---- FOCUS (via on the parent since the input is a child; a button in `action` draws its own) ---- */
+.root:has(.field:focus) {
   outline: var(--nito-focus-width) solid transparent; /* the ring in forced-colors mode */
   box-shadow:
     0 0 0 var(--nito-focus-width) var(--nito-focus-gold-inner),
     0 0 0 var(--nito-focus-halo) var(--nito-focus-gold-outer),
     var(--nito-shadow-rest);
 }
-.root[data-variant="danger"]:focus-within {
+.root[data-variant="danger"]:has(.field:focus) {
   box-shadow:
     0 0 0 var(--nito-focus-width) var(--nito-danger-9),
     0 0 0 var(--nito-focus-halo) var(--nito-danger-7),
@@ -180,6 +180,11 @@
 .root[data-variant="danger"] .iconStart,
 .root[data-variant="danger"] .iconEnd {
   color: var(--nito-danger-9);
+}
+
+.root[data-disabled] .iconStart,
+.root[data-disabled] .iconEnd {
+  color: var(--nito-text-disabled);
 }
 
 @keyframes nito-metal-drift {

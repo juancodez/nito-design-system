@@ -1,12 +1,13 @@
 {
   "$schema": "../../component.schema.json",
   "name": "Avatar",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "tier": 1,
   "intent": {
     "purpose": "Stands for a person or team with their picture, or their initials when there is none.",
     "behaviour": [
       "Falls back to initials when src is missing or fails to load.",
+      "At xs it shows one letter: two would touch the rim.",
       "Named by the person's name, unless decorative."
     ],
     "notFor": [
@@ -26,6 +27,7 @@
       }
     ],
     "related": [
+      {"component": "AvatarGroup", "relation": "similar", "difference": "Several people in little space."},
       {
         "component": "Badge",
         "relation": "similar",
@@ -51,9 +53,11 @@
       "description": "Required. Source of the initials and the accessible name."
     },
     "src": {
+      "description": "Address of the picture. Initials show without it, or when it fails to load.",
       "type": "string"
     },
     "decorative": {
+      "description": "The name is written next to it, so screen readers skip the avatar.",
       "type": "boolean",
       "default": false
     }
@@ -104,5 +108,5 @@
     ]
   },
 
-  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":15.48},"dark":{"text":7.04}}} } }
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":15.48},"dark":{"text":14.01}}} } }
 }

@@ -21,15 +21,23 @@ export interface TableColumn<T> {
 }
 
 export interface TableProps<T> {
+  /** Array<{key, header, cell, align?, width?}> */
   columns: TableColumn<T>[];
+  /** Array<T> */
   rows: T[];
+  /** (row, index) => string | number */
   rowKey: (row: T, index: number) => string | number;
+  /** Visible title of the table. */
   caption?: ReactNode;
+  /** Physical size. */
   size?: Size;
+  /** The header stays while the rows scroll. */
   stickyHeader?: boolean;
   /** In a narrow container, each row becomes a block with the header beside every value. */
   stacked?: boolean;
+  /** (row) => void. Makes every row a button. */
   onRowClick?: (row: T, index: number) => void;
+  /** Shown when there are no rows. */
   emptyMessage?: ReactNode;
   className?: string;
   "aria-label"?: string;
@@ -157,6 +165,7 @@ function TableInner<T>(
   );
 }
 
+/** Render tabular data with consistent spacing, metallic rim, zebra-on-hover, and basic a11y (native <table>, <th scope>, caption). */
 export const Table = forwardRef(TableInner) as <T>(
   props: TableProps<T> & { ref?: ForwardedRef<HTMLDivElement> },
 ) => ReactElement;

@@ -3,14 +3,17 @@ import { cx } from "../internal/cx";
 import styles from "./Tag.module.css";
 
 export interface TagProps extends HTMLAttributes<HTMLSpanElement> {
+  /** Physical size. */
   size?: "s" | "m";
   icon?: ReactNode;
+  /** Shows the remove button. */
   onRemove?: () => void;
   /** Accessible name of the remove button. Needed when the label is not plain text. */
   removeLabel?: string;
   children: ReactNode;
 }
 
+/** Labels something with a category the person chose, and lets them take it off again. */
 export const Tag = forwardRef<HTMLSpanElement, TagProps>(function Tag(
   { size = "m", icon, onRemove, removeLabel, children, className, ...rest },
   ref,

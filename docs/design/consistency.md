@@ -8,7 +8,7 @@
 
 ## Intent
 
-Consistency is what makes 30 different components feel like one system. The glass identity plus the metallic voice plus the Outfit typography plus a shared vocabulary of axes (`size`, `hierarchy`, `variant`) make a Nito Button and a Nito Dialog obviously siblings — even though they do very different jobs. The **shared vocabulary lives in `contracts/prop-canon.json`**; this record is its prose counterpart and audit guide.
+Consistency is what makes 65 different components feel like one system. The glass identity plus the metallic voice plus the Outfit typography plus a shared vocabulary of axes (`size`, `hierarchy`, `variant`) make a Nito Button and a Nito Dialog obviously siblings — even though they do very different jobs. The **shared vocabulary lives in `contracts/prop-canon.json`**; this record is its prose counterpart and audit guide.
 
 ---
 
@@ -34,7 +34,7 @@ Consistency is what makes 30 different components feel like one system. The glas
 | DR2 | shared axes resolve against `prop-canon.json.axes` | contract linter |
 | DR3 | component axis values are contiguous within the canon's ordered scale | contract linter |
 | DR5 | no component contract redefines `glass.*`, `metallic.*`, or `font.*` | audit |
-| DR6 | boolean props don't start with `is`, `has`, `show` | ESLint rule + contract lint |
+| DR6 | boolean props don't start with `is`, `has`, `show` | `check:contracts` |
 | DR7 | prop names are camelCase, values are kebab-case | contract lint |
 | DR8 | every divergence from the canon has a disposition entry | drift report |
 

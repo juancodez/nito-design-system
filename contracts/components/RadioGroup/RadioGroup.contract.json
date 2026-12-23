@@ -47,10 +47,10 @@
     "name":         { "type": "string", "description": "Shared name attribute for all Radios. Auto-generated if omitted." },
     "disabled":     { "type": "boolean", "default": false, "description": "Disables all Radios." },
     "children":     { "type": "node", "description": "Radio components." },
-    "aria-label":   { "type": "string" },
-    "aria-labelledby": { "type": "string" },
-    "aria-describedby": { "type": "string" },
-    "required":     { "type": "boolean", "default": false },
+    "aria-label":   { "description": "Accessible name, when no FormField names the group.", "type": "string" },
+    "aria-labelledby": { "description": "Id of the element that names the group.", "type": "string" },
+    "aria-describedby": { "description": "Id of its help or error text.", "type": "string" },
+    "required":     { "description": "Has to be filled in. FormField sets it.", "type": "boolean", "default": false },
     "invalid":      { "type": "boolean", "default": false, "description": "aria-invalid on the group; danger rim on every Radio." }
   },
 

@@ -29,14 +29,20 @@ function useTabs() {
 }
 
 export interface TabsProps {
+  /** Controlled chosen tab. */
   value?: string;
+  /** Value to begin with, when the component keeps its own state. */
   defaultValue?: string;
+  /** (value) => void */
   onChange?: (nextValue: string) => void;
+  /** Direction the parts flow in. */
   orientation?: Orientation;
+  /** TabList and one TabPanel for each Tab. */
   children: ReactNode;
   className?: string;
 }
 
+/** Switch between sibling views without changing route. */
 export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
   { value, defaultValue, onChange, orientation = "horizontal", children, className },
   ref,
@@ -78,6 +84,7 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
 const idFor = (baseId: string, kind: "tab" | "panel", value: string) =>
   `${baseId}-${kind}-${encodeURIComponent(value)}`;
 
+/** Holds the tabs. Arrow keys move between them. */
 export function TabList({ "aria-label": ariaLabel, children }: { "aria-label"?: string; children: ReactNode }) {
   const { orientation } = useTabs();
   const listRef = useRef<HTMLDivElement>(null);
@@ -115,6 +122,7 @@ export function TabList({ "aria-label": ariaLabel, children }: { "aria-label"?: 
   );
 }
 
+/** Shows the TabPanel with the same value. */
 export function Tab({ value, disabled, children }: { value: string; disabled?: boolean; children: ReactNode }) {
   const { value: selected, setValue, baseId, registerTab } = useTabs();
   // Enabled tabs register so an uncontrolled <Tabs> without defaultValue selects the first one.
@@ -140,6 +148,7 @@ export function Tab({ value, disabled, children }: { value: string; disabled?: b
   );
 }
 
+/** The content of one Tab. */
 export function TabPanel({ value, children }: { value: string; children: ReactNode }) {
   const { value: selected, baseId } = useTabs();
   const active = selected === value;

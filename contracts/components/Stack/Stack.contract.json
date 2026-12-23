@@ -98,6 +98,7 @@
       "description": "Along the direction."
     },
     "wrap": {
+      "description": "Lets children move to the next line.",
       "type": "boolean",
       "default": false
     }

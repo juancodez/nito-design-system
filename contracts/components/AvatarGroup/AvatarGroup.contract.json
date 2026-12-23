@@ -1,0 +1,87 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "AvatarGroup",
+  "version": "0.1.0",
+  "tier": 1,
+  "intent": {
+    "purpose": "Shows who is part of something, in little space.",
+    "behaviour": [
+      "Shows the first people and a count of the rest.",
+      "The names behind the count are there for screen readers."
+    ],
+    "notFor": [
+      "One person. Use Avatar.",
+      "Choosing people. Use MultiSelect."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Put the most relevant people first.",
+      "Name the group: 'Project team'."
+    ],
+    "donts": [
+      {
+        "case": "Names have to be readable",
+        "useInstead": "DescriptionList",
+        "why": "Initials alone do not say who someone is."
+      }
+    ],
+    "related": [
+      {
+        "component": "Avatar",
+        "relation": "contains",
+        "difference": "One person."
+      }
+    ]
+  },
+  "axes": {
+    "size": {
+      "values": [
+        "s",
+        "m",
+        "l"
+      ],
+      "default": "m"
+    }
+  },
+  "props": {
+    "people": {
+      "type": "node",
+      "description": "{ name, src? }[]"
+    },
+    "max": {
+      "type": "number",
+      "default": 4,
+      "description": "How many to show before counting."
+    }
+  },
+  "states": {},
+  "slots": {},
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "ul",
+      "parts": {
+        "rest": {
+          "part": "rest",
+          "element": "li",
+          "description": "The count."
+        }
+      }
+    }
+  },
+  "a11y": {
+    "role": "list",
+    "focus": "none",
+    "hitArea": "not interactive",
+    "aria": {
+      "name": "aria-label",
+      "rest": "the remaining names, visually hidden"
+    }
+  },
+  "meta": {
+    "needsReview": []
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":15.48},"dark":{"text":13.65}}} } }
+}

@@ -3,16 +3,22 @@ import { cx } from "../internal/cx";
 import styles from "./Stack.module.css";
 
 export interface StackProps extends HTMLAttributes<HTMLElement> {
+  /** The element. */
   as?: "div" | "section" | "article" | "ul" | "ol" | "form" | "fieldset" | "header" | "footer";
+  /** Direction the parts flow in. */
   orientation?: "horizontal" | "vertical";
   /** A step of the spacing scale. */
   gap?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
+  /** Across the direction. */
   align?: "start" | "center" | "end" | "stretch" | "baseline";
+  /** Along the direction. */
   justify?: "start" | "center" | "end" | "between";
+  /** Lets children move to the next line. */
   wrap?: boolean;
   children: ReactNode;
 }
 
+/** Puts things in a row or column with even spacing that follows density. */
 export const Stack = forwardRef<HTMLElement, StackProps>(function Stack(
   { as = "div", orientation = "vertical", gap = 4, align, justify, wrap = false, className, style, ...rest },
   ref,

@@ -1,0 +1,144 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "ToggleButton",
+  "version": "0.1.0",
+  "tier": 2,
+  "intent": {
+    "purpose": "Switches a tool or a view option on and off.",
+    "behaviour": [
+      "Stays pressed until it is pressed again.",
+      "On: gold rim and tint, and the pressed state for screen readers."
+    ],
+    "notFor": [
+      "Settings that take effect at once. Use Switch.",
+      "Exactly one of several. Use SegmentedControl."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Keep the label the same in both states: 'Mute', not 'Unmute'.",
+      "With only an icon, give it an aria-label."
+    ],
+    "donts": [
+      {
+        "case": "Filtering a list",
+        "useInstead": "FilterChip",
+        "why": "It shows a tick and a count."
+      }
+    ],
+    "related": [
+      {
+        "component": "FilterChip",
+        "relation": "similar",
+        "difference": "For filters."
+      },
+      {
+        "component": "Button",
+        "relation": "similar",
+        "difference": "Button runs an action and does not stay pressed."
+      },
+      {
+        "component": "Toolbar",
+        "relation": "contained-by",
+        "difference": "Groups several."
+      }
+    ]
+  },
+  "axes": {
+    "size": {
+      "values": [
+        "s",
+        "m",
+        "l"
+      ],
+      "default": "m"
+    }
+  },
+  "props": {
+    "pressed": {
+      "type": "boolean",
+      "description": "Controlled state."
+    },
+    "defaultPressed": {
+      "type": "boolean",
+      "default": false,
+      "description": "State to begin with."
+    },
+    "onChange": {
+      "type": "function",
+      "description": "(pressed) => void"
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Cannot be used."
+    }
+  },
+  "states": {
+    "pressed": {
+      "kind": "authored",
+      "control": "shared",
+      "aria": "aria-pressed"
+    },
+    "hover": {
+      "kind": "intrinsic",
+      "control": "internal"
+    },
+    "disabled": {
+      "kind": "intrinsic",
+      "control": "consumer"
+    },
+    "focus-visible": {
+      "kind": "intrinsic",
+      "control": "internal",
+      "description": "Keyboard focus. 2px ring, 3:1 against the ground."
+    }
+  },
+  "slots": {
+    "icon": {
+      "accepts": "Icon",
+      "part": "icon",
+      "description": "Decorative. Without children, name the button with aria-label."
+    },
+    "children": {
+      "accepts": "text",
+      "part": "label",
+      "description": "The label."
+    }
+  },
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "button",
+      "paints": {
+        "background": "var(--nito-locked-metal-chrome-gradient)",
+        "pressed": "var(--nito-locked-metal-gold-gradient)",
+        "plate": "var(--nito-glass-plate-strong)",
+        "border-radius": "var(--nito-radius-3)"
+      },
+      "parts": {
+        "icon": {
+          "part": "icon",
+          "element": "span"
+        },
+        "label": {
+          "part": "label",
+          "element": "span"
+        }
+      }
+    }
+  },
+  "a11y": {
+    "role": "button with aria-pressed",
+    "focus": "the button",
+    "hitArea": "44px; size s 36px with a mouse, 44px on touch",
+    "keyboard": {
+      "Enter / Space": "toggle"
+    }
+  },
+  "meta": {
+    "needsReview": []
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":5.77,"icon":5.82},"dark":{"text":8.18,"icon":8.21}}} } }
+}

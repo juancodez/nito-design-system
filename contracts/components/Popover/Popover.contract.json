@@ -62,6 +62,7 @@
       "description": "Controlled state."
     },
     "defaultOpen": {
+      "description": "Open to begin with.",
       "type": "boolean",
       "default": false
     },

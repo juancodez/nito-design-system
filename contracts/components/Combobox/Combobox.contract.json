@@ -38,6 +38,7 @@
       }
     ],
     "related": [
+      {"component": "MultiSelect", "relation": "similar", "difference": "For several values."},
       {
         "component": "Select",
         "relation": "alternative",
@@ -66,6 +67,7 @@
       "description": "{ value, label, disabled? }[]"
     },
     "defaultValue": {
+      "description": "Value to begin with, when the component keeps its own state.",
       "type": "string"
     },
     "onChange": {
@@ -73,17 +75,21 @@
       "description": "(value, option) => void. value is '' and option undefined when cleared."
     },
     "placeholder": {
+      "description": "Shown while empty. Never the only label.",
       "type": "string"
     },
     "disabled": {
+      "description": "Cannot be used, and looks it.",
       "type": "boolean",
       "default": false
     },
     "invalid": {
+      "description": "Failed validation. FormField sets it with its error.",
       "type": "boolean",
       "default": false
     },
     "required": {
+      "description": "Has to be filled in. FormField sets it.",
       "type": "boolean",
       "default": false
     },

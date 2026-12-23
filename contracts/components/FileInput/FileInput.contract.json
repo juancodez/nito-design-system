@@ -1,0 +1,171 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "FileInput",
+  "version": "0.1.0",
+  "tier": 2,
+  "intent": {
+    "purpose": "Takes files from someone's device, chosen or dropped.",
+    "behaviour": [
+      "The whole area opens the device's file dialog. Files can be dropped on it too.",
+      "Chosen files are listed below with a remove button each.",
+      "Files of the wrong type or over maxSize are refused with a reason.",
+      "Uploading is the product's work: it gets the files, nothing is sent."
+    ],
+    "notFor": [
+      "Showing upload progress. Use Progress next to it."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Say in hint what is accepted: 'PDF, up to 5 MB'.",
+      "Check files again on the server: accept and maxSize are only a help."
+    ],
+    "donts": [
+      {
+        "case": "A profile picture with cropping",
+        "useInstead": "none",
+        "why": "Nito has no image editor."
+      }
+    ],
+    "related": [
+      {
+        "component": "Input",
+        "relation": "alternative",
+        "difference": "Input is for typing."
+      },
+      {
+        "component": "IconButton",
+        "relation": "contains",
+        "difference": "The remove button."
+      }
+    ]
+  },
+  "axes": {},
+  "props": {
+    "value": {
+      "type": "node",
+      "description": "Controlled File[]."
+    },
+    "onChange": {
+      "type": "function",
+      "description": "(files) => void. All files, not only the new ones."
+    },
+    "accept": {
+      "type": "string",
+      "description": "Types as in HTML: '.pdf,image/*'."
+    },
+    "multiple": {
+      "type": "boolean",
+      "default": false,
+      "description": "More than one file."
+    },
+    "maxSize": {
+      "type": "number",
+      "description": "Largest size of one file, in bytes."
+    },
+    "label": {
+      "type": "string",
+      "default": "Choose a file or drop it here",
+      "description": "The call to action in the area."
+    },
+    "hint": {
+      "type": "node",
+      "description": "Types and size accepted."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Cannot be used or submitted."
+    },
+    "invalid": {
+      "type": "boolean",
+      "default": false,
+      "description": "Failed validation. FormField sets it with its error."
+    },
+    "required": {
+      "type": "boolean",
+      "default": false,
+      "description": "Must be filled in. FormField sets it."
+    }
+  },
+  "states": {
+    "dragging": {
+      "kind": "authored",
+      "control": "internal",
+      "visual": "Gold tint while files are held over it."
+    },
+    "invalid": {
+      "kind": "authored",
+      "control": "consumer",
+      "aria": "aria-invalid"
+    },
+    "disabled": {
+      "kind": "intrinsic",
+      "control": "consumer"
+    },
+    "focus-visible": {
+      "kind": "intrinsic",
+      "control": "internal",
+      "description": "Keyboard focus. 2px ring, 3:1 against the ground."
+    }
+  },
+  "slots": {},
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "div",
+      "parts": {
+        "area": {
+          "part": "area",
+          "element": "div",
+          "paints": {
+            "background": "var(--nito-glass-plate-strong)",
+            "border-radius": "var(--nito-radius-3)",
+            "border-color": "var(--nito-text-dim)"
+          }
+        },
+        "hint": {
+          "part": "hint",
+          "element": "span",
+          "paints": {
+            "color": "var(--nito-text-dim)"
+          }
+        },
+        "refused": {
+          "part": "refused",
+          "element": "p",
+          "paints": {
+            "color": "var(--nito-danger-9)"
+          }
+        },
+        "list": {
+          "part": "list",
+          "element": "ul"
+        },
+        "file": {
+          "part": "file",
+          "element": "li"
+        }
+      }
+    }
+  },
+  "a11y": {
+    "role": "file input",
+    "focus": "the native input; the area shows the ring",
+    "hitArea": "the whole area; 44px remove buttons",
+    "keyboard": {
+      "Enter / Space": "open the file dialog"
+    },
+    "aria": {
+      "name": "the field's label, then the call to action",
+      "refused": "role=alert"
+    }
+  },
+  "meta": {
+    "needsReview": [
+      "The reasons for refusing a file are English only."
+    ]
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":5.91,"icon":15.84},"dark":{"text":6.26,"icon":15.93}}} } }
+}

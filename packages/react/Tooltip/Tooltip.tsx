@@ -6,7 +6,9 @@ import { useFloating } from "../internal/useFloating";
 import styles from "./Tooltip.module.css";
 
 export interface TooltipProps {
+  /** The words. Same as the trigger's aria-label. */
   label: string;
+  /** Where it sits. Floating panels move when there is no room. */
   placement?: "top" | "bottom" | "left" | "right";
   /** One focusable element. */
   children: ReactElement;
@@ -17,6 +19,7 @@ export interface TooltipProps {
 const OPEN_AFTER = 400;
 const CLOSE_AFTER = 120;
 
+/** Shows sighted people the words behind an icon-only control. */
 export function Tooltip({ label, placement = "top", children, className }: TooltipProps) {
   const id = useId();
   const [open, setOpen] = useState(false);

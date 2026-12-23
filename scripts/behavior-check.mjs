@@ -368,6 +368,153 @@ const tests = {
     await page.getByLabel("Dismiss notification").click();
     assert.deepEqual(await page.locator("[data-part=title]").allTextContents(), ["Persistent"]);
   }],
+  "AlertDialog: focus starts on cancel, the backdrop does nothing, Escape cancels": ["primitives-alertdialog--danger", async (page) => {
+    await page.getByRole("button", { name: "Delete client" }).click();
+    assert.equal((await active(page)).text, "Cancel");
+    await page.mouse.click(5, 5);
+    assert.equal(await page.getByRole("alertdialog").count(), 1);
+    await keys(page, "Escape");
+    assert.equal(await page.getByRole("alertdialog").count(), 0);
+    assert.equal((await active(page)).text, "Delete client");
+  }],
+  "AlertDialog: cannot be left while the action runs": ["primitives-alertdialog--loading", async (page) => {
+    await page.locator("#storybook-root button").click();
+    await keys(page, "Escape");
+    assert.equal(await page.getByRole("alertdialog").count(), 1);
+    assert.equal(await page.getByRole("button", { name: "Cancel" }).isDisabled(), true);
+  }],
+  "CommandPalette: filters by keyword, skips disabled, runs, gives focus back": ["primitives-commandpalette--default", async (page) => {
+    const opener = page.getByRole("button", { name: "Search commands" });
+    await opener.click();
+    assert.equal((await active(page)).label, "Commands");
+    await keys(page, "ArrowUp");
+    assert.equal(await page.locator("[data-highlighted]").textContent(), "Delete client", "wraps");
+    await keys(page, "ArrowUp");
+    assert.equal(await page.locator("[data-highlighted]").textContent(), "Go to settings", "skips the disabled one");
+    await page.keyboard.type("bill");
+    assert.equal(await page.getByRole("option").count(), 1);
+    await keys(page, "Enter");
+    await page.getByText("Last run: Create invoice").waitFor();
+    assert.equal(await page.getByRole("dialog").count(), 0);
+    assert.equal((await active(page)).text, "Search commands");
+    await opener.click();
+    await page.keyboard.type("zzz");
+    assert.equal(await page.getByRole("status").textContent(), "No command with that name");
+  }],
+  "DateRangePicker: two ends in either order, closing early keeps the old range": ["primitives-daterangepicker--chosen", async (page) => {
+    const field = page.getByRole("combobox");
+    const before = await field.textContent();
+    await field.click();
+    assert.equal(await page.locator("[role=gridcell][aria-selected=true]").count(), 9);
+    await keys(page, "ArrowRight", "Enter", "Escape");
+    assert.equal(await field.textContent(), before);
+    await keys(page, "Enter", "ArrowRight", "Enter", "ArrowLeft", "ArrowLeft", "Enter");
+    assert.equal(await page.getByRole("grid").count(), 0);
+    assert.match(await field.textContent(), /Dec 20.*22, 2026/);
+    assert.equal((await active(page)).role, "combobox");
+  }],
+  "FileInput: refuses wrong types with a reason, lists and removes files": ["primitives-fileinput--default", async (page) => {
+    const input = page.locator("input[type=file]");
+    assert.equal(await input.evaluate((n) => n.ariaLabelledByElements.map((l) => l.textContent.trim()).join(": ")), "Contract: Choose a file or drop it here");
+    const file = (name, mimeType) => ({ name, mimeType, buffer: Buffer.from("x") });
+    await input.setInputFiles(file("photo.png", "image/png"));
+    assert.match(await page.locator("[data-part=refused]").textContent(), /photo\.png/);
+    assert.equal(await input.evaluate((n) => n.files.length), 0, "the form would not send it");
+    await input.setInputFiles(file("offer.pdf", "application/pdf"));
+    assert.equal(await page.locator("[data-part=refused]").count(), 0);
+    assert.equal(await input.evaluate((n) => n.files[0].name), "offer.pdf");
+    await page.getByRole("button", { name: "Remove offer.pdf" }).click();
+    assert.equal(await page.locator("[data-part=file]").count(), 0);
+    assert.equal(await input.evaluate((n) => n.files.length === 0 && n === document.activeElement), true);
+  }],
+  "MultiSelect: stays open, Backspace and the tag's button take off": ["primitives-multiselect--default", async (page) => {
+    const tags = page.getByRole("list", { name: "Chosen" }).getByRole("listitem");
+    await keys(page, "Tab");
+    await page.keyboard.type("uber");
+    await keys(page, "Enter");
+    await page.getByRole("combobox").fill("");
+    await keys(page, "ArrowDown", "Enter");
+    assert.equal(await page.getByRole("listbox").count(), 1, "stays open");
+    assert.deepEqual(await tags.allTextContents(), ["Übersetzung", "Animation"]);
+    await keys(page, "Backspace");
+    assert.deepEqual(await tags.allTextContents(), ["Übersetzung"]);
+    await keys(page, "Escape");
+    await page.getByRole("button", { name: "Remove Übersetzung" }).click();
+    assert.equal(await tags.count(), 0);
+    assert.equal((await active(page)).role, "combobox");
+  }],
+  "NumberInput: steps, limits, empty": ["primitives-numberinput--default", async (page) => {
+    const field = page.getByRole("spinbutton");
+    await page.getByRole("button", { name: "Increase" }).click();
+    assert.equal(await field.inputValue(), "9");
+    assert.equal(await page.getByRole("status").textContent(), "9");
+    await field.fill("99");
+    await keys(page, "Tab");
+    assert.equal(await field.inputValue(), "40");
+    assert.equal(await page.getByRole("button", { name: "Increase" }).isDisabled(), true);
+    await field.fill("");
+    await field.blur();
+    assert.equal(await field.inputValue(), "");
+  }],
+  "NumberInput: decimals stay exact": ["primitives-numberinput--decimals", async (page) => {
+    for (let i = 0; i < 3; i++) await page.getByRole("button", { name: "Increase" }).click();
+    assert.equal(await page.getByRole("spinbutton").inputValue(), "1.8");
+  }],
+  "PasswordInput: the button shows and hides": ["primitives-passwordinput--new-password", async (page) => {
+    const field = page.locator("input");
+    await keys(page, "Tab", "Tab", "Enter");
+    assert.equal(await field.getAttribute("type"), "text");
+    assert.equal(await page.getByRole("button", { name: "Show password", pressed: true }).count(), 1);
+    await keys(page, "Enter");
+    assert.equal(await field.getAttribute("type"), "password");
+  }],
+  "SearchField: Escape and the button clear, the cursor stays": ["primitives-searchfield--filters-a-list", async (page) => {
+    const field = page.getByRole("searchbox");
+    await field.fill("blue");
+    assert.equal(await page.getByRole("status").textContent(), "1 client");
+    await keys(page, "Escape");
+    assert.equal(await field.inputValue(), "");
+    await field.fill("blue");
+    await page.getByRole("button", { name: "Clear search" }).click();
+    assert.equal(await field.inputValue(), "");
+    assert.equal(await field.evaluate((n) => n === document.activeElement), true);
+  }],
+  "TimePicker: offers its steps, typing filters": ["primitives-timepicker--default", async (page) => {
+    await keys(page, "Tab", "ArrowDown");
+    assert.equal(await page.getByRole("option").count(), 17);
+    await page.keyboard.type("14");
+    assert.deepEqual(await page.getByRole("option").allTextContents(), ["14:00", "14:30"]);
+    await keys(page, "ArrowDown", "Enter");
+    assert.equal(await page.getByRole("combobox").inputValue(), "14:30");
+  }],
+  "Toolbar: one Tab stop, arrows wrap and skip disabled, comes back to the last tool": ["primitives-toolbar--horizontal", async (page) => {
+    await keys(page, "Tab", "ArrowRight", "ArrowRight", "ArrowRight");
+    assert.equal((await active(page)).label, "Delete");
+    await keys(page, "Tab");
+    assert.equal((await active(page)).role, "body");
+    await keys(page, "Shift+Tab");
+    assert.equal((await active(page)).label, "Delete");
+    await keys(page, "ArrowRight");
+    assert.equal((await active(page)).label, "Show as grid");
+  }],
+  "Tree: arrows open, enter, leave and close; letters jump; Enter selects": ["primitives-tree--closed", async (page) => {
+    const at = () => page.evaluate(() => document.activeElement.dataset.id);
+    await keys(page, "Tab", "ArrowRight", "ArrowRight");
+    assert.equal(await at(), "acme");
+    await keys(page, "ArrowDown");
+    assert.equal(await at(), "blue");
+    await keys(page, "ArrowLeft");
+    assert.equal(await at(), "contracts");
+    await keys(page, "ArrowLeft");
+    assert.equal(await page.getByRole("treeitem").count(), 3);
+    await keys(page, "r", "Enter");
+    assert.equal(await at(), "readme");
+    assert.equal(await page.getByRole("treeitem", { name: "Read me.txt" }).getAttribute("aria-selected"), "true");
+  }],
+  "Tree: arrows are mirrored right to left": ["primitives-tree--right-to-left", async (page) => {
+    await keys(page, "Tab", "ArrowLeft");
+    assert.equal(await page.evaluate(() => document.activeElement.dataset.id), "b");
+  }],
 };
 
 const filter = process.argv[2] ?? "";

@@ -8,10 +8,13 @@ export interface CodeBlockProps extends HTMLAttributes<HTMLDivElement> {
   children: string;
   /** Names the scrolling region: "Install command". */
   "aria-label": string;
+  /** Text of the copy button. */
   copyLabel?: string;
+  /** What the button says after copying. */
   copiedLabel?: string;
 }
 
+/** Code to read and copy. */
 export const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(function CodeBlock(
   { children, "aria-label": ariaLabel, copyLabel = "Copy", copiedLabel = "Copied", className, ...rest },
   ref,

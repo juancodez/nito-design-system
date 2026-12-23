@@ -4,11 +4,17 @@ import { cx } from "../internal/cx";
 import styles from "./Pagination.module.css";
 
 export interface PaginationProps extends Omit<HTMLAttributes<HTMLElement>, "onChange"> {
+  /** From 1. */
   page: number;
+  /** How many pages there are. */
   pageCount: number;
+  /** (page) => void */
   onChange: (page: number) => void;
+  /** Accessible name of the back button. */
   previousLabel?: string;
+  /** Accessible name of the forward button. */
   nextLabel?: string;
+  /** (page) => string. Name of a page button. Defaults to 'Page 3'. */
   pageLabel?: (page: number) => string;
 }
 
@@ -21,9 +27,10 @@ const entries = (page: number, count: number): (number | null)[] => {
   return [1, null, page - 1, page, page + 1, null, count];
 };
 const Chevron = ({ d }: { d: string }) => (
-  <svg className={styles.chevron} viewBox="0 0 16 16" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>
+  <svg aria-hidden="true" className={styles.chevron} viewBox="0 0 16 16" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>
 );
 
+/** Moves through a long list one page at a time. */
 export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
   { page, pageCount, onChange, previousLabel = "Previous page", nextLabel = "Next page", pageLabel = (n) => `Page ${n}`, "aria-label": ariaLabel = "Pagination", className, ...rest },
   ref,

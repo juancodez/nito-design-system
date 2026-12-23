@@ -7,17 +7,27 @@ type Hierarchy = "primary" | "secondary" | "tertiary";
 type Variant = "neutral" | "brand" | "success" | "warning" | "danger";
 
 export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "onClick" | "children"> {
+  /** Physical size. */
   size?: Size;
+  /** How much emphasis the action carries. One primary per view. */
   hierarchy?: Hierarchy;
+  /** What it means, which sets the color. Separate from hierarchy. */
   variant?: Variant;
+  /** Action in progress. Spinner replaces iconStart at the same iconSize; aria-busy=true; button stays focusable but blocks activation, including native form submit. */
   loading?: boolean;
+  /** Stretches to container width. Never used as the sole emphasis signal — see visual-hierarchy.md DR7. */
   fullWidth?: boolean;
+  /** Consumer-supplied SVG. Nito's Icon wrapper paints with hierarchy's metallic treatment. Replaced by Spinner when loading=true. */
   iconStart?: ReactNode;
+  /** Trailing icon — for disclosure carets, external-link marks. Decorative; label carries the meaning. */
   iconEnd?: ReactNode;
+  /** Label text. Weight clamped to >=500 over glass — Outfit 400 disappears behind backdrop blur (typography.md DR8). */
   children: ReactNode;
+  /** Fires on click + Enter + Space + touch-release. Not called when disabled or loading. */
   onPress?: (event: MouseEvent<HTMLButtonElement>) => void;
 }
 
+/** Runs an action when chosen. */
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   {
     size = "m",

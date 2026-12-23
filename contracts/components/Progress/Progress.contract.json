@@ -56,6 +56,7 @@
       "description": "0 to max. Leave out for indeterminate."
     },
     "max": {
+      "description": "The value that means done.",
       "type": "number",
       "default": 100
     },

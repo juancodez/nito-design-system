@@ -4,7 +4,7 @@
 
 Guidance for coding agents (Claude Code, Cursor, etc.) working in this repository. This is the single source — the root [`CLAUDE.md`](./CLAUDE.md) only imports it, so every agent reads the same file.
 
-**Status:** v0 — Layers 1–4 complete for 51 components, Layer 5 nearly. Layers 6–7 pending.
+**Status:** v0 — Layers 1–5 complete for 65 components. Layers 6–7 pending.
 
 ---
 
@@ -30,7 +30,7 @@ Articulated Purpose → Standards → Required Behavior → Contracts → Compon
 
 ```
 NITO_DS_BRIEF.md             the master brief — read first
-contracts/                   THE PRODUCT — brand, axes, schema, 51 component contracts
+contracts/                   THE PRODUCT — brand, axes, schema, 65 component contracts
   brand.md                   Layer 1 output: values → visual decisions
   prop-canon.json            axes registry + value glossary
   component.schema.json      JSON Schema validating every contract
@@ -53,11 +53,30 @@ docs/
   quality.md                 AI-enforced constraints (Layer 5)
   taste.md                   codified visual knowledge (Layer 5)
 discovery-framework/         REUSABLE questionnaires for Nito + future DS
-.claude/skills/              agentic skills (progressive disclosure)
+.claude/skills/              nito-ui, scaffold-component, audit-tokens, record-decision
 .figma/                      Figma wiring + manifest
-.ai/maps/                    generated prop map
+.ai/maps/                    GENERATED — component map (md) and manifest (json)
+llms.txt                     GENERATED — index for agents outside the repository
 references/                  research + 7 reference repos (do not modify)
 ```
+
+---
+
+## Commands
+
+Every check exits 0 when it passes and 1 when it finds something. Setup is in `package.json` (npm workspaces) and one `tsconfig.json` per app.
+
+```bash
+npm install
+npm run storybook       # http://localhost:6006, needed by the browser checks
+npm run typecheck
+npm run tokens          # after editing tokens/*.json
+npm run maps            # after editing a contract
+npm run check           # everything; all of it must pass
+npm run check:a11y -- select   # one browser check, one component
+```
+
+For lookups without opening files, `.mcp.json` starts the `nito` MCP server: `find_component`, `get_contract`, `find_token`.
 
 ---
 
@@ -85,6 +104,8 @@ references/                  research + 7 reference repos (do not modify)
 | Design a screen | [`docs/design/README.md`](./docs/design/README.md) — index to 11 design records |
 | Generate UI with Nito | [`docs/quality.md`](./docs/quality.md) (rules), [`docs/taste.md`](./docs/taste.md) (look) |
 | Write a component contract | [`contracts/components/README.md`](./contracts/components/README.md) + [`contracts/component.schema.json`](./contracts/component.schema.json) |
+| Choose a component | [`.ai/maps/components.md`](./.ai/maps/components.md) |
+| Translate a name from another library | [`contracts/other-names.json`](./contracts/other-names.json) |
 | Name a prop or value | [`contracts/prop-canon.json`](./contracts/prop-canon.json) |
 | Write a token | `tokens/primitives.json` + `tokens/semantic.json`, then `npm run tokens` ([ADR 013](./docs/ADR/013-measured-contrast-and-token-pipeline.md)) |
 | Understand an architectural decision | [`docs/ADR/`](./docs/ADR/) — index by number |
@@ -101,9 +122,9 @@ references/                  research + 7 reference repos (do not modify)
 
 - ✅ Layer 1 — Brand Contract (`contracts/brand.md` + ADRs 001–003)
 - ✅ Layer 2 — Tokens (`docs/design/` + `tokens/*.json` → `variables.css`)
-- ✅ Layer 3 — Component Contracts (51 in `contracts/components/*`)
+- ✅ Layer 3 — Component Contracts (65 in `contracts/components/*`)
 - ✅ Layer 4 — Code (`packages/react/`; `packages/wc/` not started)
-- ⏳ Layer 5 — Storybook, `docs/quality.md`, `docs/taste.md` done; skills pending
+- ✅ Layer 5 — Storybook, `docs/quality.md`, `docs/taste.md`, skills, MCP server (`figma-component` skill waits for Layer 6)
 - ⏸ Layer 6 — Figma Parity
 - ⏸ Layer 7 — Governance (SEMVER, deprecation, contribution)
 

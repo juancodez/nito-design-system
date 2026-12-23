@@ -1,12 +1,12 @@
 {
   "$schema": "../../component.schema.json",
   "name": "DatePicker",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "tier": 3,
   "_doc": "Trigger + floating calendar panel. Zero deps. Month-grid keyboard nav (WAI-ARIA 'grid' pattern lite): arrow keys move day, PageUp/Dn move month, Home/End jump to month edges. Monday-first week. Selected date paints a gold tile.",
 
   "intent": {
-    "purpose": "Pick a single calendar date. Date ranges and time of day are not covered yet.",
+    "purpose": "Pick a single calendar date. For a first and a last day use DateRangePicker, for time of day TimePicker.",
     "behaviour": [
       "Click trigger → calendar panel appears below.",
       "Arrow keys move focus one day; PageUp/Down one month; Home/End jump to start/end of the visible month.",
@@ -16,8 +16,8 @@
       "Locale-aware label via Intl.DateTimeFormat; defaults to browser locale."
     ],
     "notFor": [
-      "Date ranges. Use a RangeDatePicker (not built yet) (future).",
-      "Time-of-day. Use Input type='time'; Nito has no TimePicker yet.",
+      "Date ranges. Use DateRangePicker.",
+      "Time of day. Use TimePicker.",
       "Free-text date entry. Use Input type='date' or Combobox + parsing.",
       "Age pickers / year-only. Use a Select with year options."
     ]
@@ -29,10 +29,11 @@
       "Use type='date' Input as a fallback for mobile native pickers if you need iOS native UX."
     ],
     "donts": [
-      { "case": "DatePicker for time of day", "useInstead": "Input type='time'", "why": "Separation of concerns; date and time scales are different." },
+      { "case": "DatePicker for time of day", "useInstead": "TimePicker", "why": "Separation of concerns; date and time scales are different." },
       { "case": "DatePicker for ages/years", "useInstead": "Select year list", "why": "Scrolling 100 years in a day-grid is slow." }
     ],
     "related": [
+      {"component": "DateRangePicker", "relation": "similar", "difference": "For a first and a last day."},
       { "component": "Input",  "relation": "similar",     "difference": "Input type=date uses OS native picker; DatePicker is custom-Nito-styled." },
       { "component": "Select", "relation": "similar",     "difference": "Both are trigger + floating panel; DatePicker has a grid of days instead of a list." }
     ]
@@ -46,14 +47,14 @@
 
   "props": {
     "value":        { "type": "node", "description": "Controlled Date | null." },
-    "defaultValue": { "type": "node" },
-    "onChange":     { "type": "function" },
+    "defaultValue": { "description": "Value to begin with, when the component keeps its own state.", "type": "node" },
+    "onChange":     { "description": "(date) => void", "type": "function" },
     "minDate":      { "type": "node", "description": "Date floor." },
     "maxDate":      { "type": "node", "description": "Date ceiling." },
-    "placeholder":  { "type": "string", "default": "Select date" },
-    "disabled":     { "type": "boolean", "default": false },
-    "invalid":      { "type": "boolean", "default": false },
-    "required":     { "type": "boolean", "default": false },
+    "placeholder":  { "description": "Shown while empty. Never the only label.", "type": "string", "default": "Select date" },
+    "disabled":     { "description": "Cannot be used, and looks it.", "type": "boolean", "default": false },
+    "invalid":      { "description": "Failed validation. FormField sets it with its error.", "type": "boolean", "default": false },
+    "required":     { "description": "Has to be filled in. FormField sets it.", "type": "boolean", "default": false },
     "weekStartsOn": { "type": "number", "default": 1, "description": "0 = Sunday … 6 = Saturday." },
     "format":       { "type": "node", "description": "Intl.DateTimeFormatOptions for the trigger label." },
     "locale":       { "type": "string", "description": "BCP-47 locale tag; defaults to browser locale." }

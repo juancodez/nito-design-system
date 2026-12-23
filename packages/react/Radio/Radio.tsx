@@ -3,15 +3,20 @@ import { useRadioGroup } from "../RadioGroup/RadioGroup";
 import styles from "./Radio.module.css";
 
 export interface RadioProps {
+  /** The value this radio contributes to the group. Required. */
   value: string;
+  /** Visible label. */
   children?: ReactNode;
+  /** Cannot be used, and looks it. */
   disabled?: boolean;
+  /** DOM id. Auto-generated if omitted. */
   id?: string;
   "aria-label"?: string;
   "aria-describedby"?: string;
   className?: string;
 }
 
+/** One of a set of mutually exclusive options. */
 export const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
   { value, children, disabled: ownDisabled = false, id: idProp, "aria-label": ariaLabel, "aria-describedby": ariaDescribedBy, className },
   ref,

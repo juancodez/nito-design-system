@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "nito": { "command": "node", "args": ["scripts/mcp-server.mjs"] }
+  }
+}

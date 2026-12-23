@@ -9,13 +9,20 @@ export interface CheckboxGroupOption {
   disabled?: boolean;
 }
 export interface CheckboxGroupProps {
+  /** { value, label, disabled? }[] */
   options: CheckboxGroupOption[];
   value?: string[];
+  /** string[] */
   defaultValue?: string[];
+  /** (values) => void */
   onChange?: (values: string[]) => void;
+  /** Physical size. */
   size?: "s" | "m" | "l";
+  /** Direction the parts flow in. */
   orientation?: "horizontal" | "vertical";
+  /** Cannot be used, and looks it. */
   disabled?: boolean;
+  /** Failed validation. FormField sets it with its error. */
   invalid?: boolean;
   /** FormField shows it; the form has to check it. */
   required?: boolean;
@@ -27,6 +34,7 @@ export interface CheckboxGroupProps {
   className?: string;
 }
 
+/** Picks any number of options under one question. */
 export const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(function CheckboxGroup(
   { options, value, defaultValue = [], onChange, size = "m", orientation = "vertical", disabled, invalid, id, name, className, "aria-label": ariaLabel, "aria-labelledby": ariaLabelledBy, "aria-describedby": ariaDescribedBy },
   ref,

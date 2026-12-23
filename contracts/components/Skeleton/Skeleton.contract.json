@@ -36,6 +36,7 @@
   "axes": {},
   "props": {
     "shape": {
+      "description": "What it stands in for.",
       "type": "enum",
       "default": "text",
       "values": [

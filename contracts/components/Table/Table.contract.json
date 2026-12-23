@@ -41,11 +41,11 @@
     "columns":      { "type": "node", "description": "Array<{key, header, cell, align?, width?}>" },
     "rows":         { "type": "node", "description": "Array<T>" },
     "rowKey":       { "type": "function", "description": "(row, index) => string | number" },
-    "caption":      { "type": "node" },
-    "stickyHeader": { "type": "boolean", "default": false },
+    "caption":      { "description": "Visible title of the table.", "type": "node" },
+    "stickyHeader": { "description": "The header stays while the rows scroll.", "type": "boolean", "default": false },
     "stacked":      { "type": "boolean", "default": false, "description": "Below 40rem of its own width, each row becomes a block with its header beside every value. For tables people read on a phone." },
-    "onRowClick":   { "type": "function" },
-    "emptyMessage": { "type": "node", "default": "No data" }
+    "onRowClick":   { "description": "(row) => void. Makes every row a button.", "type": "function" },
+    "emptyMessage": { "description": "Shown when there are no rows.", "type": "node", "default": "No data" }
   },
   "states": {
     "empty":  { "kind": "intrinsic", "control": "internal", "visual": "emptyMessage shown in a single cell spanning all columns." },

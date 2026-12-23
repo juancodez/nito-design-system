@@ -9,15 +9,23 @@ type Variant = "neutral" | "brand" | "success" | "warning" | "danger";
 type HTMLButtonExceptOverrides = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "onClick" | "children" | "aria-label">;
 
 export interface IconButtonProps extends HTMLButtonExceptOverrides {
+  /** REQUIRED. The accessible name. One short verb-phrase describing the action ('Open settings', not 'Settings icon'). */
   "aria-label": string;
+  /** REQUIRED. The icon SVG. Consumer-supplied per ADR 005; Nito paints it with hierarchy's metallic treatment. */
   icon: ReactNode;
+  /** Physical size. */
   size?: Size;
+  /** How much emphasis the action carries. One primary per view. */
   hierarchy?: Hierarchy;
+  /** What it means, which sets the color. Separate from hierarchy. */
   variant?: Variant;
+  /** Spinner replaces icon; aria-busy=true; clicks blocked. */
   loading?: boolean;
+  /** Fires on click + Enter + Space; not when disabled or loading. */
   onPress?: (event: MouseEvent<HTMLButtonElement>) => void;
 }
 
+/** Runs an action represented by a single icon, with no visible text label. */
 export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton(
   {
     "aria-label": ariaLabel,

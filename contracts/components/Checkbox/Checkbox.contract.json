@@ -55,7 +55,7 @@
     "mixed":          { "type": "boolean", "default": false, "description": "Shows the horizontal bar (indeterminate). Visually only — not a user-reachable click state. When mixed=true AND user activates, resolves to checked=true." },
     "defaultChecked": { "type": "boolean", "description": "Uncontrolled initial value." },
     "onChange":       { "type": "function", "description": "Fires with (nextChecked, event) when user toggles. Not fired when disabled." },
-    "disabled":       { "type": "boolean", "default": false },
+    "disabled":       { "description": "Cannot be used, and looks it.", "type": "boolean", "default": false },
     "required":       { "type": "boolean", "default": false, "description": "Maps to aria-required + native HTML required. In a form, submission blocked if unchecked." },
     "invalid":        { "type": "boolean", "default": false, "description": "aria-invalid=true + visual danger treatment regardless of variant." },
     "children":       { "type": "node", "description": "Label content. Appears to the right of the box. Clicking it toggles (via native label wrapping)." }

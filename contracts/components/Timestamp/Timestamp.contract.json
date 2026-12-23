@@ -1,0 +1,78 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "Timestamp",
+  "version": "0.1.0",
+  "tier": 1,
+  "intent": {
+    "purpose": "Says when something happened, in the reader's language.",
+    "behaviour": [
+      "relative writes 'yesterday' or 'in 3 hours' and keeps it true while the page is open.",
+      "The full date and time is always in the element for machines, and as a title for mice."
+    ],
+    "notFor": [
+      "Picking a date. Use DatePicker."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Use relative for recent events, dates for records."
+    ],
+    "donts": [
+      {
+        "case": "A deadline or an invoice date",
+        "useInstead": "none",
+        "why": "Use Timestamp without relative: people need the date itself."
+      }
+    ],
+    "related": [
+      {
+        "component": "Text",
+        "relation": "similar",
+        "difference": "Text for anything that is not a moment."
+      }
+    ]
+  },
+  "axes": {},
+  "props": {
+    "date": {
+      "type": "node",
+      "description": "Date, ISO string or milliseconds."
+    },
+    "relative": {
+      "type": "boolean",
+      "default": false,
+      "description": "Distance from now instead of the date."
+    },
+    "format": {
+      "type": "node",
+      "description": "Intl.DateTimeFormatOptions. Day, short month and year when left out."
+    },
+    "locale": {
+      "type": "string",
+      "description": "BCP-47 tag. The browser's when left out."
+    }
+  },
+  "states": {},
+  "slots": {},
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "time",
+      "paints": {
+        "font-variant-numeric": "tabular-nums"
+      }
+    }
+  },
+  "a11y": {
+    "role": "time",
+    "focus": "none",
+    "hitArea": "not interactive"
+  },
+  "meta": {
+    "needsReview": [
+      "With relative, the exact moment is only in the title, which touch and keyboard users cannot open."
+    ]
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":8.95},"dark":{"text":9.2}}} } }
+}

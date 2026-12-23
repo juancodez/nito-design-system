@@ -9,13 +9,18 @@ export interface SegmentedControlOption {
   icon?: ReactNode;
 }
 export interface SegmentedControlProps {
+  /** { value, label, icon? }[] */
   options: SegmentedControlOption[];
   value?: string;
   /** The first option when left out: one is always chosen. */
   defaultValue?: string;
+  /** (value) => void */
   onChange?: (value: string) => void;
+  /** Physical size. */
   size?: "s" | "m";
+  /** Segments share the width equally. */
   fullWidth?: boolean;
+  /** Cannot be used, and looks it. */
   disabled?: boolean;
   id?: string;
   name?: string;
@@ -25,6 +30,7 @@ export interface SegmentedControlProps {
   className?: string;
 }
 
+/** Picks one of a few options that are all in view. */
 export const SegmentedControl = forwardRef<HTMLDivElement, SegmentedControlProps>(function SegmentedControl(
   { options, value, defaultValue, onChange, size = "m", fullWidth = false, disabled = false, id, name, className, "aria-label": ariaLabel, "aria-labelledby": ariaLabelledBy, "aria-describedby": ariaDescribedBy },
   ref,

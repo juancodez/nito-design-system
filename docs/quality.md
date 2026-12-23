@@ -36,7 +36,7 @@ Testable rules, each with the check that enforces it. "Review" means a person ha
 
 ## Building with Nito
 
-`check:system` reads both apps in `apps/`.
+`check:system` reads both apps in `apps/`. `check:agents` fails when the component map, the manifest or `llms.txt` is older than the contracts, when a skill names something that does not exist, or when the MCP server gives a wrong answer.
 
 - No native `<button>`, `<input>`, `<select>`, `<textarea>`, `<table>` or `<dialog>`: Nito has them.
 - No colors, pixels, durations or z-index of your own. Page columns and measures may use `rem`.

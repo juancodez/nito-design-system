@@ -1,0 +1,168 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "AlertDialog",
+  "version": "0.1.0",
+  "tier": 3,
+  "extends": [
+    "dismissal"
+  ],
+  "intent": {
+    "purpose": "Asks someone to confirm one action before it happens.",
+    "behaviour": [
+      "Focus starts on the cancel button, so Enter never confirms by accident.",
+      "A press on the backdrop does nothing. Escape cancels.",
+      "While loading, neither Escape nor the buttons close it."
+    ],
+    "notFor": [
+      "Forms or reading. Use Dialog.",
+      "Actions that can be undone. Do them, and offer undo in a Toast."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Title: the question with its object: 'Delete Acme Corp?'.",
+      "confirmLabel repeats the verb: 'Delete client'.",
+      "Say in description what is lost."
+    ],
+    "donts": [
+      {
+        "case": "Confirming every save",
+        "useInstead": "none",
+        "why": "People stop reading confirmations they see all day."
+      },
+      {
+        "case": "More than two choices",
+        "useInstead": "Dialog",
+        "why": "This one has exactly confirm and cancel."
+      }
+    ],
+    "related": [
+      {
+        "component": "Dialog",
+        "relation": "similar",
+        "difference": "Dialog holds any content and closes from the backdrop."
+      },
+      {
+        "component": "Button",
+        "relation": "contains",
+        "difference": "The two actions."
+      }
+    ]
+  },
+  "axes": {
+    "variant": {
+      "values": [
+        "neutral",
+        "danger"
+      ],
+      "default": "neutral"
+    }
+  },
+  "props": {
+    "open": {
+      "type": "boolean",
+      "default": false,
+      "description": "Controlled open state."
+    },
+    "onOpenChange": {
+      "type": "function",
+      "description": "(open) => void. Called with false on cancel and Escape."
+    },
+    "title": {
+      "type": "node",
+      "description": "The question."
+    },
+    "description": {
+      "type": "node",
+      "description": "What happens, and what cannot be undone."
+    },
+    "confirmLabel": {
+      "type": "string",
+      "description": "The verb and its object."
+    },
+    "cancelLabel": {
+      "type": "string",
+      "default": "Cancel",
+      "description": "The way out."
+    },
+    "onConfirm": {
+      "type": "function",
+      "description": "Runs the action. Close it yourself when it worked."
+    },
+    "loading": {
+      "type": "boolean",
+      "default": false,
+      "description": "The action is running. Blocks both buttons and Escape."
+    }
+  },
+  "states": {
+    "open": {
+      "kind": "authored",
+      "control": "consumer",
+      "aria": "aria-modal=true"
+    },
+    "loading": {
+      "kind": "authored",
+      "control": "consumer",
+      "aria": "aria-busy=true on confirm"
+    }
+  },
+  "slots": {},
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "div",
+      "description": "Backdrop.",
+      "paints": {
+        "background": "var(--nito-scrim)",
+        "z-index": "var(--nito-z-dialog)"
+      },
+      "parts": {
+        "panel": {
+          "part": "panel",
+          "element": "div",
+          "paints": {
+            "background": "var(--nito-glass-plate-strong)",
+            "border-radius": "var(--nito-radius-3)",
+            "box-shadow": "var(--nito-shadow-dialog)"
+          }
+        },
+        "title": {
+          "part": "title",
+          "element": "h2"
+        },
+        "description": {
+          "part": "description",
+          "element": "p",
+          "paints": {
+            "color": "var(--nito-text-dim)"
+          }
+        },
+        "footer": {
+          "part": "footer",
+          "element": "div"
+        }
+      }
+    }
+  },
+  "a11y": {
+    "role": "alertdialog, aria-modal",
+    "focus": "starts on cancel, stays inside, returns to the opener",
+    "hitArea": "44px buttons",
+    "keyboard": {
+      "Escape": "cancel",
+      "Tab": "cycles inside"
+    },
+    "aria": {
+      "name": "title",
+      "description": "description"
+    }
+  },
+  "meta": {
+    "needsReview": [
+      "Needs a check with a screen reader: alertdialog should read the description at once."
+    ]
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":7.98},"dark":{"text":8.77}}} } }
+}
