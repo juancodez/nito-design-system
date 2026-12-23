@@ -54,5 +54,5 @@
   },
   "meta": { "needsReview": ["No position variants (bottom-right only). Future: top-right, top-center, etc.", "No action button support in v0.1 (undo link, etc.)."] },
 
-  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":5.4,"icon":9.26},"dark":{"text":5.3,"icon":9.2}}} } }
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":5.4,"icon":9.71},"dark":{"text":5.3,"icon":9.2}}} } }
 }

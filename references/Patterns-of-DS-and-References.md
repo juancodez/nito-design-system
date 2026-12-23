@@ -147,7 +147,9 @@ Every architectural decision in Nito traces back to at least one reference. This
 - `docs/design/accessibility.md` — 16 principles (DR1–DR16)
 - `contracts/components/*/contract.json → a11y`
 - `tokens/*.json → $extensions.nito.a11y` on every pairable token
-- `scripts/contrast-pairs.mjs` (planned) — automated contrast verification
+- `scripts/contrast-pairs.mjs` — automated contrast verification
+
+**Superseded in part (2026-12-23):** ratios live in the contracts, not on tokens, because glass has no contrast until it is rendered (ADR 013). "No fixed widths" became "never wider than the container" (ADR 016). There is no forbidden-pairs list: every rendered pair is measured.
 
 ---
 
@@ -165,6 +167,8 @@ Every architectural decision in Nito traces back to at least one reference. This
 **Why:** Diana's shadow test proved it. A constraint written in `quality.md` → referenced in `AGENTS.md` → removed the AI-introduced decorative shadow. Context must be supplied each session.
 
 **Where in Nito:** `docs/quality.md`, `docs/taste.md`, per-component `metadata.ts` (Layer 5)
+
+**Superseded in part (2026-12-23):** no `metadata.ts`. The same content is the `guidance` section of each contract, so there is one file to keep true.
 
 ---
 
@@ -256,6 +260,18 @@ Every architectural decision in Nito traces back to at least one reference. This
 **Why:** A design record that references a video is useless if the video is in Downloads. Keep source material with the decisions.
 
 **Where in Nito:** `docs/design/reference/button-exemples.mp4` (the glass-liquid reference)
+
+---
+
+## Consumer guard, four widths, changelogs (2026-12-23)
+
+**Decision:** `check:system` keeps the apps on the system, every page and story is checked at 1440, 1024, 768 and 320px, and each component has a `CHANGELOG.md`.
+
+**Sources:** CHIP — on-system guard, the four widths, "measured, never typed". weave-ds-template — a changelog per component.
+
+**Why:** We had borrowed these ideas in writing and not in code. The first run found real defects.
+
+**Where in Nito:** `scripts/system-check.mjs`, `scripts/layout-check.mjs`, `contracts/components/*/CHANGELOG.md`, [ADR 016](../docs/ADR/016-documented-rules-are-checked.md)
 
 ---
 

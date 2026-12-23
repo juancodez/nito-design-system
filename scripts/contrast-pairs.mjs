@@ -1,14 +1,17 @@
 #!/usr/bin/env node
 /** Measures contrast as rendered: hides the ink, screenshots what is really behind each text and icon
- *  (glass over moving metal included) and takes the WORST pixel. Text ≥ 4.5 (3 when large), icons ≥ 3.
+ *  (glass over moving metal included) and takes the WORST pixel. Reading text ≥ 7 (4.5 when large); text on
+ *  controls, status colors and placeholders ≥ 4.5 (3 when large); icons ≥ 3. accessibility/DR1.
  *  Disabled controls are exempt (WCAG 1.4.3). Also checks focus-ring tokens against their grounds.
  *  Usage: npm run check:contrast [-- <story id substring>] [--write]
+ *  --reduced measures what people who ask for reduced transparency see (ADR 004).
  *  --write records the result in each contract's $extensions.nito.a11y. Needs Storybook running. */
 import { readFileSync, writeFileSync } from "node:fs";
-import { launch, listStories, openStory, pool, states, THEMES } from "./lib/storybook.mjs";
+import { launch, listStories, openStory, pool, reloaded, states, THEMES } from "./lib/storybook.mjs";
 
 // The rim drifts on an 8s loop; sample both ends and the middle.
 const PHASES = [0, 2000, 4000];
+const REDUCED = process.argv.includes("--reduced");
 
 const collectInk = () => {
   // Entrance animations change opacity; measure the settled state.
@@ -20,13 +23,26 @@ const collectInk = () => {
     return hit && (hit.contains(el) || el.contains(hit) || !!hit.closest("label,button")?.contains(el));
   };
   const opacity = (el) => { let o = 1; for (; el; el = el.parentElement) o *= +getComputedStyle(el).opacity; return o; };
+  // AAA for what people read, AA for what they press and for color that carries a status (accessibility/DR1).
+  const accents = new Set(["success-9", "warning-9", "danger-9", "info-9", "text-accent", "text-on-gold"].map((t) => {
+    const probe = document.body.appendChild(document.createElement("i"));
+    probe.style.color = `var(--nito-${t}, red)`;
+    const { color } = getComputedStyle(probe);
+    probe.remove();
+    return color;
+  }));
+  const minimum = (el, color, kind, large) => {
+    if (kind === "icon") return 3;
+    const accent = kind === "placeholder" || accents.has(color) || el.closest("a,button,summary,[role=option],[role=tab]");
+    return accent ? (large ? 3 : 4.5) : large ? 4.5 : 7;
+  };
   const push = (el, r, color, kind, text) => {
     if (el.closest(":disabled,[aria-disabled=true],[data-disabled]") || !visible(el, r)) return;
     const cs = getComputedStyle(el);
     if (cs.visibility === "hidden") return;
     const size = parseFloat(cs.fontSize);
     const large = size >= 24 || (size >= 18.66 && +cs.fontWeight >= 700);
-    out.push({ rect: [r.left, r.top, r.width, r.height], color, opacity: opacity(el), min: kind === "icon" || large ? 3 : 4.5, kind, text: text.trim().slice(0, 40) });
+    out.push({ rect: [r.left, r.top, r.width, r.height], color, opacity: opacity(el), min: minimum(el, color, kind, large), kind, text: text.trim().slice(0, 40) });
   };
   // Only what is painted: ellipsized and visually hidden text reaches past its own box.
   const clipped = (el, r) => {
@@ -83,9 +99,15 @@ const failures = new Map();
 const worst = {}; // component → theme → { text, icon }
 let measured = 0;
 
-await pool(browser, stories.flatMap((s) => THEMES.map((theme) => ({ ...s, theme }))), async (page, { id, title, theme }) => {
+await pool(browser, stories.flatMap((s) => THEMES.map((theme) => ({ ...s, theme }))), async (page, job) => {
+  const { id, title, theme } = job;
   const component = title.split("/")[1];
   try {
+    if (REDUCED && !page.nitoReduced) {
+      const cdp = await page.context().newCDPSession(page);
+      await cdp.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-transparency", value: "reduce" }] });
+      page.nitoReduced = true;
+    }
     await openStory(page, id, theme);
     for await (const state of states(page, id)) {
       const ink = await page.evaluate(collectInk);
@@ -115,6 +137,7 @@ await pool(browser, stories.flatMap((s) => THEMES.map((theme) => ({ ...s, theme 
       await page.evaluate(() => document.getAnimations().forEach((a) => a.play()));
     }
   } catch (e) {
+    if (reloaded(job, e)) throw e;
     failures.set(`${id} [${theme}] could not be measured: ${e.message.split("\n")[0]}`, 0);
   }
 }, { viewport: { width: 1280, height: 1200 } }); // tall enough for every story: off-screen ink is skipped
@@ -145,7 +168,7 @@ const f = (n) => (n === undefined ? "–" : (Math.floor(n * 100) / 100).toFixed(
 for (const [c, t] of Object.entries(worst).sort()) console.log(`  ${c.padEnd(20)} ${f(t.dark?.text)} / ${f(t.dark?.icon)}      ${f(t.light?.text)} / ${f(t.light?.icon)}`);
 console.log(`\n${measured} measurements, ${failures.size} failures`);
 
-if (process.argv.includes("--write") && !failures.size) {
+if (process.argv.includes("--write") && !REDUCED && !failures.size) {
   const measuredOn = new Date().toISOString().slice(0, 10);
   for (const [name, themes] of Object.entries(worst)) {
     const file = new URL(`../contracts/components/${name}/${name}.contract.json`, import.meta.url);
@@ -154,7 +177,7 @@ if (process.argv.includes("--write") && !failures.size) {
     const block = `,\n\n  "$extensions": { "nito": { "a11y": ${JSON.stringify({
       measured: measuredOn,
       method: "scripts/contrast-pairs.mjs — worst rendered pixel over all stories",
-      worstContrast: Object.fromEntries(Object.entries(themes).map(([t, v]) => [t, Object.fromEntries(Object.entries(v).map(([k, n]) => [k, Math.floor(n * 100) / 100]))])),
+      worstContrast: Object.fromEntries(Object.entries(themes).sort().reverse().map(([t, v]) => [t, Object.fromEntries(Object.entries(v).map(([k, n]) => [k, Math.floor(n * 100) / 100]))])), // light, dark: stable, so a rerun changes only numbers
     })} } }\n}\n`;
     json = json.replace(/,\s*"\$extensions": \{ "nito": \{ "a11y": .*\} \} \}\s*\}\s*$/, "\n}\n");
     json = json.trimEnd().replace(/\s*\}$/, "") + block;

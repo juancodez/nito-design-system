@@ -53,16 +53,26 @@ export async function* states(page, id) {
   if (await popup.count()) {
     await popup.click();
   } else if (/primitives-toast|confirmaciones/.test(id)) {
+    // Hold auto-dismiss: on a busy machine a toast could leave, and move the others, while being measured.
+    await page.evaluate(() => {
+      window.nitoSetTimeout = window.setTimeout;
+      window.setTimeout = (fn, ms, ...args) => (ms >= 4000 ? 0 : window.nitoSetTimeout(fn, ms, ...args));
+    });
     for (const button of await page.locator("#storybook-root button").all()) {
       if (await page.locator("[role=dialog]").count()) break;
       await button.click();
     }
+    await page.evaluate(() => { window.setTimeout = window.nitoSetTimeout; });
   } else if (/primitives-dialog/.test(id) && !(await page.locator("[role=dialog]").count())) {
     await page.locator("#storybook-root button").first().click();
   } else return;
   await page.waitForTimeout(350); // entrance animation
   yield "open";
 }
+
+/** True once per job when Storybook reloaded the page mid-check. That says nothing about the story, so
+ *  the caller rethrows, pool() repeats the job on a fresh load, and a second time counts as a failure. */
+export const reloaded = (job, e) => !job.repeated && /context was destroyed|reading 'once'|already running/.test(e.message);
 
 /** Runs `work(page, job)` over all jobs, a few pages in parallel, each page staying in one theme. */
 export async function pool(browser, jobs, work, contextOptions = {}, size = Math.max(4, Math.min(10, availableParallelism() - 2))) {
@@ -72,7 +82,16 @@ export async function pool(browser, jobs, work, contextOptions = {}, size = Math
       const queue = queues[THEMES[worker % THEMES.length]] ?? [];
       const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, ...contextOptions });
       const page = await context.newPage();
-      for (let job; (job = queue.shift()); ) await work(page, job);
+      for (let job; (job = queue.shift()); )
+        try {
+          await work(page, job);
+        } catch (e) {
+          if (!reloaded(job, e)) throw e;
+          console.log(`Storybook reloaded during ${job.id}; repeating it.`);
+          job.repeated = true;
+          page.nitoTheme = null;
+          queue.unshift(job);
+        }
       await context.close();
     }),
   );

@@ -31,10 +31,10 @@ Radius and density are the two axes consumers can tune without leaving Nito. A c
 | Principle | Target | How to check |
 |---|---|---|
 | DR1 | 7 radius tokens ship (0–5 + full) | schema check |
-| DR2 | density multipliers only affect `space.*` tokens | audit-tokens: no density ref on glass/metallic/font tokens |
+| DR2 | density multipliers only affect `space.*` tokens | Review |
 | DR3 | no React prop for radius or density on any component | contract linter |
 | DR5 | compact density math keeps touch-target ≥ 44 | CSS test |
-| DR6 | overriding density does not mutate `--nito-locked-*` variables | audit-tokens skill |
+| DR6 | overriding density does not mutate `--nito-locked-*` variables | `check:contracts`, `check:system` |
 
 ### Review targets
 

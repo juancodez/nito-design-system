@@ -1,12 +1,12 @@
 {
   "$schema": "../../component.schema.json",
   "name": "Select",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "tier": 3,
   "_doc": "First compound component (Fase 2 #1 per ADR 011). Trigger + floating listbox. Dismissal + linear-navigation conformance. The trigger mirrors Input's visual recipe (chrome rim + glass plate) with a chevron iconEnd; the panel is a floating glass card with a role=listbox and its options. Not a native <select> — the identity requires custom paint, and ADR 005 says Nito owns the visual surface.",
 
   "intent": {
-    "purpose": "Pick one option from a known set of 2-~12. More than that — reach for Combobox (search + filter). Fewer than 2 — reach for Switch or Checkbox.",
+    "purpose": "Pick one option from a known set of 2-~12. More than that — reach for Combobox (not built yet) (search + filter). Fewer than 2 — reach for Switch or Checkbox.",
     "behaviour": [
       "Click or Space/Enter on trigger opens the listbox panel.",
       "Arrow Up/Down moves the HIGHLIGHTED option (not yet committed).",
@@ -20,8 +20,8 @@
       "The trigger shows the committed option's label; placeholder shown when no selection."
     ],
     "notFor": [
-      "Multi-selection. Future MultiSelect or Combobox with multi mode.",
-      "Long/unknown option lists. Use Combobox with search.",
+      "Multi-selection. Use a list of Checkboxes.",
+      "Long/unknown option lists. Use Combobox (not built yet) with search.",
       "Binary choice. Use Switch.",
       "Immediate-effect toggles. Use Switch; Select implies commit after a 'Save' or form submission."
     ]
@@ -32,17 +32,16 @@
       "Order options the way users think about them (frequency, alphabetical, numeric). Not by implementation order.",
       "Pre-select a sensible default if one exists.",
       "Keep option labels short; one line, no wrapping.",
-      "For 7+ options, strongly consider Combobox instead — scanning long static lists is slower than typing to filter.",
+      "For 7+ options, strongly consider Combobox (not built yet) instead — scanning long static lists is slower than typing to filter.",
       "Wrap in FormField for label + hint; standalone Select needs aria-label."
     ],
     "donts": [
       { "case": "Select with 1 option", "useInstead": "Read-only display or remove the control", "why": "A select of one choice is a decoration, not an input." },
-      { "case": "Select with 20+ options", "useInstead": "Combobox with search", "why": "Scanning 20 options is slower than typing 3 letters." },
+      { "case": "Select with 20+ options", "useInstead": "Combobox (not built yet) with search", "why": "Scanning 20 options is slower than typing 3 letters." },
       { "case": "Select for yes/no", "useInstead": "Switch or Checkbox or RadioGroup", "why": "Binary needs no dropdown — show both options at once." },
       { "case": "Opening a Select to configure something that takes effect immediately on selection without a Save", "useInstead": "RadioGroup (if few options) or Switch (if binary)", "why": "Select implies 'I'll commit when I submit'. Instant-effect pickers use visible-options controls." }
     ],
     "related": [
-      { "component": "Combobox",   "relation": "alternative", "difference": "Combobox adds a text input for search/filter. Use when options exceed ~7 or when typing a known value is faster than scanning." },
       { "component": "RadioGroup", "relation": "alternative", "difference": "RadioGroup shows all options at once; use when the set is small (2-5) and options are consulted frequently." },
       { "component": "Input",      "relation": "similar",     "difference": "Select shares the Input trigger visual (chrome rim + plate). They are visually consistent in forms." },
       { "component": "FormField",  "relation": "contained-by", "difference": "FormField wraps for label + hint + error layout." }
@@ -94,12 +93,12 @@
       "part": "root",
       "element": "div",
       "description": "Positioning context for trigger + floating panel.",
-      "paints": { "position": "relative", "display": "inline-block", "inline-size": "var(--nito-select-inline-size, 240px)" },
+      "paints": { "position": "relative", "display": "inline-block", "inline-size": "var(--nito-select-inline-size, var(--nito-size-field))" },
       "parts": {
         "trigger": { "part": "trigger", "element": "button", "description": "The pressable trigger. Same visual as Input: chrome rim + glass plate. Chevron iconEnd.", "paints": { "inline-size": "100%" }},
         "value":   { "part": "value",   "element": "span",   "description": "The selected option's label, or placeholder.", "paints": {}},
         "chevron": { "part": "chevron", "element": "svg",    "description": "Down-arrow icon; rotates 180deg when open.", "paints": { "transition": "transform var(--nito-motion-default)" }},
-        "panel":   { "part": "panel",   "element": "div",    "description": "Floating listbox container. Shown only when open=true.", "paints": { "position": "absolute", "inset-block-start": "calc(100% + 4px)", "inset-inline": "0", "z-index": "100" }},
+        "panel":   { "part": "panel",   "element": "div",    "description": "Floating listbox container. Shown only when open=true.", "paints": { "position": "absolute", "inset-block-start": "calc(100% + var(--nito-space-1))", "inset-inline": "0", "z-index": "var(--nito-z-popover)" }},
         "listbox": { "part": "listbox", "element": "ul[role=listbox]", "description": "The options list.", "paints": {} },
         "option":  { "part": "option",  "element": "li[role=option]",  "description": "One option. aria-selected when committed; data-highlighted when pre-commit highlight.", "paints": {} }
       }
@@ -109,7 +108,7 @@
   "a11y": {
     "role": "combobox (trigger) + listbox (panel)",
     "focus": "double-ring-around-trigger (gold)",
-    "hitArea": "trigger ≥44x44 at every size",
+    "hitArea": "trigger ≥44x44 at every size; options 44px tall on touch",
     "keyboard": {
       "Space/Enter on trigger": "open panel",
       "Space/Enter on highlighted option": "commit + close",
@@ -137,5 +136,5 @@
     "source": "Hand-written. First compound component; exercises dismissal + linear-navigation conformance contracts for the first time."
   },
 
-  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":4.84,"icon":5.14},"dark":{"text":4.83,"icon":5.3}}} } }
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":4.84,"icon":5.39},"dark":{"text":4.83,"icon":5.3}}} } }
 }

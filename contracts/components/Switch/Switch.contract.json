@@ -72,8 +72,8 @@
       "paints": { "display": "inline-flex", "align-items": "center", "gap": "var(--nito-space-2)", "cursor": "pointer" },
       "parts": {
         "input": { "part": "input", "element": "input[type=checkbox role=switch]", "paints": { "position": "absolute", "clip-path": "inset(50%)" }},
-        "track": { "part": "track", "element": "span", "description": "The pill-shaped container with metallic rim + plate.", "paints": { "inline-size": "40px", "block-size": "24px", "border-radius": "9999px" }},
-        "thumb": { "part": "thumb", "element": "span", "description": "Circular knob that slides. Translates X on checked.", "paints": { "inline-size": "18px", "block-size": "18px", "border-radius": "50%", "background": "var(--nito-text-interactive)" }},
+        "track": { "part": "track", "element": "span", "description": "The pill-shaped container with metallic rim + plate.", "paints": { "inline-size": "var(--nito-size-track-inline-m)", "block-size": "var(--nito-size-track-m)", "border-radius": "var(--nito-radius-full)" }},
+        "thumb": { "part": "thumb", "element": "span", "description": "Circular knob that slides. Translates X on checked.", "paints": { "inline-size": "calc(var(--nito-size-track-m) - 2 * var(--nito-size-track-inset))", "block-size": "calc(var(--nito-size-track-m) - 2 * var(--nito-size-track-inset))", "border-radius": "50%", "background": "var(--nito-text-interactive)" }},
         "label": { "part": "label", "element": "span", "paints": {} }
       }
     }

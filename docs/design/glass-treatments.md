@@ -32,7 +32,7 @@ Glass is Nito's signature. A glass surface in Nito is not a translucent rectangl
 
 | Principle | Target | How to check |
 |---|---|---|
-| DR1 | component CSS uses `var(--nito-locked-glass-*)` only — no raw `blur()` | audit-tokens skill |
+| DR1 | component CSS uses `var(--nito-locked-glass-*)` only — no raw `blur()` | `check:contracts` (no raw values, no locked overrides) |
 | DR2 | every glass usage picks a role by name | contract linter |
 | DR3 | every glass role has all 4 state variants defined | schema check in `tokens/semantic.json` |
 | DR3 | every variant passes WCAG AA for text and non-text | `scripts/contrast-pairs.mjs` |

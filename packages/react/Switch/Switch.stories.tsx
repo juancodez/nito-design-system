@@ -62,7 +62,7 @@ export const SettingsPanel: Story = {
     const [darkMode, setDarkMode] = useState(false);
     const [analytics, setAnalytics] = useState(true);
     return (
-      <div style={{ display: "flex", flexDirection: "column", gap: 14, inlineSize: 340 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 14, inlineSize: "min(340px, 100vw - 2rem)" }}>
         <Switch checked={notifs} onChange={setNotifs}>Push notifications</Switch>
         <Switch checked={darkMode} onChange={setDarkMode}>Dark mode</Switch>
         <Switch checked={analytics} onChange={setAnalytics}>Share anonymous analytics</Switch>

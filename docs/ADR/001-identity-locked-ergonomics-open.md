@@ -78,4 +78,4 @@ The semantic token layer is split into two subtrees:
 - `docs/design/glass-treatments.md` — specifies the locked glass identity
 - `docs/design/metallic-treatments.md` — specifies the locked metallic identity
 - `docs/quality.md` — enforces the lock through AI constraints
-- `.claude/skills/audit-tokens/` — mechanical enforcement
+- `check:contracts` and `check:system` — mechanical enforcement (ADR 016)

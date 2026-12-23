@@ -85,4 +85,4 @@ If a treatment cannot hit AA in one of the modes, that treatment is either:
 - `docs/design/glass-treatments.md` — dual recipes (light + dark) per glass token
 - `docs/design/metallic-treatments.md` — dual recipes (light + dark) per metallic token
 - `docs/design/accessibility.md` — enforces the AA rule across glass treatments
-- `.claude/skills/audit-tokens/` — verifies every glass token has both mode values with AA contrast
+- `check:contrast` — measures both themes on rendered pixels (ADR 013)

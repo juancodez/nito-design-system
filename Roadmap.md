@@ -6,6 +6,71 @@ Date-by-date log of everything done, what was achieved, why decisions were taken
 
 ---
 
+## 2026-12-23 (part 5) — Nito compared with its references
+
+### Done
+
+- Compared contracts, code and records with CHIP, BELLA and weave, and with our own rules. ADR 016.
+- **New checks:** `check:layout`, `check:system`, `check:contrast:reduced`. `check:contracts` now compares props both ways, rejects copied values, and requires a changelog per component. Site checks run at 1440, 1024, 768 and 320px.
+- **Changelogs** for all 26 components, rebuilt from git history.
+- Records corrected: shadows, touch targets, widths, and every mention of the `audit-tokens` skill that never existed.
+
+### Fixed in Nito
+
+- Touch: Select options, calendar days, the Input press area and small IconButtons are 44px.
+- Controls fill their FormField (0.3.0) and never exceed their container.
+- The calendar stays on screen on phones.
+- Portal navigation fits 320px. Light dim text passes 7:1.
+
+### Why
+
+A rule nobody checks drifts. The first runs of the new checks found all of the defects above.
+
+### Known gaps
+
+- No person has tested with a screen reader.
+- Focus visibility, reduced motion, forced colors and hover contrast are not automated.
+- Storybook sometimes reloads the page during a check. The cause is not found; the check repeats that story once and says so.
+- Skills folders are empty (Layer 5).
+
+### What's next
+
+1. CI for `npm run check`.
+2. Gaps from the findings: navigation, text styles, layout helpers, router links.
+3. NVDA + VoiceOver pass over the portal.
+
+---
+
+## 2026-12-23 (part 4) — Test site and landing polish
+
+### Done
+
+- **Client portal** in `apps/react-sandbox`: a made-up studio's portal that uses all 26 components. Published at `/portal/` with the site build. `npm run portal`, `npm run check:portal`.
+- **Findings** in `docs/test-site-findings.md`: two bugs fixed in Nito, eight gaps ordered by need.
+- **Landing page:** links to the portal, shows the 8 contrast values closest to the limit first instead of a 26-row table, shorter contract example, setup in two columns, themed selection, caret and scrollbar. Page metadata said fifteen components; it says twenty-six.
+
+### Fixed in Nito
+
+- DatePicker keeps its height next to other controls (0.2.1). TabPanel lines up with its tabs (0.2.1).
+
+### When Nito is 1.0
+
+1. ✅ Every documented value is a token
+2. ✅ Every component has a contract, code, stories and passing checks
+3. ✅ Rules written for people and agents
+4. ⏳ A product built with it needs no workaround: portal built, 7 gaps open
+5. ⬜ Screen reader test by a person
+6. ⬜ Checks run on every pull request
+7. ⬜ Installable from npm, with versions and a changelog
+
+### What's next
+
+1. Gaps 1 to 5 from the findings: navigation, fields that fill, text styles, layout helpers, router links.
+2. CI for `npm run check`.
+3. NVDA + VoiceOver pass over the portal: it has real tasks to follow.
+
+---
+
 ## 2026-12-23 (part 3) — Everything documented is defined; 26 components
 
 ### Done

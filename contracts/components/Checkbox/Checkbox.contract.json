@@ -18,7 +18,7 @@
     "notFor": [
       "Selecting one of several mutually exclusive options. Use RadioGroup.",
       "An on/off setting that should look like a hardware switch (preferences, notifications). Use Switch.",
-      "Multi-select from a long list. Use a Combobox with multi mode, or a list of Checkboxes wrapped in a Fieldset.",
+      "Multi-select from a long list. Use a list of Checkboxes in a <fieldset>.",
       "Marking items as done in a task list. Native semantics apply, but a dedicated TaskItem component may expose more affordances."
     ]
   },
@@ -99,7 +99,7 @@
           "description": "The visible metallic toggle. ADR 012 recipe: 9-stop gradient (chrome default, gold when checked) + ::before plate. Tick icon + indeterminate bar as SVGs inside.",
           "paints": {
             "position": "relative", "isolation": "isolate", "overflow": "hidden",
-            "inline-size": "var(--nito-checkbox-size, 20px)", "block-size": "var(--nito-checkbox-size, 20px)",
+            "inline-size": "var(--nito-checkbox-size, var(--nito-size-box-m))", "block-size": "var(--nito-checkbox-size, var(--nito-size-box-m))",
             "border-radius": "var(--nito-radius-1)",
             "background": "var(--nito-locked-metal-chrome-gradient)",
             "background-size": "220% 100%",
@@ -108,7 +108,7 @@
             "flex-shrink": "0"
           },
           "pseudo": {
-            "::before": { "part": "plate", "paints": { "inset": "var(--nito-locked-edge-medium)", "background": "var(--nito-glass-plate-medium)", "backdrop-filter": "blur(8px)", "box-shadow": "var(--nito-bevel-top), var(--nito-bevel-bottom)", "border-radius": "inherit" }}
+            "::before": { "part": "plate", "paints": { "inset": "var(--nito-locked-edge-medium)", "background": "var(--nito-glass-plate-medium)", "backdrop-filter": "blur(var(--nito-locked-blur-subtle))", "box-shadow": "var(--nito-bevel-top), var(--nito-bevel-bottom)", "border-radius": "inherit" }}
           }
         },
         "tick":  { "part": "tick",  "element": "svg", "description": "Check mark SVG. Visible only when checked and NOT mixed.", "paints": { "position": "relative", "z-index": "2", "color": "var(--nito-text-interactive)" }},
@@ -119,9 +119,9 @@
   },
 
   "bindings": {
-    "whenAxis.size=s": { "checkbox-size": "16px", "font-size": "var(--nito-type-body-sm)" },
-    "whenAxis.size=m": { "checkbox-size": "20px", "font-size": "var(--nito-type-body)" },
-    "whenAxis.size=l": { "checkbox-size": "24px", "font-size": "var(--nito-type-body-lg)" },
+    "whenAxis.size=s": { "checkbox-size": "var(--nito-size-box-s)", "font-size": "var(--nito-type-body-sm)" },
+    "whenAxis.size=m": { "checkbox-size": "var(--nito-size-box-m)", "font-size": "var(--nito-type-body)" },
+    "whenAxis.size=l": { "checkbox-size": "var(--nito-size-box-l)", "font-size": "var(--nito-type-body-lg)" },
 
     "whenAxis.variant=danger": { "box-rim-rest": "var(--nito-locked-metal-danger-gradient)", "box-rim-checked": "var(--nito-locked-metal-danger-gradient)" },
 

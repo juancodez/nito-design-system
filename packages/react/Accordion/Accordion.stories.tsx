@@ -17,5 +17,5 @@ const items = (
     <AccordionItem title="Can I export everything?">Yes. You get one archive with files, comments and invoices.</AccordionItem>
   </>
 );
-export const Default: Story = { render: () => <div style={{ inlineSize: 440 }}><Accordion>{items}</Accordion></div> };
-export const Exclusive: Story = { render: () => <div style={{ inlineSize: 440 }}><Accordion exclusive>{items}</Accordion></div> };
+export const Default: Story = { render: () => <div style={{ inlineSize: "min(440px, 100vw - 2rem)" }}><Accordion>{items}</Accordion></div> };
+export const Exclusive: Story = { render: () => <div style={{ inlineSize: "min(440px, 100vw - 2rem)" }}><Accordion exclusive>{items}</Accordion></div> };

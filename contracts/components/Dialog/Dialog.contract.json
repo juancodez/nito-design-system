@@ -31,8 +31,7 @@
       { "case": "Dialog with a disable-close option and no action", "useInstead": "Give the user a way out", "why": "Trapping users is a WCAG/UX failure." }
     ],
     "related": [
-      { "component": "Toast",    "relation": "alternative", "difference": "Toast = non-blocking; Dialog = blocking." },
-      { "component": "Popover",  "relation": "alternative", "difference": "Popover = contextual, non-modal; Dialog = modal." }
+      { "component": "Toast",    "relation": "alternative", "difference": "Toast = non-blocking; Dialog = blocking." }
     ]
   },
   "axes": { "size": { "values": ["s", "m", "l"], "default": "m" } },
@@ -87,5 +86,5 @@
     "source": "Hand-written, no deps."
   },
 
-  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":5.02,"icon":5.19},"dark":{"text":4.83,"icon":5.39}}} } }
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":5.27,"icon":5.44},"dark":{"text":4.83,"icon":5.39}}} } }
 }

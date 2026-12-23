@@ -99,7 +99,7 @@ export const AllSizes: Story = {
 
 export const FormRow: Story = {
   render: () => (
-    <div style={{ display: "flex", flexDirection: "column", gap: 16, inlineSize: 320 }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: 16, inlineSize: "min(320px, 100vw - 2rem)" }}>
       <Input iconStart={<AtIcon />} type="email" placeholder="you@example.com" aria-label="Email" required />
       <Input type="password" placeholder="••••••••" aria-label="Password" required />
     </div>

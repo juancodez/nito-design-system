@@ -1,6 +1,6 @@
 # ADR 013 — Contrast is measured on rendered pixels; tokens are generated
 
-**Status:** Accepted
+**Status:** Accepted. The 7:1 gap for body text is closed by ADR 016.
 **Date:** 2026-12-23
 
 ## Context

@@ -1,12 +1,12 @@
 {
   "$schema": "../../component.schema.json",
   "name": "DatePicker",
-  "version": "0.2.0",
+  "version": "0.2.2",
   "tier": 3,
   "_doc": "Trigger + floating calendar panel. Zero deps. Month-grid keyboard nav (WAI-ARIA 'grid' pattern lite): arrow keys move day, PageUp/Dn move month, Home/End jump to month edges. Monday-first week. Selected date paints a gold tile.",
 
   "intent": {
-    "purpose": "Pick a single calendar date. For date-ranges or time-of-day, future RangeDatePicker/TimePicker.",
+    "purpose": "Pick a single calendar date. Date ranges and time of day are not covered yet.",
     "behaviour": [
       "Click trigger → calendar panel appears below.",
       "Arrow keys move focus one day; PageUp/Down one month; Home/End jump to start/end of the visible month.",
@@ -16,9 +16,9 @@
       "Locale-aware label via Intl.DateTimeFormat; defaults to browser locale."
     ],
     "notFor": [
-      "Date ranges. Use a RangeDatePicker (future).",
-      "Time-of-day. Use TimePicker (future).",
-      "Free-text date entry. Use Input type='date' or Combobox + parsing.",
+      "Date ranges. Use a RangeDatePicker (not built yet) (future).",
+      "Time-of-day. Use Input type='time'; Nito has no TimePicker yet.",
+      "Free-text date entry. Use Input type='date' or Combobox (not built yet) + parsing.",
       "Age pickers / year-only. Use a Select with year options."
     ]
   },
@@ -29,7 +29,7 @@
       "Use type='date' Input as a fallback for mobile native pickers if you need iOS native UX."
     ],
     "donts": [
-      { "case": "DatePicker for time of day", "useInstead": "TimePicker", "why": "Separation of concerns; date and time scales are different." },
+      { "case": "DatePicker for time of day", "useInstead": "Input type='time'", "why": "Separation of concerns; date and time scales are different." },
       { "case": "DatePicker for ages/years", "useInstead": "Select year list", "why": "Scrolling 100 years in a day-grid is slow." }
     ],
     "related": [
@@ -86,7 +86,7 @@
   "a11y": {
     "role": "combobox (trigger) + dialog (panel) + grid (day grid)",
     "focus": "double-ring on trigger; DOM focus moves into the grid on open, follows the arrow keys, and returns to the trigger on close",
-    "hitArea": "trigger ≥44x44; days and month buttons 44x44 (days shrink on screens under ~350px, never below 24px)",
+    "hitArea": "trigger ≥44x44; days and month buttons 44x44 (days shrink on touch screens under 360px and mouse windows under ~380px, never below 24px)",
     "keyboard": {
       "Space/Enter/ArrowDown on trigger": "open",
       "ArrowLeft/Right": "day ±1",
@@ -114,5 +114,5 @@
     "source": "Hand-written; no deps."
   },
 
-  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":4.97,"icon":4.98},"dark":{"text":4.83,"icon":5.3}}} } }
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":5.21,"icon":5.22},"dark":{"text":4.83,"icon":5.3}}} } }
 }

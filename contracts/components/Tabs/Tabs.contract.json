@@ -1,7 +1,7 @@
 {
   "$schema": "../../component.schema.json",
   "name": "Tabs",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "tier": 3,
   "_doc": "Tabs + TabList + Tab + TabPanel composable pattern. Selected tab paints the gold metallic rectangle (first component using gold as a fill instead of a rim).",
   "intent": {
@@ -60,5 +60,5 @@
   },
   "meta": { "needsReview": ["No manual-activation mode (where Arrow moves focus but doesn't select; Space selects). Deferred."] },
 
-  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":7.95},"dark":{"text":8.3}}} } }
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":8.34},"dark":{"text":8.3}}} } }
 }

@@ -46,7 +46,7 @@ packages/                    PLATFORM IMPLEMENTATIONS
 apps/
   storybook/                 CSF3 + a11y addon + designs addon
   www/                       landing page (Vite); reads contracts and tokens directly
-  react-sandbox/             planned, empty
+  react-sandbox/             client portal: a whole product built only with Nito, used as a test
 docs/
   design/                    design records (principles, not values)
   ADR/                       Architecture Decision Records (numeric, never deleted)
@@ -89,6 +89,8 @@ references/                  research + 7 reference repos (do not modify)
 | Write a token | `tokens/primitives.json` + `tokens/semantic.json`, then `npm run tokens` ([ADR 013](./docs/ADR/013-measured-contrast-and-token-pipeline.md)) |
 | Understand an architectural decision | [`docs/ADR/`](./docs/ADR/) — index by number |
 | Change the website | `apps/www/src/`, then `npm run check:www` with `npm run www` running |
+| Change the client portal | `apps/react-sandbox/src/`, then `npm run check:portal` with `npm run portal` running |
+| See what Nito is missing | [`docs/test-site-findings.md`](./docs/test-site-findings.md) |
 | See where decisions come from | [`references/Patterns-of-DS-and-References.md`](./references/Patterns-of-DS-and-References.md) |
 | Catalog of patterns from references | [`references/Patterns-Design-Systems.md`](./references/Patterns-Design-Systems.md) |
 | Start a new DS from scratch (fork) | [`discovery-framework/README.md`](./discovery-framework/README.md) |
@@ -120,10 +122,12 @@ references/                  research + 7 reference repos (do not modify)
 
 > **MANDATORY — Every component is "done" only when `npm run check` passes.**
 > Storybook must be running (`npm run storybook`). Every browser check takes a story-id filter, e.g. `npm run check:a11y -- select`.
-> 1. `check:contracts` — the contract validates, the code matches it, no undefined tokens or raw values.
+> 1. `check:contracts` — the contract validates, the code matches it both ways, no undefined tokens or raw values, and `CHANGELOG.md` starts at its version.
 > 2. `check:a11y` — **0 WCAG violations**. Its `color-contrast` "needs review" is expected on glass; step 3 decides those. Any other `incomplete` goes into `meta.needsReview` with a plan.
-> 3. `check:contrast` — worst rendered pixel ≥ 4.5:1 text, 3:1 icons. Record it with `npm run check:contrast -- --write` (all stories), which updates `$extensions.nito.a11y`.
+> 3. `check:contrast` — worst rendered pixel ≥ 7:1 for text people read, 4.5:1 for text on controls, 3:1 for icons. `check:contrast:reduced` repeats it with reduced transparency. Record it with `npm run check:contrast -- --write` (all stories), which updates `$extensions.nito.a11y`.
 > 4. `check:behavior` — add a test there for any keyboard or focus behavior you add.
+> 5. `check:layout` — 44px touch targets, no sideways scroll at 1440, 1024, 768 and 320px, nothing cut off with wide text spacing.
+> 6. `check:system` — the apps use Nito's components and tokens, not their own.
 >
 > A component that renders beautifully but has unmeasured contrast is **not done**. axe catches the easy things; the glass+metallic identity sits on top of the hard ones.
 

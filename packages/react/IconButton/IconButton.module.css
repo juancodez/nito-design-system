@@ -127,6 +127,12 @@
   transform: translate(-50%, -50%);
 }
 
+/* Touch: neighbours cannot share an extended target, so the square itself grows. */
+@media (pointer: coarse) {
+  .root[data-size="xs"],
+  .root[data-size="s"] { inline-size: var(--nito-space-touch-target); block-size: var(--nito-space-touch-target); }
+}
+
 /* ---- VARIANT — intent picks the metal, hierarchy picks how much of it ----
  * brand keeps the default metal (ADR 007: Nito has no brand color). */
 .root[data-variant="success"]:not([data-hierarchy="tertiary"], :disabled) { background-image: var(--nito-locked-metal-success-gradient); }

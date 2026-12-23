@@ -2,6 +2,9 @@
 :root { --www-display: clamp(var(--nito-type-heading-lg), 1.3rem + 2.6vw, var(--nito-type-display)); }
 
 * { box-sizing: border-box; }
+/* What the browser draws belongs to the palette too. */
+:root { accent-color: var(--nito-text-accent); caret-color: var(--nito-text-accent); scrollbar-color: var(--nito-text-dim) transparent; }
+::selection { background: var(--nito-text-accent); color: var(--nito-bg-canvas); }
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; background: var(--nito-bg-canvas); }
 body {
   margin: 0;
@@ -11,13 +14,14 @@ body {
   font-size: var(--nito-type-body-lg);
   line-height: var(--nito-type-leading-body);
   -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
 }
 h1, h2, h3, p { margin: 0; }
 h1, h2 { font-size: var(--www-display); font-weight: var(--nito-type-weight-600); line-height: var(--nito-type-leading-display); letter-spacing: -0.02em; text-wrap: balance; }
 h3 { font-size: var(--nito-type-heading-sm); font-weight: var(--nito-type-weight-600); line-height: var(--nito-type-leading-heading-sm); }
 p { color: var(--nito-text-dim); text-wrap: pretty; }
 a { color: var(--nito-text-interactive); text-underline-offset: 0.2em; text-decoration-color: var(--nito-text-accent); text-decoration-thickness: 1px; }
-a:hover { text-decoration-thickness: 2px; }
+a:hover { text-decoration-thickness: 0.125em; }
 a:focus-visible, .code:focus-visible {
   outline: var(--nito-focus-width) solid var(--nito-focus-chrome-inner);
   outline-offset: var(--nito-focus-offset);
@@ -42,9 +46,6 @@ a:focus-visible, .code:focus-visible {
 .brand { justify-self: start; font-size: var(--nito-type-heading-sm); font-weight: var(--nito-type-weight-600); }
 .header-end { justify-self: end; display: flex; align-items: center; gap: var(--nito-space-5); }
 
-/* Controls fill their panel. */
-.panel { --nito-input-inline-size: 100%; --nito-select-inline-size: 100%; --nito-datepicker-inline-size: 100%; }
-
 .nowrap { white-space: nowrap; }
 .stack { display: flex; flex-direction: column; gap: var(--nito-space-4); }
 .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: var(--nito-space-4); }
@@ -66,6 +67,7 @@ a:focus-visible, .code:focus-visible {
   padding: clamp(2rem, 7vh, 5rem) var(--nito-layout-gutter) 0;
 }
 .hero-copy { grid-column: 2; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.hero-copy .actions { justify-content: center; }
 .hero-copy .lede { max-inline-size: var(--nito-layout-measure); margin-block: var(--nito-space-5) var(--nito-space-6); }
 .hero-side { grid-row: 1; inline-size: 18.5rem; align-self: end; }
 .hero-left { grid-column: 1; justify-self: start; transform: translateY(5rem); }
@@ -102,7 +104,16 @@ a:focus-visible, .code:focus-visible {
 .measured .section-head { position: sticky; inset-block-start: 6rem; margin: 0; }
 .agents .section-head { margin: 0; }
 
-.start-body { padding: var(--nito-layout-gutter); display: grid; gap: var(--nito-space-5); }
+.start-body { padding: var(--nito-layout-gutter); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--nito-layout-group); align-items: center; }
+.start-body .actions { gap: var(--nito-space-5); }
+
+.proof { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--nito-layout-group); align-items: center; }
+.proof .section-head { margin: 0; }
+.proof .section-head p:last-child { margin-block-start: var(--nito-space-2); }
+/* Runs off the page edge on wide screens: a window onto the product, not a picture in a box. */
+.proof-shot { display: block; margin-inline-end: min(0px, (var(--nito-layout-content) + 2 * var(--nito-layout-gutter) - 100vw) / 2 - var(--nito-layout-gutter) + 1rem); }
+.proof-shot img { display: block; inline-size: 100%; block-size: auto; border: 1px solid var(--nito-hairline); border-radius: var(--nito-radius-3); box-shadow: var(--nito-shadow-panel); }
+[data-theme="light"] .on-dark, [data-theme="dark"] .on-light { display: none !important; }
 .start p { max-inline-size: var(--nito-layout-measure); }
 
 .footer {
@@ -123,7 +134,7 @@ a:focus-visible, .code:focus-visible {
 @media (max-width: 56rem) {
   .header { grid-template-columns: 1fr auto; }
   .header nav { display: none; }
-  .tune, .measured, .agents { grid-template-columns: minmax(0, 1fr); }
+  .tune, .measured, .agents, .proof, .start-body { grid-template-columns: minmax(0, 1fr); }
   .measured .section-head { position: static; }
 }
 @media (max-width: 40rem) {

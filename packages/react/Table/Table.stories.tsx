@@ -25,7 +25,7 @@ const StatusBadge = ({ s }: { s: Invoice["status"] }) => <Badge size="s" variant
 
 export const Default: Story = {
   render: () => (
-    <div style={{ padding: 20, inlineSize: 900 }}>
+    <div style={{ padding: 20, boxSizing: "border-box", inlineSize: "min(900px, 100vw - 2rem)" }}>
       <Table
         aria-label="Invoices"
         rowKey={(r) => r.id}
@@ -44,7 +44,7 @@ export const Default: Story = {
 
 export const WithCaption: Story = {
   render: () => (
-    <div style={{ padding: 20, inlineSize: 900 }}>
+    <div style={{ padding: 20, boxSizing: "border-box", inlineSize: "min(900px, 100vw - 2rem)" }}>
       <Table
         aria-label="Invoices (Dec 2026)"
         caption="Invoices — December 2026 · 5 rows"
@@ -63,7 +63,7 @@ export const WithCaption: Story = {
 
 export const Clickable: Story = {
   render: () => (
-    <div style={{ padding: 20, inlineSize: 700 }}>
+    <div style={{ padding: 20, boxSizing: "border-box", inlineSize: "min(700px, 100vw - 2rem)" }}>
       <Table
         aria-label="Clickable rows"
         rowKey={(r) => r.id}
@@ -81,7 +81,7 @@ export const Clickable: Story = {
 
 export const Small: Story = {
   render: () => (
-    <div style={{ padding: 20, inlineSize: 700 }}>
+    <div style={{ padding: 20, boxSizing: "border-box", inlineSize: "min(700px, 100vw - 2rem)" }}>
       <Table
         aria-label="Compact"
         size="s"
@@ -99,7 +99,7 @@ export const Small: Story = {
 
 export const Empty: Story = {
   render: () => (
-    <div style={{ padding: 20, inlineSize: 700 }}>
+    <div style={{ padding: 20, boxSizing: "border-box", inlineSize: "min(700px, 100vw - 2rem)" }}>
       <Table
         aria-label="No invoices"
         rowKey={(r: any) => r.id}
@@ -119,7 +119,7 @@ export const OverImage: Story = {
   globals: { theme: "dark" }, // a dark image needs dark-theme ink for text outside the glass
   parameters: { backgrounds: { default: "image-backdrop" } },
   render: () => (
-    <div style={{ padding: 20, inlineSize: 700 }}>
+    <div style={{ padding: 20, boxSizing: "border-box", inlineSize: "min(700px, 100vw - 2rem)" }}>
       <Table
         aria-label="Over image"
         rowKey={(r) => r.id}
@@ -136,7 +136,7 @@ export const OverImage: Story = {
 
 export const StickyScroll: Story = {
   render: () => (
-    <div style={{ inlineSize: 420, ["--nito-table-max-block-size" as string]: "220px" }}>
+    <div style={{ inlineSize: "min(420px, 100vw - 2rem)", ["--nito-table-max-block-size" as string]: "220px" }}>
       <Table
         aria-label="Log entries"
         stickyHeader

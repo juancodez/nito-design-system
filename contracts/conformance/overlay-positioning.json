@@ -2,11 +2,11 @@
   "_doc": "Positioning contract for a panel anchored to a trigger (Select, DatePicker). Implemented by packages/react/internal/useAnchoredPanel.ts.",
   "default": "below the trigger, aligned to its inline start",
   "flip": "above the trigger when the panel does not fit below AND there is more room above",
+  "shift": "sideways, just enough to stay 16px inside the screen",
   "measured": "once, on open",
   "reflects": "data-placement='top' | 'bottom' on the root while open",
   "notCovered": [
     "following the anchor while the page scrolls",
-    "inline-axis collision",
     "escaping an ancestor with overflow: hidden"
   ]
 }

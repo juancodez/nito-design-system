@@ -7,6 +7,7 @@
   position: relative;
   display: inline-block;
   inline-size: var(--nito-select-inline-size, var(--nito-size-field));
+  max-inline-size: 100%;
   font-family: var(--nito-type-family-sans);
 }
 
@@ -176,6 +177,11 @@
 .checkmark {
   color: var(--nito-text-accent);
   flex-shrink: 0;
+}
+
+/* Touch: full 44px options without loosening the list for mouse users */
+@media (pointer: coarse) {
+  .option { min-block-size: var(--nito-space-touch-target); box-sizing: border-box; }
 }
 
 /* Panel open animation */

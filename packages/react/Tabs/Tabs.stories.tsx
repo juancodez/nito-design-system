@@ -12,7 +12,7 @@ type Story = StoryObj<typeof Tabs>;
 
 export const Default: Story = {
   render: () => (
-    <div style={{ inlineSize: 500 }}>
+    <div style={{ inlineSize: "min(500px, 100vw - 2rem)" }}>
       <Tabs defaultValue="account">
         <TabList aria-label="Settings">
           <Tab value="account">Account</Tab>
@@ -31,7 +31,7 @@ export const Default: Story = {
 
 export const Vertical: Story = {
   render: () => (
-    <div style={{ inlineSize: 600 }}>
+    <div style={{ inlineSize: "min(600px, 100vw - 2rem)" }}>
       <Tabs defaultValue="profile" orientation="vertical">
         <TabList aria-label="User">
           <Tab value="profile">Profile</Tab>

@@ -16,7 +16,7 @@
     "notFor": [
       "Independent on/off. Use Checkbox.",
       "On/off setting (preferences). Use Switch.",
-      "Long lists of options. Use Select or Combobox."
+      "Long lists of options. Use Select or Combobox (not built yet)."
     ]
   },
 
@@ -29,7 +29,7 @@
     "donts": [
       { "case": "Radio outside RadioGroup", "useInstead": "Wrap in RadioGroup", "why": "Native radios need a shared name attribute to coordinate selection. RadioGroup provides it + the roving-tabindex behavior." },
       { "case": "Radio for binary on/off", "useInstead": "Switch or Checkbox", "why": "A 2-option radio is always clearer as a Switch (settings) or Checkbox (consent)." },
-      { "case": "More than ~7 radio options", "useInstead": "Select or Combobox", "why": "Long radio groups hide options below the fold; Select is scannable." }
+      { "case": "More than ~7 radio options", "useInstead": "Select or Combobox (not built yet)", "why": "Long radio groups hide options below the fold; Select is scannable." }
     ],
     "related": [
       { "component": "RadioGroup", "relation": "contained-by", "difference": "RadioGroup owns name + value + change handler; Radio renders one option." },
@@ -75,7 +75,7 @@
       "paints": { "display": "inline-flex", "align-items": "center", "gap": "var(--nito-space-2)", "cursor": "pointer" },
       "parts": {
         "input": { "part": "input", "element": "input[type=radio]", "paints": { "position": "absolute", "clip-path": "inset(50%)" }},
-        "box":   { "part": "box",   "element": "span", "description": "Circle with metallic rim + plate. Shares Checkbox's box recipe, round-cornered to 50%.", "paints": { "inline-size": "20px", "block-size": "20px", "border-radius": "50%" }},
+        "box":   { "part": "box",   "element": "span", "description": "Circle with metallic rim + plate. Shares Checkbox's box recipe, round-cornered to 50%.", "paints": { "inline-size": "var(--nito-size-box-m)", "block-size": "var(--nito-size-box-m)", "border-radius": "50%" }},
         "dot":   { "part": "dot",   "element": "span", "description": "Inner solid circle, shown only when checked.", "paints": { "background": "var(--nito-text-interactive)", "border-radius": "50%" }},
         "label": { "part": "label", "element": "span", "paints": {} }
       }

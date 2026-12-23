@@ -51,9 +51,9 @@ The pattern: body copy holds at 1.5, heading sizes compress progressively toward
 | Principle | Target | How to check |
 |---|---|---|
 | DR1 | Outfit loaded in document | font-loading test |
-| DR2 | weight ≥ 500 over glass | audit-tokens: `font-weight < 500` + `background: glass.*` fails |
+| DR2 | weight ≥ 500 over glass | Review |
 | DR3 | contrast ≥ 7:1 body (AAA), 4.5:1 accent (AA) measured vs glass surface | `scripts/contrast-pairs.mjs` |
-| DR4 | all font sizes from the 11-step scale | audit-tokens |
+| DR4 | all font sizes from the 11-step scale | `check:contracts` |
 | DR5 | ≤ 4 distinct sizes per Storybook story | Storybook lint |
 | DR6 | one `font-family` in `tokens/primitives.json → font.family` | schema check |
 | DR7 | 4 weight tokens ship, no more | schema check |

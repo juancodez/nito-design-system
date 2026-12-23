@@ -4,7 +4,7 @@
  *  Usage: npm run check:a11y [-- <story id substring>]   Needs Storybook running. */
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { launch, listStories, openStory, pool, states, THEMES } from "./lib/storybook.mjs";
+import { launch, listStories, openStory, pool, reloaded, states, THEMES } from "./lib/storybook.mjs";
 
 const axeSource = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
 const stories = await listStories();
@@ -16,7 +16,8 @@ let audits = 0;
 await pool(
   browser,
   stories.flatMap((s) => THEMES.map((theme) => ({ id: s.id, theme }))),
-  async (page, { id, theme }) => {
+  async (page, job) => {
+    const { id, theme } = job;
     try {
       await openStory(page, id, theme);
       await page.evaluate(axeSource);
@@ -39,6 +40,7 @@ await pool(
         for (const i of result.incomplete) (incomplete[i.id] ??= new Set()).add(id);
       }
     } catch (e) {
+      if (reloaded(job, e)) throw e;
       failures.push(`${id} [${theme}] could not be audited: ${e.message.split("\n")[0]}`);
     }
   },

@@ -11,8 +11,8 @@ const meta: Meta<typeof Divider> = {
 export default meta;
 type Story = StoryObj<typeof Divider>;
 
-export const Horizontal: Story = { render: () => <div style={{ inlineSize: 320, display: "grid", gap: 16 }}><span>Billing address</span><Divider /><span>Delivery address</span></div> };
+export const Horizontal: Story = { render: () => <div style={{ inlineSize: "min(320px, 100vw - 2rem)", display: "grid", gap: 16 }}><span>Billing address</span><Divider /><span>Delivery address</span></div> };
 export const WithLabel: Story = {
-  render: () => <div style={{ inlineSize: 320, display: "grid", gap: 16 }}><Button fullWidth>Continue with email</Button><Divider label="or" /><Button hierarchy="secondary" fullWidth>Use a passkey</Button></div>,
+  render: () => <div style={{ inlineSize: "min(320px, 100vw - 2rem)", display: "grid", gap: 16 }}><Button fullWidth>Continue with email</Button><Divider label="or" /><Button hierarchy="secondary" fullWidth>Use a passkey</Button></div>,
 };
 export const Vertical: Story = { render: () => <div style={{ display: "flex", gap: 16 }}><span>12 files</span><Divider orientation="vertical" /><span>48 MB</span></div> };

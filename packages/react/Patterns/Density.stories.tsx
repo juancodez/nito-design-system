@@ -14,7 +14,7 @@ export default meta;
 
 export const Presets: StoryObj = {
   render: () => (
-    <div style={{ display: "flex", gap: 24, alignItems: "flex-start" }}>
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 24, alignItems: "flex-start" }}>
       {["compact", "default", "spacious"].map((density) => (
         <div key={density} data-density={density}>
           <Card title={density[0].toUpperCase() + density.slice(1)} footer={<Button hierarchy="secondary" size="s">Send</Button>}>

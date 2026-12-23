@@ -86,14 +86,14 @@ export const Loading: Story = {
 
 export const FullWidth: Story = {
   args: { fullWidth: true },
-  decorators: [(Story) => <div style={{ width: 400 }}><Story /></div>],
+  decorators: [(Story) => <div style={{ width: "min(400px, 100vw - 2rem)" }}><Story /></div>],
 };
 
 // --- matrix for visual audit ---------------------------------------------
 
 export const AllHierarchies: Story = {
   render: () => (
-    <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
       <Button hierarchy="tertiary">Back</Button>
       <Button hierarchy="secondary">Cancel</Button>
       <Button hierarchy="primary">Save changes</Button>
@@ -106,7 +106,7 @@ export const AllHierarchies: Story = {
 
 export const AllSizes: Story = {
   render: () => (
-    <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
       <Button size="s">Small</Button>
       <Button size="m">Medium</Button>
       <Button size="l">Large</Button>
@@ -121,7 +121,7 @@ export const OverImage: Story = {
     docs: { description: { story: "Glass surfaces must hold identity over image backdrops — check the metallic edge is still readable." } },
   },
   render: () => (
-    <div style={{ display: "flex", gap: 12 }}>
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
       <Button hierarchy="tertiary">Back</Button>
       <Button hierarchy="secondary">Cancel</Button>
       <Button hierarchy="primary">Save changes</Button>
@@ -131,7 +131,7 @@ export const OverImage: Story = {
 
 export const VariantMatrix: Story = {
   render: () => (
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(3, max-content)", gap: 12 }}>
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(3, max-content)", gap: 12, maxInlineSize: "calc(100vw - 2rem)", overflowX: "auto" }}>
       {(["success", "warning", "danger"] as const).flatMap((variant) =>
         (["primary", "secondary", "tertiary"] as const).map((hierarchy) => (
           <Button key={variant + hierarchy} variant={variant} hierarchy={hierarchy}>{`${variant} ${hierarchy}`}</Button>
