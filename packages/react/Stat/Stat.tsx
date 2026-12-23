@@ -8,6 +8,7 @@ export interface StatProps extends Omit<HTMLAttributes<HTMLDivElement>, "childre
   detail?: ReactNode;
 }
 
+/** One number worth seeing first, with its name. */
 export const Stat = forwardRef<HTMLDivElement, StatProps>(function Stat({ label, value, detail, className, ...rest }, ref) {
   return (
     <div ref={ref} {...rest} data-part="root" className={cx(styles.root, className)}>

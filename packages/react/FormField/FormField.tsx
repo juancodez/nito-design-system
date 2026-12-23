@@ -9,11 +9,17 @@ import {
 import styles from "./FormField.module.css";
 
 export interface FormFieldProps {
+  /** Name of the field. */
   label: ReactNode;
+  /** Help that is always visible. */
   hint?: ReactNode;
+  /** What is wrong and how to fix it. Marks the field invalid. */
   error?: ReactNode;
+  /** Has to be filled in. FormField sets it. */
   required?: boolean;
+  /** Says that the field may stay empty. */
   optional?: boolean;
+  /** Exactly one child — the form control. */
   children: ReactNode;
   id?: string;
   className?: string;

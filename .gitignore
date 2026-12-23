@@ -26,7 +26,8 @@ references/*/
 !references/thedesignsystem-guide/
 
 # Agent runtime artifacts
-.claude/
+.claude/*
+!.claude/skills/
 .ai/local/
 
 # Figma temp files

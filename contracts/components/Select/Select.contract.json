@@ -61,9 +61,9 @@
     "onChange":     { "type": "function", "description": "Fires with (nextValue, option, event) when a selection is committed." },
     "options":      { "type": "node", "description": "Array of { value: string, label: string, disabled?: boolean }" },
     "placeholder":  { "type": "string", "default": "Select…", "description": "Shown when no option is selected." },
-    "disabled":     { "type": "boolean", "default": false },
+    "disabled":     { "description": "Cannot be used, and looks it.", "type": "boolean", "default": false },
     "invalid":      { "type": "boolean", "default": false, "description": "aria-invalid=true; triggers danger metal." },
-    "required":     { "type": "boolean", "default": false }
+    "required":     { "description": "Has to be filled in. FormField sets it.", "type": "boolean", "default": false }
   },
 
   "states": {

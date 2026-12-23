@@ -3,12 +3,16 @@ import { cx } from "../internal/cx";
 import styles from "./Badge.module.css";
 
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
+  /** What it means, which sets the color. Separate from hierarchy. */
   variant?: "neutral" | "success" | "warning" | "danger";
+  /** Physical size. */
   size?: "s" | "m";
+  /** Decorative. */
   icon?: ReactNode;
   children: ReactNode;
 }
 
+/** Names the state of the thing next to it: paid, overdue, draft. */
 export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
   { variant = "neutral", size = "m", icon, children, className, ...rest },
   ref,

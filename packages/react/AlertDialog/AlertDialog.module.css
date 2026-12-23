@@ -1,0 +1,5 @@
+/* Nito AlertDialog. Contract: contracts/components/AlertDialog/AlertDialog.contract.json. Backdrop and panel are Dialog's. */
+
+.text { display: grid; gap: calc(var(--nito-space-2) * var(--nito-density)); padding: calc(var(--nito-space-5) * var(--nito-density)) calc(var(--nito-space-4) * var(--nito-density)); }
+.description { margin: 0; color: var(--nito-text-dim); font-size: var(--nito-type-body); line-height: var(--nito-type-leading-body); }
+.footer { flex-wrap: wrap; }

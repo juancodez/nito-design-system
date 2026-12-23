@@ -34,10 +34,12 @@
   "axes": {},
   "props": {
     "copyLabel": {
+      "description": "Text of the copy button.",
       "type": "string",
       "default": "Copy"
     },
     "copiedLabel": {
+      "description": "What the button says after copying.",
       "type": "string",
       "default": "Copied"
     }

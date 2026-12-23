@@ -27,6 +27,7 @@
       }
     ],
     "related": [
+      {"component": "NumberInput", "relation": "similar", "difference": "For an exact number."},
       {
         "component": "Progress",
         "relation": "similar",
@@ -45,14 +46,17 @@
       "description": "(value) => void"
     },
     "min": {
+      "description": "Lowest value.",
       "type": "number",
       "default": 0
     },
     "max": {
+      "description": "Highest value.",
       "type": "number",
       "default": 100
     },
     "step": {
+      "description": "Size of one step.",
       "type": "number",
       "default": 1
     },
@@ -61,10 +65,12 @@
       "description": "(value) => string. Also sets aria-valuetext."
     },
     "disabled": {
+      "description": "Cannot be used, and looks it.",
       "type": "boolean",
       "default": false
     },
     "invalid": {
+      "description": "Failed validation. FormField sets it with its error.",
       "type": "boolean",
       "default": false
     }

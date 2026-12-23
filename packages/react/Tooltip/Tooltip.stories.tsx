@@ -12,7 +12,7 @@ const meta: Meta<typeof Tooltip> = {
 export default meta;
 type Story = StoryObj<typeof Tooltip>;
 
-export const Default: Story = { render: () => <Tooltip label="Edit project"><IconButton aria-label="Edit project" icon={icons.edit} /></Tooltip> };
+export const Default: Story = { args: { label: "Edit project", children: <IconButton aria-label="Edit project" icon={icons.edit} /> } };
 export const Sides: Story = {
   render: () => (
     <div style={{ display: "flex", flexWrap: "wrap", gap: 16 }}>

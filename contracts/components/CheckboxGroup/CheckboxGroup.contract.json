@@ -70,10 +70,12 @@
       "description": "(values) => void"
     },
     "disabled": {
+      "description": "Cannot be used, and looks it.",
       "type": "boolean",
       "default": false
     },
     "invalid": {
+      "description": "Failed validation. FormField sets it with its error.",
       "type": "boolean",
       "default": false
     },

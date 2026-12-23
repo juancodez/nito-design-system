@@ -5,16 +5,21 @@ import shared from "../internal/shared.module.css";
 import styles from "./Card.module.css";
 
 export interface CardProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
+  /** Heading of the card. */
   title?: ReactNode;
   /** Match the surrounding document outline. */
   headingLevel?: 2 | 3 | 4 | 5 | 6;
+  /** One line under the title. */
   description?: ReactNode;
+  /** Edge-to-edge image or illustration on top. Give an <img> its own alt. */
   media?: ReactNode;
   /** Makes the whole card a link, through its title. */
   href?: string;
+  /** Actions, primary last. */
   footer?: ReactNode;
 }
 
+/** Groups the content and actions of one thing, so several things can sit side by side and still be told apart. */
 export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
   { title, headingLevel = 3, description, media, href, footer, children, className, ...rest },
   ref,

@@ -3,14 +3,20 @@ import { cx } from "../internal/cx";
 import styles from "./FilterChip.module.css";
 
 export interface FilterChipProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "onChange" | "onClick"> {
+  /** Controlled state. */
   pressed?: boolean;
+  /** On to begin with. */
   defaultPressed?: boolean;
+  /** (pressed) => void */
   onChange?: (pressed: boolean) => void;
+  /** How many results the filter has. */
   count?: number;
+  /** Physical size. */
   size?: "s" | "m";
   children: ReactNode;
 }
 
+/** Turns one filter of a list on or off. */
 export const FilterChip = forwardRef<HTMLButtonElement, FilterChipProps>(function FilterChip(
   { pressed, defaultPressed = false, onChange, count, size = "m", children, className, ...rest },
   ref,

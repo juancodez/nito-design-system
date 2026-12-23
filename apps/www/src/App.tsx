@@ -1,10 +1,12 @@
-import { useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import {
-  Accordion, AccordionItem, Avatar, Badge, Button, Card, Checkbox, CodeBlock, Combobox, DatePicker, Dialog, Divider, EmptyState,
-  FilterChip, FormField, IconButton, Input, Link, Menu, MenuItem, MenuSeparator, Progress, Radio, RadioGroup, SegmentedControl, Select,
-  Slider, Stack, Switch, Tab, Table, TabList, TabPanel, Tabs, Tag, ToastProvider, Tooltip, useToast, type CardProps,
+  Accordion, AccordionItem, AlertDialog, AvatarGroup, Badge, Button, Card, Checkbox, CodeBlock, Combobox, CommandPalette, DatePicker,
+  DateRangePicker, Divider, EmptyState, FileInput, FilterChip, FormField, IconButton, Input, Link, Menu, MenuItem, MenuSeparator, MultiSelect, Progress, Radio, RadioGroup, SegmentedControl, Select,
+  Slider, Stack, Switch, Tab, Table, TabList, TabPanel, Tabs, Tag, ToastProvider, ToggleButton, Toolbar, ToolbarSeparator, Tooltip, Tree, useToast,
+  type CardProps, type Command,
 } from "@nito/react";
 import buttonContract from "../../../contracts/components/Button/Button.contract.json";
+import otherNames from "../../../contracts/other-names.json";
 import { LiquidMark } from "./LiquidMark";
 
 const REPO = "https://github.com/juancodez/nito-design-system";
@@ -43,7 +45,41 @@ const Icon = ({ d }: { d: string }) => (
 const SUN = "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4";
 const MOON = "M20.9 13.5A9 9 0 1 1 10.5 3.1a7 7 0 0 0 10.4 10.4z";
 const SEARCH = "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M21 21l-5-5";
+const FOLDER = "M3 6h6l2 2h10v11H3z";
+const EDIT = "M4 20h4L19 9l-4-4L4 16zM13 7l4 4";
+const TRASH = "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13";
+const GRID = "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z";
+const LIST = "M4 6h16M4 12h16M4 18h16";
 const INBOX = "M3 13h5l1.5 3h5L16 13h5M3 13l3-8h12l3 8v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z";
+
+/* ---- Find: every component, one shortcut away ---- */
+
+const go = (href: string) => () => window.location.assign(href);
+
+function Find() {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setOpen(true);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+  const commands: Command[] = [
+    ...contracts.map((c) => ({ id: c.name, label: c.name, group: "Components", keywords: [c.intent.purpose, ...Object.entries(otherNames.components).filter(([, nito]) => nito === c.name).map(([other]) => other)].join(" "), onSelect: go(docsFor(c.name)) })),
+    { id: "portal", label: "Open the client portal", group: "Elsewhere", onSelect: go(PORTAL) },
+    { id: "repo", label: "Open GitHub", group: "Elsewhere", onSelect: go(REPO) },
+  ];
+  return (
+    <>
+      <IconButton size="s" hierarchy="tertiary" aria-label="Find a component" aria-keyshortcuts="Control+K Meta+K" icon={<Icon d={SEARCH} />} onPress={() => setOpen(true)} />
+      <CommandPalette open={open} onOpenChange={setOpen} commands={commands} label="Find a component" placeholder="Find a component" emptyLabel="Nito has no component for that" />
+    </>
+  );
+}
 
 /* ---- Header ---- */
 
@@ -61,7 +97,8 @@ function Header() {
       </nav>
       <div className="header-end">
         <a className="header-link" href={STORYBOOK}>Storybook</a>
-        <a className="header-link" href={REPO}>GitHub</a>
+        <a className="header-link header-repo" href={REPO}>GitHub</a>
+        <Find />
         <IconButton
           size="s"
           hierarchy="tertiary"
@@ -177,6 +214,13 @@ const INVOICES = [
 
 const CITIES = ["Barcelona", "Bogotá", "Hamburg", "København", "Lima", "Málaga", "Zürich"].map((label) => ({ value: label, label }));
 
+const SERVICES = ["Branding", "Illustration", "Print", "Signage", "Web"].map((label) => ({ value: label.toLowerCase(), label }));
+
+const FILES = [
+  { id: "drawings", label: "Drawings", icon: <Icon d={FOLDER} />, children: [{ id: "facade", label: "Facade.pdf" }, { id: "plan", label: "Floor plan.pdf" }] },
+  { id: "invoices", label: "Invoices", icon: <Icon d={FOLDER} />, children: [{ id: "inv1042", label: "1042.pdf" }] },
+];
+
 function Pieces() {
   const { toast } = useToast();
   const [asking, setAsking] = useState(false);
@@ -192,6 +236,7 @@ function Pieces() {
           <Tab value="data">Data</Tab>
           <Tab value="content">Content</Tab>
           <Tab value="choices">Choices</Tab>
+          <Tab value="files">Files</Tab>
           <Tab value="feedback">Feedback</Tab>
           <Tab value="actions">Actions</Tab>
           <Tab value="empty">Empty states</Tab>
@@ -219,7 +264,7 @@ function Pieces() {
               <div className="stack">
                 <Progress label="Drawings approved" value={7} max={9} valueText="7 of 9" />
                 <Divider />
-                <div className="person"><Avatar decorative size="s" name="Inés Marín" />Inés Marín</div>
+                <AvatarGroup aria-label="People on this project" size="s" people={["Inés Marín", "Tomás Vidal", "Yuki Mori", "Lena Vogt", "Omar Said", "Ruth Klein"].map((name) => ({ name }))} />
                 <div className="tags">{tags.map((t) => <Tag key={t} onRemove={() => setTags(tags.filter((x) => x !== t))}>{t}</Tag>)}</div>
               </div>
             </Card>
@@ -234,15 +279,32 @@ function Pieces() {
           <div className="piece piece-content">
             <Stack gap={5}>
               <FormField label="City" hint="Accents are optional."><Combobox options={CITIES} placeholder="Type to search" /></FormField>
+              <FormField label="Services" hint="As many as you need."><MultiSelect options={SERVICES} defaultValue={["branding"]} /></FormField>
               <FormField label="Budget"><Slider defaultValue={4000} min={500} max={12000} step={500} formatValue={(n) => `€${n.toLocaleString("en")}`} /></FormField>
             </Stack>
             <Stack gap={5}>
               <FormField label="View"><SegmentedControl options={[{ value: "week", label: "Week" }, { value: "month", label: "Month" }, { value: "year", label: "Year" }]} defaultValue="month" /></FormField>
+              <FormField label="Away"><DateRangePicker /></FormField>
               <Stack orientation="horizontal" gap={2} wrap role="group" aria-label="Status">
                 <FilterChip defaultPressed count={4}>In progress</FilterChip>
                 <FilterChip count={9}>Done</FilterChip>
               </Stack>
             </Stack>
+          </div>
+        </TabPanel>
+        <TabPanel value="files">
+          <div className="piece piece-content">
+            <Stack gap={4}>
+              <Toolbar aria-label="Files">
+                <ToggleButton aria-label="Show as grid" icon={<Icon d={GRID} />} />
+                <ToggleButton aria-label="Show as list" icon={<Icon d={LIST} />} defaultPressed />
+                <ToolbarSeparator />
+                <IconButton aria-label="Rename" icon={<Icon d={EDIT} />} onPress={() => toast({ title: "File renamed" })} />
+                <IconButton aria-label="Delete" icon={<Icon d={TRASH} />} onPress={() => toast({ title: "File deleted" })} />
+              </Toolbar>
+              <Tree aria-label="Project files" items={FILES} defaultExpanded={["drawings"]} defaultSelected="facade" />
+            </Stack>
+            <FormField label="Signed contract"><FileInput accept=".pdf" maxSize={5_000_000} hint="PDF, up to 5 MB. It stays in your browser." /></FormField>
           </div>
         </TabPanel>
         <TabPanel value="feedback">
@@ -274,17 +336,15 @@ function Pieces() {
           </div>
         </TabPanel>
       </Tabs>
-      <Dialog
+      <AlertDialog
         open={asking}
         onOpenChange={setAsking}
         title="Delete invoice 1042?"
         description="Harbour won't be able to open it any more."
-        footer={
-          <>
-            <Button hierarchy="secondary" onPress={() => setAsking(false)}>Keep it</Button>
-            <Button variant="danger" onPress={() => { setAsking(false); toast({ title: "Invoice 1042 deleted" }); }}>Delete invoice</Button>
-          </>
-        }
+        cancelLabel="Keep it"
+        confirmLabel="Delete invoice"
+        variant="danger"
+        onConfirm={() => { setAsking(false); toast({ title: "Invoice 1042 deleted" }); }}
       />
     </section>
   );
@@ -313,6 +373,7 @@ function Proof() {
 type Ratios = { text?: number; icon?: number };
 interface Contract {
   name: string;
+  intent: { purpose: string };
   $extensions?: { nito?: { a11y?: { measured: string; worstContrast: { dark: Ratios; light: Ratios } } } };
 }
 const contracts = Object.values(
@@ -388,6 +449,7 @@ function Agents() {
         <h2>Your agent reads the contract first</h2>
         <p>Each component has a JSON contract: what it's for, when to use something else, which values exist and which tokens it paints with.</p>
         <p>A check compares contract and code, so the instructions your agent follows match what ships.</p>
+        <p>The repository also has an MCP server, four agent skills and an llms.txt, so an agent can look up a component instead of guessing one.</p>
         <p><Link href={`${REPO}/tree/main/contracts`}>Read the contracts</Link></p>
       </div>
       <CodeBlock aria-label="Excerpt from Button.contract.json">{excerpt}</CodeBlock>

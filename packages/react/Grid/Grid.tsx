@@ -3,6 +3,7 @@ import { cx } from "../internal/cx";
 import styles from "./Grid.module.css";
 
 export interface GridProps extends HTMLAttributes<HTMLElement> {
+  /** The element. */
   as?: "div" | "section" | "ul" | "ol";
   /** The narrowest a column may get. */
   size?: "s" | "m" | "l";
@@ -11,6 +12,7 @@ export interface GridProps extends HTMLAttributes<HTMLElement> {
   children: ReactNode;
 }
 
+/** Lines things up in as many equal columns as fit. */
 export const Grid = forwardRef<HTMLElement, GridProps>(function Grid({ as = "div", size = "m", gap = 5, className, style, ...rest }, ref) {
   const Element = as as "div";
   return (

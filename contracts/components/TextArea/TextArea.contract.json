@@ -61,22 +61,27 @@
   },
   "props": {
     "rows": {
+      "description": "Lines shown before it scrolls.",
       "type": "number",
       "default": 4
     },
     "invalid": {
+      "description": "Failed validation. FormField sets it with its error.",
       "type": "boolean",
       "default": false
     },
     "disabled": {
+      "description": "Cannot be used, and looks it.",
       "type": "boolean",
       "default": false
     },
     "readOnly": {
+      "description": "Can be read and copied, not changed.",
       "type": "boolean",
       "default": false
     },
     "required": {
+      "description": "Has to be filled in. FormField sets it.",
       "type": "boolean",
       "default": false
     }

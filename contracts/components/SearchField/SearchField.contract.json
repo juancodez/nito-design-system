@@ -1,0 +1,126 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "SearchField",
+  "version": "0.1.0",
+  "tier": 2,
+  "intent": {
+    "purpose": "Searches or narrows down a list by text.",
+    "behaviour": [
+      "Has a clear button while it holds text. Clearing keeps the cursor in the field.",
+      "Escape clears it."
+    ],
+    "notFor": [
+      "Choosing from known options. Use Combobox.",
+      "Running commands. Use CommandPalette."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Say what is searched: 'Search clients'.",
+      "Announce how many results are left, for example in a Text with role='status'."
+    ],
+    "donts": [
+      {
+        "case": "Any other single line of text",
+        "useInstead": "Input",
+        "why": "The search role would mislead."
+      }
+    ],
+    "related": [
+      {
+        "component": "Input",
+        "relation": "contains",
+        "difference": "The field."
+      },
+      {
+        "component": "CommandPalette",
+        "relation": "alternative",
+        "difference": "Runs commands."
+      }
+    ]
+  },
+  "axes": {
+    "size": {
+      "values": [
+        "s",
+        "m",
+        "l"
+      ],
+      "default": "m"
+    }
+  },
+  "props": {
+    "value": {
+      "type": "string",
+      "description": "Controlled text."
+    },
+    "defaultValue": {
+      "type": "string",
+      "description": "Text to begin with."
+    },
+    "onChange": {
+      "type": "function",
+      "description": "(text) => void"
+    },
+    "onSearch": {
+      "type": "function",
+      "description": "(text) => void. Enter was pressed."
+    },
+    "clearLabel": {
+      "type": "string",
+      "default": "Clear search",
+      "description": "Accessible name of the clear button."
+    },
+    "placeholder": {
+      "type": "string",
+      "description": "An example, never the only label."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Cannot be used."
+    }
+  },
+  "states": {
+    "disabled": {
+      "kind": "intrinsic",
+      "control": "consumer"
+    },
+    "focus-visible": {
+      "kind": "intrinsic",
+      "control": "internal",
+      "description": "Keyboard focus. 2px ring, 3:1 against the ground."
+    }
+  },
+  "slots": {},
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "div",
+      "parts": {
+        "action": {
+          "part": "action",
+          "element": "button",
+          "description": "The clear button.",
+          "paints": {
+            "color": "var(--nito-text-dim)"
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "role": "searchbox",
+    "focus": "field, then clear button",
+    "hitArea": "44px",
+    "keyboard": {
+      "Enter": "onSearch",
+      "Escape": "clear; when empty, passed on"
+    }
+  },
+  "meta": {
+    "needsReview": []
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":5.27,"icon":5.44},"dark":{"text":4.83,"icon":5.47}}} } }
+}

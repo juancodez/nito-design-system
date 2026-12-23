@@ -6,11 +6,13 @@ import styles from "./NavList.module.css";
 export interface NavListProps extends HTMLAttributes<HTMLElement> {
   /** Names the landmark: "Main", "Settings". */
   "aria-label": string;
+  /** Direction the parts flow in. */
   orientation?: "horizontal" | "vertical";
   /** NavItems. */
   children: ReactNode;
 }
 
+/** The places someone can go, with the current one marked. */
 export const NavList = forwardRef<HTMLElement, NavListProps>(function NavList({ orientation = "vertical", children, className, ...rest }, ref) {
   return (
     <nav ref={ref} {...rest} data-part="root" data-orientation={orientation} className={cx(styles.root, className)}>
@@ -28,6 +30,7 @@ export interface NavItemProps extends Omit<AnchorProps, "ref"> {
   children: ReactNode;
 }
 
+/** One place in a NavList. It marks the current page. */
 export function NavItem({ current = false, "aria-current": ariaCurrent = current ? "page" : undefined, icon, count, children, className, ...rest }: NavItemProps) {
   return (
     <li className={styles.entry}>

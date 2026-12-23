@@ -42,6 +42,7 @@ const subscribe = (changed: () => void) => {
   return () => query.removeEventListener("change", changed);
 };
 
+/** Shows the toasts sent with useToast. Put it once, around the product. */
 export function ToastProvider({ children }: { children: ReactNode }) {
   const limit = useSyncExternalStore(subscribe, () => (window.matchMedia(PHONE).matches ? PHONE_LIMIT : LIMIT), () => LIMIT);
   const [toasts, setToasts] = useState<Toast[]>([]);
@@ -124,7 +125,7 @@ function ToastItem({ toast: t, onExpire, onDismiss }: { toast: Toast; onExpire: 
         {t.description && <div className={styles.description}>{t.description}</div>}
       </div>
       <button type="button" data-part="close-btn" className={styles.closeBtn} aria-label="Dismiss notification" onClick={onDismiss}>
-        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="m12 4-8 8M4 4l8 8" />
         </svg>
       </button>

@@ -3,7 +3,9 @@ import { cx } from "../internal/cx";
 import styles from "./Skeleton.module.css";
 
 export interface SkeletonProps extends Omit<HTMLAttributes<HTMLSpanElement>, "children"> {
+  /** What it stands in for. */
   shape?: "text" | "box" | "circle";
+  /** For text. The last line is shorter. */
   lines?: number;
 }
 

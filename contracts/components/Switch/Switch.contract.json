@@ -46,11 +46,11 @@
     "checked":        { "type": "boolean", "description": "Controlled." },
     "defaultChecked": { "type": "boolean", "description": "Uncontrolled initial." },
     "onChange":       { "type": "function", "description": "Fires with (nextChecked, event)." },
-    "disabled":       { "type": "boolean", "default": false },
+    "disabled":       { "description": "Cannot be used, and looks it.", "type": "boolean", "default": false },
     "children":       { "type": "node", "description": "Label; clicking toggles." },
-    "required":       { "type": "boolean", "default": false },
+    "required":       { "description": "Has to be filled in. FormField sets it.", "type": "boolean", "default": false },
     "invalid":        { "type": "boolean", "default": false, "description": "aria-invalid; danger rim in either position." },
-    "id":             { "type": "string" }
+    "id":             { "description": "Id of the input, for an outside label.", "type": "string" }
   },
 
   "states": {

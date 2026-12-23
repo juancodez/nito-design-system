@@ -179,6 +179,8 @@ Every architectural decision in Nito traces back to at least one reference. This
 - `.claude/skills/<name>/references/*.md` — loaded only when needed
 - Each skill has: Mission, Capability Matrix, Hard Rules, Activation Triggers, Core Protocol
 
+**Superseded in part (2026-12-23):** built as four skills with hard rules, steps and a report. No capability matrix: with four skills the descriptions are enough. No `references/` folders: they link to the records we already have. See [Nito for agents](#nito-for-agents-2026-12-23).
+
 **Sources:**
 - **Carbon MCP (Carbon Builder skill)** — Exact pattern. "Only read when X happens" markers point to references files.
 - **weave-ds-template** — "Modular context, loaded on demand. Do not read all the ADRs at startup."
@@ -293,6 +295,23 @@ Every architectural decision in Nito traces back to at least one reference. This
 
 ---
 
+## Nito for agents (2026-12-23)
+
+**Decision:** Four skills, a component map, a manifest and `llms.txt` generated from the contracts, a small MCP server, and a list of names from other libraries. 14 more components.
+
+**Sources:**
+- **Carbon MCP** — small skills with hard rules, and a server that answers instead of files to search.
+- **Diana Wolosin** — say what to use instead.
+- **Lyse** — descriptions on every prop, runnable commands with exit codes in `AGENTS.md`, a manifest.
+- **Open Design System Bench** — `llms.txt`, the names models guess, a changelog an agent can read.
+- **Astryx, BELLA** — which components a complete set has.
+
+**Why:** The rules existed, but an agent had to open many files to find them, and guessed names from other libraries when it did not.
+
+**Where in Nito:** [ADR 018](../docs/ADR/018-fourth-component-wave-and-agents.md), `.claude/skills/`, `.ai/maps/`, `scripts/mcp-server.mjs`, `contracts/other-names.json`
+
+---
+
 ## Reference index
 
 | Reference | Role | Key patterns borrowed |
@@ -303,6 +322,8 @@ Every architectural decision in Nito traces back to at least one reference. This
 | **Carbon MCP** (IBM) | MCP + skill pattern | Skills with small SKILL.md + references/, Capability Matrix, Hard Rules format, MCP-first rule |
 | **BELLA** (emcdanie) | Flat docs + visual references + local-first | `docs/reference/` folder, `brain/` for AI context (future), flat docs structure |
 | **CHIP** (emcdanie) | Local bridge tool pattern | Twelve rules, local-first philosophy, future shape of Nito's companion tool |
+| **Lyse** (lyse-labs) | Outside audit of code and rules | Prop descriptions, manifest, runnable commands |
+| **Open Design System Bench** (christophhdesign) | AI-readiness score | `llms.txt`, names models guess, migration notes |
 | **Ariakit** | Headless engineering patterns | Hook-first behavior, data-attrs as styling API, render prop composition |
 | **Cristian Morales** (articles + agentic classes) | Philosophy | Contracts > artifacts, derivation chain, agentic 5-layer, benchmark methodology |
 | **Diana Wolosin** (10 reflections) | AI-ready DS in production | `quality.md` + `taste.md`, test-your-context loop, JSON vs MD rule |

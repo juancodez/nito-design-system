@@ -112,3 +112,26 @@
 @media (prefers-reduced-transparency: reduce) {
   .floating { background: var(--nito-glass-plate-strong-reduced); backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
+
+/* A button inside a field (Input's action slot). The field clips, so the ring stays inside. */
+.fieldAction {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--nito-space-touch-target);
+  block-size: var(--nito-space-touch-target);
+  margin-inline-end: calc(-1 * var(--nito-space-3) * var(--nito-density));
+  padding: 0;
+  border: 0;
+  border-radius: var(--nito-radius-3);
+  background: transparent;
+  color: var(--nito-text-dim);
+  font-size: var(--nito-icon-m);
+  cursor: pointer;
+}
+.fieldAction:hover:not(:disabled) { color: var(--nito-text-interactive); }
+.fieldAction:disabled { color: var(--nito-text-disabled); cursor: not-allowed; }
+.fieldAction:focus-visible { outline: var(--nito-focus-width) solid var(--nito-focus-gold-inner); outline-offset: calc(-2 * var(--nito-focus-offset)); }

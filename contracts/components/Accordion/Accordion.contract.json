@@ -45,6 +45,7 @@
   "props": {
     "children": { "type": "node", "description": "AccordionItems in Accordion; the revealed content in AccordionItem." },
     "exclusive": {
+      "description": "Opening one closes the others.",
       "type": "boolean",
       "default": false
     },

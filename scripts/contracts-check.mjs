@@ -2,7 +2,7 @@
 /** Static gate: contracts are valid, implementations match them, and every value traces to a token.
  *  Usage: npm run check:contracts */
 import { existsSync, globSync, readFileSync } from "node:fs";
-import { basename, dirname } from "node:path";
+import { basename, dirname, join } from "node:path";
 import Ajv from "ajv";
 import ts from "typescript";
 
@@ -32,7 +32,7 @@ const contracts = globSync("contracts/components/*/*.contract.json");
 const names = contracts.map((f) => basename(dirname(f)));
 const conformance = globSync("contracts/conformance/*.json").map((f) => basename(f, ".json"));
 // Named in guidance because people will look for them. Each mention has to say it does not exist.
-const UNBUILT = /\b(TimePicker|RangeDatePicker|FieldGroup|MultiSelect|Textarea)\b/;
+const UNBUILT = /\b(RangeDatePicker|FieldGroup|Textarea)\b/;
 
 // Props every component may take without listing them: see contracts/components/README.md.
 const UNIVERSAL = /^(id|name|value|className|aria-.+)$/;
@@ -98,9 +98,13 @@ for (const file of contracts) {
     if (axis && [...values].sort().join() !== [...axis.values].sort().join()) report(name, `${prop} accepts ${values.join(", ")} in code and ${axis.values.join(", ")} in the contract`);
     if (!axis && !contract.props?.[prop] && !contract.slots?.[prop] && !UNIVERSAL.test(prop)) report(name, `prop "${prop}" is in the code but not in the contract`);
   }
+  // A part may be drawn by a helper in internal/, or by the component this one is made of.
+  const inner = (contract.guidance?.related ?? []).filter((r) => r.relation === "contains").map((r) => `../${r.component}/${r.component}`);
+  const drawn = code + [...code.matchAll(/from "(\.\.\/[^"]+)"/g)].map((m) => m[1]).filter((m) => m.startsWith("../internal/") || inner.includes(m))
+    .map((m) => join(dirname(source), `${m}.tsx`)).filter(existsSync).map(read).join("");
   (function parts(node) {
     if (!node || typeof node !== "object") return;
-    if (typeof node.part === "string" && !code.includes(`data-part="${node.part}"`)) report(name, `anatomy part "${node.part}" is not rendered`);
+    if (typeof node.part === "string" && !drawn.includes(`data-part="${node.part}"`)) report(name, `anatomy part "${node.part}" is not rendered`);
     for (const [key, child] of Object.entries(node)) if (key !== "pseudo") parts(child);
   })(contract.anatomy);
 }

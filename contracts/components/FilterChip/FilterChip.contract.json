@@ -26,6 +26,7 @@
       }
     ],
     "related": [
+      {"component": "ToggleButton", "relation": "similar", "difference": "Switches a tool or view. FilterChip narrows a list."},
       {
         "component": "Tag",
         "relation": "similar",
@@ -53,6 +54,7 @@
       "description": "Controlled state."
     },
     "defaultPressed": {
+      "description": "On to begin with.",
       "type": "boolean",
       "default": false
     },
@@ -61,9 +63,11 @@
       "description": "(pressed) => void"
     },
     "count": {
+      "description": "How many results the filter has.",
       "type": "number"
     },
     "disabled": {
+      "description": "Cannot be used, and looks it.",
       "type": "boolean",
       "default": false
     }

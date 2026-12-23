@@ -1,0 +1,11 @@
+/* Nito AvatarGroup. Contract: contracts/components/AvatarGroup/AvatarGroup.contract.json */
+
+.root {
+  --_overlap: var(--nito-space-1); /* small enough to leave the initials readable */
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.person { position: relative; display: inline-flex; flex: none; border-radius: 50%; box-shadow: 0 0 0 var(--nito-focus-width) var(--nito-bg-canvas); }
+.person + .person { margin-inline-start: calc(-1 * var(--_overlap)); }

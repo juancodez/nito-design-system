@@ -10,9 +10,11 @@ export interface BreadcrumbItem {
 export interface BreadcrumbProps extends Omit<HTMLAttributes<HTMLElement>, "children"> {
   /** Top level first; the last one is the current page. */
   items: BreadcrumbItem[];
+  /** Accessible name of the navigation. */
   "aria-label"?: string;
 }
 
+/** Shows where the current page sits in the hierarchy and offers the way back up. */
 export const Breadcrumb = forwardRef<HTMLElement, BreadcrumbProps>(function Breadcrumb(
   { items, "aria-label": ariaLabel = "Breadcrumb", className, ...rest },
   ref,

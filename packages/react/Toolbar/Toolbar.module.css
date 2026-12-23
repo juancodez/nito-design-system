@@ -1,0 +1,8 @@
+/* Nito Toolbar. Contract: contracts/components/Toolbar/Toolbar.contract.json */
+
+.root { display: inline-flex; flex-wrap: wrap; align-items: center; gap: calc(var(--nito-space-2) * var(--nito-density)); inline-size: fit-content; max-inline-size: 100%; box-sizing: border-box; padding: calc(var(--nito-space-2) * var(--nito-density)); }
+.root[data-orientation="vertical"] { flex-direction: column; flex-wrap: nowrap; }
+.separator { flex: none; align-self: stretch; inline-size: 1px; background: var(--nito-hairline); }
+.root[data-orientation="vertical"] .separator { inline-size: auto; block-size: 1px; }
+
+@media (forced-colors: active) { .separator { background: CanvasText; } }

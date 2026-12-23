@@ -1,0 +1,196 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "MultiSelect",
+  "version": "0.1.0",
+  "tier": 3,
+  "extends": [
+    "dismissal",
+    "overlay-positioning"
+  ],
+  "intent": {
+    "purpose": "Pick several options from a long list by typing.",
+    "behaviour": [
+      "Typing filters, ignoring case and accents. The list stays open after a choice.",
+      "Chosen options appear as tags below the field and can be taken off there.",
+      "Backspace in the empty field takes off the last one."
+    ],
+    "notFor": [
+      "Up to about 7 options. Use CheckboxGroup.",
+      "One option. Use Combobox."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Wrap it in a FormField."
+    ],
+    "donts": [
+      {
+        "case": "Turning filters of a list on and off",
+        "useInstead": "FilterChip",
+        "why": "The choices stay visible."
+      }
+    ],
+    "related": [
+      {
+        "component": "Combobox",
+        "relation": "similar",
+        "difference": "Combobox keeps one value."
+      },
+      {
+        "component": "CheckboxGroup",
+        "relation": "alternative",
+        "difference": "Shows every option."
+      },
+      {
+        "component": "Input",
+        "relation": "contains",
+        "difference": "The typing field."
+      },
+      {
+        "component": "Tag",
+        "relation": "contains",
+        "difference": "One chosen option."
+      }
+    ]
+  },
+  "axes": {
+    "size": {
+      "values": [
+        "s",
+        "m",
+        "l"
+      ],
+      "default": "m"
+    }
+  },
+  "props": {
+    "options": {
+      "type": "node",
+      "description": "{ value, label, disabled? }[]"
+    },
+    "value": {
+      "type": "node",
+      "description": "Controlled string[]."
+    },
+    "defaultValue": {
+      "type": "node",
+      "description": "Values chosen to begin with."
+    },
+    "onChange": {
+      "type": "function",
+      "description": "(values) => void"
+    },
+    "placeholder": {
+      "type": "string",
+      "description": "Shown in the empty field."
+    },
+    "emptyLabel": {
+      "type": "string",
+      "default": "No matches",
+      "description": "Shown when nothing matches."
+    },
+    "chosenLabel": {
+      "type": "string",
+      "default": "Chosen",
+      "description": "Accessible name of the list of chosen options."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Cannot be used or submitted."
+    },
+    "invalid": {
+      "type": "boolean",
+      "default": false,
+      "description": "Failed validation. FormField sets it with its error."
+    },
+    "required": {
+      "type": "boolean",
+      "default": false,
+      "description": "Must be filled in. FormField sets it."
+    }
+  },
+  "states": {
+    "open": {
+      "kind": "authored",
+      "control": "shared",
+      "description": "The panel is shown.",
+      "aria": "aria-expanded=true"
+    },
+    "disabled": {
+      "kind": "intrinsic",
+      "control": "consumer"
+    },
+    "focus-visible": {
+      "kind": "intrinsic",
+      "control": "internal",
+      "description": "Keyboard focus. 2px ring, 3:1 against the ground."
+    }
+  },
+  "slots": {},
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "div",
+      "parts": {
+        "panel": {
+          "part": "panel",
+          "element": "div",
+          "paints": {
+            "background": "var(--nito-glass-plate-strong)",
+            "border-radius": "var(--nito-radius-3)",
+            "box-shadow": "var(--nito-shadow-panel)",
+            "z-index": "var(--nito-z-popover)"
+          }
+        },
+        "listbox": {
+          "part": "listbox",
+          "element": "ul"
+        },
+        "option": {
+          "part": "option",
+          "element": "li",
+          "paints": {
+            "border-radius": "var(--nito-radius-2)",
+            "highlight": "var(--nito-overlay-accent)",
+            "selected": "var(--nito-text-accent)"
+          }
+        },
+        "empty": {
+          "part": "empty",
+          "element": "p",
+          "paints": {
+            "color": "var(--nito-text-dim)"
+          }
+        },
+        "chosen": {
+          "part": "chosen",
+          "element": "ul"
+        }
+      }
+    }
+  },
+  "a11y": {
+    "role": "combobox with a multiselectable listbox",
+    "focus": "stays in the field; returns to it when a tag is removed",
+    "hitArea": "44px field; options 36px with a mouse, 44px on touch",
+    "keyboard": {
+      "ArrowDown / ArrowUp": "open; next / previous, wraps",
+      "Enter": "choose or take off",
+      "Backspace": "in the empty field: take off the last one",
+      "Escape": "close",
+      "Tab": "close"
+    },
+    "aria": {
+      "listbox": "aria-multiselectable",
+      "empty": "role=status"
+    }
+  },
+  "meta": {
+    "needsReview": [
+      "The number of matches is not announced; only an empty result is."
+    ]
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":4.97,"icon":3.48},"dark":{"text":4.75,"icon":5.39}}} } }
+}

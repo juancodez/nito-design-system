@@ -4,12 +4,17 @@ import { cx } from "../internal/cx";
 import styles from "./TextArea.module.css";
 
 export interface TextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
+  /** Physical size. */
   size?: "s" | "m" | "l";
+  /** What it means, which sets the color. Separate from hierarchy. */
   variant?: "neutral" | "success" | "danger";
+  /** Failed validation. FormField sets it with its error. */
   invalid?: boolean;
+  /** Lines shown before it scrolls. */
   rows?: number;
 }
 
+/** Collects text that may run over several lines: a message, a description, notes. */
 export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function TextArea(
   { size = "m", variant = "neutral", invalid = false, disabled = false, readOnly = false, rows = 4, className, ...rest },
   ref,

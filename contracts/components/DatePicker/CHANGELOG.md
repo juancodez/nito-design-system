@@ -1,5 +1,9 @@
 # DatePicker changelog
 
+## 0.2.3 — 2026-12-23
+
+- The calendar is shared with DateRangePicker. Nothing changes for products.
+
 ## 0.2.2 — 2026-12-23
 
 - Days are 44px wide on touch screens from 360px up.

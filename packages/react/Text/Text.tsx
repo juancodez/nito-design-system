@@ -3,14 +3,20 @@ import { cx } from "../internal/cx";
 import styles from "./Text.module.css";
 
 export interface TextProps extends HTMLAttributes<HTMLElement> {
+  /** The element. */
   as?: "p" | "span" | "div" | "strong" | "em" | "small" | "time" | "address";
+  /** Physical size. */
   size?: "xs" | "s" | "m" | "l";
+  /** Supporting text. */
   dim?: boolean;
+  /** Weight 600. */
   strong?: boolean;
+  /** One line, cut with an ellipsis. */
   truncate?: boolean;
   children: ReactNode;
 }
 
+/** Running text in Nito's type scale. */
 export const Text = forwardRef<HTMLElement, TextProps>(function Text(
   { as = "p", size = "m", dim = false, strong = false, truncate = false, className, ...rest },
   ref,

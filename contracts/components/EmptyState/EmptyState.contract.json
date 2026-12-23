@@ -21,12 +21,12 @@
   },
   "axes": {},
   "props": {
-    "icon":            { "type": "node" },
-    "title":           { "type": "node" },
+    "icon":            { "description": "Decorative picture above the title.", "type": "node" },
+    "title":           { "description": "What is missing here.", "type": "node" },
     "headingLevel":    { "type": "number", "default": 3, "description": "2–6. Match the surrounding document outline." },
-    "description":     { "type": "node" },
-    "action":          { "type": "node" },
-    "secondaryAction": { "type": "node" }
+    "description":     { "description": "Why, or what happens next.", "type": "node" },
+    "action":          { "description": "The button that fills it.", "type": "node" },
+    "secondaryAction": { "description": "A quieter way out, such as a link to help.", "type": "node" }
   },
   "states": { "default": { "kind": "intrinsic", "control": "internal" } },
   "anatomy": {

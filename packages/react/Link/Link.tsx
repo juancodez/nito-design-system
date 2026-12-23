@@ -6,17 +6,23 @@ import shared from "../internal/shared.module.css";
 import styles from "./Link.module.css";
 
 export interface LinkProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "target" | "children"> {
+  /** Required. */
   href: string;
   /** Only for primary and secondary; a tertiary link takes the size of the text around it. */
   size?: "s" | "m" | "l";
+  /** How much emphasis the action carries. One primary per view. */
   hierarchy?: "primary" | "secondary" | "tertiary";
+  /** New tab, arrow icon, spoken hint. */
   external?: boolean;
+  /** Translate it. */
   externalLabel?: string;
   iconStart?: ReactNode;
+  /** Replaced by the arrow when external. */
   iconEnd?: ReactNode;
   children: ReactNode;
 }
 
+/** Takes the person to another place: a page, a section, a file. */
 export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
   { size = "m", hierarchy = "tertiary", external = false, externalLabel = "(opens in a new tab)", iconStart, iconEnd, children, className, ...rest },
   ref,
@@ -45,7 +51,7 @@ export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
 
 function Arrow() {
   return (
-    <svg viewBox="0 0 16 16" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+    <svg aria-hidden="true" viewBox="0 0 16 16" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
       <path d="M5 11 11 5M6 5h5v5" />
     </svg>
   );

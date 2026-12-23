@@ -38,6 +38,7 @@
       }
     ],
     "related": [
+      {"component": "CommandPalette", "relation": "similar", "difference": "Finds any command of the product by typing."},
       {
         "component": "Select",
         "relation": "similar",

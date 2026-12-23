@@ -3,15 +3,19 @@ import { cx } from "../internal/cx";
 import styles from "./Progress.module.css";
 
 export interface ProgressProps extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
+  /** Required. */
   label: string;
   /** 0 to max. Leave out while the share done is unknown. */
   value?: number;
+  /** The value that means done. */
   max?: number;
   /** Replaces the percentage, on screen and spoken: "2 of 5 files". */
   valueText?: string;
+  /** What it means, which sets the color. Separate from hierarchy. */
   variant?: "neutral" | "success" | "warning" | "danger";
 }
 
+/** Shows how much of a known piece of work is done. */
 export const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(
   { label, value, max = 100, valueText, variant = "neutral", className, ...rest },
   ref,

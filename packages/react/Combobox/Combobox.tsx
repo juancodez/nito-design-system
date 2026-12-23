@@ -1,6 +1,7 @@
 import { forwardRef, useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { Input } from "../Input/Input";
 import { cx } from "../internal/cx";
+import { firstEnabled, matching, move } from "../internal/list";
 import shared from "../internal/shared.module.css";
 import { useDismiss, useFloating } from "../internal/useFloating";
 import styles from "./Combobox.module.css";
@@ -11,15 +12,24 @@ export interface ComboboxOption {
   disabled?: boolean;
 }
 export interface ComboboxProps {
+  /** { value, label, disabled? }[] */
   options: ComboboxOption[];
   value?: string;
+  /** Value to begin with, when the component keeps its own state. */
   defaultValue?: string;
+  /** (value, option) => void. value is '' and option undefined when cleared. */
   onChange?: (value: string, option?: ComboboxOption) => void;
+  /** Shown while empty. Never the only label. */
   placeholder?: string;
+  /** Physical size. */
   size?: "s" | "m" | "l";
+  /** Cannot be used, and looks it. */
   disabled?: boolean;
+  /** Failed validation. FormField sets it with its error. */
   invalid?: boolean;
+  /** Has to be filled in. FormField sets it. */
   required?: boolean;
+  /** Shown when nothing matches. */
   emptyLabel?: string;
   id?: string;
   name?: string;
@@ -29,9 +39,7 @@ export interface ComboboxProps {
   className?: string;
 }
 
-/** "Müller" is found by "mull". */
-const plain = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
-
+/** Pick one option from a long list by typing part of its name. */
 export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Combobox(
   { options, value, defaultValue = "", onChange, placeholder, size = "m", disabled, invalid, required, emptyLabel = "No matches", id: idProp, name, className, ...aria },
   ref,
@@ -49,9 +57,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
   const panelRef = useRef<HTMLDivElement>(null);
   useFloating(rootRef, panelRef, open, "bottom-start", true);
 
-  const matching = (text: string | null) => (text ? options.filter((o) => plain(o.label).includes(plain(text.trim()))) : options);
-  const shown = matching(query);
-  const first = (list: ComboboxOption[]) => list.findIndex((o) => !o.disabled);
+  const shown = matching(options, query);
 
   const commit = (next: string, option?: ComboboxOption) => {
     if (value === undefined) setInternal(next);
@@ -64,7 +70,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
   useDismiss([rootRef, panelRef], open, close);
 
   const show = () => {
-    setActive(Math.max(options.indexOf(chosen!), first(options)));
+    setActive(Math.max(options.indexOf(chosen!), firstEnabled(options)));
     setOpen(true);
   };
   const choose = (option?: ComboboxOption) => {
@@ -81,12 +87,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
       if (!open) return show();
-      const dir = e.key === "ArrowDown" ? 1 : -1;
-      let i = active;
-      for (let n = shown.length; n > 0; n--) {
-        i = (i + dir + shown.length) % shown.length;
-        if (!shown[i].disabled) return setActive(i);
-      }
+      setActive(move(shown, active, e.key === "ArrowDown" ? 1 : -1));
     } else if (e.key === "Enter" && open) {
       e.preventDefault();
       choose(shown[active]);
@@ -121,13 +122,13 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
         onChange={(e) => {
           const text = e.target.value;
           setQuery(text);
-          setActive(first(matching(text)));
+          setActive(firstEnabled(matching(options, text)));
           setOpen(true);
           if (!text) commit("");
         }}
         onClick={() => !open && show()}
         onKeyDown={onKeyDown}
-        iconEnd={<svg className={styles.chevron} viewBox="0 0 16 16" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m4 6 4 5 4-5" /></svg>}
+        iconEnd={<svg aria-hidden="true" className={styles.chevron} viewBox="0 0 16 16" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m4 6 4 5 4-5" /></svg>}
       />
       {open && (
         <div ref={panelRef} {...{ popover: "manual" }} data-part="panel" className={cx(shared.floating, styles.panel)} onMouseDown={(e) => e.preventDefault() /* focus stays in the field */}>

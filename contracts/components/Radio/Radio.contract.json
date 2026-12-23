@@ -45,7 +45,7 @@
   "props": {
     "value":    { "type": "string", "description": "The value this radio contributes to the group. Required." },
     "children": { "type": "node", "description": "Visible label." },
-    "disabled": { "type": "boolean", "default": false },
+    "disabled": { "description": "Cannot be used, and looks it.", "type": "boolean", "default": false },
     "id":       { "type": "string", "description": "DOM id. Auto-generated if omitted." }
   },
 

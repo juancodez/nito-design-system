@@ -22,15 +22,25 @@ export interface SelectOption {
 }
 
 export interface SelectProps {
+  /** Controlled selected value (option id). */
   value?: string;
+  /** Uncontrolled initial. */
   defaultValue?: string;
+  /** Fires with (nextValue, option, event) when a selection is committed. */
   onChange?: (nextValue: string, option: SelectOption) => void;
+  /** Array of { value: string, label: string, disabled?: boolean } */
   options: SelectOption[];
+  /** Shown when no option is selected. */
   placeholder?: string;
+  /** Cannot be used, and looks it. */
   disabled?: boolean;
+  /** aria-invalid=true; triggers danger metal. */
   invalid?: boolean;
+  /** Has to be filled in. FormField sets it. */
   required?: boolean;
+  /** Physical size. */
   size?: Size;
+  /** What it means, which sets the color. Separate from hierarchy. */
   variant?: Variant;
   id?: string;
   name?: string;
@@ -41,11 +51,12 @@ export interface SelectProps {
 }
 
 const ChevronDown = () => (
-  <svg viewBox="0 0 16 16" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+  <svg aria-hidden="true" viewBox="0 0 16 16" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <polyline points="4 6 8 11 12 6" />
   </svg>
 );
 
+/** Pick one option from a known set of 2-~12. */
 export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select(
   {
     value,

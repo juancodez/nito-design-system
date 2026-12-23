@@ -17,13 +17,13 @@ Typography also carries hierarchy without relying on color — per [ADR 007](../
 ## Principles
 
 - **DR1 — Primary typeface is Outfit.** Open-source variable sans (SIL OFL). Weights 400 / 500 / 600 / 700 ship. Loaded from Google Fonts or self-hosted (consumer choice).
-- **DR2 — Minimum body weight over glass is 500.** Weight 400 (regular) is fine over solid surfaces; over glass it disappears. Any body text rendered on a `glass.*` surface uses weight 500 minimum. Audit-tokens skill checks this.
+- **DR2 — Minimum body weight over glass is 500.** Weight 400 (regular) is fine over solid surfaces; over glass it disappears. Any body text rendered on a `glass.*` surface uses weight 500 minimum. The `audit-tokens` skill reviews this; no script measures it.
 - **DR3 — Type over glass respects AA against the glass, not against what's behind it.** Per [accessibility DR2 — worst-ground-wins](./accessibility.md). A body line sitting on `glass.medium` is measured against `glass.medium`, not the page underneath.
 - **DR4 — The scale is a 1.25 major third from a 16px body** ([ADR 014](../ADR/014-every-documented-value-is-a-token.md)). `body-lg` (18px) and `label` (13px) sit between its steps for interface text. 11 named steps from `caption` to `display-xl`. Consumers pick steps by name, never by raw value.
 - **DR5 — 3 or 4 distinct text sizes per screen.** More sizes produce visual noise. Fewer produce flat hierarchy. A screen with 7 sizes is a screen with 7 priorities — pick 3 or 4.
 - **DR6 — 1 font family to load.** Nito uses only Outfit for text. Code and keys use `--nito-type-family-mono`, the monospace font already on the reader's device, so nothing more is downloaded ([ADR 017](../ADR/017-third-component-wave.md)).
 - **DR7 — 4 weights (400, 500, 600, 700).** More weights add fonts to load; fewer flatten hierarchy. 4 is the balance.
-- **DR8 — Body line length: 45–75 characters.** Per weave. Enforced by `max-width` on typographic containers.
+- **DR8 — Body line length: 45–75 characters.** Per weave. Text and page sections use `--nito-layout-measure`.
 - **DR9 — Line height is per-step, not one value.** A single line-height value doesn't work across the 11-step scale — small text needs more leading for readability, large text needs less to avoid appearing stretched. Per Elisa Castro's typography-foundation principle (verify against `references/elisa-castro/Curso Design System-Design Tokens.pdf`), each scale step has its own line-height:
 
 | Scale step | Font size | Line-height | Rationale |
@@ -93,7 +93,7 @@ The pattern: body copy holds at 1.5, heading sizes compress progressively toward
 | DR3 | `scripts/contrast-pairs.mjs` + `$extensions.nito.a11y` on text tokens |
 | DR4 | `tokens/primitives.json → type.{caption\|body-sm\|body\|body-lg\|heading-sm\|heading\|heading-lg\|display-sm\|display\|display-lg\|display-xl}` |
 | DR7 | `tokens/primitives.json → type.weight-{400\|500\|600\|700}` = 400/500/600/700 |
-| DR8 | Storybook stories have `max-width: 65ch` containers for body examples |
+| DR8 | `--nito-layout-measure`, used by Text and the apps |
 | DR9 | `tokens/primitives.json → type.leading-{caption\|body-sm\|body\|body-lg\|heading-sm\|heading\|heading-lg\|display-sm\|display\|display-lg\|display-xl}` — one line-height token per font-size token |
 
 ---

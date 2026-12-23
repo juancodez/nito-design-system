@@ -17,16 +17,27 @@ type NativeInputProps = Omit<
 >;
 
 export interface InputProps extends NativeInputProps {
+  /** Physical size. */
   size?: Size;
+  /** What it means, which sets the color. Separate from hierarchy. */
   variant?: Variant;
+  /** Marks input as failing validation. Sets aria-invalid=true + applies variant=danger visual regardless of variant prop. */
   invalid?: boolean;
+  /** Icon at start of input (inside the plate). For search magnifiers, avatar marks, format hints. */
   iconStart?: ReactNode;
+  /** Icon at end of input. For units and validation status. Decorative; buttons go in action. */
   iconEnd?: ReactNode;
+  /** A button that works on this field, after iconEnd. PasswordInput and SearchField use it. */
+  action?: ReactNode;
+  /** Fires on every keystroke. Receives native change event. */
   onChange?: (event: ChangeEvent<HTMLInputElement>) => void;
+  /** Native focus handler. */
   onFocus?: (event: FocusEvent<HTMLInputElement>) => void;
+  /** Native blur handler. */
   onBlur?: (event: FocusEvent<HTMLInputElement>) => void;
 }
 
+/** A single-line text entry control. */
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   {
     size = "m",
@@ -37,6 +48,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
     required = false,
     iconStart,
     iconEnd,
+    action,
     type = "text",
     className,
     id: idProp,
@@ -93,6 +105,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           {iconEnd}
         </span>
       )}
+      {action}
     </div>
   );
 });

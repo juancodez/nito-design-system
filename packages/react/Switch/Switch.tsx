@@ -5,15 +5,25 @@ type Size = "s" | "m" | "l";
 type Variant = "neutral" | "danger";
 
 export interface SwitchProps {
+  /** Controlled. */
   checked?: boolean;
+  /** Uncontrolled initial. */
   defaultChecked?: boolean;
+  /** Fires with (nextChecked, event). */
   onChange?: (nextChecked: boolean, event: ChangeEvent<HTMLInputElement>) => void;
+  /** Cannot be used, and looks it. */
   disabled?: boolean;
+  /** Has to be filled in. FormField sets it. */
   required?: boolean;
+  /** aria-invalid; danger rim in either position. */
   invalid?: boolean;
+  /** Physical size. */
   size?: Size;
+  /** What it means, which sets the color. Separate from hierarchy. */
   variant?: Variant;
+  /** Label; clicking toggles. */
   children?: ReactNode;
+  /** Id of the input, for an outside label. */
   id?: string;
   name?: string;
   "aria-label"?: string;
@@ -22,6 +32,7 @@ export interface SwitchProps {
   className?: string;
 }
 
+/** An on/off setting that takes effect immediately — notifications, dark mode, airplane mode. */
 export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
   {
     checked,

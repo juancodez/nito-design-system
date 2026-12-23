@@ -1,0 +1,175 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "CommandPalette",
+  "version": "0.1.0",
+  "tier": 3,
+  "extends": [
+    "dismissal"
+  ],
+  "intent": {
+    "purpose": "Finds and runs any command from the keyboard.",
+    "behaviour": [
+      "Opens over the page with the cursor in the field.",
+      "Typing filters by label and keywords, ignoring case and accents. The first match is highlighted.",
+      "Choosing closes it first, then runs the command.",
+      "The product decides which keys open it."
+    ],
+    "notFor": [
+      "The only way to reach an action. Every command also needs a visible place.",
+      "Picking a value in a form. Use Combobox."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Open it with Ctrl+K or Cmd+K, and show those keys on a button that opens it too.",
+      "Start labels with a verb: 'Create invoice'."
+    ],
+    "donts": [
+      {
+        "case": "Five actions on one object",
+        "useInstead": "Menu",
+        "why": "A short list needs no search."
+      },
+      {
+        "case": "Searching a server as someone types",
+        "useInstead": "none",
+        "why": "Commands are filtered in the browser only."
+      }
+    ],
+    "related": [
+      {
+        "component": "Combobox",
+        "relation": "similar",
+        "difference": "Combobox keeps a value."
+      },
+      {
+        "component": "Menu",
+        "relation": "alternative",
+        "difference": "Menu belongs to one button."
+      },
+      {
+        "component": "Input",
+        "relation": "contains",
+        "difference": "The typing field."
+      },
+      {
+        "component": "Kbd",
+        "relation": "contains",
+        "difference": "The keys of a command."
+      }
+    ]
+  },
+  "axes": {},
+  "props": {
+    "open": {
+      "type": "boolean",
+      "default": false,
+      "description": "Controlled open state."
+    },
+    "onOpenChange": {
+      "type": "function",
+      "description": "(open) => void"
+    },
+    "commands": {
+      "type": "node",
+      "description": "{ id, label, onSelect, group?, icon?, keys?, keywords?, disabled? }[]"
+    },
+    "label": {
+      "type": "string",
+      "default": "Commands",
+      "description": "Accessible name of the palette and its field."
+    },
+    "placeholder": {
+      "type": "string",
+      "default": "Type a command",
+      "description": "Shown in the empty field."
+    },
+    "emptyLabel": {
+      "type": "string",
+      "default": "No matches",
+      "description": "Shown when nothing matches."
+    },
+    "closeLabel": {
+      "type": "string",
+      "default": "Close",
+      "description": "Accessible name of the close button."
+    }
+  },
+  "states": {
+    "open": {
+      "kind": "authored",
+      "control": "consumer",
+      "aria": "aria-modal=true"
+    }
+  },
+  "slots": {},
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "div",
+      "description": "Backdrop.",
+      "paints": {
+        "background": "var(--nito-scrim)",
+        "z-index": "var(--nito-z-dialog)"
+      },
+      "parts": {
+        "panel": {
+          "part": "panel",
+          "element": "div",
+          "paints": {
+            "background": "var(--nito-glass-plate-strong)",
+            "border-radius": "var(--nito-radius-3)",
+            "box-shadow": "var(--nito-shadow-dialog)"
+          }
+        },
+        "listbox": {
+          "part": "listbox",
+          "element": "div"
+        },
+        "group": {
+          "part": "group",
+          "element": "div",
+          "paints": {
+            "color": "var(--nito-text-dim)"
+          }
+        },
+        "option": {
+          "part": "option",
+          "element": "div",
+          "paints": {
+            "border-radius": "var(--nito-radius-2)",
+            "highlight": "var(--nito-overlay-accent)"
+          }
+        },
+        "empty": {
+          "part": "empty",
+          "element": "p",
+          "paints": {
+            "color": "var(--nito-text-dim)"
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "role": "dialog with combobox and listbox",
+    "focus": "stays in the field; returns to the opener",
+    "hitArea": "options 36px with a mouse, 44px on touch",
+    "keyboard": {
+      "ArrowDown / ArrowUp": "next / previous, wraps",
+      "Enter": "run",
+      "Escape": "close"
+    },
+    "aria": {
+      "field": "aria-activedescendant",
+      "empty": "role=status"
+    }
+  },
+  "meta": {
+    "needsReview": [
+      "The number of matches is not announced; only an empty result is."
+    ]
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"text":5.15,"icon":7.58},"dark":{"text":4.68,"icon":6.37}}} } }
+}

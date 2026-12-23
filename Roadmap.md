@@ -6,6 +6,47 @@ Date-by-date log of everything done, what was achieved, why decisions were taken
 
 ---
 
+## 2026-12-23 (part 7) — 65 components, and Nito for agents
+
+### Done
+
+- **14 components**, each with contract, changelog, code, stories and keyboard tests: AlertDialog, AvatarGroup, CommandPalette, DateRangePicker, FileInput, MultiSelect, NumberInput, PasswordInput, SearchField, TimePicker, Timestamp, ToggleButton, Toolbar, Tree. [ADR 018](docs/ADR/018-fourth-component-wave-and-agents.md).
+- **Four skills**: `nito-ui`, `scaffold-component`, `audit-tokens`, `record-decision`.
+- **For agents**: `llms.txt`, component map and manifest generated from the contracts, a read-only MCP server, names from other libraries. `check:agents` keeps them true.
+- **Every prop has a description**, in the contract and as a comment in the code.
+- **Landing page**: component search (Ctrl+K), a Files tab, AlertDialog, new choices.
+- **Audits**: Lyse 92 → 97 of 100. Open Design System Bench, free part, 55.5 → 71.7 of 100. Impeccable on the new components and the landing page.
+
+### Fixed
+
+- AvatarGroup covered the second initial. NumberInput's buttons did not grow with it. Icons in disabled fields stayed bright. The site's header collided at 320px.
+- Found by our own checks before release: DateRangePicker reopened on an old day, Tree items were named after everything inside them, FileInput had two labels.
+- Browser checks open fewer pages when memory is short. Storybook had died under them.
+
+### Checks
+
+All pass: accessibility 680 audits, contrast 11,412 measurements, layout 1,360, keyboard 56 tests, landing page 72 audits, portal 88.
+
+### Why
+
+Compared with Astryx (114 folders) and BELLA (109), these 14 were what a general-purpose set still lacked. The rest is demos, one product's screens, or other names for what we have.
+
+### Known gaps
+
+- No person has tested with a screen reader.
+- Focus visibility, reduced motion, forced colors and hover contrast are not automated.
+- `@nito/react` has no build step, so it cannot be installed from npm.
+- No Figma file yet (Layer 6), so no `figma-component` skill and no Code Connect.
+- No paid benchmark run, where agents build with Nito and are graded.
+
+### What's next
+
+1. CI for `npm run check`.
+2. NVDA + VoiceOver pass over the portal.
+3. A build step so `@nito/react` can be published.
+
+---
+
 ## 2026-12-23 (part 6) — Third wave: 51 components
 
 ### Done

@@ -14,19 +14,32 @@ type Size = "s" | "m" | "l";
 type Orientation = "vertical" | "horizontal";
 
 export interface RadioGroupProps {
+  /** Controlled selected value. */
   value?: string;
+  /** Uncontrolled initial value. */
   defaultValue?: string;
+  /** Fires with (nextValue, event) when selection changes. */
   onChange?: (nextValue: string, event: ChangeEvent<HTMLInputElement>) => void;
+  /** Shared name attribute for all Radios. Auto-generated if omitted. */
   name?: string;
+  /** Disables all Radios. */
   disabled?: boolean;
+  /** Has to be filled in. FormField sets it. */
   required?: boolean;
+  /** aria-invalid on the group; danger rim on every Radio. */
   invalid?: boolean;
+  /** Physical size. */
   size?: Size;
+  /** Direction the parts flow in. */
   orientation?: Orientation;
+  /** Radio components. */
   children: ReactNode;
   id?: string;
+  /** Accessible name, when no FormField names the group. */
   "aria-label"?: string;
+  /** Id of the element that names the group. */
   "aria-labelledby"?: string;
+  /** Id of its help or error text. */
   "aria-describedby"?: string;
   className?: string;
 }
@@ -51,6 +64,7 @@ export function useRadioGroup(): RadioContextValue {
   return ctx;
 }
 
+/** Group of mutually exclusive Radio options. */
 export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGroup(
   {
     value,

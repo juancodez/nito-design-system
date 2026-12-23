@@ -26,9 +26,9 @@
   },
   "axes": {},
   "props": {
-    "title":       { "type": "node" },
-    "description": { "type": "node" },
-    "kind":        { "type": "enum", "values": ["info","success","warning","danger"], "default": "info" },
+    "title":       { "description": "What happened.", "type": "node" },
+    "description": { "description": "One more line of detail.", "type": "node" },
+    "kind":        { "description": "What it means, which sets the color.", "type": "enum", "values": ["info","success","warning","danger"], "default": "info" },
     "duration":    { "type": "number", "default": 6000, "description": "ms; 0 = persistent. danger defaults to 0. The timer stops while the toast is hovered or focused." }
   },
   "states": {

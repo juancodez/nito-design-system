@@ -1,5 +1,11 @@
 # Input changelog
 
+## 0.3.0 — 2026-12-23
+
+- New `action`: a button inside the field. PasswordInput and SearchField use it.
+- Icons in a disabled field are dimmed like its text.
+- The field's ring shows for the field only, not for a button inside it.
+
 ## 0.2.2 — 2026-12-23
 
 - The full 44px height takes the press, not only the text line.

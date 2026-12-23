@@ -5,11 +5,13 @@ import shared from "../internal/shared.module.css";
 import styles from "./Spinner.module.css";
 
 export interface SpinnerProps extends Omit<HTMLAttributes<HTMLSpanElement>, "children"> {
+  /** Physical size. */
   size?: "s" | "m" | "l";
   /** What is loading. Read by screen readers. */
   label?: string;
 }
 
+/** Says that something is on its way when nobody can tell how long it takes. */
 export const Spinner = forwardRef<HTMLSpanElement, SpinnerProps>(function Spinner(
   { size = "m", label = "Loading", className, ...rest },
   ref,

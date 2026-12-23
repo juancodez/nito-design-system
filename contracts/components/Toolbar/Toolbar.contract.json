@@ -1,0 +1,114 @@
+{
+  "$schema": "../../component.schema.json",
+  "name": "Toolbar",
+  "version": "0.1.0",
+  "tier": 3,
+  "extends": [
+    "linear-navigation"
+  ],
+  "intent": {
+    "purpose": "Groups the tools for one thing into a single Tab stop.",
+    "behaviour": [
+      "Tab enters and leaves. Arrows move between the tools and wrap.",
+      "Coming back lands on the tool used last.",
+      "Arrows inside a text field or a list stay with it."
+    ],
+    "notFor": [
+      "Page navigation. Use NavList.",
+      "Two buttons at the end of a form. Use Stack."
+    ]
+  },
+  "guidance": {
+    "dos": [
+      "Name it: 'Text formatting'.",
+      "Separate groups with ToolbarSeparator."
+    ],
+    "donts": [
+      {
+        "case": "Tools that must stay visible on a phone",
+        "useInstead": "Menu",
+        "why": "Put the rarely used ones behind a menu; the toolbar only wraps."
+      }
+    ],
+    "related": [
+      {
+        "component": "ToggleButton",
+        "relation": "contains",
+        "difference": "A tool that stays on."
+      },
+      {
+        "component": "IconButton",
+        "relation": "contains",
+        "difference": "A tool that acts once."
+      },
+      {
+        "component": "Menu",
+        "relation": "alternative",
+        "difference": "Hides the tools behind one button."
+      }
+    ]
+  },
+  "axes": {
+    "orientation": {
+      "values": [
+        "horizontal",
+        "vertical"
+      ],
+      "default": "horizontal"
+    }
+  },
+  "props": {},
+  "states": {
+    "focus-visible": {
+      "kind": "intrinsic",
+      "control": "internal",
+      "description": "Drawn by the tools."
+    }
+  },
+  "slots": {
+    "children": {
+      "accepts": "Button, IconButton, ToggleButton, ToolbarSeparator",
+      "part": "root",
+      "required": true,
+      "description": "The tools."
+    }
+  },
+  "anatomy": {
+    "root": {
+      "part": "root",
+      "element": "div",
+      "paints": {
+        "background": "var(--nito-glass-plate-strong)",
+        "border-radius": "var(--nito-radius-3)"
+      },
+      "parts": {
+        "separator": {
+          "part": "separator",
+          "element": "div",
+          "paints": {
+            "background": "var(--nito-hairline)"
+          }
+        }
+      }
+    }
+  },
+  "a11y": {
+    "role": "toolbar",
+    "focus": "one tool at a time (roving tabindex)",
+    "hitArea": "that of the tools",
+    "keyboard": {
+      "ArrowRight / ArrowLeft": "next / previous when horizontal, mirrored right to left",
+      "ArrowDown / ArrowUp": "next / previous when vertical",
+      "Home / End": "first / last"
+    },
+    "aria": {
+      "name": "aria-label, required",
+      "orientation": "aria-orientation"
+    }
+  },
+  "meta": {
+    "needsReview": []
+  },
+
+  "$extensions": { "nito": { "a11y": {"measured":"2026-12-23","method":"scripts/contrast-pairs.mjs — worst rendered pixel over all stories","worstContrast":{"light":{"icon":5.99,"text":5.87},"dark":{"icon":8.21,"text":8.18}}} } }
+}

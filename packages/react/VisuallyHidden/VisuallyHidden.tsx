@@ -6,6 +6,7 @@ export interface VisuallyHiddenProps extends HTMLAttributes<HTMLSpanElement> {
   children: ReactNode;
 }
 
+/** Words for screen readers only, where the screen already says it another way. */
 export const VisuallyHidden = forwardRef<HTMLSpanElement, VisuallyHiddenProps>(function VisuallyHidden({ className, ...rest }, ref) {
   return <span ref={ref} {...rest} data-part="root" className={cx(shared.hidden, className)} />;
 });

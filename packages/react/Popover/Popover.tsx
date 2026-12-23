@@ -11,14 +11,19 @@ export interface PopoverProps {
   trigger: ReactElement;
   title?: ReactNode;
   children: ReactNode;
+  /** Where it sits. Floating panels move when there is no room. */
   placement?: "top" | "top-start" | "top-end" | "bottom" | "bottom-start" | "bottom-end";
+  /** Controlled state. */
   open?: boolean;
+  /** Open to begin with. */
   defaultOpen?: boolean;
+  /** (open) => void */
   onOpenChange?: (open: boolean) => void;
   "aria-label"?: string;
   className?: string;
 }
 
+/** Holds a few controls or a short explanation next to the button that opens it. */
 export const Popover = forwardRef<HTMLDivElement, PopoverProps>(function Popover(
   { trigger, title, children, placement = "bottom-start", open: openProp, defaultOpen = false, onOpenChange, "aria-label": ariaLabel, className },
   ref,

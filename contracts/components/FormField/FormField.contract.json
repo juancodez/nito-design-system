@@ -35,11 +35,11 @@
   },
   "axes": {},
   "props": {
-    "label":    { "type": "node" },
-    "hint":     { "type": "node" },
-    "error":    { "type": "node" },
-    "required": { "type": "boolean", "default": false },
-    "optional": { "type": "boolean", "default": false },
+    "label":    { "description": "Name of the field.", "type": "node" },
+    "hint":     { "description": "Help that is always visible.", "type": "node" },
+    "error":    { "description": "What is wrong and how to fix it. Marks the field invalid.", "type": "node" },
+    "required": { "description": "Has to be filled in. FormField sets it.", "type": "boolean", "default": false },
+    "optional": { "description": "Says that the field may stay empty.", "type": "boolean", "default": false },
     "children": { "type": "node", "description": "Exactly one child — the form control." }
   },
   "states": {

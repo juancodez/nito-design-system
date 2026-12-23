@@ -53,6 +53,7 @@
       "description": "{ value, label, icon? }[]"
     },
     "defaultValue": {
+      "description": "Value to begin with, when the component keeps its own state.",
       "type": "string"
     },
     "onChange": {
@@ -65,6 +66,7 @@
       "description": "Segments share the width equally."
     },
     "disabled": {
+      "description": "Cannot be used, and looks it.",
       "type": "boolean",
       "default": false
     }

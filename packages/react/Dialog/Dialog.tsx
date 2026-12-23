@@ -11,14 +11,23 @@ import styles from "./Dialog.module.css";
 type Size = "s" | "m" | "l";
 
 export interface DialogProps {
+  /** Controlled open state. */
   open: boolean;
+  /** (open) => void. Called by Escape, the backdrop and the close button. */
   onOpenChange?: (nextOpen: boolean) => void;
+  /** Heading, and the accessible name. */
   title: ReactNode;
+  /** Optional sub-heading; wired to aria-describedby. */
   description?: ReactNode;
+  /** The content. */
   children?: ReactNode;
+  /** Action buttons area. */
   footer?: ReactNode;
+  /** Physical size. */
   size?: Size;
+  /** A press outside closes it. */
   closeOnBackdrop?: boolean;
+  /** Escape closes it. */
   closeOnEscape?: boolean;
   id?: string;
   "aria-label"?: string;
@@ -26,11 +35,12 @@ export interface DialogProps {
 }
 
 const CloseIcon = () => (
-  <svg viewBox="0 0 16 16" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+  <svg aria-hidden="true" viewBox="0 0 16 16" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="m12 4-8 8M4 4l8 8" />
   </svg>
 );
 
+/** Interrupt the user flow to require a decision or present important info that needs full attention. */
 export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
   {
     open,

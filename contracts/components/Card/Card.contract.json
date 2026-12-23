@@ -51,6 +51,7 @@
   "axes": {},
   "props": {
     "title": {
+      "description": "Heading of the card.",
       "type": "node"
     },
     "headingLevel": {
@@ -59,6 +60,7 @@
       "description": "2–6."
     },
     "description": {
+      "description": "One line under the title.",
       "type": "node"
     },
     "media": {

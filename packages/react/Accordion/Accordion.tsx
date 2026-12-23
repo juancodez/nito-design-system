@@ -11,9 +11,11 @@ export interface AccordionProps extends HTMLAttributes<HTMLDivElement> {
   exclusive?: boolean;
   /** Match the surrounding document outline. */
   headingLevel?: HeadingLevel;
+  /** AccordionItems in Accordion; the revealed content in AccordionItem. */
   children: ReactNode;
 }
 
+/** Lets people open only the parts they need, when most will need few of them. */
 export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
   { exclusive = false, headingLevel = 3, children, className, ...rest },
   ref,
@@ -32,6 +34,7 @@ export interface AccordionItemProps {
   children: ReactNode;
 }
 
+/** One heading that opens and closes its content. */
 export function AccordionItem({ title, defaultOpen = false, children }: AccordionItemProps) {
   const { group, headingLevel } = useContext(AccordionContext);
   const Heading = `h${headingLevel}` as "h3";

@@ -12,7 +12,7 @@ const SPACING = "*{line-height:1.5!important;letter-spacing:.12em!important;word
 /** Text cut by a box that hides its overflow. A designed ellipsis and hidden-for-sight text are not cuts. */
 const cutText = () => {
   const out = [];
-  for (const el of document.querySelectorAll("#storybook-root *, [role=dialog] *")) {
+  for (const el of document.querySelectorAll("#storybook-root *, [role=dialog] *, [role=alertdialog] *")) {
     const cs = getComputedStyle(el);
     if (!/hidden|clip/.test(cs.overflowY + cs.overflowX) || cs.textOverflow === "ellipsis" || el.clientHeight < 4 || !el.textContent.trim()) continue;
     if (el.matches("input,textarea,svg,svg *")) continue;
@@ -37,7 +37,7 @@ const cutText = () => {
 /** Presses land where the browser says they land, so invisible extensions and labels count. */
 const smallTargets = () => {
   const out = [];
-  for (const el of document.querySelectorAll("a[href],button,input,textarea,select,[role=combobox],[role=option],[role=tab],[role=gridcell] button,summary")) {
+  for (const el of document.querySelectorAll("a[href],button,input,textarea,select,[role=combobox],[role=option],[role=tab],[role=treeitem],[role=gridcell] button,summary")) {
     if (el.closest(":disabled,[aria-disabled=true],[inert]")) continue;
     const shown = el.matches("input") && el.offsetWidth < 4 ? el.closest("label") : el;
     if (!shown || !shown.checkVisibility({ visibilityProperty: true })) continue;

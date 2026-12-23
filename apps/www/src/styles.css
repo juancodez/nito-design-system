@@ -91,7 +91,6 @@ a:focus-visible {
 .piece-row { display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; gap: var(--nito-space-4); }
 
 .piece-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--nito-space-6); align-items: start; }
-.person { display: flex; align-items: center; gap: var(--nito-space-3); }
 .tags { display: flex; flex-wrap: wrap; gap: var(--nito-space-2); min-block-size: var(--nito-size-control-xs); }
 
 .measured, .agents { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--nito-layout-group); align-items: start; }
@@ -138,6 +137,7 @@ a:focus-visible {
   .hero-right { display: none; }
   .hero-left { grid-row: 2; }
   .header-end { gap: var(--nito-space-4); }
+  .header-repo { display: none !important; } /* it is in the footer and in the search */
 }
 
 @media (prefers-reduced-motion: reduce) {
