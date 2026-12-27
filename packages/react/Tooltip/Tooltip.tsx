@@ -1,7 +1,7 @@
-import { cloneElement, useEffect, useId, useRef, useState, type FocusEvent, type KeyboardEvent, type PointerEvent, type ReactElement, type Ref } from "react";
+import { cloneElement, useEffect, useId, useRef, useState, type FocusEvent, type KeyboardEvent, type PointerEvent, type ReactElement } from "react";
 import { cx } from "../internal/cx";
 import shared from "../internal/shared.module.css";
-import { mergeRefs } from "../internal/trigger";
+import { mergeRefs, refOf } from "../internal/trigger";
 import { useFloating } from "../internal/useFloating";
 import styles from "./Tooltip.module.css";
 
@@ -11,7 +11,7 @@ export interface TooltipProps {
   /** Where it sits. Floating panels move when there is no room. */
   placement?: "top" | "bottom" | "left" | "right";
   /** One focusable element. */
-  children: ReactElement;
+  children: ReactElement<any>;
   className?: string;
 }
 
@@ -25,7 +25,7 @@ export function Tooltip({ label, placement = "top", children, className }: Toolt
   const [open, setOpen] = useState(false);
   const anchorRef = useRef<HTMLElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const timer = useRef<ReturnType<typeof setTimeout>>();
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useFloating(anchorRef, panelRef, open, placement);
 
   const later = (next: boolean, ms: number) => {
@@ -42,7 +42,7 @@ export function Tooltip({ label, placement = "top", children, className }: Toolt
   return (
     <>
       {cloneElement(children, {
-        ref: mergeRefs((children as unknown as { ref?: Ref<HTMLElement> }).ref, anchorRef),
+        ref: mergeRefs(refOf(children), anchorRef),
         // The same words twice would be read twice.
         "aria-describedby": [own["aria-describedby"], open && own["aria-label"] !== label && id].filter(Boolean).join(" ") || undefined,
         onPointerEnter: (e: PointerEvent) => (own.onPointerEnter?.(e), e.pointerType !== "touch" && later(true, OPEN_AFTER)),

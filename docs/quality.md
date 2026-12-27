@@ -4,7 +4,7 @@ Testable rules, each with the check that enforces it. "Review" means a person ha
 
 ## Before writing
 
-1. Read `contracts/components/<Name>/<Name>.contract.json`. Use only the axes, values and props it lists. If there is no contract, stop and ask.
+1. Read `contracts/components/<Name>/<Name>.contract.json`. Outside the Nito repository, read the types in the component map (`components.md`) instead. Use only the axes, values and props it lists. If there is no contract, stop and ask.
 2. Read `guidance.donts`. If your case is there, use the component it names.
 
 ## Values

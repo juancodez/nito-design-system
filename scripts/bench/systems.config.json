@@ -1,0 +1,19 @@
+{
+  "systems": {
+    "nito": {
+      "root": "__NITO__",
+      "rootEnv": "OPEN_DESIGN_SYSTEM_BENCH_NITO_DIR",
+      "componentsSrc": "packages/react",
+      "componentsPkg": "@nito/react",
+      "foundationsPkg": "@nito/tokens",
+      "foundationsCss": "tokens/variables.css",
+      "catalogStrategy": "docgen",
+      "tsconfig": "apps/storybook/tsconfig.json",
+      "agentContext": {
+        "agentsMd": ["AGENTS.md"],
+        "skillDirs": [".claude/skills/nito-ui"],
+        "extraDocs": [".ai/maps/components.md", "docs/quality.md", "docs/taste.md"]
+      }
+    }
+  }
+}

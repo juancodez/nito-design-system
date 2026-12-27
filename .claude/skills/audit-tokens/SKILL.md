@@ -29,7 +29,7 @@ Storybook: `npm run storybook`. Run at most two browser checks at once. More mak
 Two tools score the whole system. Both run locally and are free this way.
 
 - **Lyse** gives a health score. It reads every file it finds, and `references/` makes it time out, so run it on a copy of the tracked files, from that folder: `LYSE_LLM=0 npx @lyse-labs/lyse audit --no-llm --static-only`
-- **Open Design System Bench** gives an AI-readiness score. In a clone of `christophhdesign/open-design-system-bench`, add Nito to `systems.config.json`, then `npx tsx src/cli.ts extract` and `npx tsx src/cli.ts audit --verbose`. Its `run` command starts paid agents: ask first.
+- **Open Design System Bench** gives an AI-readiness score. `npm run bench`. To test with real agents, use `run-benchmark`.
 
 A score is a hint, not a goal. Check each finding against the contracts before you act, and say which ones do not apply and why.
 

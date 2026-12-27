@@ -6,6 +6,48 @@ Date-by-date log of everything done, what was achieved, why decisions were taken
 
 ---
 
+## 2026-12-27 — Tested with agents
+
+### Done
+
+- **`npm run bench`** runs Open Design System Bench, set up beside this repository in `../nito-bench`. [ADR 019](docs/ADR/019-tested-with-agents.md).
+- **Three skills**: `run-benchmark`, `review-ui`, `figma-component`. Seven in total.
+- **`nito-ui` works in other projects**: component list, setup guide and example in its own folder.
+- **Results** in [docs/benchmark.md](docs/benchmark.md).
+
+### Achieved
+
+- Agents with the `nito-ui` skill score 94.7 of 100, agents without it 77.2. The first version of the skill scored 57.3.
+- The two tasks that still failed pass after the last fix, both with 100.
+
+### Fixed
+
+- Nito did not type-check with React 19: 34 errors in the shared hooks, Menu, Popover and Tooltip.
+- The component map did not show what `useToast()` and `useRadioGroup()` return, so agents guessed.
+- The benchmark wrote Windows paths that its own compiler could not read. Fixed in our patch, not in its graders.
+
+### Checks
+
+All pass: types, contracts, tokens, skills, both apps, accessibility 680 audits, contrast 11,412 measurements, layout 1,360, keyboard 56 tests. React 19 was checked for types only, not in a browser.
+
+### Why
+
+The documents for agents were guesses until agents used them. Every fix here came from reading what an agent opened before it went wrong.
+
+### Known gaps
+
+- One agent per task, one model. The spread is unknown.
+- `figma-component` has not been run: there is no Figma file.
+- Nothing checks the types of React 19 automatically.
+
+### What's next
+
+1. CI for `npm run check`, with the types of React 18 and 19.
+2. The Figma file (Layer 6): variables first, then the first run of `figma-component`.
+3. NVDA + VoiceOver pass over the portal.
+
+---
+
 ## 2026-12-23 (part 7) — 65 components, and Nito for agents
 
 ### Done
