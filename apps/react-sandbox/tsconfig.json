@@ -1,5 +1,5 @@
 {
   "extends": "../storybook/tsconfig.json",
   "compilerOptions": { "types": ["vite/client"] },
-  "include": ["src/**/*.ts", "src/**/*.tsx", "../../packages/react/css-modules.d.ts"]
+  "include": ["src/**/*.ts", "src/**/*.tsx", "../../packages/react/css-modules.d.ts", "../../.claude/skills/nito-ui/references/*.tsx"]
 }

@@ -18,6 +18,18 @@ This is deliberate progressive disclosure. The entry map stays small; you descen
 
 ---
 
+## Using Nito in another project
+
+Everything comes from one import. Look the types up in [`.ai/maps/components.md`](./.ai/maps/components.md), never guess them.
+
+```tsx
+import { Button, FormField, Input } from "@nito/react";
+```
+
+Look for `@nito/react` in the `paths` of `tsconfig.json`, in the Vite `alias` and in `package.json`. In any one of them, it works: import it, and do not rebuild its look by hand. It is often missing from `package.json`, which means nothing. The rest of this file is about working on Nito itself, and most paths in it exist only in this repository. The [`nito-ui` skill](./.claude/skills/nito-ui/SKILL.md) carries what another project needs: copy its folder there. Not set up yet: [setup.md](./.claude/skills/nito-ui/references/setup.md).
+
+---
+
 ## What this is
 
 Nito is a **contract-first, AI-ready design system** with a signature liquid-glass visual identity. It is being built **top-down** following Cristian Morales Achiardi's derivation chain:
@@ -53,7 +65,8 @@ docs/
   quality.md                 AI-enforced constraints (Layer 5)
   taste.md                   codified visual knowledge (Layer 5)
 discovery-framework/         REUSABLE questionnaires for Nito + future DS
-.claude/skills/              nito-ui, scaffold-component, audit-tokens, record-decision
+.claude/skills/              nito-ui, review-ui, scaffold-component, audit-tokens,
+                             record-decision, run-benchmark, figma-component
 .figma/                      Figma wiring + manifest
 .ai/maps/                    GENERATED — component map (md) and manifest (json)
 llms.txt                     GENERATED — index for agents outside the repository
@@ -74,6 +87,7 @@ npm run tokens          # after editing tokens/*.json
 npm run maps            # after editing a contract
 npm run check           # everything; all of it must pass
 npm run check:a11y -- select   # one browser check, one component
+npm run bench           # how well agents can use Nito; `-- run` starts paid agents
 ```
 
 For lookups without opening files, `.mcp.json` starts the `nito` MCP server: `find_component`, `get_contract`, `find_token`.
@@ -109,6 +123,7 @@ For lookups without opening files, `.mcp.json` starts the `nito` MCP server: `fi
 | Name a prop or value | [`contracts/prop-canon.json`](./contracts/prop-canon.json) |
 | Write a token | `tokens/primitives.json` + `tokens/semantic.json`, then `npm run tokens` ([ADR 013](./docs/ADR/013-measured-contrast-and-token-pipeline.md)) |
 | Understand an architectural decision | [`docs/ADR/`](./docs/ADR/) — index by number |
+| Test Nito with agents | [`run-benchmark` skill](./.claude/skills/run-benchmark/SKILL.md), results in [`docs/benchmark.md`](./docs/benchmark.md) |
 | Change the website | `apps/www/src/`, then `npm run check:www` with `npm run www` running |
 | Change the client portal | `apps/react-sandbox/src/`, then `npm run check:portal` with `npm run portal` running |
 | See what Nito is missing | [`docs/test-site-findings.md`](./docs/test-site-findings.md) |
@@ -124,7 +139,7 @@ For lookups without opening files, `.mcp.json` starts the `nito` MCP server: `fi
 - ✅ Layer 2 — Tokens (`docs/design/` + `tokens/*.json` → `variables.css`)
 - ✅ Layer 3 — Component Contracts (65 in `contracts/components/*`)
 - ✅ Layer 4 — Code (`packages/react/`; `packages/wc/` not started)
-- ✅ Layer 5 — Storybook, `docs/quality.md`, `docs/taste.md`, skills, MCP server (`figma-component` skill waits for Layer 6)
+- ✅ Layer 5 — Storybook, `docs/quality.md`, `docs/taste.md`, 7 skills, MCP server, agent benchmark (`figma-component` is written but not run: it needs the Layer 6 file)
 - ⏸ Layer 6 — Figma Parity
 - ⏸ Layer 7 — Governance (SEMVER, deprecation, contribution)
 

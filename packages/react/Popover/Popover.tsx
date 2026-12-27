@@ -8,7 +8,7 @@ import styles from "./Popover.module.css";
 
 export interface PopoverProps {
   /** A Button or IconButton. */
-  trigger: ReactElement;
+  trigger: ReactElement<any>;
   title?: ReactNode;
   children: ReactNode;
   /** Where it sits. Floating panels move when there is no room. */

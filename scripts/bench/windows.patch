@@ -1,0 +1,86 @@
+diff --git a/src/agents/claude-code.ts b/src/agents/claude-code.ts
+index 4ce436d..a1f7ad9 100644
+--- a/src/agents/claude-code.ts
++++ b/src/agents/claude-code.ts
+@@ -39,7 +39,7 @@ export function isolationSettings(workspaceDir: string): { autoMemoryEnabled: fa
+       if (dirname(dir) === dir) break;
+     }
+   }
+-  return { autoMemoryEnabled: false, claudeMdExcludes: [...new Set(claudeMdExcludes)] };
++  return { autoMemoryEnabled: false, claudeMdExcludes: [...new Set(claudeMdExcludes.flatMap((p) => [p, p.replaceAll('\\', '/')]))] };
+ }
+ 
+ interface StreamResultEvent {
+diff --git a/src/grade/judge.ts b/src/grade/judge.ts
+index 9e080c5..a58899a 100644
+--- a/src/grade/judge.ts
++++ b/src/grade/judge.ts
+@@ -1,3 +1,5 @@
++import { join } from 'node:path';
++import { isolationSettings } from '../agents/claude-code.ts';
+ // LLM-as-judge grader. Runs the locally installed `claude` CLI headless,
+ // in structured-output mode, to grade a code-change artifact against a
+ // task's rubric. This module never talks to the Claude API directly — it
+@@ -426,7 +428,7 @@ async function invokeClaudeJudgeOnce(
+     // --system-prompt replaces only the system prompt: CLAUDE.md files (the
+     // operator's and this repo's, the judge runs from here), auto-memory and
+     // hook output still arrive with the messages. The judge needs none of it.
+-    '--safe-mode',
++    '--strict-mcp-config', '--setting-sources', 'project', '--settings', JSON.stringify(isolationSettings(join(process.cwd(), 'x'))),
+     '--system-prompt',
+     systemPrompt,
+     '--json-schema',
+diff --git a/src/grade/mechanical/compile.ts b/src/grade/mechanical/compile.ts
+index cede01c..65351a3 100644
+--- a/src/grade/mechanical/compile.ts
++++ b/src/grade/mechanical/compile.ts
+@@ -67,7 +67,7 @@ export async function gradeCompile(ctx: GradeContext): Promise<DimensionResult>
+   const tsconfigPath = join(ctx.workspaceDir, 'tsconfig.json');
+ 
+   try {
+-    await execFileAsync(tscBin, ['--noEmit', '-p', tsconfigPath], {
++    await execFileAsync(process.execPath, [join(tscBin, '..', '..', 'typescript', 'lib', 'tsc.js'), '--noEmit', '-p', tsconfigPath], {
+       cwd: ctx.workspaceDir,
+       timeout: TIMEOUT_MS,
+       maxBuffer: 10 * 1024 * 1024,
+diff --git a/src/run/fixture.ts b/src/run/fixture.ts
+index 16f8bf0..8980e83 100644
+--- a/src/run/fixture.ts
++++ b/src/run/fixture.ts
+@@ -578,7 +578,7 @@ export function substitutePlaceholders(destDir: string, cfg: SystemConfig): void
+     const next = readFileSync(filePath, 'utf8')
+       .replace(SYSTEM_TS_PATHS_LINE, (_line, indent: string) => renderSystemTsPaths(cfg, indent))
+       .replace(EXTRA_PACKAGE_ALIASES_LINE, (_line, indent: string) => renderExtraPackageViteAliases(cfg, indent))
+-      .split(SYSTEM_ROOT_PLACEHOLDER).join(cfg.root)
++      .split(SYSTEM_ROOT_PLACEHOLDER).join(cfg.root.replaceAll('\\', '/'))
+       .split(COMPONENTS_PKG_PLACEHOLDER).join(cfg.componentsPkg)
+       .split(FOUNDATIONS_PKG_PLACEHOLDER).join(cfg.foundationsPkg)
+       .split(COMPONENTS_SRC_PLACEHOLDER).join(cfg.componentsSrc)
+@@ -590,7 +590,7 @@ export function substitutePlaceholders(destDir: string, cfg: SystemConfig): void
+ function linkNodeModules(templateDirPath: string, destDir: string): void {
+   const dest = join(destDir, 'node_modules');
+   removeIfExists(dest);
+-  symlinkSync(join(templateDirPath, 'node_modules'), dest, 'dir');
++  symlinkSync(join(templateDirPath, 'node_modules'), dest, 'junction');
+ }
+ 
+ function removeIfExists(p: string): void {
+@@ -818,6 +818,9 @@ function injectContext(systemCfg: SystemConfig, context: ContextLevel, destDir:
+ async function commitBaseline(destDir: string): Promise<void> {
+   const git = (args: string[]) => execFileAsync('git', args, { cwd: destDir, maxBuffer: 10 * 1024 * 1024 });
+   await git(['init']);
++  await git(['config', 'core.autocrlf', 'false']);
++  await git(['config', 'core.longpaths', 'true']);
++  writeFileSync(join(destDir, '.git', 'info', 'exclude'), 'node_modules\n');
+   await git(['add', '-A']);
+   // -c commit.gpgsign=false: this is a disposable, local-only scratch repo used
+   // purely as a diff mechanism for grading agent edits — it is never pushed or
+@@ -879,7 +882,7 @@ export function ensureWorkspaceNodeModules(workspaceDir: string, system: SystemI
+   if (!existsSync(target)) {
+     throw new Error(`fixture node_modules missing for ${system} — run prepareTemplate first`);
+   }
+-  symlinkSync(target, dest, 'dir');
++  symlinkSync(target, dest, 'junction');
+   return () => {
+     try {
+       unlinkSync(dest);

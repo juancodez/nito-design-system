@@ -312,6 +312,22 @@ Every architectural decision in Nito traces back to at least one reference. This
 
 ---
 
+## Tested with agents (2026-12-27)
+
+**Decision:** The benchmark runs from this repository with `npm run bench`. Three more skills: run-benchmark, review-ui, figma-component.
+
+**Sources:**
+- **Open Design System Bench** — the tasks and graders, and its report skill's rule: read the code of a failed cell before you name a cause.
+- **weave-ds-template** — `ds-figma-component`: contract in, no value without a variable, drive every property before you call it done.
+- **Carbon MCP** — `code_audit`: a review of finished screens is its own job.
+- **SD-Design-System** — say "verified" only for what was read back.
+
+**Why:** Documents for agents are guesses until an agent has used them.
+
+**Where in Nito:** [ADR 019](../docs/ADR/019-tested-with-agents.md), `scripts/bench.mjs`, `docs/benchmark.md`
+
+---
+
 ## Reference index
 
 | Reference | Role | Key patterns borrowed |

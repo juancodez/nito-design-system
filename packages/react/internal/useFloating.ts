@@ -13,7 +13,7 @@ const OPPOSITE = { top: "bottom", bottom: "top", left: "right", right: "left" } 
  * The panel must have popover="manual": the browser then lifts it above everything (dialogs, clipped
  * containers) without moving it in the document, so Tab order and focus traps stay right.
  */
-export function useFloating(anchorRef: RefObject<HTMLElement>, panelRef: RefObject<HTMLElement>, open: boolean, placement: Placement, matchWidth = false) {
+export function useFloating(anchorRef: RefObject<HTMLElement | null>, panelRef: RefObject<HTMLElement | null>, open: boolean, placement: Placement, matchWidth = false) {
   useLayoutEffect(() => {
     const anchor = anchorRef.current;
     const panel = panelRef.current;
@@ -65,7 +65,7 @@ export function useFloating(anchorRef: RefObject<HTMLElement>, panelRef: RefObje
 
 /** contracts/conformance/dismissal.json: a press outside, or focus that leaves. Escape belongs to the
  *  component, which stops the event so a surrounding dialog stays open. */
-export function useDismiss(refs: RefObject<HTMLElement>[], open: boolean, close: () => void) {
+export function useDismiss(refs: RefObject<HTMLElement | null>[], open: boolean, close: () => void) {
   const latest = useRef(close);
   useEffect(() => {
     latest.current = close;

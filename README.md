@@ -55,6 +55,11 @@ Start with [`AGENTS.md`](AGENTS.md). Agents outside the repository can start wit
 | `/scaffold-component` | Adds or changes a component, contract first |
 | `/audit-tokens` | Finds and fixes drift from tokens and contracts |
 | `/record-decision` | Writes an ADR |
+| `/review-ui` | Checks a finished screen against contracts, quality and taste |
+| `/run-benchmark` | Tests how well agents build with Nito, and fixes what misleads them |
+| `/figma-component` | Draws a component in Figma from its contract. Not run yet |
+
+How agents score with Nito: [`docs/benchmark.md`](docs/benchmark.md).
 
 [`.mcp.json`](.mcp.json) starts a small read-only MCP server with `find_component`, `get_contract` and `find_token`. Your agent asks before it uses it the first time.
 
