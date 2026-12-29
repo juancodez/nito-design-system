@@ -4,7 +4,7 @@
 **Date:** 2026-12-23
 **Extends:** ADR 011, 015, 017
 **Amends:** ADR 017 "Not built"
-**Would be amended by:** [ADR 019](./019-names-agents-guess-and-a-package.md) (proposed) on aliases and on variables that point at each other
+**Amended by:** [ADR 019](./019-names-agents-guess-and-a-package.md) on aliases and on variables that point at each other
 
 ## Context
 

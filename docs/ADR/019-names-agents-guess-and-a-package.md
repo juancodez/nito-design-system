@@ -1,6 +1,6 @@
 # ADR 019 — Names agents guess, colors in two layers, and a package to install
 
-**Status:** Proposed. On the branch `ai-readiness-92`, waiting for the owner's yes.
+**Status:** Accepted
 **Date:** 2026-12-29
 **Amends:** ADR 018 decision 8 (aliases) and its second "do not follow" (variables that point at each other); ADR 006 on transparent colors
 

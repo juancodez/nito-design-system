@@ -14,7 +14,7 @@ Date-by-date log of everything done, what was achieved, why decisions were taken
 - **Every public prop is described in the code**, and each component has its own `index.ts`.
 - **A few names from other libraries work as deprecated props**, and `npm run codemod` renames them.
 - **Raw colors are primitives** (`--nito-color-*`) that semantic tokens point at. No value changed.
-- **[ADR 019](docs/ADR/019-names-agents-guess-and-a-package.md)**, proposed. It reopens two decisions of ADR 018 and waits for a yes.
+- **[ADR 019](docs/ADR/019-names-agents-guess-and-a-package.md)**, accepted. It changes two decisions of ADR 018.
 
 ### Achieved
 
@@ -47,7 +47,7 @@ The goal was 92. Without aliases and layered variables the score stops near 86, 
 
 ### What's next
 
-1. Accept or reject ADR 019. The aliases and the color layer are separate commits.
+1. Merge `ai-readiness-92` and deploy, so the registry address works.
 2. The paid run, to see what agents really do.
 3. CI for `npm run check`.
 

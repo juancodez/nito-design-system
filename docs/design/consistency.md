@@ -78,7 +78,7 @@ Consistency is what makes 65 different components feel like one system. The glas
 
 - **OQ1 — When does a divergence promote to the canon?** _[A value that 3+ components need probably belongs in the canon. The exact threshold needs a convention — ADR when the first real case appears.]_
 - **OQ2 — Drift report in CI — gate or report?** _[Per AGENTS.md's "never gate on day one" rule: start as report. Promote to gate once the baseline is clean.]_
-- **OQ3 — Alias support for deprecated names.** Proposed in [ADR 019](../ADR/019-names-agents-guess-and-a-package.md): a few props from other libraries work as `@deprecated`, without a console warning, and a codemod renames them. Deprecated values such as `error` are still not accepted.
+- **OQ3 — Alias support for deprecated names.** Decided in [ADR 019](../ADR/019-names-agents-guess-and-a-package.md): a few props from other libraries work as `@deprecated`, without a console warning, and a codemod renames them. Deprecated values such as `error` are still not accepted.
 
 ---
 
