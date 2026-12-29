@@ -37,7 +37,7 @@ contracts/                   THE PRODUCT — brand, axes, schema, 65 component c
   components/<Name>/         one folder per component
   conformance/               shared behaviors (dismissal, linear-navigation, overlay-positioning)
 tokens/                      DTCG JSON → variables.css (generated)
-  primitives.tokens.json            raw ramps: space, type, radius, motion, size, layout, z
+  primitives.tokens.json            raw ramps: color, space, type, radius, motion, size, layout, z
   semantic.tokens.json              decisions: action/bg/text + locked glass/metallic + light & dark
   variables.css              GENERATED — never hand-edit
 packages/                    PLATFORM IMPLEMENTATIONS
@@ -72,6 +72,8 @@ npm run storybook       # http://localhost:6006, needed by the browser checks
 npm run typecheck
 npm run tokens          # after editing tokens/*.json
 npm run maps            # after editing a contract
+npm run build           # @nito/react into packages/react/dist
+npm run codemod -- src  # rename props from other libraries; --dry only lists them
 npm run check           # everything; all of it must pass
 npm run check:a11y -- select   # one browser check, one component
 ```

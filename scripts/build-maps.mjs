@@ -77,6 +77,10 @@ Rules that matter most:
 - In a product with a router, wrap everything in LinkProvider, so every Nito link uses it.
 - Names from other libraries: ${pairs(other.components)}. Props: ${pairs(other.props)}.
 
+## Install
+
+\`npx shadcn@latest add https://nito-design-system.vercel.app/r/nito.json\`, or \`npm install\` with the address of the package in that file. Then import \`@nito/react/styles.css\` once.
+
 ## Start here
 
 - [AGENTS.md](${REPO}/AGENTS.md): rules and commands for coding agents
@@ -100,6 +104,9 @@ const known = new Set(contracts.map((c) => c.name));
 const props = new Set(contracts.flatMap((c) => [...Object.keys(c.axes), ...Object.keys(c.props ?? {})]));
 for (const [a, b] of Object.entries(other.components)) if (!known.has(b) || known.has(a)) problems.push(`other-names.json: ${a} -> ${b}`);
 for (const [a, b] of Object.entries(other.props)) if (!props.has(b)) problems.push(`other-names.json: no prop ${b} (${a})`);
+
+const version = JSON.parse(read("packages/react/package.json")).version;
+if (!read("registry.json").includes(`/nito-react-${version}.tgz`)) problems.push(`registry.json does not install @nito/react ${version}`);
 
 for (const [target, text] of [[".ai/maps/components.md", map], [".ai/maps/components.json", manifest], ["llms.txt", llms]]) {
   if (process.argv.includes("--check")) {

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "nito",
+  "homepage": "https://nito-design-system.vercel.app",
+  "items": [
+    {
+      "name": "nito",
+      "type": "registry:item",
+      "title": "Nito Design System",
+      "description": "65 React components with a liquid-glass look, their types and one stylesheet. Installed as a package, so an update never meets edited copies.",
+      "dependencies": ["https://nito-design-system.vercel.app/r/nito-react-0.3.0.tgz"],
+      "docs": "Import the stylesheet once, where your app starts: import \"@nito/react/styles.css\". Then: import { Button } from \"@nito/react\". What each component takes: https://nito-design-system.vercel.app/llms.txt"
+    }
+  ]
+}

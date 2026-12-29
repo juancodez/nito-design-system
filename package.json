@@ -1,7 +1,7 @@
 {
   "name": "nito-design-system",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "license": "MIT",
   "workspaces": ["packages/react", "apps/storybook", "apps/www", "apps/react-sandbox"],
@@ -12,7 +12,7 @@
     "build-storybook": "npm run build-storybook -w @nito/storybook",
     "www": "npm run dev -w @nito/www",
     "portal": "npm run dev -w @nito/react-sandbox",
-    "build:site": "npm run build -w @nito/www && npm run build -w @nito/react-sandbox -- --outDir ../www/dist/portal --emptyOutDir && npm run build-storybook -w @nito/storybook -- -o ../www/dist/storybook && node -e \"fs.copyFileSync('llms.txt', 'apps/www/dist/llms.txt')\"",
+    "build:site": "npm run build -w @nito/www && npm run build -w @nito/react-sandbox -- --outDir ../www/dist/portal --emptyOutDir && npm run build-storybook -w @nito/storybook -- -o ../www/dist/storybook && node -e \"fs.copyFileSync('llms.txt', 'apps/www/dist/llms.txt')\" && node scripts/build-registry.mjs apps/www/dist",
     "build": "npm run build -w @nito/react",
     "typecheck": "tsc -p packages/react/tsconfig.json && tsc --noEmit -p apps/storybook/tsconfig.json && tsc --noEmit -p apps/www/tsconfig.json && tsc --noEmit -p apps/react-sandbox/tsconfig.json",
     "maps": "node scripts/build-maps.mjs",

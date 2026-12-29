@@ -6,6 +6,53 @@ Date-by-date log of everything done, what was achieved, why decisions were taken
 
 ---
 
+## 2026-12-29 — A package, and 92.1 on the open benchmark
+
+### Done
+
+- **`@nito/react` has a build**: JavaScript, types, one stylesheet. The site offers it, and `registry.json` lets `npx shadcn add` install it.
+- **Every public prop is described in the code**, and each component has its own `index.ts`.
+- **A few names from other libraries work as deprecated props**, and `npm run codemod` renames them.
+- **Raw colors are primitives** (`--nito-color-*`) that semantic tokens point at. No value changed.
+- **[ADR 019](docs/ADR/019-names-agents-guess-and-a-package.md)**, proposed. It reopens two decisions of ADR 018 and waits for a yes.
+
+### Achieved
+
+Open Design System Bench, free part: **70.9 → 92.1** of 100.
+
+| Dimension | Before | After |
+|---|---|---|
+| Enablement surface | 80 | 95 |
+| Catalog quality | 81.8 | 89.9 |
+| Export hygiene | not scored | 100 |
+| Vocabulary | 60.7 | 91.2 |
+| Tokens | 55 | 79.8 |
+| Deprecation | 40 | 85 |
+| Docs | 92.8 | 100 |
+
+### Checks
+
+All pass: accessibility 680 audits, contrast 11,412 measurements and again with reduced transparency, layout 1,360, keyboard 56 tests, landing page 72 audits, portal 88. The package was installed in an empty app, from a local server, and built there.
+
+### Why
+
+The goal was 92. Without aliases and layered variables the score stops near 86, so ADR 019 weighs them again. Code Connect files with no Figma file behind them, and empty copies of `Box` or `TextField`, would also raise the score. We left them out: they help nobody.
+
+### Known gaps
+
+- The score reads files. Whether agents build better with Nito is still not measured (paid run).
+- The registry address works only after a deploy. Nito is not on npm.
+- The deprecated props have no story. They were compared once with the props they stand for.
+- No CI, no Figma file, no person has tested with a screen reader.
+
+### What's next
+
+1. Accept or reject ADR 019. The aliases and the color layer are separate commits.
+2. The paid run, to see what agents really do.
+3. CI for `npm run check`.
+
+---
+
 ## 2026-12-23 (part 7) — 65 components, and Nito for agents
 
 ### Done

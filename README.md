@@ -40,7 +40,7 @@ Open http://localhost:6006 → sidebar → Primitives / or Patterns /.
 ```bash
 npm run www          # landing page, http://localhost:5173
 npm run portal       # client portal built only with Nito, http://localhost:5174/portal/
-npm run build:site   # landing page + Storybook at /storybook/, into apps/www/dist
+npm run build:site   # landing page, Storybook at /storybook/ and the package at /r/, into apps/www/dist
 ```
 
 Vercel builds the same `build:site` output ([`vercel.json`](vercel.json)).

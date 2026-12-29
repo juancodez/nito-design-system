@@ -10,6 +10,10 @@ Rules that matter most:
 - In a product with a router, wrap everything in LinkProvider, so every Nito link uses it.
 - Names from other libraries: Alert is `Notice`, Banner is `Notice`, Callout is `Notice`, Snackbar is `Toast`, Autocomplete is `Combobox`, TagsInput is `MultiSelect`, Dropdown is `Menu`, DropdownMenu is `Menu`, Box is `Stack`, Flex is `Stack`, HStack is `Stack`, VStack is `Stack`, Container is `AppShell`, Calendar is `DatePicker`, Chip is `Tag`, Pill is `Badge`, Toggle is `Switch`, ConfirmDialog is `AlertDialog`, Modal is `Dialog`, ModalHeader is `Dialog`, Sheet is `Drawer`, Counter is `NumberInput`, Stepper is `Steps`, Dropzone is `FileInput`, FileUpload is `FileInput`, Separator is `Divider`, Loader is `Spinner`, ProgressBar is `Progress`, TextField is `Input`, Textarea is `TextArea`, Typography is `Text`, Title is `Heading`, Sidebar is `NavList`, TreeView is `Tree`, DataTable is `Table`. Props: spacing is `gap`, alignItems is `align`, justifyContent is `justify`, direction is `orientation`, color is `variant`, severity is `variant`, tone is `variant`, status is `variant`, isInvalid is `invalid`, isDisabled is `disabled`, isLoading is `loading`, isOpen is `open`, onClose is `onOpenChange`, onClick is `onPress`, fullwidth is `fullWidth`.
 
+## Install
+
+`npx shadcn@latest add https://nito-design-system.vercel.app/r/nito.json`, or `npm install` with the address of the package in that file. Then import `@nito/react/styles.css` once.
+
 ## Start here
 
 - [AGENTS.md](https://github.com/juancodez/nito-design-system/blob/main/AGENTS.md): rules and commands for coding agents
