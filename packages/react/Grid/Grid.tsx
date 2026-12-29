@@ -9,12 +9,15 @@ export interface GridProps extends HTMLAttributes<HTMLElement> {
   size?: "s" | "m" | "l";
   /** A step of the spacing scale. */
   gap?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
+  /** The name other libraries use.
+   *  @deprecated Use `gap`. `npm run codemod` renames it. */
+  spacing?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
   /** The cells. */
   children: ReactNode;
 }
 
 /** Lines things up in as many equal columns as fit. */
-export const Grid = forwardRef<HTMLElement, GridProps>(function Grid({ as = "div", size = "m", gap = 5, className, style, ...rest }, ref) {
+export const Grid = forwardRef<HTMLElement, GridProps>(function Grid({ as = "div", size = "m", spacing, gap = spacing ?? 5, className, style, ...rest }, ref) {
   const Element = as as "div";
   return (
     <Element

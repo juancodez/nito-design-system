@@ -39,6 +39,9 @@ export interface SelectProps {
   disabled?: boolean;
   /** aria-invalid=true; triggers danger metal. */
   invalid?: boolean;
+  /** The name other libraries use.
+   *  @deprecated Use `invalid`. `npm run codemod` renames it. */
+  isInvalid?: boolean;
   /** Has to be filled in. FormField sets it. */
   required?: boolean;
   /** Physical size. */
@@ -74,7 +77,8 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
     options,
     placeholder = "Select…",
     disabled = false,
-    invalid = false,
+    isInvalid = false,
+    invalid = isInvalid,
     required = false,
     size = "m",
     variant = "neutral",

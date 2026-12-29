@@ -23,6 +23,9 @@ export interface InputProps extends NativeInputProps {
   variant?: Variant;
   /** Marks input as failing validation. Sets aria-invalid=true + applies variant=danger visual regardless of variant prop. */
   invalid?: boolean;
+  /** The name other libraries use.
+   *  @deprecated Use `invalid`. `npm run codemod` renames it. */
+  isInvalid?: boolean;
   /** Icon at start of input (inside the plate). For search magnifiers, avatar marks, format hints. */
   iconStart?: ReactNode;
   /** Icon at end of input. For units and validation status. Decorative; buttons go in action. */
@@ -42,7 +45,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   {
     size = "m",
     variant = "neutral",
-    invalid = false,
+    isInvalid = false,
+    invalid = isInvalid,
     disabled = false,
     readOnly = false,
     required = false,

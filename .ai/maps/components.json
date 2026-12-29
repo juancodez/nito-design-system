@@ -286,11 +286,22 @@
   },
   {
    "name": "Badge",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "purpose": "Names the state of the thing next to it: paid, overdue, draft. Read, never operated.",
    "contract": "contracts/components/Badge/Badge.contract.json",
    "source": "packages/react/Badge/Badge.tsx",
    "props": {
+    "color": {
+     "type": "enum",
+     "values": [
+      "neutral",
+      "success",
+      "warning",
+      "danger"
+     ],
+     "deprecated": "variant",
+     "description": "The name other libraries use. Works, and shows as deprecated in editors."
+    },
     "variant": {
      "type": "enum",
      "values": [
@@ -358,11 +369,23 @@
   },
   {
    "name": "Button",
-   "version": "0.4.1",
+   "version": "0.5.0",
    "purpose": "Runs an action when chosen. Nito's Button is the only primitive with a glass surface + metallic edge whose rank is read by the eye before the label is read — hierarchy is CARRIED by chrome vs gold, not by color.",
    "contract": "contracts/components/Button/Button.contract.json",
    "source": "packages/react/Button/Button.tsx",
    "props": {
+    "color": {
+     "type": "enum",
+     "values": [
+      "neutral",
+      "brand",
+      "success",
+      "warning",
+      "danger"
+     ],
+     "deprecated": "variant",
+     "description": "The name other libraries use. Works, and shows as deprecated in editors."
+    },
     "disabled": {
      "type": "boolean",
      "default": false,
@@ -495,11 +518,17 @@
   },
   {
    "name": "Checkbox",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "purpose": "A single on/off choice, with the option of a third 'mixed' state for parent checkboxes that aggregate children in different states. One Checkbox = one independent decision.",
    "contract": "contracts/components/Checkbox/Checkbox.contract.json",
    "source": "packages/react/Checkbox/Checkbox.tsx",
    "props": {
+    "isInvalid": {
+     "type": "boolean",
+     "default": false,
+     "deprecated": "invalid",
+     "description": "The name other libraries use. Works, and shows as deprecated in editors."
+    },
     "checked": {
      "type": "boolean",
      "description": "Controlled. true/false. For mixed, use 'mixed' prop (separate because 'mixed' would widen checked's type unnecessarily in TS)."
@@ -1325,11 +1354,29 @@
   },
   {
    "name": "Grid",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "purpose": "Lines things up in as many equal columns as fit.",
    "contract": "contracts/components/Grid/Grid.contract.json",
    "source": "packages/react/Grid/Grid.tsx",
    "props": {
+    "spacing": {
+     "type": "enum",
+     "values": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "deprecated": "gap",
+     "description": "The name other libraries use. Works, and shows as deprecated in editors."
+    },
     "as": {
      "type": "enum",
      "values": [
@@ -1415,11 +1462,23 @@
   },
   {
    "name": "IconButton",
-   "version": "0.2.1",
+   "version": "0.3.0",
    "purpose": "Runs an action represented by a single icon, with no visible text label. The icon IS the control; aria-label is the only accessible name.",
    "contract": "contracts/components/IconButton/IconButton.contract.json",
    "source": "packages/react/IconButton/IconButton.tsx",
    "props": {
+    "color": {
+     "type": "enum",
+     "values": [
+      "neutral",
+      "brand",
+      "success",
+      "warning",
+      "danger"
+     ],
+     "deprecated": "variant",
+     "description": "The name other libraries use. Works, and shows as deprecated in editors."
+    },
     "aria-label": {
      "type": "string",
      "description": "REQUIRED. The accessible name. One short verb-phrase describing the action ('Open settings', not 'Settings icon')."
@@ -1508,11 +1567,17 @@
   },
   {
    "name": "Input",
-   "version": "0.3.0",
+   "version": "0.4.0",
    "purpose": "A single-line text entry control. The one control for free-form short text — email, name, search terms, URLs, numbers. The form building-block every consumer needs on day one.",
    "contract": "contracts/components/Input/Input.contract.json",
    "source": "packages/react/Input/Input.tsx",
    "props": {
+    "isInvalid": {
+     "type": "boolean",
+     "default": false,
+     "deprecated": "invalid",
+     "description": "The name other libraries use. Works, and shows as deprecated in editors."
+    },
     "value": {
      "type": "string",
      "description": "Controlled value. Omit for uncontrolled (uses defaultValue)."
@@ -1843,11 +1908,33 @@
   },
   {
    "name": "Notice",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "purpose": "A message that belongs to this page and stays until it is solved or dismissed.",
    "contract": "contracts/components/Notice/Notice.contract.json",
    "source": "packages/react/Notice/Notice.tsx",
    "props": {
+    "color": {
+     "type": "enum",
+     "values": [
+      "neutral",
+      "success",
+      "warning",
+      "danger"
+     ],
+     "deprecated": "variant",
+     "description": "The name other libraries use. Works, and shows as deprecated in editors."
+    },
+    "severity": {
+     "type": "enum",
+     "values": [
+      "neutral",
+      "success",
+      "warning",
+      "danger"
+     ],
+     "deprecated": "variant",
+     "description": "The name other libraries use. Works, and shows as deprecated in editors."
+    },
     "onDismiss": {
      "type": "function",
      "description": "Shows the close button. The consumer removes the Notice."
@@ -2098,11 +2185,22 @@
   },
   {
    "name": "Progress",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "purpose": "Shows how much of a known piece of work is done.",
    "contract": "contracts/components/Progress/Progress.contract.json",
    "source": "packages/react/Progress/Progress.tsx",
    "props": {
+    "color": {
+     "type": "enum",
+     "values": [
+      "neutral",
+      "success",
+      "warning",
+      "danger"
+     ],
+     "deprecated": "variant",
+     "description": "The name other libraries use. Works, and shows as deprecated in editors."
+    },
     "label": {
      "type": "string",
      "description": "Required."
@@ -2391,11 +2489,17 @@
   },
   {
    "name": "Select",
-   "version": "0.2.1",
+   "version": "0.3.0",
    "purpose": "Pick one option from a known set of 2-~12. More than that — reach for Combobox (search + filter). Fewer than 2 — reach for Switch or Checkbox.",
    "contract": "contracts/components/Select/Select.contract.json",
    "source": "packages/react/Select/Select.tsx",
    "props": {
+    "isInvalid": {
+     "type": "boolean",
+     "default": false,
+     "deprecated": "invalid",
+     "description": "The name other libraries use. Works, and shows as deprecated in editors."
+    },
     "value": {
      "type": "string",
      "description": "Controlled selected value (option id)."
@@ -2594,11 +2698,52 @@
   },
   {
    "name": "Stack",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "purpose": "Puts things in a row or column with even spacing that follows density.",
    "contract": "contracts/components/Stack/Stack.contract.json",
    "source": "packages/react/Stack/Stack.tsx",
    "props": {
+    "spacing": {
+     "type": "enum",
+     "values": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "deprecated": "gap",
+     "description": "The name other libraries use. Works, and shows as deprecated in editors."
+    },
+    "alignItems": {
+     "type": "enum",
+     "values": [
+      "start",
+      "center",
+      "end",
+      "stretch",
+      "baseline"
+     ],
+     "deprecated": "align",
+     "description": "The name other libraries use. Works, and shows as deprecated in editors."
+    },
+    "justifyContent": {
+     "type": "enum",
+     "values": [
+      "start",
+      "center",
+      "end",
+      "between"
+     ],
+     "deprecated": "justify",
+     "description": "The name other libraries use. Works, and shows as deprecated in editors."
+    },
     "as": {
      "type": "enum",
      "values": [
@@ -2701,11 +2846,22 @@
   },
   {
    "name": "StatusDot",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "purpose": "The state of something in a dense list: a dot and a word.",
    "contract": "contracts/components/StatusDot/StatusDot.contract.json",
    "source": "packages/react/StatusDot/StatusDot.tsx",
    "props": {
+    "color": {
+     "type": "enum",
+     "values": [
+      "neutral",
+      "success",
+      "warning",
+      "danger"
+     ],
+     "deprecated": "variant",
+     "description": "The name other libraries use. Works, and shows as deprecated in editors."
+    },
     "variant": {
      "type": "enum",
      "values": [
@@ -3053,11 +3209,17 @@
   },
   {
    "name": "TextArea",
-   "version": "0.1.1",
+   "version": "0.2.0",
    "purpose": "Collects text that may run over several lines: a message, a description, notes.",
    "contract": "contracts/components/TextArea/TextArea.contract.json",
    "source": "packages/react/TextArea/TextArea.tsx",
    "props": {
+    "isInvalid": {
+     "type": "boolean",
+     "default": false,
+     "deprecated": "invalid",
+     "description": "The name other libraries use. Works, and shows as deprecated in editors."
+    },
     "rows": {
      "type": "number",
      "default": 4,

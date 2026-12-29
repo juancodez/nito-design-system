@@ -1,5 +1,11 @@
 # Input changelog
 
+## 0.4.0 — 2026-12-29
+
+### Deprecated
+
+- `isInvalid` works as `invalid`, for people and agents who bring that name from another library. Write `invalid`; `npm run codemod` renames it.
+
 ## 0.3.0 — 2026-12-23
 
 - New `action`: a button inside the field. PasswordInput and SearchField use it.

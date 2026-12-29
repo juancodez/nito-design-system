@@ -1,7 +1,7 @@
 {
   "$schema": "../../component.schema.json",
   "name": "Checkbox",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "tier": 2,
 
   "_doc": "Tri-state selection control (unchecked/checked/mixed). Fase 1 #3a per ADR 011. Wraps native <input type='checkbox'> in a <label> so clicking label or box both toggle. Metallic recipe shifts: chrome rim at rest, GOLD rim when checked — here the warm metal reinforces 'ON' (unlike Input where rim stays chrome because input is not pressable). Mixed state shows a horizontal bar (minus) instead of a tick.",
@@ -51,6 +51,12 @@
   },
 
   "props": {
+    "isInvalid": {
+      "type": "boolean",
+      "default": false,
+      "deprecated": "invalid",
+      "description": "The name other libraries use. Works, and shows as deprecated in editors."
+    },
     "checked":        { "type": "boolean", "description": "Controlled. true/false. For mixed, use 'mixed' prop (separate because 'mixed' would widen checked's type unnecessarily in TS)." },
     "mixed":          { "type": "boolean", "default": false, "description": "Shows the horizontal bar (indeterminate). Visually only — not a user-reachable click state. When mixed=true AND user activates, resolves to checked=true." },
     "defaultChecked": { "type": "boolean", "description": "Uncontrolled initial value." },

@@ -1,7 +1,7 @@
 {
   "$schema": "../../component.schema.json",
   "name": "Progress",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "tier": 2,
   "intent": {
     "purpose": "Shows how much of a known piece of work is done.",
@@ -47,6 +47,12 @@
     }
   },
   "props": {
+    "color": {
+      "type": "enum",
+      "values": ["neutral", "success", "warning", "danger"],
+      "deprecated": "variant",
+      "description": "The name other libraries use. Works, and shows as deprecated in editors."
+    },
     "label": {
       "type": "string",
       "description": "Required."

@@ -1,7 +1,7 @@
 {
   "$schema": "../../component.schema.json",
   "name": "Button",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "tier": 1,
 
   "_doc": "v0.3.0 — API unchanged; paint recipe upgraded to the gradient-under-inset technique (ADR 012). Metallic is now a 9-stop gradient + ::before plate + ::after shimmer, not a flat colored border. Proves the contract abstraction: consumers see no API change, identity goes from 'colored rim' to 'metallic material'.",
@@ -79,6 +79,12 @@
   },
 
   "props": {
+    "color": {
+      "type": "enum",
+      "values": ["neutral", "brand", "success", "warning", "danger"],
+      "deprecated": "variant",
+      "description": "The name other libraries use. Works, and shows as deprecated in editors."
+    },
     "disabled": {
       "type": "boolean",
       "default": false,

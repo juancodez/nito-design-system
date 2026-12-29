@@ -1,7 +1,7 @@
 {
   "$schema": "../../component.schema.json",
   "name": "Input",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "tier": 2,
 
   "_doc": "First form primitive (Fase 1 #2 per ADR 011). Container, not pressable. Inherits the ADR 012 metallic recipe with two deliberate departures: (1) rim stays chrome at rest — gold edges would read as 'pressable', which an input is NOT; (2) no hover shimmer — form controls shimmering on hover is user-hostile. Focus gets a gold ring (emphasis without changing the rim). Variant=danger paints the rim red for inline validation visuals.",
@@ -85,6 +85,12 @@
   },
 
   "props": {
+    "isInvalid": {
+      "type": "boolean",
+      "default": false,
+      "deprecated": "invalid",
+      "description": "The name other libraries use. Works, and shows as deprecated in editors."
+    },
     "value":        { "type": "string", "description": "Controlled value. Omit for uncontrolled (uses defaultValue)." },
     "defaultValue": { "type": "string", "description": "Uncontrolled initial value. Omit when using value." },
     "placeholder":  { "type": "string", "description": "Shown when empty. NOT a label — see guidance.donts." },

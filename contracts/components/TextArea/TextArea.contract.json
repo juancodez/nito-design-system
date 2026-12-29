@@ -1,7 +1,7 @@
 {
   "$schema": "../../component.schema.json",
   "name": "TextArea",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "tier": 2,
   "_doc": "Input's multi-line twin. Shares Input's stylesheet, so the two cannot drift apart.",
   "intent": {
@@ -60,6 +60,12 @@
     }
   },
   "props": {
+    "isInvalid": {
+      "type": "boolean",
+      "default": false,
+      "deprecated": "invalid",
+      "description": "The name other libraries use. Works, and shows as deprecated in editors."
+    },
     "rows": {
       "description": "Lines shown before it scrolls.",
       "type": "number",

@@ -13,11 +13,14 @@ export interface ProgressProps extends Omit<HTMLAttributes<HTMLDivElement>, "chi
   valueText?: string;
   /** What it means, which sets the color. Separate from hierarchy. */
   variant?: "neutral" | "success" | "warning" | "danger";
+  /** The name other libraries use.
+   *  @deprecated Use `variant`. `npm run codemod` renames it. */
+  color?: "neutral" | "success" | "warning" | "danger";
 }
 
 /** Shows how much of a known piece of work is done. */
 export const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(
-  { label, value, max = 100, valueText, variant = "neutral", className, ...rest },
+  { label, value, max = 100, valueText, color, variant = color ?? "neutral", className, ...rest },
   ref,
 ) {
   const labelId = useId();

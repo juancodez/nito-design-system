@@ -27,6 +27,9 @@ export interface CheckboxProps {
   required?: boolean;
   /** aria-invalid=true + visual danger treatment regardless of variant. */
   invalid?: boolean;
+  /** The name other libraries use.
+   *  @deprecated Use `invalid`. `npm run codemod` renames it. */
+  isInvalid?: boolean;
   /** Name it is submitted under in a form. */
   name?: string;
   /** Submitted when it is checked. */
@@ -58,7 +61,8 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
     onChange,
     disabled = false,
     required = false,
-    invalid = false,
+    isInvalid = false,
+    invalid = isInvalid,
     name,
     value,
     size = "m",

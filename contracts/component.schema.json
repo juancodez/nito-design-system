@@ -120,6 +120,7 @@
           "type": { "type": "string", "enum": ["boolean", "string", "number", "node", "function", "enum"] },
           "default": {},
           "values": { "type": "array" },
+          "deprecated": { "type": "string", "description": "The prop to use instead. The old name keeps working, and is left out of the lists people and agents choose from. ADR 019." },
           "description": { "type": "string" }
         }
       }

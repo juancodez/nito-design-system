@@ -19,6 +19,9 @@ export interface IconButtonProps extends HTMLButtonExceptOverrides {
   hierarchy?: Hierarchy;
   /** What it means, which sets the color. Separate from hierarchy. */
   variant?: Variant;
+  /** The name other libraries use.
+   *  @deprecated Use `variant`. `npm run codemod` renames it. */
+  color?: Variant;
   /** Spinner replaces icon; aria-busy=true; clicks blocked. */
   loading?: boolean;
   /** Fires on click + Enter + Space; not when disabled or loading. */
@@ -32,7 +35,8 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
     icon,
     size = "m",
     hierarchy = "secondary",
-    variant = "neutral",
+    color,
+    variant = color ?? "neutral",
     loading = false,
     disabled = false,
     type = "button",

@@ -1,7 +1,7 @@
 {
   "$schema": "../../component.schema.json",
   "name": "IconButton",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "tier": 1,
 
   "_doc": "Button's icon-only cousin. Exists SO Button can enforce 'no icon-only use' at the type level: Button requires text children; IconButton requires aria-label. Both share the metallic recipe (ADR 012). IconButton adds xs size for compact chrome (toolbars, dense tables). Fase 1b per ADR 011.",
@@ -78,6 +78,12 @@
   },
 
   "props": {
+    "color": {
+      "type": "enum",
+      "values": ["neutral", "brand", "success", "warning", "danger"],
+      "deprecated": "variant",
+      "description": "The name other libraries use. Works, and shows as deprecated in editors."
+    },
     "aria-label": {
       "type": "string",
       "description": "REQUIRED. The accessible name. One short verb-phrase describing the action ('Open settings', not 'Settings icon')."

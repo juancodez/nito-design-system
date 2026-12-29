@@ -14,7 +14,7 @@ const problems = [];
 
 const api = (c) => [
   ...Object.entries(c.axes).map(([k, a]) => `\`${k}\` ${a.values.join(" / ")}`),
-  ...Object.entries(c.props ?? {}).map(([k, p]) => `\`${k}${p.required ? " (required)" : ""}\``),
+  ...Object.entries(c.props ?? {}).filter(([, p]) => !p.deprecated).map(([k, p]) => `\`${k}${p.required ? " (required)" : ""}\``),
 ].join(", ");
 const instead = (c) => [...new Set((c.guidance?.donts ?? []).filter((d) => d.useInstead).map((d) => `${d.case}: ${d.useInstead}`))].join("; ");
 /** What a component exports beside itself: the parts and hooks people import together with it. RadioGroup's context is internal. */
@@ -55,7 +55,7 @@ const manifest = JSON.stringify({
     contract: `contracts/components/${c.name}/${c.name}.contract.json`,
     source: `packages/react/${c.name}/${c.name}.tsx`,
     props: {
-      ...Object.fromEntries(Object.entries(c.props ?? {}).map(([k, p]) => [k, { type: p.type, values: p.values, default: p.default, required: p.required || undefined, description: p.description }])),
+      ...Object.fromEntries(Object.entries(c.props ?? {}).map(([k, p]) => [k, { type: p.type, values: p.values, default: p.default, required: p.required || undefined, deprecated: p.deprecated, description: p.description }])),
       ...Object.fromEntries(Object.entries(c.axes).map(([k, a]) => [k, { type: "enum", values: a.values, default: a.default, description: c.props?.[k]?.description }])),
     },
     parts: partsOf(c),

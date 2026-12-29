@@ -10,13 +10,16 @@ export interface TextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElemen
   variant?: "neutral" | "success" | "danger";
   /** Failed validation. FormField sets it with its error. */
   invalid?: boolean;
+  /** The name other libraries use.
+   *  @deprecated Use `invalid`. `npm run codemod` renames it. */
+  isInvalid?: boolean;
   /** Lines shown before it scrolls. */
   rows?: number;
 }
 
 /** Collects text that may run over several lines: a message, a description, notes. */
 export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function TextArea(
-  { size = "m", variant = "neutral", invalid = false, disabled = false, readOnly = false, rows = 4, className, ...rest },
+  { size = "m", variant = "neutral", isInvalid = false, invalid = isInvalid, disabled = false, readOnly = false, rows = 4, className, ...rest },
   ref,
 ) {
   return (

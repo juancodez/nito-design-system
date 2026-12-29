@@ -1,7 +1,7 @@
 {
   "$schema": "../../component.schema.json",
   "name": "Notice",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "tier": 3,
   "intent": {
     "purpose": "A message that belongs to this page and stays until it is solved or dismissed.",
@@ -51,6 +51,18 @@
     }
   },
   "props": {
+    "color": {
+      "type": "enum",
+      "values": ["neutral", "success", "warning", "danger"],
+      "deprecated": "variant",
+      "description": "The name other libraries use. Works, and shows as deprecated in editors."
+    },
+    "severity": {
+      "type": "enum",
+      "values": ["neutral", "success", "warning", "danger"],
+      "deprecated": "variant",
+      "description": "The name other libraries use. Works, and shows as deprecated in editors."
+    },
     "onDismiss": {
       "type": "function",
       "description": "Shows the close button. The consumer removes the Notice."

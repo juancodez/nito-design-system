@@ -1,7 +1,7 @@
 {
   "$schema": "../../component.schema.json",
   "name": "Stack",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "tier": 1,
   "intent": {
     "purpose": "Puts things in a row or column with even spacing that follows density.",
@@ -42,6 +42,24 @@
     }
   },
   "props": {
+    "spacing": {
+      "type": "enum",
+      "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "deprecated": "gap",
+      "description": "The name other libraries use. Works, and shows as deprecated in editors."
+    },
+    "alignItems": {
+      "type": "enum",
+      "values": ["start", "center", "end", "stretch", "baseline"],
+      "deprecated": "align",
+      "description": "The name other libraries use. Works, and shows as deprecated in editors."
+    },
+    "justifyContent": {
+      "type": "enum",
+      "values": ["start", "center", "end", "between"],
+      "deprecated": "justify",
+      "description": "The name other libraries use. Works, and shows as deprecated in editors."
+    },
     "as": {
       "type": "enum",
       "default": "div",

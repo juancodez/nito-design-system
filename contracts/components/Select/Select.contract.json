@@ -1,7 +1,7 @@
 {
   "$schema": "../../component.schema.json",
   "name": "Select",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "tier": 3,
   "_doc": "First compound component (Fase 2 #1 per ADR 011). Trigger + floating listbox. Dismissal + linear-navigation conformance. The trigger mirrors Input's visual recipe (chrome rim + glass plate) with a chevron iconEnd; the panel is a floating glass card with a role=listbox and its options. Not a native <select> — the identity requires custom paint, and ADR 005 says Nito owns the visual surface.",
 
@@ -56,6 +56,12 @@
   "extends": ["dismissal", "linear-navigation", "overlay-positioning"],
 
   "props": {
+    "isInvalid": {
+      "type": "boolean",
+      "default": false,
+      "deprecated": "invalid",
+      "description": "The name other libraries use. Works, and shows as deprecated in editors."
+    },
     "value":        { "type": "string", "description": "Controlled selected value (option id)." },
     "defaultValue": { "type": "string", "description": "Uncontrolled initial." },
     "onChange":     { "type": "function", "description": "Fires with (nextValue, option, event) when a selection is committed." },

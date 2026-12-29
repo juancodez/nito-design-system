@@ -1,5 +1,11 @@
 # IconButton changelog
 
+## 0.3.0 — 2026-12-29
+
+### Deprecated
+
+- `color` works as `variant`, for people and agents who bring that name from another library. Write `variant`; `npm run codemod` renames it.
+
 ## 0.2.1 — 2026-12-23
 
 - xs and s are 44px squares on touch screens, so neighbours no longer share a target.

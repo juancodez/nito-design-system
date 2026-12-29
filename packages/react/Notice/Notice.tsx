@@ -7,6 +7,12 @@ import styles from "./Notice.module.css";
 export interface NoticeProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
   /** What it means, which sets the color. Separate from hierarchy. */
   variant?: "neutral" | "success" | "warning" | "danger";
+  /** The name other libraries use.
+   *  @deprecated Use `variant`. `npm run codemod` renames it. */
+  color?: "neutral" | "success" | "warning" | "danger";
+  /** The name other libraries use.
+   *  @deprecated Use `variant`. `npm run codemod` renames it. */
+  severity?: "neutral" | "success" | "warning" | "danger";
   /** What happened, in one line. */
   title: ReactNode;
   /** Details, and how to solve it. */
@@ -21,7 +27,7 @@ export interface NoticeProps extends Omit<HTMLAttributes<HTMLDivElement>, "title
 
 /** A message that belongs to this page and stays until it is solved or dismissed. */
 export const Notice = forwardRef<HTMLDivElement, NoticeProps>(function Notice(
-  { variant = "neutral", title, children, action, onDismiss, dismissLabel = "Dismiss", className, ...rest },
+  { color, severity, variant = severity ?? color ?? "neutral", title, children, action, onDismiss, dismissLabel = "Dismiss", className, ...rest },
   ref,
 ) {
   return (

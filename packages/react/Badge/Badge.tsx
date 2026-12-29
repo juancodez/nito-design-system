@@ -5,6 +5,9 @@ import styles from "./Badge.module.css";
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   /** What it means, which sets the color. Separate from hierarchy. */
   variant?: "neutral" | "success" | "warning" | "danger";
+  /** The name other libraries use.
+   *  @deprecated Use `variant`. `npm run codemod` renames it. */
+  color?: "neutral" | "success" | "warning" | "danger";
   /** Physical size. */
   size?: "s" | "m";
   /** Decorative. */
@@ -15,7 +18,7 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 
 /** Names the state of the thing next to it: paid, overdue, draft. */
 export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
-  { variant = "neutral", size = "m", icon, children, className, ...rest },
+  { color, variant = color ?? "neutral", size = "m", icon, children, className, ...rest },
   ref,
 ) {
   return (

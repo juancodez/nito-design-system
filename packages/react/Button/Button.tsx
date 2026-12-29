@@ -13,6 +13,9 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
   hierarchy?: Hierarchy;
   /** What it means, which sets the color. Separate from hierarchy. */
   variant?: Variant;
+  /** The name other libraries use.
+   *  @deprecated Use `variant`. `npm run codemod` renames it. */
+  color?: Variant;
   /** Action in progress. Spinner replaces iconStart at the same iconSize; aria-busy=true; button stays focusable but blocks activation, including native form submit. */
   loading?: boolean;
   /** Stretches to container width. Never used as the sole emphasis signal — see visual-hierarchy.md DR7. */
@@ -32,7 +35,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   {
     size = "m",
     hierarchy = "primary",
-    variant = "neutral",
+    color,
+    variant = color ?? "neutral",
     loading = false,
     disabled = false,
     fullWidth = false,
