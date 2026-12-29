@@ -54,56 +54,56 @@
   "glass": {
     "plate-medium": {
       "$type": "color",
-      "$value": "rgba(26, 26, 31, 0.78)",
+      "$value": "color-mix(in srgb, {color.neutral-900} 78%, transparent)",
       "$extensions": {
         "nito": {
-          "light": "rgba(255, 255, 255, 0.72)"
+          "light": "color-mix(in srgb, {color.white} 72%, transparent)"
         }
       }
     },
     "plate-medium-hover": {
       "$type": "color",
-      "$value": "rgba(34, 34, 40, 0.78)",
+      "$value": "color-mix(in srgb, {color.neutral-850} 78%, transparent)",
       "$extensions": {
         "nito": {
-          "light": "rgba(255, 255, 255, 0.8)"
+          "light": "color-mix(in srgb, {color.white} 80%, transparent)"
         }
       }
     },
     "plate-medium-reduced": {
       "$type": "color",
-      "$value": "rgba(26, 26, 31, 0.94)",
+      "$value": "color-mix(in srgb, {color.neutral-900} 94%, transparent)",
       "$extensions": {
         "nito": {
-          "light": "rgba(255, 255, 255, 0.95)"
+          "light": "color-mix(in srgb, {color.white} 95%, transparent)"
         }
       }
     },
     "plate-disabled": {
       "$type": "color",
-      "$value": "rgba(26, 26, 31, 0.9)",
+      "$value": "color-mix(in srgb, {color.neutral-900} 90%, transparent)",
       "$extensions": {
         "nito": {
-          "light": "rgba(255, 255, 255, 0.5)"
+          "light": "color-mix(in srgb, {color.white} 50%, transparent)"
         }
       }
     },
     "plate-strong": {
       "$type": "color",
-      "$value": "rgba(26, 26, 31, 0.94)",
+      "$value": "color-mix(in srgb, {color.neutral-900} 94%, transparent)",
       "$description": "Strong role: surfaces that float over arbitrary content (dialog, popover panels, toast).",
       "$extensions": {
         "nito": {
-          "light": "rgba(255, 255, 255, 0.95)"
+          "light": "color-mix(in srgb, {color.white} 95%, transparent)"
         }
       }
     },
     "plate-strong-reduced": {
       "$type": "color",
-      "$value": "rgba(26, 26, 31, 0.99)",
+      "$value": "color-mix(in srgb, {color.neutral-900} 99%, transparent)",
       "$extensions": {
         "nito": {
-          "light": "rgba(255, 255, 255, 0.99)"
+          "light": "color-mix(in srgb, {color.white} 99%, transparent)"
         }
       }
     }
@@ -111,19 +111,19 @@
   "bevel": {
     "top": {
       "$type": "shadow",
-      "$value": "inset 0 1px 0 rgba(255, 255, 255, 0.28)",
+      "$value": "inset 0 1px 0 color-mix(in srgb, {color.white} 28%, transparent)",
       "$extensions": {
         "nito": {
-          "light": "inset 0 1px 0 rgba(255, 255, 255, 0.6)"
+          "light": "inset 0 1px 0 color-mix(in srgb, {color.white} 60%, transparent)"
         }
       }
     },
     "bottom": {
       "$type": "shadow",
-      "$value": "inset 0 -1px 0 rgba(0, 0, 0, 0.16)",
+      "$value": "inset 0 -1px 0 color-mix(in srgb, {color.black} 16%, transparent)",
       "$extensions": {
         "nito": {
-          "light": "inset 0 -1px 0 rgba(0, 0, 0, 0.08)"
+          "light": "inset 0 -1px 0 color-mix(in srgb, {color.black} 8%, transparent)"
         }
       }
     }
@@ -131,35 +131,35 @@
   "shadow": {
     "rest": {
       "$type": "shadow",
-      "$value": "0 8px 22px rgba(0, 0, 0, 0.16), 0 2px 4px rgba(0, 0, 0, 0.08)"
+      "$value": "0 8px 22px color-mix(in srgb, {color.black} 16%, transparent), 0 2px 4px color-mix(in srgb, {color.black} 8%, transparent)"
     },
     "hover": {
       "$type": "shadow",
-      "$value": "0 10px 28px rgba(0, 0, 0, 0.22), 0 3px 6px rgba(0, 0, 0, 0.12)"
+      "$value": "0 10px 28px color-mix(in srgb, {color.black} 22%, transparent), 0 3px 6px color-mix(in srgb, {color.black} 12%, transparent)"
     },
     "control": {
       "$type": "shadow",
-      "$value": "0 4px 10px rgba(0, 0, 0, 0.14)"
+      "$value": "0 4px 10px color-mix(in srgb, {color.black} 14%, transparent)"
     },
     "thumb": {
       "$type": "shadow",
-      "$value": "0 2px 4px rgba(0, 0, 0, 0.25)"
+      "$value": "0 2px 4px color-mix(in srgb, {color.black} 25%, transparent)"
     },
     "panel": {
       "$type": "shadow",
-      "$value": "0 12px 40px rgba(0, 0, 0, 0.36)",
+      "$value": "0 12px 40px color-mix(in srgb, {color.black} 36%, transparent)",
       "$extensions": {
         "nito": {
-          "light": "0 12px 40px rgba(0, 0, 0, 0.18)"
+          "light": "0 12px 40px color-mix(in srgb, {color.black} 18%, transparent)"
         }
       }
     },
     "dialog": {
       "$type": "shadow",
-      "$value": "0 24px 64px rgba(0, 0, 0, 0.5)",
+      "$value": "0 24px 64px color-mix(in srgb, {color.black} 50%, transparent)",
       "$extensions": {
         "nito": {
-          "light": "0 24px 64px rgba(0, 0, 0, 0.28)"
+          "light": "0 24px 64px color-mix(in srgb, {color.black} 28%, transparent)"
         }
       }
     }
@@ -179,38 +179,38 @@
     },
     "gold-inner": {
       "$type": "color",
-      "$value": "#fbe6a8",
+      "$value": "{color.gold-200}",
       "$description": "Dark gold in light mode: pale gold is ~1.2:1 on a light ground.",
       "$extensions": {
         "nito": {
-          "light": "#6a4f14"
+          "light": "{color.gold-700}"
         }
       }
     },
     "gold-outer": {
       "$type": "color",
-      "$value": "rgba(251, 230, 168, 0.4)",
+      "$value": "color-mix(in srgb, {color.gold-200} 40%, transparent)",
       "$extensions": {
         "nito": {
-          "light": "rgba(106, 79, 20, 0.35)"
+          "light": "color-mix(in srgb, {color.gold-700} 35%, transparent)"
         }
       }
     },
     "chrome-inner": {
       "$type": "color",
-      "$value": "#ffffff",
+      "$value": "{color.white}",
       "$extensions": {
         "nito": {
-          "light": "#1a1a1f"
+          "light": "{color.neutral-900}"
         }
       }
     },
     "chrome-outer": {
       "$type": "color",
-      "$value": "rgba(255, 255, 255, 0.4)",
+      "$value": "color-mix(in srgb, {color.white} 40%, transparent)",
       "$extensions": {
         "nito": {
-          "light": "rgba(26, 26, 31, 0.3)"
+          "light": "color-mix(in srgb, {color.neutral-900} 30%, transparent)"
         }
       }
     }
@@ -229,28 +229,28 @@
   "danger": {
     "3": {
       "$type": "color",
-      "$value": "rgba(248, 113, 113, 0.12)",
+      "$value": "color-mix(in srgb, {color.red-400} 12%, transparent)",
       "$extensions": {
         "nito": {
-          "light": "rgba(185, 28, 28, 0.1)"
+          "light": "color-mix(in srgb, {color.red-700} 10%, transparent)"
         }
       }
     },
     "7": {
       "$type": "color",
-      "$value": "rgba(248, 113, 113, 0.4)",
+      "$value": "color-mix(in srgb, {color.red-400} 40%, transparent)",
       "$extensions": {
         "nito": {
-          "light": "rgba(185, 28, 28, 0.35)"
+          "light": "color-mix(in srgb, {color.red-700} 35%, transparent)"
         }
       }
     },
     "9": {
       "$type": "color",
-      "$value": "#f87171",
+      "$value": "{color.red-400}",
       "$extensions": {
         "nito": {
-          "light": "#b91c1c"
+          "light": "{color.red-700}"
         }
       }
     }
@@ -258,19 +258,19 @@
   "success": {
     "3": {
       "$type": "color",
-      "$value": "rgba(74, 222, 128, 0.18)",
+      "$value": "color-mix(in srgb, {color.green-400} 18%, transparent)",
       "$extensions": {
         "nito": {
-          "light": "rgba(22, 101, 52, 0.1)"
+          "light": "color-mix(in srgb, {color.green-800} 10%, transparent)"
         }
       }
     },
     "9": {
       "$type": "color",
-      "$value": "#4ade80",
+      "$value": "{color.green-400}",
       "$extensions": {
         "nito": {
-          "light": "#166534"
+          "light": "{color.green-800}"
         }
       }
     }
@@ -278,55 +278,55 @@
   "text": {
     "interactive": {
       "$type": "color",
-      "$value": "#f5f5f8",
+      "$value": "{color.neutral-50}",
       "$extensions": {
         "nito": {
-          "light": "#1a1a1f"
+          "light": "{color.neutral-900}"
         }
       }
     },
     "dim": {
       "$type": "color",
-      "$value": "#bcbcc6",
+      "$value": "{color.neutral-300}",
       "$extensions": {
         "nito": {
-          "light": "#43434b"
+          "light": "{color.neutral-750}"
         }
       }
     },
     "disabled": {
       "$type": "color",
-      "$value": "#6a6a74",
+      "$value": "{color.neutral-600}",
       "$extensions": {
         "nito": {
-          "light": "#9a9aa4"
+          "light": "{color.neutral-450}"
         }
       }
     },
     "accent": {
       "$type": "color",
-      "$value": "#fbe6a8",
+      "$value": "{color.gold-200}",
       "$description": "Selected text inside panels.",
       "$extensions": {
         "nito": {
-          "light": "#6a4f14"
+          "light": "{color.gold-700}"
         }
       }
     },
     "on-gold": {
       "$type": "color",
-      "$value": "#1a1a1f",
+      "$value": "{color.neutral-900}",
       "$description": "Ink on the gold fill, both modes."
     }
   },
   "bg": {
     "canvas": {
       "$type": "color",
-      "$value": "#1a1a1f",
+      "$value": "{color.neutral-900}",
       "$description": "Page ground.",
       "$extensions": {
         "nito": {
-          "light": "#f5f5f0"
+          "light": "{color.neutral-75}"
         }
       }
     }
@@ -334,28 +334,28 @@
   "overlay": {
     "subtle": {
       "$type": "color",
-      "$value": "rgba(255, 255, 255, 0.04)",
+      "$value": "color-mix(in srgb, {color.white} 4%, transparent)",
       "$extensions": {
         "nito": {
-          "light": "rgba(0, 0, 0, 0.03)"
+          "light": "color-mix(in srgb, {color.black} 3%, transparent)"
         }
       }
     },
     "hover": {
       "$type": "color",
-      "$value": "rgba(255, 255, 255, 0.08)",
+      "$value": "color-mix(in srgb, {color.white} 8%, transparent)",
       "$extensions": {
         "nito": {
-          "light": "rgba(0, 0, 0, 0.06)"
+          "light": "color-mix(in srgb, {color.black} 6%, transparent)"
         }
       }
     },
     "accent": {
       "$type": "color",
-      "$value": "rgba(251, 230, 168, 0.14)",
+      "$value": "color-mix(in srgb, {color.gold-200} 14%, transparent)",
       "$extensions": {
         "nito": {
-          "light": "rgba(124, 95, 30, 0.14)"
+          "light": "color-mix(in srgb, {color.gold-600} 14%, transparent)"
         }
       }
     }
@@ -363,10 +363,10 @@
   "hairline": {
     "_": {
       "$type": "color",
-      "$value": "rgba(255, 255, 255, 0.1)",
+      "$value": "color-mix(in srgb, {color.white} 10%, transparent)",
       "$extensions": {
         "nito": {
-          "light": "rgba(0, 0, 0, 0.12)"
+          "light": "color-mix(in srgb, {color.black} 12%, transparent)"
         }
       }
     }
@@ -374,35 +374,35 @@
   "scrim": {
     "_": {
       "$type": "color",
-      "$value": "rgba(0, 0, 0, 0.55)"
+      "$value": "color-mix(in srgb, {color.black} 55%, transparent)"
     },
     "reduced": {
       "$type": "color",
-      "$value": "rgba(0, 0, 0, 0.75)"
+      "$value": "color-mix(in srgb, {color.black} 75%, transparent)"
     }
   },
   "shimmer": {
     "_": {
       "$type": "color",
-      "$value": "rgba(255, 255, 255, 0.45)"
+      "$value": "color-mix(in srgb, {color.white} 45%, transparent)"
     }
   },
   "warning": {
     "3": {
       "$type": "color",
-      "$value": "rgba(251, 191, 36, 0.18)",
+      "$value": "color-mix(in srgb, {color.amber-400} 18%, transparent)",
       "$extensions": {
         "nito": {
-          "light": "rgba(146, 64, 14, 0.1)"
+          "light": "color-mix(in srgb, {color.amber-800} 10%, transparent)"
         }
       }
     },
     "9": {
       "$type": "color",
-      "$value": "#fbbf24",
+      "$value": "{color.amber-400}",
       "$extensions": {
         "nito": {
-          "light": "#92400e"
+          "light": "{color.amber-800}"
         }
       }
     }
@@ -410,10 +410,10 @@
   "info": {
     "3": {
       "$type": "color",
-      "$value": "rgba(166, 166, 176, 0.18)",
+      "$value": "color-mix(in srgb, {color.neutral-400} 18%, transparent)",
       "$extensions": {
         "nito": {
-          "light": "rgba(74, 74, 82, 0.1)"
+          "light": "color-mix(in srgb, {color.neutral-700} 10%, transparent)"
         }
       }
     }

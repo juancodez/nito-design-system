@@ -40,7 +40,9 @@ const tools = {
     required: ["query"],
     run: ({ query }) => {
       const found = [...new Set(read("tokens/variables.css").match(/--nito-[a-z0-9-]+: [^;]+;/g))].filter((l) => l.split(":")[0].includes(query.toLowerCase()));
-      return found.join("\n") || `No token contains "${query}".`;
+      const css = read("tokens/variables.css");
+      const raw = (l) => l.replace(/var\((--nito-color-[a-z0-9-]+)\)/g, (v, name) => css.match(new RegExp(`${name}: ([^;]+);`))?.[1] ?? v); // an agent wants the color, not where it is kept
+      return found.map(raw).join("\n") || `No token contains "${query}".`;
     },
   },
 };

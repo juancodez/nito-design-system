@@ -117,6 +117,7 @@ for (const file of globSync("packages/react/*/*.module.css")) {
     // 1px is a hairline (or the visually-hidden idiom); media queries cannot read custom properties.
     if (!/@media|@container/.test(line) && /(?<![\w.-])(?!1px)\d*\.?\d+(px|rem|ms)\b/.test(line)) report(basename(file), `raw size or duration: ${line.trim()}`);
     if (/(^|[\s{;])--nito-locked-[a-z0-9-]+\s*:/.test(line)) report(basename(file), `overrides Nito's identity (ADR 001): ${line.trim()}`);
+    if (/var\(--nito-color-/.test(line)) report(basename(file), `raw color primitive, use the token that says what it is for: ${line.trim()}`);
     if (/z-index: *\d{2,}/.test(line)) report(basename(file), `raw z-index: ${line.trim()}`);
     if (/(padding|margin|gap)[a-z-]*:/.test(line) && /var\(--nito-space-(half|\d+)\)(?! \* var\(--nito-density\))/.test(line)) report(basename(file), `spacing ignores density (ADR 010): ${line.trim()}`);
   }

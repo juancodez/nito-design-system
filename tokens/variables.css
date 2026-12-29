@@ -3,6 +3,29 @@
 
 :where(:root) {
   color-scheme: dark;
+  /* color */
+  --nito-color-black: #000000;
+  --nito-color-white: #ffffff;
+  --nito-color-neutral-50: #f5f5f8;
+  --nito-color-neutral-75: #f5f5f0;
+  --nito-color-neutral-300: #bcbcc6;
+  --nito-color-neutral-400: #a6a6b0;
+  --nito-color-neutral-450: #9a9aa4;
+  --nito-color-neutral-600: #6a6a74;
+  --nito-color-neutral-700: #4a4a52;
+  --nito-color-neutral-750: #43434b;
+  --nito-color-neutral-850: #222228;
+  --nito-color-neutral-900: #1a1a1f;
+  --nito-color-gold-200: #fbe6a8;
+  --nito-color-gold-600: #7c5f1e;
+  --nito-color-gold-700: #6a4f14;
+  --nito-color-red-400: #f87171;
+  --nito-color-red-700: #b91c1c;
+  --nito-color-green-400: #4ade80;
+  --nito-color-green-800: #166534;
+  --nito-color-amber-400: #fbbf24;
+  --nito-color-amber-800: #92400e;
+
   /* space */
   --nito-space-0: 0px;
   --nito-space-1: 4px;
@@ -140,77 +163,77 @@
   --nito-locked-blur-strong: 16px;
 
   /* glass */
-  --nito-glass-plate-medium: rgba(26, 26, 31, 0.78);
-  --nito-glass-plate-medium-hover: rgba(34, 34, 40, 0.78);
-  --nito-glass-plate-medium-reduced: rgba(26, 26, 31, 0.94);
-  --nito-glass-plate-disabled: rgba(26, 26, 31, 0.9);
-  --nito-glass-plate-strong: rgba(26, 26, 31, 0.94);
-  --nito-glass-plate-strong-reduced: rgba(26, 26, 31, 0.99);
+  --nito-glass-plate-medium: color-mix(in srgb, var(--nito-color-neutral-900) 78%, transparent);
+  --nito-glass-plate-medium-hover: color-mix(in srgb, var(--nito-color-neutral-850) 78%, transparent);
+  --nito-glass-plate-medium-reduced: color-mix(in srgb, var(--nito-color-neutral-900) 94%, transparent);
+  --nito-glass-plate-disabled: color-mix(in srgb, var(--nito-color-neutral-900) 90%, transparent);
+  --nito-glass-plate-strong: color-mix(in srgb, var(--nito-color-neutral-900) 94%, transparent);
+  --nito-glass-plate-strong-reduced: color-mix(in srgb, var(--nito-color-neutral-900) 99%, transparent);
 
   /* bevel */
-  --nito-bevel-top: inset 0 1px 0 rgba(255, 255, 255, 0.28);
-  --nito-bevel-bottom: inset 0 -1px 0 rgba(0, 0, 0, 0.16);
+  --nito-bevel-top: inset 0 1px 0 color-mix(in srgb, var(--nito-color-white) 28%, transparent);
+  --nito-bevel-bottom: inset 0 -1px 0 color-mix(in srgb, var(--nito-color-black) 16%, transparent);
 
   /* shadow */
-  --nito-shadow-rest: 0 8px 22px rgba(0, 0, 0, 0.16), 0 2px 4px rgba(0, 0, 0, 0.08);
-  --nito-shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.22), 0 3px 6px rgba(0, 0, 0, 0.12);
-  --nito-shadow-control: 0 4px 10px rgba(0, 0, 0, 0.14);
-  --nito-shadow-thumb: 0 2px 4px rgba(0, 0, 0, 0.25);
-  --nito-shadow-panel: 0 12px 40px rgba(0, 0, 0, 0.36);
-  --nito-shadow-dialog: 0 24px 64px rgba(0, 0, 0, 0.5);
+  --nito-shadow-rest: 0 8px 22px color-mix(in srgb, var(--nito-color-black) 16%, transparent), 0 2px 4px color-mix(in srgb, var(--nito-color-black) 8%, transparent);
+  --nito-shadow-hover: 0 10px 28px color-mix(in srgb, var(--nito-color-black) 22%, transparent), 0 3px 6px color-mix(in srgb, var(--nito-color-black) 12%, transparent);
+  --nito-shadow-control: 0 4px 10px color-mix(in srgb, var(--nito-color-black) 14%, transparent);
+  --nito-shadow-thumb: 0 2px 4px color-mix(in srgb, var(--nito-color-black) 25%, transparent);
+  --nito-shadow-panel: 0 12px 40px color-mix(in srgb, var(--nito-color-black) 36%, transparent);
+  --nito-shadow-dialog: 0 24px 64px color-mix(in srgb, var(--nito-color-black) 50%, transparent);
 
   /* focus */
   --nito-focus-width: 2px;
   --nito-focus-halo: 5px;
   --nito-focus-offset: 2px;
-  --nito-focus-gold-inner: #fbe6a8;
-  --nito-focus-gold-outer: rgba(251, 230, 168, 0.4);
-  --nito-focus-chrome-inner: #ffffff;
-  --nito-focus-chrome-outer: rgba(255, 255, 255, 0.4);
+  --nito-focus-gold-inner: var(--nito-color-gold-200);
+  --nito-focus-gold-outer: color-mix(in srgb, var(--nito-color-gold-200) 40%, transparent);
+  --nito-focus-chrome-inner: var(--nito-color-white);
+  --nito-focus-chrome-outer: color-mix(in srgb, var(--nito-color-white) 40%, transparent);
 
   /* metal */
   --nito-metal-disabled: linear-gradient(105deg, #2a2a30 0%, #44444a 50%, #2a2a30 100%);
 
   /* danger */
-  --nito-danger-3: rgba(248, 113, 113, 0.12);
-  --nito-danger-7: rgba(248, 113, 113, 0.4);
-  --nito-danger-9: #f87171;
+  --nito-danger-3: color-mix(in srgb, var(--nito-color-red-400) 12%, transparent);
+  --nito-danger-7: color-mix(in srgb, var(--nito-color-red-400) 40%, transparent);
+  --nito-danger-9: var(--nito-color-red-400);
 
   /* success */
-  --nito-success-3: rgba(74, 222, 128, 0.18);
-  --nito-success-9: #4ade80;
+  --nito-success-3: color-mix(in srgb, var(--nito-color-green-400) 18%, transparent);
+  --nito-success-9: var(--nito-color-green-400);
 
   /* text */
-  --nito-text-interactive: #f5f5f8;
-  --nito-text-dim: #bcbcc6;
-  --nito-text-disabled: #6a6a74;
-  --nito-text-accent: #fbe6a8;
-  --nito-text-on-gold: #1a1a1f;
+  --nito-text-interactive: var(--nito-color-neutral-50);
+  --nito-text-dim: var(--nito-color-neutral-300);
+  --nito-text-disabled: var(--nito-color-neutral-600);
+  --nito-text-accent: var(--nito-color-gold-200);
+  --nito-text-on-gold: var(--nito-color-neutral-900);
 
   /* bg */
-  --nito-bg-canvas: #1a1a1f;
+  --nito-bg-canvas: var(--nito-color-neutral-900);
 
   /* overlay */
-  --nito-overlay-subtle: rgba(255, 255, 255, 0.04);
-  --nito-overlay-hover: rgba(255, 255, 255, 0.08);
-  --nito-overlay-accent: rgba(251, 230, 168, 0.14);
+  --nito-overlay-subtle: color-mix(in srgb, var(--nito-color-white) 4%, transparent);
+  --nito-overlay-hover: color-mix(in srgb, var(--nito-color-white) 8%, transparent);
+  --nito-overlay-accent: color-mix(in srgb, var(--nito-color-gold-200) 14%, transparent);
 
   /* hairline */
-  --nito-hairline: rgba(255, 255, 255, 0.1);
+  --nito-hairline: color-mix(in srgb, var(--nito-color-white) 10%, transparent);
 
   /* scrim */
-  --nito-scrim: rgba(0, 0, 0, 0.55);
-  --nito-scrim-reduced: rgba(0, 0, 0, 0.75);
+  --nito-scrim: color-mix(in srgb, var(--nito-color-black) 55%, transparent);
+  --nito-scrim-reduced: color-mix(in srgb, var(--nito-color-black) 75%, transparent);
 
   /* shimmer */
-  --nito-shimmer: rgba(255, 255, 255, 0.45);
+  --nito-shimmer: color-mix(in srgb, var(--nito-color-white) 45%, transparent);
 
   /* warning */
-  --nito-warning-3: rgba(251, 191, 36, 0.18);
-  --nito-warning-9: #fbbf24;
+  --nito-warning-3: color-mix(in srgb, var(--nito-color-amber-400) 18%, transparent);
+  --nito-warning-9: var(--nito-color-amber-400);
 
   /* info */
-  --nito-info-3: rgba(166, 166, 176, 0.18);
+  --nito-info-3: color-mix(in srgb, var(--nito-color-neutral-400) 18%, transparent);
 
   /* density */
   --nito-density: 1;
@@ -220,38 +243,38 @@
 
 :where([data-theme="light"]) {
   color-scheme: light;
-  --nito-glass-plate-medium: rgba(255, 255, 255, 0.72);
-  --nito-glass-plate-medium-hover: rgba(255, 255, 255, 0.8);
-  --nito-glass-plate-medium-reduced: rgba(255, 255, 255, 0.95);
-  --nito-glass-plate-disabled: rgba(255, 255, 255, 0.5);
-  --nito-glass-plate-strong: rgba(255, 255, 255, 0.95);
-  --nito-glass-plate-strong-reduced: rgba(255, 255, 255, 0.99);
-  --nito-bevel-top: inset 0 1px 0 rgba(255, 255, 255, 0.6);
-  --nito-bevel-bottom: inset 0 -1px 0 rgba(0, 0, 0, 0.08);
-  --nito-shadow-panel: 0 12px 40px rgba(0, 0, 0, 0.18);
-  --nito-shadow-dialog: 0 24px 64px rgba(0, 0, 0, 0.28);
-  --nito-focus-gold-inner: #6a4f14;
-  --nito-focus-gold-outer: rgba(106, 79, 20, 0.35);
-  --nito-focus-chrome-inner: #1a1a1f;
-  --nito-focus-chrome-outer: rgba(26, 26, 31, 0.3);
+  --nito-glass-plate-medium: color-mix(in srgb, var(--nito-color-white) 72%, transparent);
+  --nito-glass-plate-medium-hover: color-mix(in srgb, var(--nito-color-white) 80%, transparent);
+  --nito-glass-plate-medium-reduced: color-mix(in srgb, var(--nito-color-white) 95%, transparent);
+  --nito-glass-plate-disabled: color-mix(in srgb, var(--nito-color-white) 50%, transparent);
+  --nito-glass-plate-strong: color-mix(in srgb, var(--nito-color-white) 95%, transparent);
+  --nito-glass-plate-strong-reduced: color-mix(in srgb, var(--nito-color-white) 99%, transparent);
+  --nito-bevel-top: inset 0 1px 0 color-mix(in srgb, var(--nito-color-white) 60%, transparent);
+  --nito-bevel-bottom: inset 0 -1px 0 color-mix(in srgb, var(--nito-color-black) 8%, transparent);
+  --nito-shadow-panel: 0 12px 40px color-mix(in srgb, var(--nito-color-black) 18%, transparent);
+  --nito-shadow-dialog: 0 24px 64px color-mix(in srgb, var(--nito-color-black) 28%, transparent);
+  --nito-focus-gold-inner: var(--nito-color-gold-700);
+  --nito-focus-gold-outer: color-mix(in srgb, var(--nito-color-gold-700) 35%, transparent);
+  --nito-focus-chrome-inner: var(--nito-color-neutral-900);
+  --nito-focus-chrome-outer: color-mix(in srgb, var(--nito-color-neutral-900) 30%, transparent);
   --nito-metal-disabled: linear-gradient(105deg, #c8c8ce 0%, #dedee3 50%, #c8c8ce 100%);
-  --nito-danger-3: rgba(185, 28, 28, 0.1);
-  --nito-danger-7: rgba(185, 28, 28, 0.35);
-  --nito-danger-9: #b91c1c;
-  --nito-success-3: rgba(22, 101, 52, 0.1);
-  --nito-success-9: #166534;
-  --nito-text-interactive: #1a1a1f;
-  --nito-text-dim: #43434b;
-  --nito-text-disabled: #9a9aa4;
-  --nito-text-accent: #6a4f14;
-  --nito-bg-canvas: #f5f5f0;
-  --nito-overlay-subtle: rgba(0, 0, 0, 0.03);
-  --nito-overlay-hover: rgba(0, 0, 0, 0.06);
-  --nito-overlay-accent: rgba(124, 95, 30, 0.14);
-  --nito-hairline: rgba(0, 0, 0, 0.12);
-  --nito-warning-3: rgba(146, 64, 14, 0.1);
-  --nito-warning-9: #92400e;
-  --nito-info-3: rgba(74, 74, 82, 0.1);
+  --nito-danger-3: color-mix(in srgb, var(--nito-color-red-700) 10%, transparent);
+  --nito-danger-7: color-mix(in srgb, var(--nito-color-red-700) 35%, transparent);
+  --nito-danger-9: var(--nito-color-red-700);
+  --nito-success-3: color-mix(in srgb, var(--nito-color-green-800) 10%, transparent);
+  --nito-success-9: var(--nito-color-green-800);
+  --nito-text-interactive: var(--nito-color-neutral-900);
+  --nito-text-dim: var(--nito-color-neutral-750);
+  --nito-text-disabled: var(--nito-color-neutral-450);
+  --nito-text-accent: var(--nito-color-gold-700);
+  --nito-bg-canvas: var(--nito-color-neutral-75);
+  --nito-overlay-subtle: color-mix(in srgb, var(--nito-color-black) 3%, transparent);
+  --nito-overlay-hover: color-mix(in srgb, var(--nito-color-black) 6%, transparent);
+  --nito-overlay-accent: color-mix(in srgb, var(--nito-color-gold-600) 14%, transparent);
+  --nito-hairline: color-mix(in srgb, var(--nito-color-black) 12%, transparent);
+  --nito-warning-3: color-mix(in srgb, var(--nito-color-amber-800) 10%, transparent);
+  --nito-warning-9: var(--nito-color-amber-800);
+  --nito-info-3: color-mix(in srgb, var(--nito-color-neutral-700) 10%, transparent);
 }
 
 /* ADR 010: density scales spacing and nothing else. */

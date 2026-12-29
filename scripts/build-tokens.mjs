@@ -6,6 +6,13 @@ import { readFileSync, writeFileSync } from "node:fs";
 const read = (f) => JSON.parse(readFileSync(new URL(`../tokens/${f}`, import.meta.url), "utf8"));
 const OUT = new URL("../tokens/variables.css", import.meta.url);
 
+/** {color.gold-200} → var(--nito-color-gold-200). Only primitives can be pointed at, so changing one semantic token never moves another. */
+const primitives = read("primitives.tokens.json");
+const resolve = (value, name) => String(value).replace(/\{([a-z]+)\.([a-z0-9-]+)\}/g, (alias, group, key) => {
+  if (!primitives[group]?.[key]) throw new Error(`${name}: ${alias} is not a primitive`);
+  return `var(--nito-${group}-${key})`;
+});
+
 const dark = [];
 const light = [];
 for (const file of ["primitives.tokens.json", "semantic.tokens.json"]) {
@@ -13,10 +20,11 @@ for (const file of ["primitives.tokens.json", "semantic.tokens.json"]) {
     if (group.startsWith("$")) continue;
     dark.push(`\n  /* ${group} */`);
     for (const [key, t] of Object.entries(tokens)) {
+      if (key.startsWith("$")) continue;
       const name = `--nito-${key === "_" ? group : `${group}-${key}`}`;
-      dark.push(`  ${name}: ${t.$value};`);
+      dark.push(`  ${name}: ${resolve(t.$value, name)};`);
       const l = t.$extensions?.nito?.light;
-      if (l !== undefined) light.push(`  ${name}: ${l};`);
+      if (l !== undefined) light.push(`  ${name}: ${resolve(l, name)};`);
     }
   }
 }
