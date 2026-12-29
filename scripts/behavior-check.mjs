@@ -515,6 +515,14 @@ const tests = {
     await keys(page, "Tab", "ArrowLeft");
     assert.equal(await page.evaluate(() => document.activeElement.dataset.id), "b");
   }],
+  "Names from other libraries: each does what Nito's name does": ["foundations-names-from-other-libraries--same-result", async (page) => {
+    const pairs = await page.locator("[data-pair]").evaluateAll((all) => all.map((pair) => {
+      const html = (part) => pair.querySelector(part).innerHTML.replace(/:r[0-9a-z]+:/g, "id");
+      return { name: pair.dataset.pair, old: html("[data-old]"), nito: html("[data-nito]") };
+    }));
+    assert.equal(pairs.length, 13);
+    for (const { name, old, nito } of pairs) assert.equal(old, nito, name);
+  }],
 };
 
 const filter = process.argv[2] ?? "";

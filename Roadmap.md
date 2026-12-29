@@ -14,6 +14,7 @@ Date-by-date log of everything done, what was achieved, why decisions were taken
 - **Every public prop is described in the code**, and each component has its own `index.ts`.
 - **A few names from other libraries work as deprecated props**, and `npm run codemod` renames them.
 - **Raw colors are primitives** (`--nito-color-*`) that semantic tokens point at. No value changed.
+- **Storybook has Foundations**: raw and semantic colors, and the names from other libraries next to Nito's. A keyboard-and-behavior test compares each pair.
 - **[ADR 019](docs/ADR/019-names-agents-guess-and-a-package.md)**, accepted. It changes two decisions of ADR 018.
 
 ### Achieved
@@ -32,7 +33,7 @@ Open Design System Bench, free part: **70.9 → 92.1** of 100.
 
 ### Checks
 
-All pass: accessibility 680 audits, contrast 11,412 measurements and again with reduced transparency, layout 1,360, keyboard 56 tests, landing page 72 audits, portal 88. The package was installed in an empty app, from a local server, and built there.
+All pass: accessibility 680 audits, contrast 11,412 measurements and again with reduced transparency, layout 1,360, keyboard and behavior 57 tests, landing page 72 audits, portal 88. The package was installed in an empty app, from a local server, and built there.
 
 ### Why
 
@@ -42,7 +43,7 @@ The goal was 92. Without aliases and layered variables the score stops near 86, 
 
 - The score reads files. Whether agents build better with Nito is still not measured (paid run).
 - The registry address works only after a deploy. Nito is not on npm.
-- The deprecated props have no story. They were compared once with the props they stand for.
+- Part of the 21 points is form, not substance: about 2 from `.github/copilot-instructions.md`, 1.5 from the `.tokens.json` file names, and 4.4 because export hygiene could not be scored before each component had an `index.ts`. The aliases (about 4.6) are real, but we chose them from the benchmark's own list.
 - No CI, no Figma file, no person has tested with a screen reader.
 
 ### What's next
