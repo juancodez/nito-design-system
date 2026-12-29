@@ -11,8 +11,11 @@ export interface RadioProps {
   disabled?: boolean;
   /** DOM id. Auto-generated if omitted. */
   id?: string;
+  /** Accessible name, when no visible text names it. */
   "aria-label"?: string;
+  /** Id of its help or error text. FormField sets it. */
   "aria-describedby"?: string;
+  /** Extra class on the root, for placing it. The look is locked. */
   className?: string;
 }
 

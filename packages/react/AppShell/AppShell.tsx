@@ -5,10 +5,13 @@ import styles from "./AppShell.module.css";
 export interface AppShellProps extends HTMLAttributes<HTMLDivElement> {
   /** Where it sits. Floating panels move when there is no room. */
   placement?: "top" | "start";
+  /** Product name or logo, first in the frame. */
   brand: ReactNode;
   /** A NavList. */
   nav: ReactNode;
+  /** Account menu and other controls that belong to the whole product. */
   actions?: ReactNode;
+  /** The page. */
   children: ReactNode;
   /** Id of the main area, where the skip link leads. */
   mainId?: string;

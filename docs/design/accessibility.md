@@ -73,11 +73,11 @@ The rule above everything else: **worst-ground-wins**. Every text token passes o
 ## In this system
 
 - DR1, DR2, DR3 — `scripts/contrast-pairs.mjs`
-- DR4 — light and dark glass values in `tokens/semantic.json`, measured by `scripts/contrast-pairs.mjs`
-- DR5, DR6 — `tokens/semantic.json → focus.*` + each component's `--focus-ring-*` locals
-- DR7 — `tokens/primitives.json → space.touch-target` = 44, `touch-target-comfortable` = 48
+- DR4 — light and dark glass values in `tokens/semantic.tokens.json`, measured by `scripts/contrast-pairs.mjs`
+- DR5, DR6 — `tokens/semantic.tokens.json → focus.*` + each component's `--focus-ring-*` locals
+- DR7 — `tokens/primitives.tokens.json → space.touch-target` = 44, `touch-target-comfortable` = 48
 - DR8 — `contracts/components/*/<Name>.contract.json → a11y.keyboard`
-- DR9 — `tokens/primitives.json → motion.*` + `@media (prefers-reduced-motion)` handling in components
+- DR9 — `tokens/primitives.tokens.json → motion.*` + `@media (prefers-reduced-motion)` handling in components
 - DR10 — `@media (prefers-reduced-transparency)` in each glass component
 - DR7, DR11, DR12, DR13 — `scripts/layout-check.mjs`
 - DR15 — `contracts/component.schema.json → a11y` is a required field
@@ -117,6 +117,6 @@ None recorded. Components choose their own pairs and the gate measures every one
 
 ## Boundary
 
-This record owns the a11y floor, the enforcement rules, and the glass-specific adaptations. Specific keyboard patterns per component live in each component's contract `a11y.keyboard`. Specific focus-ring recipe values live in `tokens/semantic.json → focus.*`. Specific glass contrast values live in `tokens/semantic.json → glass.* → $extensions.nito.a11y`.
+This record owns the a11y floor, the enforcement rules, and the glass-specific adaptations. Specific keyboard patterns per component live in each component's contract `a11y.keyboard`. Specific focus-ring recipe values live in `tokens/semantic.tokens.json → focus.*`. Specific glass contrast values live in `tokens/semantic.tokens.json → glass.* → $extensions.nito.a11y`.
 
 **Source alignment:** This record is derived from BELLA's `.microagents/accessibility.md` + WCAG 2.2 AA/AAA + Elisa Castro's focus-ring rules + Ariakit's `data-focus-visible` approach. Full source attribution in `references/Patterns-of-DS-and-References.md § 6`.

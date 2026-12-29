@@ -14,6 +14,7 @@ export interface EmptyStateProps {
   action?: ReactNode;
   /** A quieter way out, such as a link to help. */
   secondaryAction?: ReactNode;
+  /** Extra class on the root, for placing it. The look is locked. */
   className?: string;
 }
 

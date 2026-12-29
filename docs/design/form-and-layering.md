@@ -2,7 +2,7 @@
 
 - **Status:** Current
 - **Owns:** depth and layering through glass, figure/ground relationships, closure, target size
-- **Contracts:** every component with a surface + `tokens/semantic.json → z-index.* + glass.*`
+- **Contracts:** every component with a surface + `tokens/semantic.tokens.json → z-index.* + glass.*`
 
 ---
 
@@ -50,11 +50,11 @@ Target size is a floor, not a review target. Per [accessibility DR7](./accessibi
 
 | Principle | Carried by |
 |---|---|
-| DR1 (shadow supports) | `--nito-shadow-*` in `tokens/semantic.json` |
-| DR2 (5 levels) | `tokens/semantic.json → z-index.{base\|card\|popover\|dialog\|toast}` |
+| DR1 (shadow supports) | `--nito-shadow-*` in `tokens/semantic.tokens.json` |
+| DR2 (5 levels) | `tokens/semantic.tokens.json → z-index.{base\|card\|popover\|dialog\|toast}` |
 | DR4 (stack depth) | `glass-treatments.md` DR7 + Storybook stack test |
 | DR5 (target size) | `accessibility.md` DR7 + `space.touch-target` token |
-| DR7 (z-index steps) | `tokens/semantic.json → z-index.*` |
+| DR7 (z-index steps) | `tokens/semantic.tokens.json → z-index.*` |
 
 ---
 

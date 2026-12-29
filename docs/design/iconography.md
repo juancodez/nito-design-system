@@ -55,7 +55,7 @@ Icons in Nito are supporting cast, not stars. They clarify a label or occupy a r
 ## In this system
 
 - `Icon` component wrapper → `packages/react/src/components/Icon/`
-- Metallic paint styling → `tokens/semantic.json → metallic.icon.*`
+- Metallic paint styling → `tokens/semantic.tokens.json → metallic.icon.*`
 - Size binding to host → each host contract (`Button`, `IconButton`, etc.) declares icon size per `size` axis
 - Library integration docs → `docs/design/reference/` (future: example wiring for Lucide + Phosphor)
 

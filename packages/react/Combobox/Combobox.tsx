@@ -7,13 +7,17 @@ import { useDismiss, useFloating } from "../internal/useFloating";
 import styles from "./Combobox.module.css";
 
 export interface ComboboxOption {
+  /** What onChange reports. */
   value: string;
+  /** What people read and search. */
   label: string;
+  /** Cannot be used, and looks it. */
   disabled?: boolean;
 }
 export interface ComboboxProps {
   /** { value, label, disabled? }[] */
   options: ComboboxOption[];
+  /** Controlled value of the chosen option. */
   value?: string;
   /** Value to begin with, when the component keeps its own state. */
   defaultValue?: string;
@@ -23,19 +27,25 @@ export interface ComboboxProps {
   placeholder?: string;
   /** Physical size. */
   size?: "s" | "m" | "l";
-  /** Cannot be used, and looks it. */
+  /** Cannot be used, and looks it. @default false */
   disabled?: boolean;
-  /** Failed validation. FormField sets it with its error. */
+  /** Failed validation. FormField sets it with its error. @default false */
   invalid?: boolean;
-  /** Has to be filled in. FormField sets it. */
+  /** Has to be filled in. FormField sets it. @default false */
   required?: boolean;
   /** Shown when nothing matches. */
   emptyLabel?: string;
+  /** DOM id. Generated when left out. */
   id?: string;
+  /** Name it is submitted under in a form. */
   name?: string;
+  /** Accessible name, when no visible text names it. */
   "aria-label"?: string;
+  /** Id of the element that names it. FormField sets it. */
   "aria-labelledby"?: string;
+  /** Id of its help or error text. FormField sets it. */
   "aria-describedby"?: string;
+  /** Extra class on the root, for placing it. The look is locked. */
   className?: string;
 }
 

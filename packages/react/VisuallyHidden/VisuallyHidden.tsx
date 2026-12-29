@@ -3,6 +3,7 @@ import { cx } from "../internal/cx";
 import shared from "../internal/shared.module.css";
 
 export interface VisuallyHiddenProps extends HTMLAttributes<HTMLSpanElement> {
+  /** The words. */
   children: ReactNode;
 }
 

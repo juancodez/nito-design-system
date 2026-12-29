@@ -10,14 +10,19 @@ export interface DrawerProps {
   open: boolean;
   /** (open) => void */
   onOpenChange?: (open: boolean) => void;
+  /** Heading, and the accessible name. */
   title: ReactNode;
+  /** A line under the heading. Read together with it. */
   description?: ReactNode;
+  /** The content. */
   children?: ReactNode;
+  /** Action buttons area. */
   footer?: ReactNode;
   /** Where it sits. Floating panels move when there is no room. */
   placement?: "start" | "end" | "bottom";
   /** Accessible name of the close button. */
   closeLabel?: string;
+  /** Extra class on the root, for placing it. The look is locked. */
   className?: string;
 }
 

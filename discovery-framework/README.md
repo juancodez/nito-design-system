@@ -24,7 +24,7 @@ This framework asks those questions, layer by layer. Each layer produces concret
 | Layer | Questionnaire | Produces | Blocks |
 |---|---|---|---|
 | 1 | Brand Discovery | `contracts/brand.md` + ADR 001 | Everything else |
-| 2 | Token Discovery | `tokens/primitives.json` + `tokens/semantic.json` + ADRs | Components |
+| 2 | Token Discovery | `tokens/primitives.tokens.json` + `tokens/semantic.tokens.json` + ADRs | Components |
 | 3 | Component Discovery | Inventory list + prioritization matrix + ADR | Component contracts |
 | 4 | API Discovery (per component) | `components/<Name>/<Name>.contract.json` | Code |
 | 5 | Context Discovery | `docs/quality.md` + `docs/taste.md` + skills | AI-readiness |

@@ -3,9 +3,16 @@ import { createContext, forwardRef, useContext, type AnchorHTMLAttributes, type 
 export type AnchorProps = AnchorHTMLAttributes<HTMLAnchorElement> & { ref?: Ref<HTMLAnchorElement> };
 const LinkContext = createContext<((props: AnchorProps) => ReactElement) | null>(null);
 
+export interface LinkProviderProps {
+  /** Draws one link with the router's own component. */
+  render: (props: AnchorProps) => ReactElement;
+  /** The product. */
+  children: ReactNode;
+}
+
 /** Lets a router draw every link in Nito (Link, Card, Breadcrumb, NavItem, MenuItem), so moving between
  *  pages does not reload: `<LinkProvider render={({ href = "", ...p }) => <RouterLink to={href} {...p} />}>`. */
-export function LinkProvider({ render, children }: { render: (props: AnchorProps) => ReactElement; children: ReactNode }) {
+export function LinkProvider({ render, children }: LinkProviderProps) {
   return <LinkContext.Provider value={render}>{children}</LinkContext.Provider>;
 }
 

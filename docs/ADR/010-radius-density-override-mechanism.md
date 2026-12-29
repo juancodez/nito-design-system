@@ -74,8 +74,8 @@ Every component reads spacing as `calc(var(--nito-space-N, <fallback>) * var(--n
 
 ## Contract
 
-- `tokens/semantic.json → density.{compact|default|spacious}` — the three preset multiplier values
-- `tokens/primitives.json → radius.{0..5|full}` — the 7 radius tokens
+- `tokens/semantic.tokens.json → density.{compact|default|spacious}` — the three preset multiplier values
+- `tokens/primitives.tokens.json → radius.{0..5|full}` — the 7 radius tokens
 - All component CSS uses `calc(var(--nito-space-N) * var(--nito-density))` for spacing
 - `docs/design/radius-and-density.md` — the user-facing override documentation
 - `AGENTS.md` — point consumers to the override pattern

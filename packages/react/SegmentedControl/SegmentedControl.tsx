@@ -4,13 +4,17 @@ import shared from "../internal/shared.module.css";
 import styles from "./SegmentedControl.module.css";
 
 export interface SegmentedControlOption {
+  /** What onChange reports. */
   value: string;
+  /** What people read. */
   label: ReactNode;
+  /** Decorative. */
   icon?: ReactNode;
 }
 export interface SegmentedControlProps {
   /** { value, label, icon? }[] */
   options: SegmentedControlOption[];
+  /** Controlled value of the chosen option. */
   value?: string;
   /** The first option when left out: one is always chosen. */
   defaultValue?: string;
@@ -22,11 +26,17 @@ export interface SegmentedControlProps {
   fullWidth?: boolean;
   /** Cannot be used, and looks it. */
   disabled?: boolean;
+  /** DOM id. Generated when left out. */
   id?: string;
+  /** Name it is submitted under in a form. */
   name?: string;
+  /** Accessible name, when no visible text names it. */
   "aria-label"?: string;
+  /** Id of the element that names it. FormField sets it. */
   "aria-labelledby"?: string;
+  /** Id of its help or error text. FormField sets it. */
   "aria-describedby"?: string;
+  /** Extra class on the root, for placing it. The look is locked. */
   className?: string;
 }
 

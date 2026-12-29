@@ -81,7 +81,7 @@ If a treatment cannot hit AA in one of the modes, that treatment is either:
 
 ## Contract
 
-- `tokens/semantic.json` — contains both light (default) and dark (via `[data-theme="dark"]` scope) token sets
+- `tokens/semantic.tokens.json` — contains both light (default) and dark (via `[data-theme="dark"]` scope) token sets
 - `docs/design/glass-treatments.md` — dual recipes (light + dark) per glass token
 - `docs/design/metallic-treatments.md` — dual recipes (light + dark) per metallic token
 - `docs/design/accessibility.md` — enforces the AA rule across glass treatments

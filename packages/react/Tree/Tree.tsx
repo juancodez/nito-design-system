@@ -5,9 +5,13 @@ import { mergeRefs } from "../internal/trigger";
 import styles from "./Tree.module.css";
 
 export interface TreeItem {
+  /** Unique in the whole tree. */
   id: string;
+  /** What people read. */
   label: string;
+  /** Decorative. */
   icon?: ReactNode;
+  /** Items inside this one. */
   children?: TreeItem[];
 }
 export interface TreeProps extends Omit<HTMLAttributes<HTMLUListElement>, "onSelect" | "children"> {

@@ -86,6 +86,6 @@ Same recipes, but background opacity raised by ~0.20:
 ## Outputs
 - `docs/design/glass-treatments.md` → updated with full DR set
 - `docs/ADR/008-glass-role-architecture.md` → new
-- `tokens/primitives.json → blur.*` + `color.glass.*` (scaffold with proposed values)
-- `tokens/semantic.json → glass.subtle|medium|strong.*` (dual + reduced + over-image variants)
+- `tokens/primitives.tokens.json → blur.*` + `color.glass.*` (scaffold with proposed values)
+- `tokens/semantic.tokens.json → glass.subtle|medium|strong.*` (dual + reduced + over-image variants)
 - Visual tuning session needed in Storybook/Figma before locking the exact values

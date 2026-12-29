@@ -48,7 +48,7 @@ Which contracts, tokens, or gates carry each principle. "Nothing yet" is a valid
 | Principle | Carried by |
 |---|---|
 | DR1 | `contracts/components/.../contract.json → ...` |
-| DR2 | `tokens/semantic.json → ...` |
+| DR2 | `tokens/semantic.tokens.json → ...` |
 | DR3 | `docs/design/.../...md` |
 
 ---

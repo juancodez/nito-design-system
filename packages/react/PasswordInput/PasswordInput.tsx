@@ -3,9 +3,9 @@ import { Input } from "../Input/Input";
 import shared from "../internal/shared.module.css";
 
 export interface PasswordInputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size" | "onChange"> {
-  /** Physical size. */
+  /** Physical size. @default "m" */
   size?: "s" | "m" | "l";
-  /** Failed validation. FormField sets it with its error. */
+  /** Failed validation. FormField sets it with its error. @default false */
   invalid?: boolean;
   /** Native change event, as in Input. */
   onChange?: (event: ChangeEvent<HTMLInputElement>) => void;

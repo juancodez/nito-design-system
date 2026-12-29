@@ -22,11 +22,15 @@ export const NavList = forwardRef<HTMLElement, NavListProps>(function NavList({ 
 });
 
 export interface NavItemProps extends Omit<AnchorProps, "ref"> {
+  /** Where it leads. */
   href: string;
+  /** This is the page people are on. Sets aria-current. */
   current?: boolean;
+  /** Decorative. */
   icon?: ReactNode;
   /** A number. Add words for screen readers with VisuallyHidden: "2 waiting for you". */
   count?: ReactNode;
+  /** Name of the place. */
   children: ReactNode;
 }
 

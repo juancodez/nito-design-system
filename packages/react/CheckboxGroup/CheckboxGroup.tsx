@@ -4,13 +4,17 @@ import { cx } from "../internal/cx";
 import styles from "./CheckboxGroup.module.css";
 
 export interface CheckboxGroupOption {
+  /** What onChange reports. */
   value: string;
+  /** What people read. */
   label: ReactNode;
+  /** Cannot be used, and looks it. */
   disabled?: boolean;
 }
 export interface CheckboxGroupProps {
   /** { value, label, disabled? }[] */
   options: CheckboxGroupOption[];
+  /** Controlled string[]. */
   value?: string[];
   /** string[] */
   defaultValue?: string[];
@@ -20,17 +24,23 @@ export interface CheckboxGroupProps {
   size?: "s" | "m" | "l";
   /** Direction the parts flow in. */
   orientation?: "horizontal" | "vertical";
-  /** Cannot be used, and looks it. */
+  /** Cannot be used, and looks it. @default false */
   disabled?: boolean;
-  /** Failed validation. FormField sets it with its error. */
+  /** Failed validation. FormField sets it with its error. @default false */
   invalid?: boolean;
-  /** FormField shows it; the form has to check it. */
+  /** FormField shows it; the form has to check it. @default false */
   required?: boolean;
+  /** DOM id. Generated when left out. */
   id?: string;
+  /** Name it is submitted under in a form. */
   name?: string;
+  /** Accessible name, when no visible text names it. */
   "aria-label"?: string;
+  /** Id of the element that names it. FormField sets it. */
   "aria-labelledby"?: string;
+  /** Id of its help or error text. FormField sets it. */
   "aria-describedby"?: string;
+  /** Extra class on the root, for placing it. The look is locked. */
   className?: string;
 }
 

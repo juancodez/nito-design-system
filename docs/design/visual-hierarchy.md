@@ -2,7 +2,7 @@
 
 - **Status:** Current
 - **Owns:** emphasis rules — what a person sees first, second and last; contrast, proportion, hierarchy-to-metal mapping
-- **Contracts:** every interactive component with a `hierarchy` axis + `tokens/semantic.json → action.*`
+- **Contracts:** every interactive component with a `hierarchy` axis + `tokens/semantic.tokens.json → action.*`
 
 ---
 
@@ -59,7 +59,7 @@ Nito has no brand color (per [ADR 007](../ADR/007-no-brand-color-metallic-is-the
 | DR2 | Button contract sets `hierarchy.default = "primary"` |
 | DR3 | Button contract's `whenAxis.hierarchy=primary/secondary/tertiary` binds to metallic + glass tokens |
 | DR4 | `contracts/prop-canon.json` keeps `variant` and `hierarchy` as separate axes |
-| DR5 | `tokens/semantic.json → action.tertiary.*` has `-over-glass` variants with chrome underline |
+| DR5 | `tokens/semantic.tokens.json → action.tertiary.*` has `-over-glass` variants with chrome underline |
 
 ---
 

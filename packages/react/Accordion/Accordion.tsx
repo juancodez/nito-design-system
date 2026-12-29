@@ -29,8 +29,11 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Acc
 });
 
 export interface AccordionItemProps {
+  /** The heading that opens and closes the section. */
   title: ReactNode;
+  /** Open to begin with. */
   defaultOpen?: boolean;
+  /** What the section holds. */
   children: ReactNode;
 }
 

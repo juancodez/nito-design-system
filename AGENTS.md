@@ -37,8 +37,8 @@ contracts/                   THE PRODUCT — brand, axes, schema, 65 component c
   components/<Name>/         one folder per component
   conformance/               shared behaviors (dismissal, linear-navigation, overlay-positioning)
 tokens/                      DTCG JSON → variables.css (generated)
-  primitives.json            raw ramps: space, type, radius, motion, size, layout, z
-  semantic.json              decisions: action/bg/text + locked glass/metallic + light & dark
+  primitives.tokens.json            raw ramps: space, type, radius, motion, size, layout, z
+  semantic.tokens.json              decisions: action/bg/text + locked glass/metallic + light & dark
   variables.css              GENERATED — never hand-edit
 packages/                    PLATFORM IMPLEMENTATIONS
   react/                     React 18+; internal/ holds shared hooks
@@ -107,7 +107,7 @@ For lookups without opening files, `.mcp.json` starts the `nito` MCP server: `fi
 | Choose a component | [`.ai/maps/components.md`](./.ai/maps/components.md) |
 | Translate a name from another library | [`contracts/other-names.json`](./contracts/other-names.json) |
 | Name a prop or value | [`contracts/prop-canon.json`](./contracts/prop-canon.json) |
-| Write a token | `tokens/primitives.json` + `tokens/semantic.json`, then `npm run tokens` ([ADR 013](./docs/ADR/013-measured-contrast-and-token-pipeline.md)) |
+| Write a token | `tokens/primitives.tokens.json` + `tokens/semantic.tokens.json`, then `npm run tokens` ([ADR 013](./docs/ADR/013-measured-contrast-and-token-pipeline.md)) |
 | Understand an architectural decision | [`docs/ADR/`](./docs/ADR/) — index by number |
 | Change the website | `apps/www/src/`, then `npm run check:www` with `npm run www` running |
 | Change the client portal | `apps/react-sandbox/src/`, then `npm run check:portal` with `npm run portal` running |

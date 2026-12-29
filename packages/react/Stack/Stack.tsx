@@ -15,6 +15,7 @@ export interface StackProps extends HTMLAttributes<HTMLElement> {
   justify?: "start" | "center" | "end" | "between";
   /** Lets children move to the next line. */
   wrap?: boolean;
+  /** The things to space. */
   children: ReactNode;
 }
 

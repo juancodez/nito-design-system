@@ -29,8 +29,11 @@ export interface DialogProps {
   closeOnBackdrop?: boolean;
   /** Escape closes it. */
   closeOnEscape?: boolean;
+  /** DOM id. Generated when left out. */
   id?: string;
+  /** Accessible name, when no visible text names it. */
   "aria-label"?: string;
+  /** Extra class on the root, for placing it. The look is locked. */
   className?: string;
 }
 

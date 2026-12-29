@@ -17,13 +17,13 @@ export interface DatePickerProps {
   maxDate?: Date;
   /** Shown while empty. Never the only label. */
   placeholder?: string;
-  /** Cannot be used, and looks it. */
+  /** Cannot be used, and looks it. @default false */
   disabled?: boolean;
   /** Failed validation. FormField sets it with its error. */
   invalid?: boolean;
-  /** Has to be filled in. FormField sets it. */
+  /** Has to be filled in. FormField sets it. @default false */
   required?: boolean;
-  /** Physical size. */
+  /** Physical size. @default "m" */
   size?: Size;
   /** What it means, which sets the color. Separate from hierarchy. */
   variant?: Variant;
@@ -31,12 +31,17 @@ export interface DatePickerProps {
   format?: Intl.DateTimeFormatOptions;
   /** BCP-47 locale tag; defaults to browser locale. */
   locale?: string;
-  /** 0 = Sunday … 6 = Saturday. */
+  /** 0 = Sunday … 6 = Saturday. @default 1 */
   weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6;
+  /** DOM id. Generated when left out. */
   id?: string;
+  /** Accessible name, when no visible text names it. */
   "aria-label"?: string;
+  /** Id of the element that names it. FormField sets it. */
   "aria-labelledby"?: string;
+  /** Id of its help or error text. FormField sets it. */
   "aria-describedby"?: string;
+  /** Extra class on the root, for placing it. The look is locked. */
   className?: string;
 }
 

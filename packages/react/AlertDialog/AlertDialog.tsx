@@ -25,6 +25,7 @@ export interface AlertDialogProps {
   variant?: "neutral" | "danger";
   /** The action is running. Blocks both buttons and Escape. */
   loading?: boolean;
+  /** Extra class on the root, for placing it. The look is locked. */
   className?: string;
 }
 

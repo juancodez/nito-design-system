@@ -12,6 +12,7 @@ export interface TooltipProps {
   placement?: "top" | "bottom" | "left" | "right";
   /** One focusable element. */
   children: ReactElement;
+  /** Extra class on the root, for placing it. The look is locked. */
   className?: string;
 }
 

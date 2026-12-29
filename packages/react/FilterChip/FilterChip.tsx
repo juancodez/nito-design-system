@@ -13,6 +13,7 @@ export interface FilterChipProps extends Omit<ButtonHTMLAttributes<HTMLButtonEle
   count?: number;
   /** Physical size. */
   size?: "s" | "m";
+  /** What the filter keeps. */
   children: ReactNode;
 }
 

@@ -8,6 +8,7 @@ export interface HeadingProps extends HTMLAttributes<HTMLHeadingElement> {
   level?: Level;
   /** Follows the level when left out. */
   size?: "s" | "m" | "l" | "xl";
+  /** The title. */
   children: ReactNode;
 }
 const SIZE = { 1: "xl", 2: "l", 3: "m", 4: "s", 5: "s", 6: "s" } as const;

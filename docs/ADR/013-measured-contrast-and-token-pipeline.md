@@ -16,7 +16,7 @@ Token values lived in a hand-written `tokens/nito.preview.css`, and components c
 3. **Floating and data-dense surfaces use the strong plate.** Select and DatePicker panels, Dialog, Toast and Table sit on `--nito-glass-plate-strong`. The identity stays in the rim; the ground gets calm enough to read on.
 4. **Metal used as a fill needs its own gradient.** The 9-stop gold rim gradient runs to near-black, so no single ink color works on it. Selected tab and selected day use `--nito-locked-metal-gold-fill` with `--nito-text-on-gold`.
 5. **`variant` picks the metal, `hierarchy` picks how much of it.** `variant="danger"` had no visual effect before: a destructive primary button rendered gold.
-6. **Tokens are generated.** `tokens/primitives.json` + `tokens/semantic.json` → `npm run tokens` → `tokens/variables.css`. A 100-line script does it; Style Dictionary earns its place when a second output platform exists. Components use bare `var(--nito-*)` with no fallback, and `npm run check:contracts` fails on undefined tokens and raw values.
+6. **Tokens are generated.** `tokens/primitives.tokens.json` + `tokens/semantic.tokens.json` → `npm run tokens` → `tokens/variables.css`. A 100-line script does it; Style Dictionary earns its place when a second output platform exists. Components use bare `var(--nito-*)` with no fallback, and `npm run check:contracts` fails on undefined tokens and raw values.
 
 ## Consequences
 

@@ -48,5 +48,5 @@ Plus accessibility-dedicated tokens (from BELLA):
 
 ## Outputs
 - `docs/design/spatial-hierarchy.md` → full DRs
-- `tokens/primitives.json → space.*` (11 tokens + 2 a11y tokens)
-- `tokens/semantic.json → density.compact|default|spacious` (3 presets)
+- `tokens/primitives.tokens.json → space.*` (11 tokens + 2 a11y tokens)
+- `tokens/semantic.tokens.json → density.compact|default|spacious` (3 presets)

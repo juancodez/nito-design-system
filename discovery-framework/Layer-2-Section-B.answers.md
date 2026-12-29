@@ -30,7 +30,7 @@ When `prefers-reduced-transparency: reduce` is active:
 
 **Constraint this creates:** Every glass token must pass AA contrast in the reduced state (not only the normal state). This means designing glass surfaces whose opaque variant is still a valid Nito surface.
 
-**Where locked:** `tokens/semantic.json → glass.*` ships two value sets per role — `default` and `reduced-transparency`. Both verified via `scripts/contrast-pairs.mjs`.
+**Where locked:** `tokens/semantic.tokens.json → glass.*` ships two value sets per role — `default` and `reduced-transparency`. Both verified via `scripts/contrast-pairs.mjs`.
 
 ### B-OQ2 — High-contrast opt-in mode
 **Answer:** **Defer to v2.**
@@ -81,4 +81,4 @@ Nito does NOT enforce:
 - Candidate ADRs:
   - **ADR 004 — Reduced-transparency keeps the glass identity** (dual recipe pattern)
   - **ADR 005 — Icons are consumer-supplied; Nito paints them**
-- `tokens/semantic.json → glass.*` gets dual value sets per glass role (default + reduced-transparency)
+- `tokens/semantic.tokens.json → glass.*` gets dual value sets per glass role (default + reduced-transparency)

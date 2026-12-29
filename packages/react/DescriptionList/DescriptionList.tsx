@@ -3,7 +3,9 @@ import { cx } from "../internal/cx";
 import styles from "./DescriptionList.module.css";
 
 export interface DescriptionListItem {
+  /** The name. */
   term: ReactNode;
+  /** Its value. */
   description: ReactNode;
 }
 export interface DescriptionListProps extends Omit<HTMLAttributes<HTMLDListElement>, "children"> {

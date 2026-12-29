@@ -15,6 +15,7 @@ export interface MenuProps {
   children: ReactNode;
   /** Where it sits. Floating panels move when there is no room. */
   placement?: "top" | "top-start" | "top-end" | "bottom" | "bottom-start" | "bottom-end";
+  /** Extra class on the root, for placing it. The look is locked. */
   className?: string;
 }
 
@@ -86,12 +87,17 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu({ trigge
 });
 
 export interface MenuItemProps {
+  /** Runs after the menu has closed. */
   onPress?: () => void;
   /** Makes it a link. */
   href?: string;
+  /** Decorative. */
   icon?: ReactNode;
+  /** danger for what destroys something. */
   variant?: "neutral" | "danger";
+  /** Cannot be used, and looks it. */
   disabled?: boolean;
+  /** The action, as a verb. */
   children: ReactNode;
 }
 

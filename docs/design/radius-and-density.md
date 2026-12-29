@@ -2,7 +2,7 @@
 
 - **Status:** Current
 - **Owns:** 🔓 the user-customizable ergonomic knobs — radius scale, density presets, spacing multiplier
-- **Contracts:** every component that reads radius or spacing + `tokens/semantic.json → radius.* + density.*`
+- **Contracts:** every component that reads radius or spacing + `tokens/semantic.tokens.json → radius.* + density.*`
 
 ---
 
@@ -55,8 +55,8 @@ Radius and density are the two axes consumers can tune without leaving Nito. A c
 
 | Principle | Carried by |
 |---|---|
-| DR1 | `tokens/primitives.json → radius.{0..5\|full}` |
-| DR2 | `tokens/semantic.json → density.{compact\|default\|spacious}` multiplier |
+| DR1 | `tokens/primitives.tokens.json → radius.{0..5\|full}` |
+| DR2 | `tokens/semantic.tokens.json → density.{compact\|default\|spacious}` multiplier |
 | DR3 | component contracts have no `radius` or `size` axis for density — only semantic axes |
 | DR5 | CSS: `min-height: max(var(--nito-touch-target), calc(var(--nito-row-height) * var(--nito-density)))` |
 | DR6 | `--nito-locked-*` tokens are physically separate from `--nito-radius-*` and `--nito-space-*` |

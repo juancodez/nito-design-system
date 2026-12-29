@@ -20,7 +20,7 @@ export interface NumberInputProps extends Omit<InputHTMLAttributes<HTMLInputElem
   step?: number;
   /** Physical size. */
   size?: "s" | "m" | "l";
-  /** Failed validation. FormField sets it with its error. */
+  /** Failed validation. FormField sets it with its error. @default false */
   invalid?: boolean;
   /** Accessible name of the minus button. */
   decreaseLabel?: string;

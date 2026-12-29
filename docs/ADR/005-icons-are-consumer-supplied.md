@@ -76,4 +76,4 @@ The `Icon` wrapper applies theme-aware metallic styling:
 - `contracts/components/Icon/Icon.contract.json` — the wrapper's prop shape
 - `docs/design/iconography.md` — the integration policy and painting rules
 - `icons/` folder — integration docs (Lucide example, Phosphor example, inline-SVG example)
-- `tokens/semantic.json → metallic.icon.*` — the paint recipes for icon treatment
+- `tokens/semantic.tokens.json → metallic.icon.*` — the paint recipes for icon treatment

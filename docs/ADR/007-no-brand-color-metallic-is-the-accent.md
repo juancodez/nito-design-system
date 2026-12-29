@@ -58,8 +58,8 @@ The glass-liquid reference (`docs/design/reference/button-exemples.mp4`) shows n
 
 ## Contract
 
-- `tokens/primitives.json → color.brand` — **does not exist**
-- `tokens/semantic.json → metallic.chrome.*` + `metallic.gold.*` — the real accents
+- `tokens/primitives.tokens.json → color.brand` — **does not exist**
+- `tokens/semantic.tokens.json → metallic.chrome.*` + `metallic.gold.*` — the real accents
 - `docs/design/metallic-treatments.md` — specifies how metallic edges carry emphasis
 - `docs/design/visual-hierarchy.md` — DR3 (primary → secondary → tertiary) maps to gold-edged / chrome-edged / no-edge, not to color variants
 - `AGENTS.md` — clarify: "Nito has no brand color. The metallic edge is the signature."

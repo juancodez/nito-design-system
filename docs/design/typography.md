@@ -2,7 +2,7 @@
 
 - **Status:** Current
 - **Owns:** scale, weight, typeface, case, line length, line height, pairing — with glass-aware adjustments
-- **Contracts:** every contract that displays text + `tokens/primitives.json → font.*`
+- **Contracts:** every contract that displays text + `tokens/primitives.tokens.json → font.*`
 
 ---
 
@@ -55,7 +55,7 @@ The pattern: body copy holds at 1.5, heading sizes compress progressively toward
 | DR3 | contrast ≥ 7:1 body (AAA), 4.5:1 accent (AA) measured vs glass surface | `scripts/contrast-pairs.mjs` |
 | DR4 | all font sizes from the 11-step scale | `check:contracts` |
 | DR5 | ≤ 4 distinct sizes per Storybook story | Storybook lint |
-| DR6 | one `font-family` in `tokens/primitives.json → font.family` | schema check |
+| DR6 | one `font-family` in `tokens/primitives.tokens.json → font.family` | schema check |
 | DR7 | 4 weight tokens ship, no more | schema check |
 | DR8 | typographic containers have `max-width` set to 65ch or similar | layout audit |
 | DR9 | each font-size token has a paired line-height token per the per-step table | token check + schema |
@@ -88,13 +88,13 @@ The pattern: body copy holds at 1.5, heading sizes compress progressively toward
 
 | Principle | Carried by |
 |---|---|
-| DR1 | `tokens/primitives.json → font.family.primary` = `"Outfit", system-ui, sans-serif` |
-| DR2 | `tokens/semantic.json → text.body.{solid\|glass}.weight` |
+| DR1 | `tokens/primitives.tokens.json → font.family.primary` = `"Outfit", system-ui, sans-serif` |
+| DR2 | `tokens/semantic.tokens.json → text.body.{solid\|glass}.weight` |
 | DR3 | `scripts/contrast-pairs.mjs` + `$extensions.nito.a11y` on text tokens |
-| DR4 | `tokens/primitives.json → type.{caption\|body-sm\|body\|body-lg\|heading-sm\|heading\|heading-lg\|display-sm\|display\|display-lg\|display-xl}` |
-| DR7 | `tokens/primitives.json → type.weight-{400\|500\|600\|700}` = 400/500/600/700 |
+| DR4 | `tokens/primitives.tokens.json → type.{caption\|body-sm\|body\|body-lg\|heading-sm\|heading\|heading-lg\|display-sm\|display\|display-lg\|display-xl}` |
+| DR7 | `tokens/primitives.tokens.json → type.weight-{400\|500\|600\|700}` = 400/500/600/700 |
 | DR8 | `--nito-layout-measure`, used by Text and the apps |
-| DR9 | `tokens/primitives.json → type.leading-{caption\|body-sm\|body\|body-lg\|heading-sm\|heading\|heading-lg\|display-sm\|display\|display-lg\|display-xl}` — one line-height token per font-size token |
+| DR9 | `tokens/primitives.tokens.json → type.leading-{caption\|body-sm\|body\|body-lg\|heading-sm\|heading\|heading-lg\|display-sm\|display\|display-lg\|display-xl}` — one line-height token per font-size token |
 
 ---
 
@@ -120,4 +120,4 @@ The pattern: body copy holds at 1.5, heading sizes compress progressively toward
 
 ## Boundary
 
-This record owns typographic principles and the typeface choice. Specific sizes, weights, and line-heights live in `tokens/primitives.json → font.*`. Font loading / implementation details live in `packages/react/CLAUDE.md` when it exists.
+This record owns typographic principles and the typeface choice. Specific sizes, weights, and line-heights live in `tokens/primitives.tokens.json → font.*`. Font loading / implementation details live in `packages/react/CLAUDE.md` when it exists.

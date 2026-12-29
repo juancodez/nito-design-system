@@ -5,6 +5,7 @@ import shared from "../internal/shared.module.css";
 import styles from "./CodeBlock.module.css";
 
 export interface CodeBlockProps extends HTMLAttributes<HTMLDivElement> {
+  /** The code, as plain text. */
   children: string;
   /** Names the scrolling region: "Install command". */
   "aria-label": string;

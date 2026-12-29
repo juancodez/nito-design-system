@@ -16,8 +16,11 @@ type Size = "s" | "m" | "l";
 type Variant = "neutral" | "danger";
 
 export interface SelectOption {
+  /** What onChange reports. */
   value: string;
+  /** What people read. */
   label: string;
+  /** Cannot be used, and looks it. */
   disabled?: boolean;
 }
 
@@ -42,11 +45,17 @@ export interface SelectProps {
   size?: Size;
   /** What it means, which sets the color. Separate from hierarchy. */
   variant?: Variant;
+  /** DOM id. Generated when left out. */
   id?: string;
+  /** Name it is submitted under in a form. */
   name?: string;
+  /** Accessible name, when no visible text names it. */
   "aria-label"?: string;
+  /** Id of the element that names it. FormField sets it. */
   "aria-labelledby"?: string;
+  /** Id of its help or error text. FormField sets it. */
   "aria-describedby"?: string;
+  /** Extra class on the root, for placing it. The look is locked. */
   className?: string;
 }
 

@@ -86,8 +86,8 @@ glass.strong          strong-default-light   strong-default-dark
 ## Contract
 
 - `docs/design/glass-treatments.md` — DR1 through DR9
-- `tokens/semantic.json → glass.subtle | glass.medium | glass.strong` — the locked recipe tokens
-- `tokens/primitives.json → blur.*` — the blur scale
+- `tokens/semantic.tokens.json → glass.subtle | glass.medium | glass.strong` — the locked recipe tokens
+- `tokens/primitives.tokens.json → blur.*` — the blur scale
 - `scripts/contrast-pairs.mjs` — verifies every variant passes AA
 - `apps/storybook/` test rules — stack depth check + performance cap check
 - Component contracts — each references a glass role in `anatomy.root.paints`

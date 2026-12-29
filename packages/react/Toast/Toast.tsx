@@ -12,16 +12,22 @@ import styles from "./Toast.module.css";
 
 export type ToastKind = "info" | "success" | "warning" | "danger";
 export interface Toast {
+  /** Reusing an id updates that toast in place. */
   id: string;
+  /** What it means. danger and warning interrupt a screen reader. */
   kind?: ToastKind;
+  /** What happened, in one line. */
   title: ReactNode;
+  /** Details under the title. */
   description?: ReactNode;
   /** ms; 0 = persistent. Default 6000, except danger which persists until dismissed. */
   duration?: number;
 }
 
 interface ToastContextValue {
+  /** Shows a toast and returns its id. */
   toast: (t: Omit<Toast, "id"> & { id?: string }) => string;
+  /** Takes a toast away. */
   dismiss: (id: string) => void;
 }
 const ToastContext = createContext<ToastContextValue | null>(null);
@@ -42,8 +48,13 @@ const subscribe = (changed: () => void) => {
   return () => query.removeEventListener("change", changed);
 };
 
+export interface ToastProviderProps {
+  /** The product. */
+  children: ReactNode;
+}
+
 /** Shows the toasts sent with useToast. Put it once, around the product. */
-export function ToastProvider({ children }: { children: ReactNode }) {
+export function ToastProvider({ children }: ToastProviderProps) {
   const limit = useSyncExternalStore(subscribe, () => (window.matchMedia(PHONE).matches ? PHONE_LIMIT : LIMIT), () => LIMIT);
   const [toasts, setToasts] = useState<Toast[]>([]);
   const idCounter = useRef(0);

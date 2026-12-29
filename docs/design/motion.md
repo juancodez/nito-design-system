@@ -2,7 +2,7 @@
 
 - **Status:** Current
 - **Owns:** when things animate and how — durations, easings, reduced-motion fallback, glass-aware motion behavior
-- **Contracts:** every contract with interactive states + `tokens/primitives.json → motion.*`
+- **Contracts:** every contract with interactive states + `tokens/primitives.tokens.json → motion.*`
 
 ---
 
@@ -55,8 +55,8 @@ Motion must never be the sole carrier of information. Users with `prefers-reduce
 
 | Principle | Carried by |
 |---|---|
-| DR2 | `tokens/primitives.json → motion.duration.{instant\|fast\|default\|slow}` |
-| DR4 | `tokens/primitives.json → motion.ease.{standard-out\|standard-in\|standard\|glass\|linear}` |
+| DR2 | `tokens/primitives.tokens.json → motion.duration.{instant\|fast\|default\|slow}` |
+| DR4 | `tokens/primitives.tokens.json → motion.ease.{standard-out\|standard-in\|standard\|glass\|linear}` |
 | DR5 | CSS `@media (prefers-reduced-motion: reduce)` wraps components; durations resolve to 0 |
 | DR6 | `glass-treatments.md` + each glass component's CSS transitions the inner highlight |
 | DR7 | ESLint rule banning `transition: width/height/top/left` |
@@ -66,7 +66,7 @@ Motion must never be the sole carrier of information. Users with `prefers-reduce
 ## The Nito curves (reference)
 
 ```css
-/* Named easings — tune visually, lock in tokens/primitives.json */
+/* Named easings — tune visually, lock in tokens/primitives.tokens.json */
 --nito-ease-standard-out: cubic-bezier(0.22, 1, 0.36, 1);
 --nito-ease-standard-in:  cubic-bezier(0.64, 0, 0.78, 0);
 --nito-ease-standard:     cubic-bezier(0.37, 0, 0.63, 1);

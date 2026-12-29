@@ -84,5 +84,5 @@ Gold gradient direction: same as chrome.
 ## Outputs
 - `docs/design/metallic-treatments.md` → updated with full DR set
 - `docs/ADR/009-metallic-architecture.md` → new
-- `tokens/primitives.json → color.metallic.chrome.*` + `color.metallic.gold.*` (light + dark × 3 stops = 12 primitive color tokens)
-- `tokens/semantic.json → metallic.chrome.edge.*` + `metallic.gold.edge.*` + `metallic.chrome.icon.*` + `metallic.gold.icon.*`
+- `tokens/primitives.tokens.json → color.metallic.chrome.*` + `color.metallic.gold.*` (light + dark × 3 stops = 12 primitive color tokens)
+- `tokens/semantic.tokens.json → metallic.chrome.edge.*` + `metallic.gold.edge.*` + `metallic.chrome.icon.*` + `metallic.gold.icon.*`

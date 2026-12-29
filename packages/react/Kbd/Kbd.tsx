@@ -3,6 +3,7 @@ import { cx } from "../internal/cx";
 import styles from "./Kbd.module.css";
 
 export interface KbdProps extends HTMLAttributes<HTMLElement> {
+  /** One key: "Ctrl". */
   children: ReactNode;
 }
 

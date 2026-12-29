@@ -73,7 +73,7 @@ The semantic token layer is split into two subtrees:
 
 ## Contract
 
-- `tokens/semantic.json` — split into `locked/` and `open/` subtrees
+- `tokens/semantic.tokens.json` — split into `locked/` and `open/` subtrees
 - `docs/design/radius-and-density.md` — specifies the open ergonomic knobs
 - `docs/design/glass-treatments.md` — specifies the locked glass identity
 - `docs/design/metallic-treatments.md` — specifies the locked metallic identity

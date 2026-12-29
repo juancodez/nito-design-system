@@ -89,6 +89,9 @@
      "description": "On AccordionItem."
     }
    },
+   "parts": [
+    "AccordionItem"
+   ],
    "slots": [],
    "useInstead": [
     {
@@ -152,6 +155,7 @@
      "default": "neutral"
     }
    },
+   "parts": [],
    "slots": [],
    "useInstead": [
     {
@@ -190,6 +194,7 @@
      "default": "start"
     }
    },
+   "parts": [],
    "slots": [
     "brand",
     "nav",
@@ -235,6 +240,7 @@
      "default": "m"
     }
    },
+   "parts": [],
    "slots": [],
    "useInstead": [
     {
@@ -269,6 +275,7 @@
      "default": "m"
     }
    },
+   "parts": [],
    "slots": [],
    "useInstead": [
     {
@@ -303,6 +310,7 @@
      "default": "m"
     }
    },
+   "parts": [],
    "slots": [
     "icon",
     "children"
@@ -335,6 +343,7 @@
      "description": "Accessible name of the navigation."
     }
    },
+   "parts": [],
    "slots": [],
    "useInstead": [
     {
@@ -413,6 +422,7 @@
      "default": "neutral"
     }
    },
+   "parts": [],
    "slots": [
     "iconStart",
     "children",
@@ -470,6 +480,7 @@
      "description": "Actions, primary last."
     }
    },
+   "parts": [],
    "slots": [],
    "useInstead": [
     {
@@ -543,6 +554,7 @@
      "default": "neutral"
     }
    },
+   "parts": [],
    "slots": [
     "children"
    ],
@@ -617,6 +629,7 @@
      "default": "vertical"
     }
    },
+   "parts": [],
    "slots": [],
    "useInstead": [
     {
@@ -643,6 +656,7 @@
      "description": "What the button says after copying."
     }
    },
+   "parts": [],
    "slots": [
     "children"
    ],
@@ -706,6 +720,7 @@
      "default": "m"
     }
    },
+   "parts": [],
    "slots": [],
    "useInstead": [
     {
@@ -759,6 +774,7 @@
      "description": "Accessible name of the close button."
     }
    },
+   "parts": [],
    "slots": [],
    "useInstead": [
     {
@@ -849,6 +865,7 @@
      "default": "neutral"
     }
    },
+   "parts": [],
    "slots": [],
    "useInstead": [
     {
@@ -931,6 +948,7 @@
      "default": "m"
     }
    },
+   "parts": [],
    "slots": [],
    "useInstead": [
     {
@@ -959,6 +977,7 @@
      "default": "vertical"
     }
    },
+   "parts": [],
    "slots": [],
    "useInstead": [
     {
@@ -1018,6 +1037,7 @@
      "default": "m"
     }
    },
+   "parts": [],
    "slots": [],
    "useInstead": [
     {
@@ -1050,6 +1070,7 @@
      "default": "horizontal"
     }
    },
+   "parts": [],
    "slots": [],
    "useInstead": [
     {
@@ -1088,6 +1109,7 @@
      "default": "end"
     }
    },
+   "parts": [],
    "slots": [
     "title",
     "description",
@@ -1138,6 +1160,7 @@
      "description": "A quieter way out, such as a link to help."
     }
    },
+   "parts": [],
    "slots": [],
    "useInstead": [
     {
@@ -1199,6 +1222,7 @@
      "description": "Must be filled in. FormField sets it."
     }
    },
+   "parts": [],
    "slots": [],
    "useInstead": [
     {
@@ -1245,6 +1269,7 @@
      "default": "m"
     }
    },
+   "parts": [],
    "slots": [
     "children"
    ],
@@ -1289,6 +1314,7 @@
      "description": "Exactly one child — the form control."
     }
    },
+   "parts": [],
    "slots": [],
    "useInstead": [
     {
@@ -1343,6 +1369,7 @@
      "default": "m"
     }
    },
+   "parts": [],
    "slots": [
     "children"
    ],
@@ -1375,6 +1402,7 @@
      ]
     }
    },
+   "parts": [],
    "slots": [
     "children"
    ],
@@ -1455,6 +1483,7 @@
      "default": "neutral"
     }
    },
+   "parts": [],
    "slots": [
     "icon"
    ],
@@ -1569,6 +1598,7 @@
      "default": "neutral"
     }
    },
+   "parts": [],
    "slots": [
     "iconStart",
     "iconEnd",
@@ -1604,6 +1634,7 @@
    "contract": "contracts/components/Kbd/Kbd.contract.json",
    "source": "packages/react/Kbd/Kbd.tsx",
    "props": {},
+   "parts": [],
    "slots": [
     "children"
    ],
@@ -1654,6 +1685,7 @@
      "default": "tertiary"
     }
    },
+   "parts": [],
    "slots": [
     "iconStart",
     "children",
@@ -1690,6 +1722,10 @@
      "default": "bottom-start"
     }
    },
+   "parts": [
+    "MenuItem",
+    "MenuSeparator"
+   ],
    "slots": [
     "trigger",
     "children"
@@ -1767,6 +1803,7 @@
      "default": "m"
     }
    },
+   "parts": [],
    "slots": [],
    "useInstead": [
     {
@@ -1791,6 +1828,9 @@
      "default": "vertical"
     }
    },
+   "parts": [
+    "NavItem"
+   ],
    "slots": [
     "children"
    ],
@@ -1828,6 +1868,7 @@
      "default": "neutral"
     }
    },
+   "parts": [],
    "slots": [
     "title",
     "children",
@@ -1907,6 +1948,7 @@
      "default": "m"
     }
    },
+   "parts": [],
    "slots": [],
    "useInstead": [
     {
@@ -1949,6 +1991,7 @@
      "description": "(page) => string. Name of a page button. Defaults to 'Page 3'."
     }
    },
+   "parts": [],
    "slots": [],
    "useInstead": [
     {
@@ -1998,6 +2041,7 @@
      "default": "m"
     }
    },
+   "parts": [],
    "slots": [],
    "useInstead": [
     {
@@ -2039,6 +2083,7 @@
      "default": "bottom-start"
     }
    },
+   "parts": [],
    "slots": [
     "trigger",
     "title",
@@ -2086,6 +2131,7 @@
      "default": "neutral"
     }
    },
+   "parts": [],
    "slots": [],
    "useInstead": [
     {
@@ -2136,6 +2182,7 @@
      "default": "neutral"
     }
    },
+   "parts": [],
    "slots": [
     "children"
    ],
@@ -2226,6 +2273,7 @@
      "default": "vertical"
     }
    },
+   "parts": [],
    "slots": [],
    "useInstead": [
     {
@@ -2285,6 +2333,7 @@
      "default": "m"
     }
    },
+   "parts": [],
    "slots": [],
    "useInstead": [
     {
@@ -2331,6 +2380,7 @@
      "default": "m"
     }
    },
+   "parts": [],
    "slots": [],
    "useInstead": [
     {
@@ -2400,6 +2450,7 @@
      "default": "neutral"
     }
    },
+   "parts": [],
    "slots": [],
    "useInstead": [
     {
@@ -2443,6 +2494,7 @@
      "description": "For text. The last line is shorter."
     }
    },
+   "parts": [],
    "slots": [],
    "useInstead": [
     {
@@ -2496,6 +2548,7 @@
      "description": "Failed validation. FormField sets it with its error."
     }
    },
+   "parts": [],
    "slots": [],
    "useInstead": [
     {
@@ -2526,6 +2579,7 @@
      "default": "m"
     }
    },
+   "parts": [],
    "slots": [],
    "useInstead": [
     {
@@ -2614,6 +2668,7 @@
      "default": "vertical"
     }
    },
+   "parts": [],
    "slots": [
     "children"
    ],
@@ -2631,6 +2686,7 @@
    "contract": "contracts/components/Stat/Stat.contract.json",
    "source": "packages/react/Stat/Stat.tsx",
    "props": {},
+   "parts": [],
    "slots": [
     "label",
     "value",
@@ -2661,6 +2717,7 @@
      "default": "neutral"
     }
    },
+   "parts": [],
    "slots": [
     "children"
    ],
@@ -2700,6 +2757,7 @@
      "default": "horizontal"
     }
    },
+   "parts": [],
    "slots": [],
    "useInstead": [
     {
@@ -2768,6 +2826,7 @@
      "default": "neutral"
     }
    },
+   "parts": [],
    "slots": [
     "children"
    ],
@@ -2838,6 +2897,7 @@
      "default": "m"
     }
    },
+   "parts": [],
    "slots": [],
    "useInstead": [
     {
@@ -2879,6 +2939,11 @@
      "description": "TabList and one TabPanel for each Tab."
     }
    },
+   "parts": [
+    "TabList",
+    "Tab",
+    "TabPanel"
+   ],
    "slots": [],
    "useInstead": [
     {
@@ -2911,6 +2976,7 @@
      "default": "m"
     }
    },
+   "parts": [],
    "slots": [
     "icon",
     "children"
@@ -2974,6 +3040,7 @@
      "default": "m"
     }
    },
+   "parts": [],
    "slots": [
     "children"
    ],
@@ -3035,6 +3102,7 @@
      "default": "neutral"
     }
    },
+   "parts": [],
    "slots": [],
    "useInstead": [
     {
@@ -3116,6 +3184,7 @@
      "default": "m"
     }
    },
+   "parts": [],
    "slots": [],
    "useInstead": [
     {
@@ -3149,6 +3218,7 @@
      "description": "BCP-47 tag. The browser's when left out."
     }
    },
+   "parts": [],
    "slots": [],
    "useInstead": [
     {
@@ -3189,6 +3259,10 @@
      "description": "ms; 0 = persistent. danger defaults to 0. The timer stops while the toast is hovered or focused."
     }
    },
+   "parts": [
+    "useToast",
+    "ToastProvider"
+   ],
    "slots": [],
    "useInstead": [
     {
@@ -3232,6 +3306,7 @@
      "default": "m"
     }
    },
+   "parts": [],
    "slots": [
     "icon",
     "children"
@@ -3259,6 +3334,9 @@
      "default": "horizontal"
     }
    },
+   "parts": [
+    "ToolbarSeparator"
+   ],
    "slots": [
     "children"
    ],
@@ -3291,6 +3369,7 @@
      "default": "top"
     }
    },
+   "parts": [],
    "slots": [
     "children"
    ],
@@ -3333,6 +3412,7 @@
      "description": "Ids open to begin with."
     }
    },
+   "parts": [],
    "slots": [],
    "useInstead": [
     {
@@ -3352,6 +3432,7 @@
    "contract": "contracts/components/VisuallyHidden/VisuallyHidden.contract.json",
    "source": "packages/react/VisuallyHidden/VisuallyHidden.tsx",
    "props": {},
+   "parts": [],
    "slots": [
     "children"
    ],

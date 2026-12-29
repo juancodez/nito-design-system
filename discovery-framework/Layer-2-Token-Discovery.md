@@ -8,8 +8,8 @@
 
 **Produces:**
 - `docs/design/*.md` — 11 records filled in
-- `tokens/primitives.json` — raw ramps (W3C DTCG)
-- `tokens/semantic.json` — role tokens (locked + open subtrees)
+- `tokens/primitives.tokens.json` — raw ramps (W3C DTCG)
+- `tokens/semantic.tokens.json` — role tokens (locked + open subtrees)
 - `tokens/variables.css` — generated output
 - `tokens/build.mjs` — Style Dictionary runner
 - ADRs 004–00X for non-obvious decisions
@@ -24,14 +24,14 @@ Each section fills one or two design records + contributes to the token files. D
 |---|---|---|
 | A | `design-priorities.md` | B–L |
 | B | `accessibility.md` | D, F, J |
-| C | `tokens/primitives.json → color.*` + `color-palette-decisions` (new record if needed) | D, D' |
-| D | `glass-treatments.md` + `tokens/semantic.json → glass.*` | E, F, L |
-| D' | `metallic-treatments.md` + `tokens/semantic.json → metallic.*` | L |
-| E | `form-and-layering.md` + `tokens/semantic.json → elevation.*` | — |
-| F | `typography.md` + `tokens/primitives.json → font.*` | — |
-| G | `spatial-hierarchy.md` + `tokens/primitives.json → space.*` | H |
-| H | `radius-and-density.md` + `tokens/primitives.json → radius.* + density presets` | — |
-| I | `motion.md` + `tokens/primitives.json → motion.*` | — |
+| C | `tokens/primitives.tokens.json → color.*` + `color-palette-decisions` (new record if needed) | D, D' |
+| D | `glass-treatments.md` + `tokens/semantic.tokens.json → glass.*` | E, F, L |
+| D' | `metallic-treatments.md` + `tokens/semantic.tokens.json → metallic.*` | L |
+| E | `form-and-layering.md` + `tokens/semantic.tokens.json → elevation.*` | — |
+| F | `typography.md` + `tokens/primitives.tokens.json → font.*` | — |
+| G | `spatial-hierarchy.md` + `tokens/primitives.tokens.json → space.*` | H |
+| H | `radius-and-density.md` + `tokens/primitives.tokens.json → radius.* + density presets` | — |
+| I | `motion.md` + `tokens/primitives.tokens.json → motion.*` | — |
 | J | `iconography.md` + `icons/` setup | — |
 | K | `visual-hierarchy.md` | — |
 | L | `consistency.md` + `contracts/prop-canon.json` | Layer 3 |
@@ -65,7 +65,7 @@ Each section fills one or two design records + contributes to the token files. D
 1. **WCAG target** — Confirmed at AA (already in brand.md). Any exceptions?
 2. **Hit area minimum** — 24×24 (WCAG 2.5.8) or bigger default?
 3. **Focus ring policy** — Always double-ring over glass? Single over solid? What's the default stack?
-4. **Reduced-transparency fallback** — When `prefers-reduced-transparency: reduce`, what replaces glass? Solid surface from `tokens/semantic.json → solid-fallback.*`?
+4. **Reduced-transparency fallback** — When `prefers-reduced-transparency: reduce`, what replaces glass? Solid surface from `tokens/semantic.tokens.json → solid-fallback.*`?
 5. **Keyboard conventions** — Follow Ariakit's `data-focus-visible` approach? Custom?
 6. **Opt-in high-contrast** — Ship a `data-contrast="high"` mode in v1 or defer to v2?
 
@@ -73,7 +73,7 @@ Each section fills one or two design records + contributes to the token files. D
 
 ## Section C — Color system (primitives)
 
-**Fills:** `tokens/primitives.json → color.*` + possibly a new `color-palette.md` record
+**Fills:** `tokens/primitives.tokens.json → color.*` + possibly a new `color-palette.md` record
 
 ### Questions
 
@@ -88,7 +88,7 @@ Each section fills one or two design records + contributes to the token files. D
 
 ## Section D — Glass treatments (🔒 LOCKED identity)
 
-**Fills:** `docs/design/glass-treatments.md` + `tokens/semantic.json → glass.*`
+**Fills:** `docs/design/glass-treatments.md` + `tokens/semantic.tokens.json → glass.*`
 
 ### Questions
 
@@ -112,7 +112,7 @@ Each section fills one or two design records + contributes to the token files. D
 
 ## Section D' — Metallic treatments (🔒 LOCKED identity)
 
-**Fills:** `docs/design/metallic-treatments.md` + `tokens/semantic.json → metallic.*`
+**Fills:** `docs/design/metallic-treatments.md` + `tokens/semantic.tokens.json → metallic.*`
 
 ### Questions
 
@@ -127,7 +127,7 @@ Each section fills one or two design records + contributes to the token files. D
 
 ## Section E — Form and layering
 
-**Fills:** `docs/design/form-and-layering.md` + `tokens/semantic.json → elevation.*`
+**Fills:** `docs/design/form-and-layering.md` + `tokens/semantic.tokens.json → elevation.*`
 
 ### Questions
 
@@ -140,7 +140,7 @@ Each section fills one or two design records + contributes to the token files. D
 
 ## Section F — Typography
 
-**Fills:** `docs/design/typography.md` + `tokens/primitives.json → font.*`
+**Fills:** `docs/design/typography.md` + `tokens/primitives.tokens.json → font.*`
 
 ### Questions
 
@@ -156,7 +156,7 @@ Each section fills one or two design records + contributes to the token files. D
 
 ## Section G — Spatial hierarchy (spacing)
 
-**Fills:** `docs/design/spatial-hierarchy.md` + `tokens/primitives.json → space.*`
+**Fills:** `docs/design/spatial-hierarchy.md` + `tokens/primitives.tokens.json → space.*`
 
 ### Questions
 
@@ -169,7 +169,7 @@ Each section fills one or two design records + contributes to the token files. D
 
 ## Section H — Radius and density (🔓 OPEN ergonomics)
 
-**Fills:** `docs/design/radius-and-density.md` + `tokens/primitives.json → radius.* + tokens/semantic.json → density.*`
+**Fills:** `docs/design/radius-and-density.md` + `tokens/primitives.tokens.json → radius.* + tokens/semantic.tokens.json → density.*`
 
 ### Questions
 
@@ -183,7 +183,7 @@ Each section fills one or two design records + contributes to the token files. D
 
 ## Section I — Motion
 
-**Fills:** `docs/design/motion.md` + `tokens/primitives.json → motion.*`
+**Fills:** `docs/design/motion.md` + `tokens/primitives.tokens.json → motion.*`
 
 ### Questions
 
@@ -251,7 +251,7 @@ As each section produces non-obvious decisions, log them as ADRs:
 1. Open the section in this file
 2. Answer the questions in the matching `.answers.md` file (`Layer-2-Section-A.answers.md`, etc.)
 3. Port the answers into the matching `docs/design/*.md` record (filling the `_[Layer 2 to fill]_` placeholders)
-4. If the section produces token values, add them to `tokens/primitives.json` or `tokens/semantic.json`
+4. If the section produces token values, add them to `tokens/primitives.tokens.json` or `tokens/semantic.tokens.json`
 5. If a decision is non-obvious or load-bearing, write the ADR
 6. Move to the next section
 
@@ -260,7 +260,7 @@ As each section produces non-obvious decisions, log them as ADRs:
 ## When Layer 2 is done
 
 - All 11 design records are `Status: Current`
-- `tokens/primitives.json` + `tokens/semantic.json` are populated
+- `tokens/primitives.tokens.json` + `tokens/semantic.tokens.json` are populated
 - `tokens/variables.css` generates cleanly from Style Dictionary
 - ADRs 004–00X are written
 - Then open `Layer-3-Component-Discovery.md`

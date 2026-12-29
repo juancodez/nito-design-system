@@ -16,9 +16,11 @@ export interface LinkProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>,
   external?: boolean;
   /** Translate it. */
   externalLabel?: string;
+  /** Leading icon. Decorative. */
   iconStart?: ReactNode;
   /** Replaced by the arrow when external. */
   iconEnd?: ReactNode;
+  /** Where it leads, in words that make sense alone. */
   children: ReactNode;
 }
 

@@ -2,7 +2,9 @@ import { forwardRef, useState } from "react";
 import { DateField, dayKey } from "../internal/DateField";
 
 export interface DateRange {
+  /** First day. */
   start: Date;
+  /** Last day, included. */
   end: Date;
 }
 export interface DateRangePickerProps {
@@ -18,24 +20,29 @@ export interface DateRangePickerProps {
   maxDate?: Date;
   /** Shown while nothing is chosen. */
   placeholder?: string;
-  /** Cannot be used or submitted. */
+  /** Cannot be used or submitted. @default false */
   disabled?: boolean;
-  /** Failed validation. FormField sets it with its error. */
+  /** Failed validation. FormField sets it with its error. @default false */
   invalid?: boolean;
-  /** Must be filled in. FormField sets it. */
+  /** Must be filled in. FormField sets it. @default false */
   required?: boolean;
-  /** Physical size. */
+  /** Physical size. @default "m" */
   size?: "s" | "m" | "l";
   /** Intl.DateTimeFormatOptions for the field. */
   format?: Intl.DateTimeFormatOptions;
   /** BCP-47 tag. The browser's when left out. */
   locale?: string;
-  /** 0 = Sunday to 6 = Saturday. */
+  /** 0 = Sunday to 6 = Saturday. @default 1 */
   weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6;
+  /** DOM id. Generated when left out. */
   id?: string;
+  /** Accessible name, when no visible text names it. */
   "aria-label"?: string;
+  /** Id of the element that names it. FormField sets it. */
   "aria-labelledby"?: string;
+  /** Id of its help or error text. FormField sets it. */
   "aria-describedby"?: string;
+  /** Extra class on the root, for placing it. The look is locked. */
   className?: string;
 }
 

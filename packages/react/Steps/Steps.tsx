@@ -4,7 +4,9 @@ import shared from "../internal/shared.module.css";
 import styles from "./Steps.module.css";
 
 export interface StepItem {
+  /** Name of the step. */
   label: ReactNode;
+  /** A line under the name. */
   description?: ReactNode;
 }
 export interface StepsProps extends Omit<HTMLAttributes<HTMLOListElement>, "children"> {

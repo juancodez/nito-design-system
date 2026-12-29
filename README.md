@@ -72,8 +72,8 @@ contracts/                   THE PRODUCT
   conformance/               shared behaviors (dismissal, linear-navigation, overlay-positioning)
 
 tokens/                      DTCG JSON → variables.css (npm run tokens)
-  primitives.json            raw ramps
-  semantic.json              decisions, dark + light
+  primitives.tokens.json            raw ramps
+  semantic.tokens.json              decisions, dark + light
   variables.css              GENERATED, never hand-edit
 
 packages/

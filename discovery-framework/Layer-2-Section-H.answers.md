@@ -62,5 +62,5 @@ Or set individual spacing tokens for finer control:
 
 ## Outputs
 - `docs/design/radius-and-density.md` → full DRs
-- `tokens/primitives.json → radius.*` (7 tokens)
-- `tokens/semantic.json → density.*` (3 presets with multipliers)
+- `tokens/primitives.tokens.json → radius.*` (7 tokens)
+- `tokens/semantic.tokens.json → density.*` (3 presets with multipliers)

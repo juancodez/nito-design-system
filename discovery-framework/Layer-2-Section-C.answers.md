@@ -65,7 +65,7 @@
 
 ## Outputs
 - `docs/design/metallic-treatments.md` — chrome + gold recipes with per-mode gradient stops
-- `tokens/primitives.json → color.*` (shell for Layer 2 Section D to fill)
-- `tokens/primitives.json → neutral.1` through `neutral.12` × light + dark
-- `tokens/primitives.json → semantic.danger/warning/success/info/neutral` × light + dark
-- `tokens/primitives.json → metallic.chrome.*` + `metallic.gold.*` × light + dark
+- `tokens/primitives.tokens.json → color.*` (shell for Layer 2 Section D to fill)
+- `tokens/primitives.tokens.json → neutral.1` through `neutral.12` × light + dark
+- `tokens/primitives.tokens.json → semantic.danger/warning/success/info/neutral` × light + dark
+- `tokens/primitives.tokens.json → metallic.chrome.*` + `metallic.gold.*` × light + dark

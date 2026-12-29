@@ -9,6 +9,7 @@ Choose here, then read `contracts/components/<Name>/<Name>.contract.json` before
 Lets people open only the parts they need, when most will need few of them.
 
 - Takes: `children`, `exclusive`, `headingLevel`, `title`, `defaultOpen`
+- Comes with: `AccordionItem`
 - Use something else for: Hiding form errors or required fields: Visible sections; A single collapsible: native <details>
 
 ## AlertDialog
@@ -218,6 +219,7 @@ Takes the person to another place: a page, a section, a file. The address is rea
 A short list of actions behind one button.
 
 - Takes: `placement` top / top-start / top-end / bottom / bottom-start / bottom-end
+- Comes with: `MenuItem`, `MenuSeparator`
 - Use something else for: One or two actions: Button; Form controls inside: Popover
 
 ## MultiSelect
@@ -232,6 +234,7 @@ Pick several options from a long list by typing.
 The places someone can go, with the current one marked.
 
 - Takes: `orientation` horizontal / vertical
+- Comes with: `NavItem`
 - Use something else for: Switching a view without changing the address: Tabs
 
 ## Notice
@@ -378,6 +381,7 @@ Render tabular data with consistent spacing, metallic rim, zebra-on-hover, and b
 Switch between sibling views without changing route.
 
 - Takes: `orientation` horizontal / vertical, `value`, `defaultValue`, `onChange`, `orientation`, `children`
+- Comes with: `TabList`, `Tab`, `TabPanel`
 - Use something else for: > 6 tabs: Navigation menu or a Select
 
 ## Tag
@@ -420,6 +424,7 @@ Says when something happened, in the reader's language.
 Give feedback for user actions (saved, failed, warning) without blocking the flow. Alternative to Dialog for non-blocking confirmations.
 
 - Takes: `title`, `description`, `kind`, `duration`
+- Comes with: `useToast`, `ToastProvider`
 - Use something else for: Toast for critical confirmation ('Really delete?'): Dialog
 
 ## ToggleButton
@@ -434,6 +439,7 @@ Switches a tool or a view option on and off.
 Groups the tools for one thing into a single Tab stop.
 
 - Takes: `orientation` horizontal / vertical
+- Comes with: `ToolbarSeparator`
 - Use something else for: Tools that must stay visible on a phone: Menu
 
 ## Tooltip

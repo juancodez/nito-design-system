@@ -9,6 +9,7 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   size?: "s" | "m";
   /** Decorative. */
   icon?: ReactNode;
+  /** The state, in a word or two. */
   children: ReactNode;
 }
 

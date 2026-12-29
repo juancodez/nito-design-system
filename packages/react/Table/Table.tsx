@@ -13,10 +13,15 @@ import styles from "./Table.module.css";
 type Size = "s" | "m" | "l";
 
 export interface TableColumn<T> {
+  /** Unique among the columns. */
   key: string;
+  /** Heading of the column. */
   header: ReactNode;
+  /** Draws one cell from its row. */
   cell: (row: T, rowIndex: number) => ReactNode;
+  /** Side the text sits on. Numbers go to the end. */
   align?: "start" | "center" | "end";
+  /** CSS width of the column. */
   width?: string;
 }
 
@@ -39,7 +44,9 @@ export interface TableProps<T> {
   onRowClick?: (row: T, index: number) => void;
   /** Shown when there are no rows. */
   emptyMessage?: ReactNode;
+  /** Extra class on the root, for placing it. The look is locked. */
   className?: string;
+  /** Accessible name, when no visible text names it. */
   "aria-label"?: string;
 }
 

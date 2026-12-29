@@ -9,7 +9,9 @@ import styles from "./Popover.module.css";
 export interface PopoverProps {
   /** A Button or IconButton. */
   trigger: ReactElement;
+  /** Heading, and the accessible name. */
   title?: ReactNode;
+  /** The content. */
   children: ReactNode;
   /** Where it sits. Floating panels move when there is no room. */
   placement?: "top" | "top-start" | "top-end" | "bottom" | "bottom-start" | "bottom-end";
@@ -19,7 +21,9 @@ export interface PopoverProps {
   defaultOpen?: boolean;
   /** (open) => void */
   onOpenChange?: (open: boolean) => void;
+  /** Accessible name, when no visible text names it. */
   "aria-label"?: string;
+  /** Extra class on the root, for placing it. The look is locked. */
   className?: string;
 }
 

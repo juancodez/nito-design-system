@@ -90,7 +90,7 @@ The one sentence on the homepage, in the readme, and at the top of `AGENTS.md`:
 ## 7. What this file is NOT
 
 - Not a style guide (that's `docs/design/*.md`)
-- Not a token spec (that's `tokens/semantic.json`)
+- Not a token spec (that's `tokens/semantic.tokens.json`)
 - Not an API reference (that's `contracts/components/*.contract.json`)
 
 This file answers *why*. Everything else answers *what* or *how*.

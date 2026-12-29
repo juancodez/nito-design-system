@@ -4,7 +4,9 @@ import { Link } from "../Link/Link";
 import styles from "./Breadcrumb.module.css";
 
 export interface BreadcrumbItem {
+  /** Name of the page. */
   label: ReactNode;
+  /** Where it leads. The current page has none. */
   href?: string;
 }
 export interface BreadcrumbProps extends Omit<HTMLAttributes<HTMLElement>, "children"> {

@@ -39,6 +39,7 @@ export interface TabsProps {
   orientation?: Orientation;
   /** TabList and one TabPanel for each Tab. */
   children: ReactNode;
+  /** Extra class on the root, for placing it. The look is locked. */
   className?: string;
 }
 
@@ -84,8 +85,15 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
 const idFor = (baseId: string, kind: "tab" | "panel", value: string) =>
   `${baseId}-${kind}-${encodeURIComponent(value)}`;
 
+export interface TabListProps {
+  /** Names the set of tabs, when no heading does. */
+  "aria-label"?: string;
+  /** Tabs. */
+  children: ReactNode;
+}
+
 /** Holds the tabs. Arrow keys move between them. */
-export function TabList({ "aria-label": ariaLabel, children }: { "aria-label"?: string; children: ReactNode }) {
+export function TabList({ "aria-label": ariaLabel, children }: TabListProps) {
   const { orientation } = useTabs();
   const listRef = useRef<HTMLDivElement>(null);
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -122,8 +130,17 @@ export function TabList({ "aria-label": ariaLabel, children }: { "aria-label"?: 
   );
 }
 
+export interface TabProps {
+  /** The value of the TabPanel it shows. */
+  value: string;
+  /** Cannot be chosen, and the arrow keys skip it. */
+  disabled?: boolean;
+  /** Name of the view. */
+  children: ReactNode;
+}
+
 /** Shows the TabPanel with the same value. */
-export function Tab({ value, disabled, children }: { value: string; disabled?: boolean; children: ReactNode }) {
+export function Tab({ value, disabled = false, children }: TabProps) {
   const { value: selected, setValue, baseId, registerTab } = useTabs();
   // Enabled tabs register so an uncontrolled <Tabs> without defaultValue selects the first one.
   useEffect(() => (disabled ? undefined : registerTab(value)), [disabled, registerTab, value]);
@@ -148,8 +165,15 @@ export function Tab({ value, disabled, children }: { value: string; disabled?: b
   );
 }
 
+export interface TabPanelProps {
+  /** The value of the Tab that shows it. */
+  value: string;
+  /** The view. Only rendered while its Tab is chosen. */
+  children: ReactNode;
+}
+
 /** The content of one Tab. */
-export function TabPanel({ value, children }: { value: string; children: ReactNode }) {
+export function TabPanel({ value, children }: TabPanelProps) {
   const { value: selected, baseId } = useTabs();
   const active = selected === value;
   return (

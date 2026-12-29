@@ -26,4 +26,4 @@
 
 ## Outputs
 - `docs/design/form-and-layering.md` → full DRs
-- `tokens/semantic.json → z-index.*` tokens for the 5 levels
+- `tokens/semantic.tokens.json → z-index.*` tokens for the 5 levels

@@ -79,4 +79,4 @@ Named Nito curves tuned for glass surfaces (gentle, no overshoot):
 - `docs/design/motion.md` → full DRs
 - `docs/design/iconography.md` → updated with MCP / repo-clone path
 - `docs/design/visual-hierarchy.md` → full DRs with Primary default + hierarchy → metal mapping
-- `tokens/primitives.json → motion.*` (4 duration + 5 easing tokens)
+- `tokens/primitives.tokens.json → motion.*` (4 duration + 5 easing tokens)

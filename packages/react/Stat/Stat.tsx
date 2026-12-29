@@ -3,8 +3,11 @@ import { cx } from "../internal/cx";
 import styles from "./Stat.module.css";
 
 export interface StatProps extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
+  /** What the number counts. */
   label: ReactNode;
+  /** The number, formatted. */
   value: ReactNode;
+  /** Change or context under the number. */
   detail?: ReactNode;
 }
 

@@ -7,7 +7,7 @@ type Variant = "neutral" | "danger";
 export interface SwitchProps {
   /** Controlled. */
   checked?: boolean;
-  /** Uncontrolled initial. */
+  /** Uncontrolled initial. @default false */
   defaultChecked?: boolean;
   /** Fires with (nextChecked, event). */
   onChange?: (nextChecked: boolean, event: ChangeEvent<HTMLInputElement>) => void;
@@ -25,10 +25,15 @@ export interface SwitchProps {
   children?: ReactNode;
   /** Id of the input, for an outside label. */
   id?: string;
+  /** Name it is submitted under in a form. */
   name?: string;
+  /** Accessible name, when no visible text names it. */
   "aria-label"?: string;
+  /** Id of the element that names it. FormField sets it. */
   "aria-labelledby"?: string;
+  /** Id of its help or error text. FormField sets it. */
   "aria-describedby"?: string;
+  /** Extra class on the root, for placing it. The look is locked. */
   className?: string;
 }
 

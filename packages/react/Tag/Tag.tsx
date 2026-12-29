@@ -5,11 +5,13 @@ import styles from "./Tag.module.css";
 export interface TagProps extends HTMLAttributes<HTMLSpanElement> {
   /** Physical size. */
   size?: "s" | "m";
+  /** Decorative. */
   icon?: ReactNode;
   /** Shows the remove button. */
   onRemove?: () => void;
   /** Accessible name of the remove button. Needed when the label is not plain text. */
   removeLabel?: string;
+  /** The category. */
   children: ReactNode;
 }
 

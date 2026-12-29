@@ -540,7 +540,7 @@ The system is organized in 5 layers + 1 feedback loop:
 4. Create matching Figma Variable collections (1 JSON file = 1 Figma collection)
 5. Verify: change one primitive → all semantics update → component CSS follows
 
-**Output:** `tokens/primitives.json` + `tokens/semantic.json` + `variables.css` + Figma Variables
+**Output:** `tokens/primitives.tokens.json` + `tokens/semantic.tokens.json` + `variables.css` + Figma Variables
 
 **Token categories for Nito v1:**
 

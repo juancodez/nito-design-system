@@ -3,6 +3,7 @@ import { cx } from "../internal/cx";
 import styles from "./Slider.module.css";
 
 export interface SliderProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "onChange" | "value" | "defaultValue" | "size" | "type"> {
+  /** Controlled number. */
   value?: number;
   /** min when left out. */
   defaultValue?: number;

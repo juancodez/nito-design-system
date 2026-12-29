@@ -87,10 +87,10 @@ Edge weight matches surface weight. A subtle surface gets a subtle edge.
 ## Contract
 
 - `docs/design/metallic-treatments.md` — DR1 through DR8
-- `tokens/primitives.json → color.metallic.chrome.{light|dark}.{highlight|mid|shadow}` — 6 tokens
-- `tokens/primitives.json → color.metallic.gold.{light|dark}.{highlight|mid|shadow}` — 6 tokens
-- `tokens/semantic.json → metallic.chrome.edge.*` + `metallic.gold.edge.*` — edge usage tokens
-- `tokens/semantic.json → metallic.chrome.icon.*` + `metallic.gold.icon.*` — icon paint tokens
+- `tokens/primitives.tokens.json → color.metallic.chrome.{light|dark}.{highlight|mid|shadow}` — 6 tokens
+- `tokens/primitives.tokens.json → color.metallic.gold.{light|dark}.{highlight|mid|shadow}` — 6 tokens
+- `tokens/semantic.tokens.json → metallic.chrome.edge.*` + `metallic.gold.edge.*` — edge usage tokens
+- `tokens/semantic.tokens.json → metallic.chrome.icon.*` + `metallic.gold.icon.*` — icon paint tokens
 - `docs/design/glass-treatments.md` DR7 — edge thickness scaling rule
 - `docs/design/accessibility.md` DR6 — double focus ring over glass
 - Component contracts — each glass-bearing component picks its edge metal (chrome default, gold for signature)

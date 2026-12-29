@@ -2,7 +2,7 @@
 
 - **Status:** Current (architecture); gradient stops to be tuned visually
 - **Owns:** 🔒 the metallic accent recipes — chrome + gold × light + dark × 3 gradient stops = 12 primitive color tokens, plus edge + icon semantic tokens
-- **Contracts:** every component with a glass edge or icon slot + `tokens/semantic.json → metallic.*`
+- **Contracts:** every component with a glass edge or icon slot + `tokens/semantic.tokens.json → metallic.*`
 
 ---
 
@@ -31,7 +31,7 @@ Metallic treatments are the companion to glass. Where glass is the fill, metal i
 
 | Principle | Target | How to check |
 |---|---|---|
-| DR1 | every metal token has ≥ 3 gradient stops | schema check in `tokens/primitives.json` |
+| DR1 | every metal token has ≥ 3 gradient stops | schema check in `tokens/primitives.tokens.json` |
 | DR3 | each metal has light + dark versions × 3 stops each | Review |
 | DR4 | edge thickness is 1px Subtle, 1.5px Medium, 2px Strong | contract check against component size axis |
 | DR5 | focus ring contrast ≥ 3:1 vs adjacent | `scripts/contrast-pairs.mjs` |
@@ -56,10 +56,10 @@ Metallic treatments are the companion to glass. Where glass is the fill, metal i
 
 ## In this system
 
-- Chrome primitives → `tokens/primitives.json → color.metallic.chrome.{light|dark}.{highlight|mid|shadow}`
-- Gold primitives → `tokens/primitives.json → color.metallic.gold.{light|dark}.{highlight|mid|shadow}`
-- Edge semantics → `tokens/semantic.json → metallic.chrome.edge.*` + `metallic.gold.edge.*`
-- Icon paint → `tokens/semantic.json → metallic.chrome.icon.*` + `metallic.gold.icon.*`
+- Chrome primitives → `tokens/primitives.tokens.json → color.metallic.chrome.{light|dark}.{highlight|mid|shadow}`
+- Gold primitives → `tokens/primitives.tokens.json → color.metallic.gold.{light|dark}.{highlight|mid|shadow}`
+- Edge semantics → `tokens/semantic.tokens.json → metallic.chrome.edge.*` + `metallic.gold.edge.*`
+- Icon paint → `tokens/semantic.tokens.json → metallic.chrome.icon.*` + `metallic.gold.icon.*`
 - Mode cascade → via `[data-theme]`
 - Edge thickness per glass role → carried in each glass role's recipe (per [`glass-treatments`](./glass-treatments.md) DR3)
 
@@ -85,4 +85,4 @@ Metallic treatments are the companion to glass. Where glass is the fill, metal i
 
 ## Boundary
 
-This record owns the metallic recipes and usage rules. The decision to have metals at all lives in `../contracts/brand.md`. The CSS variable names live in `tokens/semantic.json`. The icon paint integration lives in `iconography.md` + ADR 005. The focus ring double-ring mechanics live in ADR 002.
+This record owns the metallic recipes and usage rules. The decision to have metals at all lives in `../contracts/brand.md`. The CSS variable names live in `tokens/semantic.tokens.json`. The icon paint integration lives in `iconography.md` + ADR 005. The focus ring double-ring mechanics live in ADR 002.

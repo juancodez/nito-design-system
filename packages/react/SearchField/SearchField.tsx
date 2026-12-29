@@ -12,7 +12,7 @@ export interface SearchFieldProps extends Omit<InputHTMLAttributes<HTMLInputElem
   onChange?: (text: string) => void;
   /** (text) => void. Enter was pressed. */
   onSearch?: (text: string) => void;
-  /** Physical size. */
+  /** Physical size. @default "m" */
   size?: "s" | "m" | "l";
   /** Accessible name of the clear button. */
   clearLabel?: string;

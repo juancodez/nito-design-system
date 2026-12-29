@@ -20,7 +20,7 @@ When `prefers-reduced-transparency: reduce` is active:
 - **Set `backdrop-filter: blur(0)`** (no blur — satisfies the preference)
 - **Raise surface opacity** to ~0.95 (nearly opaque — no see-through)
 
-Every glass token in `tokens/semantic.json → glass.*` ships two value sets per role:
+Every glass token in `tokens/semantic.tokens.json → glass.*` ships two value sets per role:
 ```
 glass.subtle          → default blur + opacity (normal state)
 glass.subtle          → reduced-transparency blur=0 opacity≈0.95 (fallback)
@@ -77,7 +77,7 @@ This means some glass recipes that work in the normal state may not survive the 
 
 ## Contract
 
-- `tokens/semantic.json → glass.*` ships dual value sets per role
+- `tokens/semantic.tokens.json → glass.*` ships dual value sets per role
 - `scripts/contrast-pairs.mjs` verifies BOTH normal and reduced states pass AA
 - `docs/design/glass-treatments.md` documents the dual-state constraint in DR6
 - `docs/design/accessibility.md` DR10 enforces the behavior

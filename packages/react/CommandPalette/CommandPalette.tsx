@@ -11,16 +11,21 @@ import { useModal } from "../internal/useModal";
 import styles from "./CommandPalette.module.css";
 
 export interface Command {
+  /** Unique among the commands. */
   id: string;
+  /** What people read and search. */
   label: string;
+  /** Runs after the palette has closed. */
   onSelect: () => void;
   /** Heading it is listed under. */
   group?: string;
+  /** Decorative. */
   icon?: ReactNode;
   /** Shown at the end, for example "Ctrl+N". The product listens for them. */
   keys?: string;
   /** Other words that find it. */
   keywords?: string;
+  /** Cannot be used, and looks it. */
   disabled?: boolean;
 }
 export interface CommandPaletteProps {
@@ -38,6 +43,7 @@ export interface CommandPaletteProps {
   emptyLabel?: string;
   /** Accessible name of the close button. */
   closeLabel?: string;
+  /** Extra class on the root, for placing it. The look is locked. */
   className?: string;
 }
 

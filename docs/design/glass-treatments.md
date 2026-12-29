@@ -2,7 +2,7 @@
 
 - **Status:** Current (architecture); recipes to be tuned visually
 - **Owns:** 🔒 the signature liquid-glass surface recipes — 3 roles × 4 state variants × standard + over-image = 24 concrete recipes
-- **Contracts:** every component contract that renders a surface (Button, Card, Dialog, Popover, Tooltip, Menu, Combobox, Toast, Accordion, Tabs, Badge, Tag) + `tokens/semantic.json → glass.*`
+- **Contracts:** every component contract that renders a surface (Button, Card, Dialog, Popover, Tooltip, Menu, Combobox, Toast, Accordion, Tabs, Badge, Tag) + `tokens/semantic.tokens.json → glass.*`
 
 ---
 
@@ -34,7 +34,7 @@ Glass is Nito's signature. A glass surface in Nito is not a translucent rectangl
 |---|---|---|
 | DR1 | component CSS uses `var(--nito-locked-glass-*)` only — no raw `blur()` | `check:contracts` (no raw values, no locked overrides) |
 | DR2 | every glass usage picks a role by name | contract linter |
-| DR3 | every glass role has all 4 state variants defined | schema check in `tokens/semantic.json` |
+| DR3 | every glass role has all 4 state variants defined | schema check in `tokens/semantic.tokens.json` |
 | DR3 | every variant passes WCAG AA for text and non-text | `scripts/contrast-pairs.mjs` |
 | DR4 | over-image variants exist per role | schema check |
 | DR7 | no glass stack >3 levels | Storybook test rule |
@@ -61,8 +61,8 @@ Glass is Nito's signature. A glass surface in Nito is not a translucent rectangl
 
 ## In this system
 
-- Glass recipes → `tokens/semantic.json → glass.*` (locked subtree)
-- Blur scale → `tokens/primitives.json → blur.*` (hsl-native `blur()` values)
+- Glass recipes → `tokens/semantic.tokens.json → glass.*` (locked subtree)
+- Blur scale → `tokens/primitives.tokens.json → blur.*` (hsl-native `blur()` values)
 - Light/dark modes → via `[data-theme]` cascade (per ADR 002)
 - Reduced-transparency → via `@media (prefers-reduced-transparency: reduce)` (per ADR 004)
 - Over-image variants → consumed via `data-backdrop="image"` attribute on the glass container (components self-report their backdrop context)
@@ -92,6 +92,6 @@ Glass is Nito's signature. A glass surface in Nito is not a translucent rectangl
 
 ## Boundary
 
-This record owns the glass surface recipes. Metallic edges live in `metallic-treatments.md`. The decision to have glass at all lives in `../contracts/brand.md`. The actual CSS variable names live in `tokens/semantic.json → glass.*`. Mode cascade mechanics live in ADR 002. Reduced-transparency mechanics live in ADR 004.
+This record owns the glass surface recipes. Metallic edges live in `metallic-treatments.md`. The decision to have glass at all lives in `../contracts/brand.md`. The actual CSS variable names live in `tokens/semantic.tokens.json → glass.*`. Mode cascade mechanics live in ADR 002. Reduced-transparency mechanics live in ADR 004.
 
 **Source alignment:** This record draws from `references/bella/` (worst-ground-wins contrast rule), iOS/macOS Big Sur / Vision Pro glass aesthetics (recipe shape), and the user's `button-exemples.mp4` reference (visual direction). Full provenance in `references/Patterns-of-DS-and-References.md`.

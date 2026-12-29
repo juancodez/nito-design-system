@@ -2,7 +2,7 @@
 
 - **Status:** Current
 - **Owns:** grouping through space — whitespace, proximity, rhythm, common region, spacing scale (🔓 OPEN)
-- **Contracts:** every layout-bearing contract + `tokens/primitives.json → space.*`
+- **Contracts:** every layout-bearing contract + `tokens/primitives.tokens.json → space.*`
 
 ---
 
@@ -32,7 +32,7 @@ Space is how Nito groups content. A tight group of items on a glass surface read
 |---|---|---|
 | DR2 | every margin/gap/padding uses a `space.*` token | `check:contracts` |
 | DR3 | every `space.*` token value is a multiple of 4 | schema check |
-| DR4 | 11 numeric tokens + 2 a11y tokens exist in `tokens/primitives.json` | schema check |
+| DR4 | 11 numeric tokens + 2 a11y tokens exist in `tokens/primitives.tokens.json` | schema check |
 | DR7 | `--nito-density` multiplier applies to all space tokens via `calc()` | CSS audit |
 | DR8 | touch-target tokens ignore `--nito-density` | CSS audit |
 | DR9 | in-group gaps < between-group gaps | Storybook craft-check per card/layout |
@@ -54,10 +54,10 @@ Space is how Nito groups content. A tight group of items on a glass surface read
 
 | Principle | Carried by |
 |---|---|
-| DR2 | `tokens/primitives.json → space.{0..10}` — the only valid spacing values |
+| DR2 | `tokens/primitives.tokens.json → space.{0..10}` — the only valid spacing values |
 | DR3 | all `space.*` values = `N * 4px` |
-| DR7 | `tokens/semantic.json → density.{compact\|default\|spacious}` multipliers |
-| DR8 | `tokens/primitives.json → space.touch-target` stays at 44, uncomputed |
+| DR7 | `tokens/semantic.tokens.json → density.{compact\|default\|spacious}` multipliers |
+| DR8 | `tokens/primitives.tokens.json → space.touch-target` stays at 44, uncomputed |
 | DR9 | Storybook craft-check per card |
 
 ---
@@ -81,4 +81,4 @@ Space is how Nito groups content. A tight group of items on a glass surface read
 
 ## Boundary
 
-This record owns space as grouping. The pixel values live in `tokens/primitives.json`. Density scaling mechanics live in `radius-and-density.md`. The touch-target floor lives in `accessibility.md` DR7.
+This record owns space as grouping. The pixel values live in `tokens/primitives.tokens.json`. Density scaling mechanics live in `radius-and-density.md`. The touch-target floor lives in `accessibility.md` DR7.

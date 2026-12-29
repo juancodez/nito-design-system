@@ -13,6 +13,7 @@ export interface TextProps extends HTMLAttributes<HTMLElement> {
   strong?: boolean;
   /** One line, cut with an ellipsis. */
   truncate?: boolean;
+  /** The text. */
   children: ReactNode;
 }
 

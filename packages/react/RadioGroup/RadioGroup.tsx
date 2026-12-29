@@ -34,6 +34,7 @@ export interface RadioGroupProps {
   orientation?: Orientation;
   /** Radio components. */
   children: ReactNode;
+  /** DOM id. Generated when left out. */
   id?: string;
   /** Accessible name, when no FormField names the group. */
   "aria-label"?: string;
@@ -41,6 +42,7 @@ export interface RadioGroupProps {
   "aria-labelledby"?: string;
   /** Id of its help or error text. */
   "aria-describedby"?: string;
+  /** Extra class on the root, for placing it. The look is locked. */
   className?: string;
 }
 

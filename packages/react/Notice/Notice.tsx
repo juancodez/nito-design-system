@@ -7,8 +7,11 @@ import styles from "./Notice.module.css";
 export interface NoticeProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
   /** What it means, which sets the color. Separate from hierarchy. */
   variant?: "neutral" | "success" | "warning" | "danger";
+  /** What happened, in one line. */
   title: ReactNode;
+  /** Details, and how to solve it. */
   children?: ReactNode;
+  /** One Button or Link that solves it. */
   action?: ReactNode;
   /** Shows the close button. The consumer removes the Notice. */
   onDismiss?: () => void;

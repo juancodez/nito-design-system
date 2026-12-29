@@ -15,7 +15,7 @@ type Variant = "neutral" | "danger";
 export interface CheckboxProps {
   /** Controlled. true/false. For mixed, use 'mixed' prop (separate because 'mixed' would widen checked's type unnecessarily in TS). */
   checked?: boolean;
-  /** Uncontrolled initial value. */
+  /** Uncontrolled initial value. @default false */
   defaultChecked?: boolean;
   /** Shows the horizontal bar (indeterminate). Visually only — not a user-reachable click state. When mixed=true AND user activates, resolves to checked=true. */
   mixed?: boolean;
@@ -27,7 +27,9 @@ export interface CheckboxProps {
   required?: boolean;
   /** aria-invalid=true + visual danger treatment regardless of variant. */
   invalid?: boolean;
+  /** Name it is submitted under in a form. */
   name?: string;
+  /** Submitted when it is checked. */
   value?: string;
   /** Physical size. */
   size?: Size;
@@ -35,10 +37,15 @@ export interface CheckboxProps {
   variant?: Variant;
   /** Label content. Appears to the right of the box. Clicking it toggles (via native label wrapping). */
   children?: ReactNode;
+  /** DOM id. Generated when left out. */
   id?: string;
+  /** Accessible name, when no visible text names it. */
   "aria-label"?: string;
+  /** Id of the element that names it. FormField sets it. */
   "aria-labelledby"?: string;
+  /** Id of its help or error text. FormField sets it. */
   "aria-describedby"?: string;
+  /** Extra class on the root, for placing it. The look is locked. */
   className?: string;
 }
 

@@ -15,13 +15,15 @@ export interface FormFieldProps {
   hint?: ReactNode;
   /** What is wrong and how to fix it. Marks the field invalid. */
   error?: ReactNode;
-  /** Has to be filled in. FormField sets it. */
+  /** Has to be filled in. FormField sets it. @default false */
   required?: boolean;
-  /** Says that the field may stay empty. */
+  /** Says that the field may stay empty. @default false */
   optional?: boolean;
   /** Exactly one child — the form control. */
   children: ReactNode;
+  /** DOM id. Generated when left out. */
   id?: string;
+  /** Extra class on the root, for placing it. The look is locked. */
   className?: string;
 }
 
