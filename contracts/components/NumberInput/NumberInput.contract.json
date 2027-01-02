@@ -5,6 +5,7 @@
   "tier": 2,
   "intent": {
     "purpose": "Sets an exact number by typing or in steps.",
+    "keywords": ["quantity", "amount", "steps", "plus minus"],
     "behaviour": [
       "Arrow keys and the two buttons change it by step.",
       "A typed number outside min and max moves to the nearest limit when leaving the field.",
@@ -44,6 +45,7 @@
       }
     ]
   },
+  "composition": {"needsName": true},
   "axes": {
     "size": {
       "values": [

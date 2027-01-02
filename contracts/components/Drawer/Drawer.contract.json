@@ -8,6 +8,7 @@
   ],
   "intent": {
     "purpose": "A panel from the edge for details or a longer form, without leaving the page.",
+    "keywords": ["side panel", "details", "sheet", "overlay"],
     "behaviour": [
       "Modal: focus stays inside, the page behind does not scroll, Escape and the scrim close it.",
       "Focus returns to what opened it."
@@ -41,6 +42,7 @@
       }
     ]
   },
+  "composition": {"ownView": ["Drawer"]},
   "axes": {
     "placement": {
       "values": [

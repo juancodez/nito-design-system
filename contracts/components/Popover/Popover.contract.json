@@ -9,6 +9,7 @@
   ],
   "intent": {
     "purpose": "Holds a few controls or a short explanation next to the button that opens it.",
+    "keywords": ["floating panel", "more info", "overlay"],
     "behaviour": [
       "Opens on press and moves focus inside.",
       "Closes on Escape, a press outside, or when focus leaves. Escape returns focus to the button.",
@@ -43,6 +44,7 @@
       }
     ]
   },
+  "composition": {"ownView": ["Popover"]},
   "axes": {
     "placement": {
       "values": [

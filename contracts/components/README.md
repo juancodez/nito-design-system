@@ -7,6 +7,8 @@ One JSON file per component, written before its code. It says what the component
 1. **Check it is needed.** Read the `notFor` and `donts` of its neighbours. Another component may already cover it.
 2. **Write the contract.** `<Name>/<Name>.contract.json`, version `0.1.0`.
    - `intent.purpose`: one or two sentences. If they also describe another component, the boundary is wrong.
+   - `intent.keywords`: what people type when they look for this.
+   - `composition`: what it may not sit in, whether it needs a name, how many items it takes. Only rules that are written in the guidance too.
    - `axes`: only names and values from [`prop-canon.json`](../prop-canon.json), sizes without gaps.
    - `anatomy`: every part, in kebab-case. The code renders each as `data-part`.
    - `a11y`: role, focus, hit area, keys.

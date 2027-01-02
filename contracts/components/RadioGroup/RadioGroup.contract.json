@@ -7,6 +7,7 @@
 
   "intent": {
     "purpose": "Group of mutually exclusive Radio options. Owns the selection and the keyboard navigation pattern (arrow keys follow focus + select).",
+    "keywords": ["choose one", "options", "plan", "form"],
     "behaviour": [
       "Renders a div with role='radiogroup'.",
       "Owns the shared name attribute used by all child Radios (auto-generated if not given).",
@@ -35,6 +36,7 @@
     ]
   },
 
+  "composition": {"needsName": true, "limits": {"children": {"min": 2}}},
   "axes": {
     "size":        { "values": ["s", "m", "l"], "default": "m", "description": "Sizes all child Radios uniformly via inherited size." },
     "orientation": { "values": ["vertical", "horizontal"], "default": "vertical" }

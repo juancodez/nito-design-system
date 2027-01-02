@@ -35,13 +35,19 @@
 
     "intent": {
       "type": "object",
-      "required": ["purpose"],
+      "required": ["purpose", "keywords"],
       "additionalProperties": false,
       "description": "WHY this component exists. The thing no linter can check and that gets re-litigated without it. Stolen from weave.",
       "properties": {
         "purpose": {
           "type": "string",
           "description": "One or two sentences. A purpose that equally describes three other components means the boundary is wrong."
+        },
+        "keywords": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 2,
+          "description": "Words people and agents search for when they need this. The MCP server and the component map use them."
         },
         "behaviour": {
           "type": "array",
@@ -94,6 +100,20 @@
       }
     },
 
+    "composition": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "How this component combines with others, as data. check:system reads it in code, and packages/screen in a screen before it renders (ADR 020).",
+      "properties": {
+        "notInside": { "type": "array", "items": { "type": "string" }, "description": "Never anywhere inside these." },
+        "onlyInside": { "type": "array", "items": { "type": "string" }, "description": "Only inside one of these." },
+        "needsName": { "type": "boolean", "description": "Needs a FormField around it, or aria-label or aria-labelledby." },
+        "onePerView": { "type": "object", "additionalProperties": { "type": "string" }, "description": "axis: value that may appear once per view, counted over every component that declares the same pair." },
+        "ownView": { "type": "array", "items": { "type": "string" }, "description": "Elements whose content counts as a view of its own." },
+        "limits": { "type": "object", "additionalProperties": { "type": "object", "additionalProperties": false, "properties": { "min": { "type": "integer" }, "max": { "type": "integer" } } }, "description": "How many items a prop, or children, may hold." }
+      }
+    },
+
     "axes": {
       "type": "object",
       "description": "Every axis MUST appear in prop-canon.json. Values MUST be a contiguous subset of canon values. Default MUST be one of the listed values.",
@@ -117,7 +137,8 @@
         "required": ["type"],
         "additionalProperties": false,
         "properties": {
-          "type": { "type": "string", "enum": ["boolean", "string", "number", "node", "function", "enum"] },
+          "type": { "type": "string", "enum": ["boolean", "string", "number", "node", "function", "enum", "array"] },
+          "required": { "type": "boolean" },
           "default": {},
           "values": { "type": "array" },
           "description": { "type": "string" }

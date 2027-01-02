@@ -7,6 +7,7 @@
 
   "intent": {
     "purpose": "One of a set of mutually exclusive options. Must live inside a RadioGroup (which owns the name attribute and selection) — a lone Radio is a usage error.",
+    "keywords": ["option", "choose one"],
     "behaviour": [
       "Selected when its value matches the group's value.",
       "Arrow keys within RadioGroup move focus AND selection (WAI-ARIA 'followsFocus=true' for radios).",
@@ -37,6 +38,7 @@
     ]
   },
 
+  "composition": {"onlyInside": ["RadioGroup"]},
   "axes": {
     "size":    { "values": ["s", "m", "l"], "default": "m", "description": "Set on RadioGroup." },
     "variant": { "values": ["neutral", "danger"], "default": "neutral", "description": "Set on RadioGroup, through invalid." }

@@ -6,6 +6,7 @@
   "_doc": "Tabs + TabList + Tab + TabPanel composable pattern. Selected tab paints the gold metallic rectangle (first component using gold as a fill instead of a rim).",
   "intent": {
     "purpose": "Switch between sibling views without changing route.",
+    "keywords": ["switch view", "sections", "panels"],
     "behaviour": [
       "ArrowLeft/Right cycle in horizontal; ArrowUp/Down in vertical. Home/End jump to ends.",
       "Selected tab has tabindex=0; others tabindex=-1 (roving tabindex).",
@@ -22,6 +23,7 @@
     "donts": [{ "case": "> 6 tabs", "useInstead": "Navigation menu or a Select", "why": "Scanning > 6 tabs defeats the pattern's one-glance scanability." }],
     "related": [{ "component": "Dialog", "relation": "alternative", "difference": "Dialog interrupts; Tabs switches without flow break." }]
   },
+  "composition": {"ownView": ["TabPanel"]},
   "axes": { "orientation": { "values": ["horizontal", "vertical"], "default": "horizontal" } },
   "extends": ["linear-navigation"],
   "props": {

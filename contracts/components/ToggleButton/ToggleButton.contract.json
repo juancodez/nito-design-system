@@ -5,6 +5,7 @@
   "tier": 2,
   "intent": {
     "purpose": "Switches a tool or a view option on and off.",
+    "keywords": ["pressed", "on off", "bold", "tool"],
     "behaviour": [
       "Stays pressed until it is pressed again.",
       "On: gold rim and tint, and the pressed state for screen readers."

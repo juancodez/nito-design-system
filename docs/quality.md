@@ -36,19 +36,31 @@ Testable rules, each with the check that enforces it. "Review" means a person ha
 
 ## Building with Nito
 
-`check:system` reads both apps in `apps/`. `check:agents` fails when the component map, the manifest or `llms.txt` is older than the contracts, when a skill names something that does not exist, or when the MCP server gives a wrong answer.
+`check:system` reads both apps in `apps/`, and any other project: `npm run check:system -- ../my-app/src`. `check:agents` fails when the component map, the manifest or `llms.txt` is older than the contracts, when a skill names something that does not exist, or when the MCP server gives a wrong answer.
 
 - No native `<button>`, `<input>`, `<select>`, `<textarea>`, `<table>` or `<dialog>`: Nito has them.
-- No colors, pixels, durations or z-index of your own. Page columns and measures may use `rem`.
+- No colors, pixels, durations or z-index of your own, in CSS or in a `style`. Page columns and measures may use `rem`.
 - Never restyle a component through its `data-part`. If it lacks something, write it in [test-site-findings.md](./test-site-findings.md).
 
 ## Composition
 
-- At most one `hierarchy="primary"` per view, counting Button and Link together.
-- Changes the address: Link. Does something: Button.
-- Every form control sits in a FormField or has an `aria-label`.
-- Actions run tertiary, secondary, primary, with primary last.
-- No glass surface inside another one of the same kind. Three levels at most.
+The rules are data in each contract, under `composition`. `check:system` applies them to code, and reports only what it can be sure of.
+
+| Rule | Enforced by |
+|---|---|
+| At most one `hierarchy="primary"` per view, counting Button and Link together. A Dialog, Drawer, Popover or tab panel is a view of its own | `check:system` |
+| Every form control sits in a FormField or has an `aria-label` | `check:system` |
+| No Card inside a Card, no Dialog inside a Dialog, no Radio outside a RadioGroup | `check:system` |
+| Select holds 2 to 19 options, RadioGroup at least 2, FormField one control | `check:system` |
+| Changes the address: Link. Does something: Button | Review |
+| Actions run tertiary, secondary, primary, with primary last | Review |
+| Three levels of glass at most | Review |
+
+A page that breaks a rule on purpose, such as a catalogue, says why in front of the element: `{/* nito-allow: shows every look */}`.
+
+## A screen as JSON
+
+`packages/screen` is a prototype ([ADR 020](./ADR/020-screens-checked-before-they-render.md)). `check:screen` tests what it refuses. The MCP tool `check_screen` gives agents the same answer.
 
 ## Done means
 

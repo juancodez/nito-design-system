@@ -5,6 +5,7 @@
   "tier": 1,
   "intent": {
     "purpose": "The state of something in a dense list: a dot and a word.",
+    "keywords": ["status", "state", "online", "health", "dense list"],
     "behaviour": [
       "The word is required: the dot alone would be color only."
     ],

@@ -8,6 +8,7 @@
   ],
   "intent": {
     "purpose": "Shows sighted people the words behind an icon-only control.",
+    "keywords": ["hint", "hover", "icon name"],
     "behaviour": [
       "Opens on hover after a short wait, and at once on keyboard focus.",
       "Stays while the pointer is on it. Escape hides it without closing a dialog around it.",

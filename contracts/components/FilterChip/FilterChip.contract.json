@@ -5,6 +5,7 @@
   "tier": 2,
   "intent": {
     "purpose": "Turns one filter of a list on or off.",
+    "keywords": ["toggle filter", "narrow", "facet"],
     "behaviour": [
       "A toggle button. On: gold rim and a tick, so it does not rely on color.",
       "Can show how many items it matches."

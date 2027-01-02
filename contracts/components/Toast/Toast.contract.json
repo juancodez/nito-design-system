@@ -6,6 +6,7 @@
   "_doc": "Non-blocking notification via <ToastProvider> + useToast() hook. Kinds: info/success/warning/danger. Live-region with polite/assertive per kind. Auto-dismiss or persistent.",
   "intent": {
     "purpose": "Give feedback for user actions (saved, failed, warning) without blocking the flow. Alternative to Dialog for non-blocking confirmations.",
+    "keywords": ["saved", "feedback", "notification", "success message"],
     "behaviour": [
       "ToastProvider renders a fixed region bottom-right.",
       "useToast().toast({title, description, kind, duration}) fires a toast and returns its id.",

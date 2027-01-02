@@ -6,6 +6,7 @@
   "_doc": "Modal dialog (Elisa Fase 2 'Modal'). Focus trap, backdrop, Escape dismiss, body scroll lock. Glass panel with metallic rim via mask-composite. Title + optional description + body + footer slots.",
   "intent": {
     "purpose": "Interrupt the user flow to require a decision or present important info that needs full attention.",
+    "keywords": ["popup", "overlay", "modal window", "decision"],
     "behaviour": [
       "Rendered via React portal implicitly (position: fixed, inset:0).",
       "Focus moves to first focusable in panel on open; restored to opener on close.",
@@ -35,6 +36,7 @@
       { "component": "Toast",    "relation": "alternative", "difference": "Toast = non-blocking; Dialog = blocking." }
     ]
   },
+  "composition": {"notInside": ["Dialog"], "ownView": ["Dialog"]},
   "axes": { "size": { "values": ["s", "m", "l"], "default": "m" } },
   "extends": ["dismissal"],
   "props": {

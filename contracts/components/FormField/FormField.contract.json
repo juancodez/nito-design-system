@@ -6,6 +6,7 @@
   "_doc": "Wrapper: label + child control + hint + error. Auto-wires id, aria-describedby, aria-invalid. Child must be a single React element (Input/Select/Checkbox/Switch/etc).",
   "intent": {
     "purpose": "Provide the surrounding chrome (label + hint + error) that every form control needs. Keeps the controls themselves label-free so they're composable.",
+    "keywords": ["label", "hint", "error", "validation", "form"],
     "behaviour": [
       "Generates an id if the child doesn't have one; passes it to the child + wires <label htmlFor>.",
       "If `error` is provided, child's aria-invalid=true AND aria-describedby points at the error id (plus hint id if present).",
@@ -33,6 +34,7 @@
       { "component": "Checkbox", "relation": "contains", "difference": "Checkbox has its own label children; FormField's label becomes a group label above the Checkbox." }
     ]
   },
+  "composition": {"limits": {"children": {"min": 1, "max": 1}}},
   "axes": {},
   "props": {
     "label":    { "description": "Name of the field.", "type": "node" },

@@ -1,13 +1,14 @@
 {
   "$schema": "../../component.schema.json",
   "name": "Toolbar",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "tier": 3,
   "extends": [
     "linear-navigation"
   ],
   "intent": {
     "purpose": "Groups the tools for one thing into a single Tab stop.",
+    "keywords": ["tools", "editor", "actions group"],
     "behaviour": [
       "Tab enters and leaves. Arrows move between the tools and wrap.",
       "Coming back lands on the tool used last.",
@@ -57,7 +58,9 @@
       "default": "horizontal"
     }
   },
-  "props": {},
+  "props": {
+    "aria-label": { "type": "string", "required": true, "description": "Names the group of tools: 'Text formatting'." }
+  },
   "states": {
     "focus-visible": {
       "kind": "intrinsic",

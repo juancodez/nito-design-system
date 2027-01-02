@@ -49,7 +49,7 @@ These exist only in the Nito repository. Elsewhere, skip them:
 - Screen structure or several surfaces: [visual-hierarchy.md](../../../docs/design/visual-hierarchy.md)
 - A product with its own router: `LinkProvider` in [anchor.tsx](../../../packages/react/internal/anchor.tsx)
 
-The `nito` MCP server in `.mcp.json` answers the same questions: `find_component`, `get_contract`, `find_token`.
+The `nito` MCP server in `.mcp.json` answers the same questions: `find_component`, `get_contract`, `find_token`, and `check_screen` for a screen as JSON.
 
 ## Steps
 
@@ -67,7 +67,7 @@ The `nito` MCP server in `.mcp.json` answers the same questions: `find_component
 ```
 
    - Cover empty, loading and error, not only the full state.
-5. **Check it.** In another project: its type check, and no hand-written button, field, dialog or color is left. In the Nito repository: `npm run typecheck`, `npm run check:system`, then `npm run check:portal` or `npm run check:www` for the app you changed. A new page or state also needs a stop in that script.
+5. **Check it.** In another project: its type check, `npm run check:system -- <your src folder>` from the Nito repository if you have it, and no hand-written button, field, dialog or color is left. In the Nito repository: `npm run typecheck`, `npm run check:system`, then `npm run check:portal` or `npm run check:www` for the app you changed. A new page or state also needs a stop in that script.
 6. **Look at it** in both themes, at 1440 and 320px. The checks cannot judge taste.
 
 ## When something is missing

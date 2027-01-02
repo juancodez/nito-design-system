@@ -5,6 +5,7 @@
   "tier": 1,
   "intent": {
     "purpose": "A title, with its level and its size chosen separately.",
+    "keywords": ["title", "h1", "headline"],
     "behaviour": [
       "level sets the element, size the look. Without a size, it follows the level."
     ],

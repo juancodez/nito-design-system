@@ -5,6 +5,7 @@
   "tier": 2,
   "intent": {
     "purpose": "Sets a number where the rough position matters more than the exact value.",
+    "keywords": ["range", "volume", "approximate number"],
     "behaviour": [
       "The browser's own range control, painted in Nito's metal.",
       "The value is always shown beside it."

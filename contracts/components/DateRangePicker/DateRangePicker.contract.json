@@ -8,6 +8,7 @@
   ],
   "intent": {
     "purpose": "Pick a first and a last day.",
+    "keywords": ["calendar", "period", "from", "to", "start", "end"],
     "behaviour": [
       "The first press sets one end, the second the other. Either order works.",
       "The days between are tinted while choosing and after.",
@@ -39,6 +40,7 @@
       }
     ]
   },
+  "composition": {"needsName": true},
   "axes": {
     "size": {
       "values": [

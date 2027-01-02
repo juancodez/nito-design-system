@@ -6,6 +6,7 @@
   "_doc": "Built on native <details>/<summary>: works before JavaScript loads and the browser's find-in-page opens the right item.",
   "intent": {
     "purpose": "Lets people open only the parts they need, when most will need few of them.",
+    "keywords": ["expand", "collapse", "faq", "disclosure", "details"],
     "behaviour": [
       "Each item opens and closes on its own.",
       "exclusive closes the others when one opens, through the native name attribute.",

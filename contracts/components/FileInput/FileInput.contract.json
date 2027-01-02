@@ -5,6 +5,7 @@
   "tier": 2,
   "intent": {
     "purpose": "Takes files from someone's device, chosen or dropped.",
+    "keywords": ["upload", "attachment", "drop", "browse"],
     "behaviour": [
       "The whole area opens the device's file dialog. Files can be dropped on it too.",
       "Chosen files are listed below with a remove button each.",
@@ -40,6 +41,7 @@
       }
     ]
   },
+  "composition": {"needsName": true},
   "axes": {},
   "props": {
     "value": {

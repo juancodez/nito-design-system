@@ -1,10 +1,11 @@
 {
   "$schema": "../../component.schema.json",
   "name": "NavList",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "tier": 3,
   "intent": {
     "purpose": "The places someone can go, with the current one marked.",
+    "keywords": ["navigation", "sidebar", "menu", "links", "tabs between pages"],
     "behaviour": [
       "A list of links. The current one has aria-current=page.",
       "Follows the frame: AppShell turns it on its side on narrow screens."
@@ -50,7 +51,13 @@
       "default": "vertical"
     }
   },
-  "props": {},
+  "props": {
+    "aria-label": {
+      "type": "string",
+      "required": true,
+      "description": "Names the navigation: 'Main', 'Settings'."
+    }
+  },
   "states": {
     "hover": {
       "kind": "intrinsic",

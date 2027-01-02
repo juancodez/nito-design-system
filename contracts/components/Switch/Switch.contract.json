@@ -7,6 +7,7 @@
 
   "intent": {
     "purpose": "An on/off setting that takes effect immediately — notifications, dark mode, airplane mode. Feels like a hardware switch. Immediate commitment.",
+    "keywords": ["toggle", "on off", "setting", "preference"],
     "behaviour": [
       "Toggles on click (anywhere on label), Space, or Enter.",
       "Thumb slides from left (off) to right (on) with a spring easing per docs/design/motion.md.",

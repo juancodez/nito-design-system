@@ -20,6 +20,7 @@ The runs of 2026-12-23 were graded again on 2026-12-27, after we fixed the path 
 
 | Date | Score | Weakest parts |
 |---|---|---|
+| 2027-01-02 | 72.9 | the same. It does not read composition rules, so the work of ADR 020 cannot move it |
 | 2026-12-27 | 72.9 | Deprecation 40, vocabulary 60.7, tokens 70 |
 | 2026-12-23 | 71.7 | the same |
 

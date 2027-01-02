@@ -10,6 +10,7 @@
   ],
   "intent": {
     "purpose": "A short list of actions behind one button.",
+    "keywords": ["actions", "more", "context menu", "overflow"],
     "behaviour": [
       "Opens on press or ArrowDown, with focus on the first item.",
       "Arrows move and wrap; typing jumps to an item.",

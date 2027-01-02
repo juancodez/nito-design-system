@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 /** Writes what agents read first, from the contracts and the code: .ai/maps/components.md to choose a component and see its exact types,
- *  the same text inside the nito-ui skill so its folder also works in another project, .ai/maps/components.json for tools, and llms.txt.
+ *  the same text inside the nito-ui skill so its folder also works in another project, .ai/maps/components.json for tools, llms.txt,
+ *  and packages/screen/rules.json, which a screen is checked against.
  *  Also checks the skills in .claude/skills: their links, npm scripts, components and tokens must exist.
  *  Usage: npm run maps. With --check nothing is written, and a stale file fails. */
 import { existsSync, globSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import ts from "typescript";
+import { screenRules } from "./lib/screen-rules.mjs";
 
 const read = (f) => readFileSync(f, "utf8").replace(/\r\n/g, "\n");
 const contracts = globSync("contracts/components/*/*.contract.json").map((f) => JSON.parse(read(f))).sort((a, b) => a.name.localeCompare(b.name));
@@ -76,6 +78,7 @@ const manifest = JSON.stringify({
     name: c.name,
     version: c.version,
     purpose: c.intent.purpose,
+    keywords: c.intent.keywords,
     contract: `contracts/components/${c.name}/${c.name}.contract.json`,
     source: `packages/react/${c.name}/${c.name}.tsx`,
     props: {
@@ -124,7 +127,7 @@ const props = new Set(contracts.flatMap((c) => [...Object.keys(c.axes), ...Objec
 for (const [a, b] of Object.entries(other.components)) if (!known.has(b) || known.has(a)) problems.push(`other-names.json: ${a} -> ${b}`);
 for (const [a, b] of Object.entries(other.props)) if (!props.has(b)) problems.push(`other-names.json: no prop ${b} (${a})`);
 
-for (const [target, text] of [[".ai/maps/components.md", map], [".claude/skills/nito-ui/references/components.md", map], [".ai/maps/components.json", manifest], ["llms.txt", llms]]) {
+for (const [target, text] of [[".ai/maps/components.md", map], [".claude/skills/nito-ui/references/components.md", map], [".ai/maps/components.json", manifest], ["llms.txt", llms], ["packages/screen/rules.json", JSON.stringify(screenRules(contracts), null, 1) + "\n"]]) {
   if (process.argv.includes("--check")) {
     if (!existsSync(target) || read(target) !== text) problems.push(`${target} is out of date: npm run maps`);
   } else {

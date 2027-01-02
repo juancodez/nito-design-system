@@ -5,6 +5,7 @@
   "tier": 1,
   "intent": {
     "purpose": "Shows a key to press.",
+    "keywords": ["shortcut", "key", "keyboard"],
     "behaviour": [
       "One key per Kbd."
     ],

@@ -9,6 +9,7 @@
   ],
   "intent": {
     "purpose": "Pick several options from a long list by typing.",
+    "keywords": ["choose several", "tags", "options", "search"],
     "behaviour": [
       "Typing filters, ignoring case and accents. The list stays open after a choice.",
       "Chosen options appear as tags below the field and can be taken off there.",
@@ -53,6 +54,7 @@
       }
     ]
   },
+  "composition": {"needsName": true},
   "axes": {
     "size": {
       "values": [

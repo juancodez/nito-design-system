@@ -9,6 +9,7 @@
   ],
   "intent": {
     "purpose": "Pick a time of day.",
+    "keywords": ["hour", "clock", "appointment"],
     "behaviour": [
       "Offers times in even steps, written the way locale does.",
       "Typing filters: '14' leaves the times with 14 in them."
@@ -43,6 +44,7 @@
       }
     ]
   },
+  "composition": {"needsName": true},
   "axes": {
     "size": {
       "values": [

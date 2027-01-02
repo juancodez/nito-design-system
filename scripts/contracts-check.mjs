@@ -41,6 +41,7 @@ const program = ts.createProgram(names.map((n) => `packages/react/${n}/${n}.tsx`
   module: ts.ModuleKind.ESNext, moduleResolution: ts.ModuleResolutionKind.Bundler, target: ts.ScriptTarget.ESNext,
 });
 const checker = program.getTypeChecker();
+const required = new Set();
 /** The props a component declares itself, with the string values each accepts. */
 const declaredProps = (name) => {
   const source = program.getSourceFile(`packages/react/${name}/${name}.tsx`);
@@ -52,6 +53,7 @@ const declaredProps = (name) => {
     for (const p of t.getProperties()) {
       if (!p.declarations?.some((d) => !d.getSourceFile().fileName.includes("node_modules"))) continue;
       const own = checker.getTypeOfSymbolAtLocation(p, source);
+      if (!(p.flags & ts.SymbolFlags.Optional) && !type.isUnion()) required.add(`${name}.${p.name}`);
       props.set(p.name, (own.isUnion() ? own.types : [own]).filter((v) => v.isStringLiteral()).map((v) => v.value));
     }
   return props;
@@ -69,6 +71,10 @@ for (const file of contracts) {
     if (missing && !/not built yet|has no/.test(line)) report(name, `sends people to ${missing}, which does not exist: ${line.trim().slice(0, 80)}`);
   }
   for (const { component } of contract.guidance?.related ?? []) if (!names.includes(component)) report(name, `related component "${component}" has no contract`);
+  const { notInside = [], onlyInside = [], limits = {}, onePerView = {} } = contract.composition ?? {};
+  for (const other of [...notInside, ...onlyInside]) if (!names.includes(other)) report(name, `composition names "${other}", which has no contract`);
+  for (const what of Object.keys(limits)) if (what !== "children" && !contract.props?.[what]) report(name, `composition limits "${what}", which is not a prop`);
+  for (const [axis, value] of Object.entries(onePerView)) if (!contract.axes[axis]?.values.includes(value)) report(name, `composition counts ${axis}="${value}", which does not exist`);
   for (const c of contract.extends ?? []) if (!conformance.includes(c)) report(name, `extends "${c}", which is not in contracts/conformance`);
   const log = `contracts/components/${name}/CHANGELOG.md`;
   const latest = existsSync(log) && read(log).match(/^## (\d+\.\d+\.\d+)/m)?.[1];
@@ -97,6 +103,11 @@ for (const file of contracts) {
     const axis = contract.axes[prop];
     if (axis && [...values].sort().join() !== [...axis.values].sort().join()) report(name, `${prop} accepts ${values.join(", ")} in code and ${axis.values.join(", ")} in the contract`);
     if (!axis && !contract.props?.[prop] && !contract.slots?.[prop] && !UNIVERSAL.test(prop)) report(name, `prop "${prop}" is in the code but not in the contract`);
+  }
+  // Without this an agent that read only the contract wrote a NavList that did not compile.
+  for (const key of required) {
+    const [of, prop] = key.split(".");
+    if (of === name && !contract.props?.[prop] && !contract.slots?.[prop] && !contract.axes[prop] && prop !== "children") report(name, `prop "${prop}" is required in the code, and the contract does not list it`);
   }
   // A part may be drawn by a helper in internal/, or by the component this one is made of.
   const inner = (contract.guidance?.related ?? []).filter((r) => r.relation === "contains").map((r) => `../${r.component}/${r.component}`);

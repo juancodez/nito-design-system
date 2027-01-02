@@ -5,6 +5,7 @@
   "tier": 3,
   "intent": {
     "purpose": "A message that belongs to this page and stays until it is solved or dismissed.",
+    "keywords": ["alert", "banner", "message", "info", "warning", "error"],
     "behaviour": [
       "Sits in the page and takes space.",
       "An icon and the words carry the meaning; color only supports them."

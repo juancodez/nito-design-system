@@ -314,6 +314,7 @@ function Pieces() {
           </div>
         </TabPanel>
         <TabPanel value="actions">
+          {/* nito-allow: shows every look of Button side by side */}
           <div className="piece piece-row">
             <Button hierarchy="tertiary">Cancel</Button>
             <Button hierarchy="secondary">Save draft</Button>

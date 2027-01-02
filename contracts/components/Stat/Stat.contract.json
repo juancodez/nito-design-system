@@ -5,6 +5,7 @@
   "tier": 1,
   "intent": {
     "purpose": "One number worth seeing first, with its name.",
+    "keywords": ["metric", "kpi", "number", "figure", "dashboard", "total", "count"],
     "behaviour": [
       "Name above, value large, detail below."
     ],

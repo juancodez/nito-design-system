@@ -5,6 +5,7 @@
   "tier": 2,
   "intent": {
     "purpose": "Picks any number of options under one question.",
+    "keywords": ["choose several", "options", "multiple choice"],
     "behaviour": [
       "The group carries the name; each option is a Checkbox.",
       "Holds an array of chosen values."

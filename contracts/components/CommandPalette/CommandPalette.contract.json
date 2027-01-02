@@ -8,6 +8,7 @@
   ],
   "intent": {
     "purpose": "Finds and runs any command from the keyboard.",
+    "keywords": ["shortcuts", "quick actions", "search", "ctrl k"],
     "behaviour": [
       "Opens over the page with the cursor in the field.",
       "Typing filters by label and keywords, ignoring case and accents. The first match is highlighted.",

@@ -5,6 +5,7 @@
   "tier": 3,
   "intent": {
     "purpose": "Shows how far along a fixed sequence someone is.",
+    "keywords": ["wizard", "stages", "multi step", "progress"],
     "behaviour": [
       "Finished steps have a tick, the current one is gold.",
       "Only shows. Moving on is a Button's job."

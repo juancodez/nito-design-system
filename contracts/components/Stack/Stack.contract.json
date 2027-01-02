@@ -5,6 +5,7 @@
   "tier": 1,
   "intent": {
     "purpose": "Puts things in a row or column with even spacing that follows density.",
+    "keywords": ["layout", "row", "column", "spacing", "flex"],
     "behaviour": [
       "Only layout: paints nothing.",
       "The gap is a step of the spacing scale, times density."

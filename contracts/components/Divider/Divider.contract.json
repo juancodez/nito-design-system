@@ -5,6 +5,7 @@
   "tier": 1,
   "intent": {
     "purpose": "Marks a change of subject where space alone is not enough.",
+    "keywords": ["line", "separator", "rule"],
     "behaviour": [
       "A hairline across the container, or down it when vertical.",
       "label puts words in the line, such as 'or' between two ways to sign in."

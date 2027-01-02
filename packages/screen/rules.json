@@ -1,0 +1,2823 @@
+{
+ "Accordion": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "exclusive": {
+    "type": "boolean"
+   },
+   "headingLevel": {
+    "type": "enum",
+    "values": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   "children": {
+    "type": "node",
+    "required": true
+   },
+   "title": {
+    "type": "string"
+   }
+  }
+ },
+ "AccordionItem": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "title": {
+    "type": "node",
+    "required": true
+   },
+   "defaultOpen": {
+    "type": "boolean"
+   },
+   "children": {
+    "type": "node",
+    "required": true
+   }
+  }
+ },
+ "AlertDialog": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "open": {
+    "type": "boolean",
+    "required": true
+   },
+   "onOpenChange": {
+    "type": "function"
+   },
+   "title": {
+    "type": "node",
+    "required": true
+   },
+   "description": {
+    "type": "node",
+    "required": true
+   },
+   "confirmLabel": {
+    "type": "string",
+    "required": true
+   },
+   "cancelLabel": {
+    "type": "string"
+   },
+   "onConfirm": {
+    "type": "function",
+    "required": true
+   },
+   "variant": {
+    "type": "enum",
+    "values": [
+     "neutral",
+     "danger"
+    ],
+    "default": "neutral"
+   },
+   "loading": {
+    "type": "boolean"
+   }
+  },
+  "composition": {
+   "ownView": [
+    "AlertDialog"
+   ]
+  }
+ },
+ "AppShell": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "placement": {
+    "type": "enum",
+    "values": [
+     "top",
+     "start"
+    ],
+    "default": "start"
+   },
+   "brand": {
+    "type": "node",
+    "required": true
+   },
+   "nav": {
+    "type": "node",
+    "required": true
+   },
+   "actions": {
+    "type": "node"
+   },
+   "children": {
+    "type": "node",
+    "required": true
+   },
+   "mainId": {
+    "type": "string"
+   },
+   "skipLabel": {
+    "type": "string"
+   }
+  }
+ },
+ "Avatar": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "name": {
+    "type": "string",
+    "required": true
+   },
+   "src": {
+    "type": "string"
+   },
+   "size": {
+    "type": "enum",
+    "values": [
+     "xs",
+     "s",
+     "m",
+     "l",
+     "xl"
+    ],
+    "default": "m"
+   },
+   "decorative": {
+    "type": "boolean"
+   }
+  }
+ },
+ "AvatarGroup": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "people": {
+    "type": "array",
+    "items": [
+     "name"
+    ],
+    "required": true
+   },
+   "max": {
+    "type": "number"
+   },
+   "size": {
+    "type": "enum",
+    "values": [
+     "s",
+     "m",
+     "l"
+    ],
+    "default": "m"
+   }
+  }
+ },
+ "Badge": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "variant": {
+    "type": "enum",
+    "values": [
+     "neutral",
+     "danger",
+     "success",
+     "warning"
+    ],
+    "default": "neutral"
+   },
+   "size": {
+    "type": "enum",
+    "values": [
+     "s",
+     "m"
+    ],
+    "default": "m"
+   },
+   "icon": {
+    "type": "node"
+   },
+   "children": {
+    "type": "node",
+    "required": true
+   }
+  }
+ },
+ "Breadcrumb": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "items": {
+    "type": "array",
+    "items": [
+     "label"
+    ],
+    "required": true
+   }
+  }
+ },
+ "Button": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "size": {
+    "type": "enum",
+    "values": [
+     "s",
+     "m",
+     "l"
+    ],
+    "default": "m"
+   },
+   "hierarchy": {
+    "type": "enum",
+    "values": [
+     "primary",
+     "secondary",
+     "tertiary"
+    ],
+    "default": "primary"
+   },
+   "variant": {
+    "type": "enum",
+    "values": [
+     "neutral",
+     "danger",
+     "success",
+     "warning",
+     "brand"
+    ],
+    "default": "neutral"
+   },
+   "loading": {
+    "type": "boolean"
+   },
+   "fullWidth": {
+    "type": "boolean"
+   },
+   "iconStart": {
+    "type": "node"
+   },
+   "iconEnd": {
+    "type": "node"
+   },
+   "children": {
+    "type": "node",
+    "required": true
+   },
+   "onPress": {
+    "type": "function"
+   },
+   "disabled": {
+    "type": "boolean"
+   },
+   "type": {
+    "type": "enum",
+    "values": [
+     "submit",
+     "reset",
+     "button"
+    ]
+   }
+  },
+  "composition": {
+   "onePerView": {
+    "hierarchy": "primary"
+   }
+  }
+ },
+ "Card": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "title": {
+    "type": "node"
+   },
+   "headingLevel": {
+    "type": "enum",
+    "values": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   "description": {
+    "type": "node"
+   },
+   "media": {
+    "type": "node"
+   },
+   "href": {
+    "type": "string"
+   },
+   "footer": {
+    "type": "node"
+   },
+   "children": {
+    "type": "node"
+   }
+  },
+  "composition": {
+   "notInside": [
+    "Card"
+   ]
+  },
+  "useInstead": {
+   "inside Card": "use this: Divider or spacing"
+  }
+ },
+ "Checkbox": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "checked": {
+    "type": "boolean"
+   },
+   "defaultChecked": {
+    "type": "boolean"
+   },
+   "mixed": {
+    "type": "boolean"
+   },
+   "onChange": {
+    "type": "function"
+   },
+   "disabled": {
+    "type": "boolean"
+   },
+   "required": {
+    "type": "boolean"
+   },
+   "invalid": {
+    "type": "boolean"
+   },
+   "name": {
+    "type": "string"
+   },
+   "value": {
+    "type": "string"
+   },
+   "size": {
+    "type": "enum",
+    "values": [
+     "s",
+     "m",
+     "l"
+    ],
+    "default": "m"
+   },
+   "variant": {
+    "type": "enum",
+    "values": [
+     "neutral",
+     "danger"
+    ],
+    "default": "neutral"
+   },
+   "children": {
+    "type": "node"
+   },
+   "aria-labelledby": {
+    "type": "string"
+   },
+   "aria-describedby": {
+    "type": "string"
+   }
+  }
+ },
+ "CheckboxGroup": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "options": {
+    "type": "array",
+    "items": [
+     "value",
+     "label"
+    ],
+    "required": true
+   },
+   "value": {
+    "type": "array"
+   },
+   "defaultValue": {
+    "type": "array"
+   },
+   "onChange": {
+    "type": "function"
+   },
+   "size": {
+    "type": "enum",
+    "values": [
+     "s",
+     "m",
+     "l"
+    ],
+    "default": "m"
+   },
+   "orientation": {
+    "type": "enum",
+    "values": [
+     "horizontal",
+     "vertical"
+    ],
+    "default": "vertical"
+   },
+   "disabled": {
+    "type": "boolean"
+   },
+   "invalid": {
+    "type": "boolean"
+   },
+   "required": {
+    "type": "boolean"
+   },
+   "name": {
+    "type": "string"
+   },
+   "aria-labelledby": {
+    "type": "string"
+   },
+   "aria-describedby": {
+    "type": "string"
+   }
+  }
+ },
+ "CodeBlock": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string",
+    "required": true
+   },
+   "children": {
+    "type": "string",
+    "required": true
+   },
+   "copyLabel": {
+    "type": "string"
+   },
+   "copiedLabel": {
+    "type": "string"
+   }
+  }
+ },
+ "Combobox": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "options": {
+    "type": "array",
+    "items": [
+     "value",
+     "label"
+    ],
+    "required": true
+   },
+   "value": {
+    "type": "string"
+   },
+   "defaultValue": {
+    "type": "string"
+   },
+   "onChange": {
+    "type": "function"
+   },
+   "placeholder": {
+    "type": "string"
+   },
+   "size": {
+    "type": "enum",
+    "values": [
+     "s",
+     "m",
+     "l"
+    ],
+    "default": "m"
+   },
+   "disabled": {
+    "type": "boolean"
+   },
+   "invalid": {
+    "type": "boolean"
+   },
+   "required": {
+    "type": "boolean"
+   },
+   "emptyLabel": {
+    "type": "string"
+   },
+   "name": {
+    "type": "string"
+   },
+   "aria-labelledby": {
+    "type": "string"
+   },
+   "aria-describedby": {
+    "type": "string"
+   }
+  },
+  "composition": {
+   "needsName": true
+  }
+ },
+ "CommandPalette": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "open": {
+    "type": "boolean",
+    "required": true
+   },
+   "onOpenChange": {
+    "type": "function",
+    "required": true
+   },
+   "commands": {
+    "type": "array",
+    "items": [
+     "id",
+     "label",
+     "onSelect"
+    ],
+    "required": true
+   },
+   "label": {
+    "type": "string"
+   },
+   "placeholder": {
+    "type": "string"
+   },
+   "emptyLabel": {
+    "type": "string"
+   },
+   "closeLabel": {
+    "type": "string"
+   }
+  }
+ },
+ "DatePicker": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "value": {
+    "type": "any"
+   },
+   "defaultValue": {
+    "type": "any"
+   },
+   "onChange": {
+    "type": "function"
+   },
+   "minDate": {
+    "type": "any"
+   },
+   "maxDate": {
+    "type": "any"
+   },
+   "placeholder": {
+    "type": "string"
+   },
+   "disabled": {
+    "type": "boolean"
+   },
+   "invalid": {
+    "type": "boolean"
+   },
+   "required": {
+    "type": "boolean"
+   },
+   "size": {
+    "type": "enum",
+    "values": [
+     "s",
+     "m",
+     "l"
+    ],
+    "default": "m"
+   },
+   "variant": {
+    "type": "enum",
+    "values": [
+     "neutral",
+     "danger"
+    ],
+    "default": "neutral"
+   },
+   "format": {
+    "type": "any"
+   },
+   "locale": {
+    "type": "string"
+   },
+   "weekStartsOn": {
+    "type": "enum",
+    "values": [
+     0,
+     2,
+     3,
+     4,
+     5,
+     6,
+     1
+    ]
+   },
+   "aria-labelledby": {
+    "type": "string"
+   },
+   "aria-describedby": {
+    "type": "string"
+   }
+  },
+  "composition": {
+   "needsName": true
+  }
+ },
+ "DateRangePicker": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "value": {
+    "type": "any"
+   },
+   "defaultValue": {
+    "type": "any"
+   },
+   "onChange": {
+    "type": "function"
+   },
+   "minDate": {
+    "type": "any"
+   },
+   "maxDate": {
+    "type": "any"
+   },
+   "placeholder": {
+    "type": "string"
+   },
+   "disabled": {
+    "type": "boolean"
+   },
+   "invalid": {
+    "type": "boolean"
+   },
+   "required": {
+    "type": "boolean"
+   },
+   "size": {
+    "type": "enum",
+    "values": [
+     "s",
+     "m",
+     "l"
+    ],
+    "default": "m"
+   },
+   "format": {
+    "type": "any"
+   },
+   "locale": {
+    "type": "string"
+   },
+   "weekStartsOn": {
+    "type": "enum",
+    "values": [
+     0,
+     2,
+     3,
+     4,
+     5,
+     6,
+     1
+    ]
+   },
+   "aria-labelledby": {
+    "type": "string"
+   },
+   "aria-describedby": {
+    "type": "string"
+   }
+  },
+  "composition": {
+   "needsName": true
+  }
+ },
+ "DescriptionList": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "items": {
+    "type": "array",
+    "items": [
+     "term",
+     "description"
+    ],
+    "required": true
+   },
+   "orientation": {
+    "type": "enum",
+    "values": [
+     "horizontal",
+     "vertical"
+    ],
+    "default": "vertical"
+   }
+  }
+ },
+ "Dialog": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "open": {
+    "type": "boolean",
+    "required": true
+   },
+   "onOpenChange": {
+    "type": "function"
+   },
+   "title": {
+    "type": "node",
+    "required": true
+   },
+   "description": {
+    "type": "node"
+   },
+   "children": {
+    "type": "node"
+   },
+   "footer": {
+    "type": "node"
+   },
+   "size": {
+    "type": "enum",
+    "values": [
+     "s",
+     "m",
+     "l"
+    ],
+    "default": "m"
+   },
+   "closeOnBackdrop": {
+    "type": "boolean"
+   },
+   "closeOnEscape": {
+    "type": "boolean"
+   }
+  },
+  "composition": {
+   "notInside": [
+    "Dialog"
+   ],
+   "ownView": [
+    "Dialog"
+   ]
+  },
+  "useInstead": {
+   "inside Dialog": "use this: Replace the first or use a wizard"
+  }
+ },
+ "Divider": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "orientation": {
+    "type": "enum",
+    "values": [
+     "horizontal",
+     "vertical"
+    ],
+    "default": "horizontal"
+   },
+   "label": {
+    "type": "string"
+   }
+  }
+ },
+ "Drawer": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "open": {
+    "type": "boolean",
+    "required": true
+   },
+   "onOpenChange": {
+    "type": "function"
+   },
+   "title": {
+    "type": "node",
+    "required": true
+   },
+   "description": {
+    "type": "node"
+   },
+   "children": {
+    "type": "node"
+   },
+   "footer": {
+    "type": "node"
+   },
+   "placement": {
+    "type": "enum",
+    "values": [
+     "start",
+     "end",
+     "bottom"
+    ],
+    "default": "end"
+   },
+   "closeLabel": {
+    "type": "string"
+   }
+  },
+  "composition": {
+   "ownView": [
+    "Drawer"
+   ]
+  }
+ },
+ "EmptyState": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "icon": {
+    "type": "node"
+   },
+   "title": {
+    "type": "node",
+    "required": true
+   },
+   "headingLevel": {
+    "type": "enum",
+    "values": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   "description": {
+    "type": "node"
+   },
+   "action": {
+    "type": "node"
+   },
+   "secondaryAction": {
+    "type": "node"
+   }
+  }
+ },
+ "FileInput": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "value": {
+    "type": "array",
+    "items": [
+     "lastModified",
+     "name",
+     "webkitRelativePath",
+     "size",
+     "type",
+     "arrayBuffer",
+     "bytes",
+     "slice",
+     "stream",
+     "text"
+    ]
+   },
+   "onChange": {
+    "type": "function"
+   },
+   "accept": {
+    "type": "string"
+   },
+   "multiple": {
+    "type": "boolean"
+   },
+   "maxSize": {
+    "type": "number"
+   },
+   "label": {
+    "type": "string"
+   },
+   "hint": {
+    "type": "node"
+   },
+   "disabled": {
+    "type": "boolean"
+   },
+   "invalid": {
+    "type": "boolean"
+   },
+   "required": {
+    "type": "boolean"
+   },
+   "name": {
+    "type": "string"
+   },
+   "aria-labelledby": {
+    "type": "string"
+   },
+   "aria-describedby": {
+    "type": "string"
+   }
+  },
+  "composition": {
+   "needsName": true
+  }
+ },
+ "FilterChip": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "pressed": {
+    "type": "boolean"
+   },
+   "defaultPressed": {
+    "type": "boolean"
+   },
+   "onChange": {
+    "type": "function"
+   },
+   "count": {
+    "type": "number"
+   },
+   "size": {
+    "type": "enum",
+    "values": [
+     "s",
+     "m"
+    ],
+    "default": "m"
+   },
+   "children": {
+    "type": "node",
+    "required": true
+   },
+   "disabled": {
+    "type": "boolean"
+   }
+  }
+ },
+ "FormField": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "label": {
+    "type": "node",
+    "required": true
+   },
+   "hint": {
+    "type": "node"
+   },
+   "error": {
+    "type": "node"
+   },
+   "required": {
+    "type": "boolean"
+   },
+   "optional": {
+    "type": "boolean"
+   },
+   "children": {
+    "type": "node",
+    "required": true
+   }
+  },
+  "composition": {
+   "limits": {
+    "children": {
+     "min": 1,
+     "max": 1
+    }
+   }
+  }
+ },
+ "Grid": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "as": {
+    "type": "enum",
+    "values": [
+     "div",
+     "section",
+     "ul",
+     "ol"
+    ]
+   },
+   "size": {
+    "type": "enum",
+    "values": [
+     "s",
+     "m",
+     "l"
+    ],
+    "default": "m"
+   },
+   "gap": {
+    "type": "enum",
+    "values": [
+     0,
+     2,
+     3,
+     4,
+     5,
+     6,
+     1,
+     7,
+     8,
+     9,
+     10
+    ]
+   },
+   "children": {
+    "type": "node",
+    "required": true
+   }
+  }
+ },
+ "Heading": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "level": {
+    "type": "enum",
+    "values": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     1
+    ]
+   },
+   "size": {
+    "type": "enum",
+    "values": [
+     "s",
+     "m",
+     "l",
+     "xl"
+    ]
+   },
+   "children": {
+    "type": "node",
+    "required": true
+   }
+  }
+ },
+ "IconButton": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string",
+    "required": true
+   },
+   "icon": {
+    "type": "node",
+    "required": true
+   },
+   "size": {
+    "type": "enum",
+    "values": [
+     "xs",
+     "s",
+     "m",
+     "l"
+    ],
+    "default": "m"
+   },
+   "hierarchy": {
+    "type": "enum",
+    "values": [
+     "primary",
+     "secondary",
+     "tertiary"
+    ],
+    "default": "secondary"
+   },
+   "variant": {
+    "type": "enum",
+    "values": [
+     "neutral",
+     "danger",
+     "success",
+     "warning",
+     "brand"
+    ],
+    "default": "neutral"
+   },
+   "loading": {
+    "type": "boolean"
+   },
+   "onPress": {
+    "type": "function"
+   },
+   "disabled": {
+    "type": "boolean"
+   },
+   "type": {
+    "type": "enum",
+    "values": [
+     "submit",
+     "reset",
+     "button"
+    ]
+   }
+  }
+ },
+ "Input": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "size": {
+    "type": "enum",
+    "values": [
+     "s",
+     "m",
+     "l"
+    ],
+    "default": "m"
+   },
+   "variant": {
+    "type": "enum",
+    "values": [
+     "neutral",
+     "danger",
+     "success"
+    ],
+    "default": "neutral"
+   },
+   "invalid": {
+    "type": "boolean"
+   },
+   "iconStart": {
+    "type": "node"
+   },
+   "iconEnd": {
+    "type": "node"
+   },
+   "action": {
+    "type": "node"
+   },
+   "onChange": {
+    "type": "function"
+   },
+   "onFocus": {
+    "type": "function"
+   },
+   "onBlur": {
+    "type": "function"
+   },
+   "children": {
+    "type": "node"
+   },
+   "defaultValue": {
+    "type": "string"
+   },
+   "disabled": {
+    "type": "boolean"
+   },
+   "type": {
+    "type": "string"
+   },
+   "value": {
+    "type": "string"
+   },
+   "placeholder": {
+    "type": "string"
+   },
+   "readOnly": {
+    "type": "boolean"
+   },
+   "required": {
+    "type": "boolean"
+   }
+  },
+  "composition": {
+   "needsName": true
+  }
+ },
+ "Kbd": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "children": {
+    "type": "node",
+    "required": true
+   }
+  }
+ },
+ "Link": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "href": {
+    "type": "string",
+    "required": true
+   },
+   "size": {
+    "type": "enum",
+    "values": [
+     "s",
+     "m",
+     "l"
+    ],
+    "default": "m"
+   },
+   "hierarchy": {
+    "type": "enum",
+    "values": [
+     "primary",
+     "secondary",
+     "tertiary"
+    ],
+    "default": "tertiary"
+   },
+   "external": {
+    "type": "boolean"
+   },
+   "externalLabel": {
+    "type": "string"
+   },
+   "iconStart": {
+    "type": "node"
+   },
+   "iconEnd": {
+    "type": "node"
+   },
+   "children": {
+    "type": "node",
+    "required": true
+   }
+  },
+  "composition": {
+   "onePerView": {
+    "hierarchy": "primary"
+   }
+  }
+ },
+ "Menu": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "trigger": {
+    "type": "node",
+    "required": true
+   },
+   "children": {
+    "type": "node",
+    "required": true
+   },
+   "placement": {
+    "type": "enum",
+    "values": [
+     "top",
+     "bottom",
+     "top-start",
+     "top-end",
+     "bottom-start",
+     "bottom-end"
+    ],
+    "default": "bottom-start"
+   }
+  }
+ },
+ "MenuItem": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "onPress": {
+    "type": "function"
+   },
+   "href": {
+    "type": "string"
+   },
+   "icon": {
+    "type": "node"
+   },
+   "variant": {
+    "type": "enum",
+    "values": [
+     "neutral",
+     "danger"
+    ]
+   },
+   "disabled": {
+    "type": "boolean"
+   },
+   "children": {
+    "type": "node",
+    "required": true
+   }
+  }
+ },
+ "MultiSelect": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "options": {
+    "type": "array",
+    "items": [
+     "value",
+     "label"
+    ],
+    "required": true
+   },
+   "value": {
+    "type": "array"
+   },
+   "defaultValue": {
+    "type": "array"
+   },
+   "onChange": {
+    "type": "function"
+   },
+   "placeholder": {
+    "type": "string"
+   },
+   "emptyLabel": {
+    "type": "string"
+   },
+   "chosenLabel": {
+    "type": "string"
+   },
+   "size": {
+    "type": "enum",
+    "values": [
+     "s",
+     "m",
+     "l"
+    ],
+    "default": "m"
+   },
+   "disabled": {
+    "type": "boolean"
+   },
+   "invalid": {
+    "type": "boolean"
+   },
+   "required": {
+    "type": "boolean"
+   },
+   "name": {
+    "type": "string"
+   },
+   "aria-labelledby": {
+    "type": "string"
+   },
+   "aria-describedby": {
+    "type": "string"
+   }
+  },
+  "composition": {
+   "needsName": true
+  }
+ },
+ "NavList": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string",
+    "required": true
+   },
+   "orientation": {
+    "type": "enum",
+    "values": [
+     "horizontal",
+     "vertical"
+    ],
+    "default": "vertical"
+   },
+   "children": {
+    "type": "node",
+    "required": true
+   }
+  }
+ },
+ "NavItem": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "href": {
+    "type": "string",
+    "required": true
+   },
+   "current": {
+    "type": "boolean"
+   },
+   "icon": {
+    "type": "node"
+   },
+   "count": {
+    "type": "node"
+   },
+   "children": {
+    "type": "node",
+    "required": true
+   }
+  }
+ },
+ "Notice": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "variant": {
+    "type": "enum",
+    "values": [
+     "neutral",
+     "danger",
+     "success",
+     "warning"
+    ],
+    "default": "neutral"
+   },
+   "title": {
+    "type": "node",
+    "required": true
+   },
+   "children": {
+    "type": "node"
+   },
+   "action": {
+    "type": "node"
+   },
+   "onDismiss": {
+    "type": "function"
+   },
+   "dismissLabel": {
+    "type": "string"
+   }
+  }
+ },
+ "NumberInput": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "value": {
+    "type": "number"
+   },
+   "defaultValue": {
+    "type": "number"
+   },
+   "onChange": {
+    "type": "function"
+   },
+   "min": {
+    "type": "number"
+   },
+   "max": {
+    "type": "number"
+   },
+   "step": {
+    "type": "number"
+   },
+   "size": {
+    "type": "enum",
+    "values": [
+     "s",
+     "m",
+     "l"
+    ],
+    "default": "m"
+   },
+   "invalid": {
+    "type": "boolean"
+   },
+   "decreaseLabel": {
+    "type": "string"
+   },
+   "increaseLabel": {
+    "type": "string"
+   },
+   "children": {
+    "type": "node"
+   },
+   "disabled": {
+    "type": "boolean"
+   },
+   "placeholder": {
+    "type": "string"
+   },
+   "required": {
+    "type": "boolean"
+   }
+  },
+  "composition": {
+   "needsName": true
+  }
+ },
+ "Pagination": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "page": {
+    "type": "number",
+    "required": true
+   },
+   "pageCount": {
+    "type": "number",
+    "required": true
+   },
+   "onChange": {
+    "type": "function",
+    "required": true
+   },
+   "previousLabel": {
+    "type": "string"
+   },
+   "nextLabel": {
+    "type": "string"
+   },
+   "pageLabel": {
+    "type": "function"
+   },
+   "children": {
+    "type": "node"
+   }
+  }
+ },
+ "PasswordInput": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "size": {
+    "type": "enum",
+    "values": [
+     "s",
+     "m",
+     "l"
+    ],
+    "default": "m"
+   },
+   "invalid": {
+    "type": "boolean"
+   },
+   "onChange": {
+    "type": "function"
+   },
+   "toggleLabel": {
+    "type": "string"
+   },
+   "children": {
+    "type": "node"
+   },
+   "disabled": {
+    "type": "boolean"
+   },
+   "placeholder": {
+    "type": "string"
+   },
+   "required": {
+    "type": "boolean"
+   }
+  },
+  "composition": {
+   "needsName": true
+  }
+ },
+ "Popover": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "trigger": {
+    "type": "node",
+    "required": true
+   },
+   "title": {
+    "type": "node"
+   },
+   "children": {
+    "type": "node",
+    "required": true
+   },
+   "placement": {
+    "type": "enum",
+    "values": [
+     "top",
+     "bottom",
+     "top-start",
+     "top-end",
+     "bottom-start",
+     "bottom-end"
+    ],
+    "default": "bottom-start"
+   },
+   "open": {
+    "type": "boolean"
+   },
+   "defaultOpen": {
+    "type": "boolean"
+   },
+   "onOpenChange": {
+    "type": "function"
+   }
+  },
+  "composition": {
+   "ownView": [
+    "Popover"
+   ]
+  }
+ },
+ "Progress": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "label": {
+    "type": "string",
+    "required": true
+   },
+   "value": {
+    "type": "number"
+   },
+   "max": {
+    "type": "number"
+   },
+   "valueText": {
+    "type": "string"
+   },
+   "variant": {
+    "type": "enum",
+    "values": [
+     "neutral",
+     "danger",
+     "success",
+     "warning"
+    ],
+    "default": "neutral"
+   }
+  }
+ },
+ "Radio": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "value": {
+    "type": "string",
+    "required": true
+   },
+   "children": {
+    "type": "node"
+   },
+   "disabled": {
+    "type": "boolean"
+   },
+   "aria-describedby": {
+    "type": "string"
+   }
+  },
+  "composition": {
+   "onlyInside": [
+    "RadioGroup"
+   ]
+  }
+ },
+ "RadioGroup": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "value": {
+    "type": "string"
+   },
+   "defaultValue": {
+    "type": "string"
+   },
+   "onChange": {
+    "type": "function"
+   },
+   "name": {
+    "type": "string"
+   },
+   "disabled": {
+    "type": "boolean"
+   },
+   "required": {
+    "type": "boolean"
+   },
+   "invalid": {
+    "type": "boolean"
+   },
+   "size": {
+    "type": "enum",
+    "values": [
+     "s",
+     "m",
+     "l"
+    ],
+    "default": "m"
+   },
+   "orientation": {
+    "type": "enum",
+    "values": [
+     "horizontal",
+     "vertical"
+    ],
+    "default": "vertical"
+   },
+   "children": {
+    "type": "node",
+    "required": true
+   },
+   "aria-labelledby": {
+    "type": "string"
+   },
+   "aria-describedby": {
+    "type": "string"
+   }
+  },
+  "composition": {
+   "needsName": true,
+   "limits": {
+    "children": {
+     "min": 2
+    }
+   }
+  }
+ },
+ "SearchField": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "value": {
+    "type": "string"
+   },
+   "defaultValue": {
+    "type": "string"
+   },
+   "onChange": {
+    "type": "function"
+   },
+   "onSearch": {
+    "type": "function"
+   },
+   "size": {
+    "type": "enum",
+    "values": [
+     "s",
+     "m",
+     "l"
+    ],
+    "default": "m"
+   },
+   "clearLabel": {
+    "type": "string"
+   },
+   "children": {
+    "type": "node"
+   },
+   "disabled": {
+    "type": "boolean"
+   },
+   "placeholder": {
+    "type": "string"
+   }
+  },
+  "composition": {
+   "needsName": true
+  }
+ },
+ "SegmentedControl": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "options": {
+    "type": "array",
+    "items": [
+     "value",
+     "label"
+    ],
+    "required": true
+   },
+   "value": {
+    "type": "string"
+   },
+   "defaultValue": {
+    "type": "string"
+   },
+   "onChange": {
+    "type": "function"
+   },
+   "size": {
+    "type": "enum",
+    "values": [
+     "s",
+     "m"
+    ],
+    "default": "m"
+   },
+   "fullWidth": {
+    "type": "boolean"
+   },
+   "disabled": {
+    "type": "boolean"
+   },
+   "name": {
+    "type": "string"
+   },
+   "aria-labelledby": {
+    "type": "string"
+   },
+   "aria-describedby": {
+    "type": "string"
+   }
+  },
+  "composition": {
+   "needsName": true
+  }
+ },
+ "Select": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "value": {
+    "type": "string"
+   },
+   "defaultValue": {
+    "type": "string"
+   },
+   "onChange": {
+    "type": "function"
+   },
+   "options": {
+    "type": "array",
+    "items": [
+     "value",
+     "label"
+    ],
+    "required": true
+   },
+   "placeholder": {
+    "type": "string"
+   },
+   "disabled": {
+    "type": "boolean"
+   },
+   "invalid": {
+    "type": "boolean"
+   },
+   "required": {
+    "type": "boolean"
+   },
+   "size": {
+    "type": "enum",
+    "values": [
+     "s",
+     "m",
+     "l"
+    ],
+    "default": "m"
+   },
+   "variant": {
+    "type": "enum",
+    "values": [
+     "neutral",
+     "danger"
+    ],
+    "default": "neutral"
+   },
+   "name": {
+    "type": "string"
+   },
+   "aria-labelledby": {
+    "type": "string"
+   },
+   "aria-describedby": {
+    "type": "string"
+   }
+  },
+  "composition": {
+   "needsName": true,
+   "limits": {
+    "options": {
+     "min": 2,
+     "max": 19
+    }
+   }
+  }
+ },
+ "Skeleton": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "shape": {
+    "type": "enum",
+    "values": [
+     "text",
+     "box",
+     "circle"
+    ]
+   },
+   "lines": {
+    "type": "number"
+   }
+  }
+ },
+ "Slider": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "value": {
+    "type": "number"
+   },
+   "defaultValue": {
+    "type": "number"
+   },
+   "onChange": {
+    "type": "function"
+   },
+   "min": {
+    "type": "number"
+   },
+   "max": {
+    "type": "number"
+   },
+   "step": {
+    "type": "number"
+   },
+   "formatValue": {
+    "type": "function"
+   },
+   "disabled": {
+    "type": "boolean"
+   },
+   "invalid": {
+    "type": "boolean"
+   },
+   "children": {
+    "type": "node"
+   },
+   "placeholder": {
+    "type": "string"
+   }
+  }
+ },
+ "Spinner": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "size": {
+    "type": "enum",
+    "values": [
+     "s",
+     "m",
+     "l"
+    ],
+    "default": "m"
+   },
+   "label": {
+    "type": "string"
+   }
+  }
+ },
+ "Stack": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "as": {
+    "type": "enum",
+    "values": [
+     "form",
+     "div",
+     "section",
+     "ul",
+     "ol",
+     "article",
+     "fieldset",
+     "header",
+     "footer"
+    ]
+   },
+   "orientation": {
+    "type": "enum",
+    "values": [
+     "horizontal",
+     "vertical"
+    ],
+    "default": "vertical"
+   },
+   "gap": {
+    "type": "enum",
+    "values": [
+     0,
+     2,
+     3,
+     4,
+     5,
+     6,
+     1,
+     7,
+     8,
+     9,
+     10
+    ]
+   },
+   "align": {
+    "type": "enum",
+    "values": [
+     "start",
+     "end",
+     "center",
+     "stretch",
+     "baseline"
+    ]
+   },
+   "justify": {
+    "type": "enum",
+    "values": [
+     "start",
+     "end",
+     "center",
+     "between"
+    ]
+   },
+   "wrap": {
+    "type": "boolean"
+   },
+   "children": {
+    "type": "node",
+    "required": true
+   }
+  }
+ },
+ "Stat": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "label": {
+    "type": "node",
+    "required": true
+   },
+   "value": {
+    "type": "node",
+    "required": true
+   },
+   "detail": {
+    "type": "node"
+   }
+  }
+ },
+ "StatusDot": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "variant": {
+    "type": "enum",
+    "values": [
+     "neutral",
+     "danger",
+     "success",
+     "warning"
+    ],
+    "default": "neutral"
+   },
+   "children": {
+    "type": "node",
+    "required": true
+   }
+  }
+ },
+ "Steps": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "items": {
+    "type": "array",
+    "items": [
+     "label"
+    ],
+    "required": true
+   },
+   "current": {
+    "type": "number",
+    "required": true
+   },
+   "orientation": {
+    "type": "enum",
+    "values": [
+     "horizontal",
+     "vertical"
+    ],
+    "default": "horizontal"
+   },
+   "completedLabel": {
+    "type": "string"
+   }
+  }
+ },
+ "Switch": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "checked": {
+    "type": "boolean"
+   },
+   "defaultChecked": {
+    "type": "boolean"
+   },
+   "onChange": {
+    "type": "function"
+   },
+   "disabled": {
+    "type": "boolean"
+   },
+   "required": {
+    "type": "boolean"
+   },
+   "invalid": {
+    "type": "boolean"
+   },
+   "size": {
+    "type": "enum",
+    "values": [
+     "s",
+     "m",
+     "l"
+    ],
+    "default": "m"
+   },
+   "variant": {
+    "type": "enum",
+    "values": [
+     "neutral",
+     "danger"
+    ],
+    "default": "neutral"
+   },
+   "children": {
+    "type": "node"
+   },
+   "name": {
+    "type": "string"
+   },
+   "aria-labelledby": {
+    "type": "string"
+   },
+   "aria-describedby": {
+    "type": "string"
+   }
+  }
+ },
+ "Table": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "columns": {
+    "type": "array",
+    "items": [
+     "key",
+     "header",
+     "cell"
+    ],
+    "required": true
+   },
+   "rows": {
+    "type": "array",
+    "required": true
+   },
+   "rowKey": {
+    "type": "function",
+    "required": true
+   },
+   "caption": {
+    "type": "node"
+   },
+   "size": {
+    "type": "enum",
+    "values": [
+     "s",
+     "m",
+     "l"
+    ],
+    "default": "m"
+   },
+   "stickyHeader": {
+    "type": "boolean"
+   },
+   "stacked": {
+    "type": "boolean"
+   },
+   "onRowClick": {
+    "type": "function"
+   },
+   "emptyMessage": {
+    "type": "node"
+   }
+  }
+ },
+ "Tabs": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "value": {
+    "type": "string"
+   },
+   "defaultValue": {
+    "type": "string"
+   },
+   "onChange": {
+    "type": "function"
+   },
+   "orientation": {
+    "type": "enum",
+    "values": [
+     "horizontal",
+     "vertical"
+    ],
+    "default": "horizontal"
+   },
+   "children": {
+    "type": "node",
+    "required": true
+   }
+  },
+  "composition": {
+   "ownView": [
+    "TabPanel"
+   ]
+  }
+ },
+ "Tag": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "size": {
+    "type": "enum",
+    "values": [
+     "s",
+     "m"
+    ],
+    "default": "m"
+   },
+   "icon": {
+    "type": "node"
+   },
+   "onRemove": {
+    "type": "function"
+   },
+   "removeLabel": {
+    "type": "string"
+   },
+   "children": {
+    "type": "node",
+    "required": true
+   }
+  }
+ },
+ "Text": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "as": {
+    "type": "enum",
+    "values": [
+     "div",
+     "time",
+     "p",
+     "span",
+     "strong",
+     "em",
+     "small",
+     "address"
+    ]
+   },
+   "size": {
+    "type": "enum",
+    "values": [
+     "xs",
+     "s",
+     "m",
+     "l"
+    ],
+    "default": "m"
+   },
+   "dim": {
+    "type": "boolean"
+   },
+   "strong": {
+    "type": "boolean"
+   },
+   "truncate": {
+    "type": "boolean"
+   },
+   "children": {
+    "type": "node",
+    "required": true
+   }
+  }
+ },
+ "TextArea": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "size": {
+    "type": "enum",
+    "values": [
+     "s",
+     "m",
+     "l"
+    ],
+    "default": "m"
+   },
+   "variant": {
+    "type": "enum",
+    "values": [
+     "neutral",
+     "danger",
+     "success"
+    ],
+    "default": "neutral"
+   },
+   "invalid": {
+    "type": "boolean"
+   },
+   "rows": {
+    "type": "number"
+   },
+   "disabled": {
+    "type": "boolean"
+   },
+   "placeholder": {
+    "type": "string"
+   },
+   "readOnly": {
+    "type": "boolean"
+   },
+   "required": {
+    "type": "boolean"
+   },
+   "children": {
+    "type": "node"
+   }
+  },
+  "composition": {
+   "needsName": true
+  }
+ },
+ "TimePicker": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "value": {
+    "type": "string"
+   },
+   "defaultValue": {
+    "type": "string"
+   },
+   "onChange": {
+    "type": "function"
+   },
+   "min": {
+    "type": "string"
+   },
+   "max": {
+    "type": "string"
+   },
+   "step": {
+    "type": "number"
+   },
+   "locale": {
+    "type": "string"
+   },
+   "placeholder": {
+    "type": "string"
+   },
+   "emptyLabel": {
+    "type": "string"
+   },
+   "size": {
+    "type": "enum",
+    "values": [
+     "s",
+     "m",
+     "l"
+    ],
+    "default": "m"
+   },
+   "disabled": {
+    "type": "boolean"
+   },
+   "invalid": {
+    "type": "boolean"
+   },
+   "required": {
+    "type": "boolean"
+   },
+   "name": {
+    "type": "string"
+   },
+   "aria-labelledby": {
+    "type": "string"
+   },
+   "aria-describedby": {
+    "type": "string"
+   }
+  },
+  "composition": {
+   "needsName": true
+  }
+ },
+ "Timestamp": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "date": {
+    "type": "string",
+    "required": true
+   },
+   "relative": {
+    "type": "boolean"
+   },
+   "format": {
+    "type": "any"
+   },
+   "locale": {
+    "type": "string"
+   }
+  }
+ },
+ "ToggleButton": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "pressed": {
+    "type": "boolean"
+   },
+   "defaultPressed": {
+    "type": "boolean"
+   },
+   "onChange": {
+    "type": "function"
+   },
+   "size": {
+    "type": "enum",
+    "values": [
+     "s",
+     "m",
+     "l"
+    ],
+    "default": "m"
+   },
+   "icon": {
+    "type": "node"
+   },
+   "children": {
+    "type": "node"
+   },
+   "disabled": {
+    "type": "boolean"
+   }
+  }
+ },
+ "Toolbar": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string",
+    "required": true
+   },
+   "orientation": {
+    "type": "enum",
+    "values": [
+     "horizontal",
+     "vertical"
+    ],
+    "default": "horizontal"
+   },
+   "children": {
+    "type": "node",
+    "required": true
+   }
+  }
+ },
+ "Tooltip": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "label": {
+    "type": "string",
+    "required": true
+   },
+   "placement": {
+    "type": "enum",
+    "values": [
+     "top",
+     "bottom",
+     "left",
+     "right"
+    ],
+    "default": "top"
+   },
+   "children": {
+    "type": "node",
+    "required": true
+   }
+  }
+ },
+ "Tree": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string",
+    "required": true
+   },
+   "items": {
+    "type": "array",
+    "items": [
+     "id",
+     "label"
+    ],
+    "required": true
+   },
+   "selected": {
+    "type": "string"
+   },
+   "defaultSelected": {
+    "type": "string"
+   },
+   "onSelect": {
+    "type": "function"
+   },
+   "defaultExpanded": {
+    "type": "array"
+   }
+  }
+ },
+ "VisuallyHidden": {
+  "props": {
+   "id": {
+    "type": "string"
+   },
+   "aria-label": {
+    "type": "string"
+   },
+   "children": {
+    "type": "node",
+    "required": true
+   }
+  }
+ }
+}

@@ -5,6 +5,7 @@
   "tier": 1,
   "intent": {
     "purpose": "Words for screen readers only, where the screen already says it another way.",
+    "keywords": ["screen reader only", "accessible text"],
     "behaviour": [
       "Takes no space and is read in place."
     ],

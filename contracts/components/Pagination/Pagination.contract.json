@@ -5,6 +5,7 @@
   "tier": 3,
   "intent": {
     "purpose": "Moves through a long list one page at a time.",
+    "keywords": ["pages", "next", "previous", "long list"],
     "behaviour": [
       "Shows the first, last and current page with its neighbours; gaps become an ellipsis.",
       "Previous and next are disabled at the ends.",

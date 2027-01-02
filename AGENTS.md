@@ -54,6 +54,7 @@ tokens/                      DTCG JSON → variables.css (generated)
   variables.css              GENERATED — never hand-edit
 packages/                    PLATFORM IMPLEMENTATIONS
   react/                     React 18+; internal/ holds shared hooks
+  screen/                    prototype: a screen as JSON, checked before it renders
   behavior/, wc/             planned, empty
 apps/
   storybook/                 CSF3 + a11y addon + designs addon
@@ -87,10 +88,12 @@ npm run tokens          # after editing tokens/*.json
 npm run maps            # after editing a contract
 npm run check           # everything; all of it must pass
 npm run check:a11y -- select   # one browser check, one component
+npm run check:static           # every check that needs no browser
+npm run check:system -- ../my-app/src   # does any project use Nito correctly?
 npm run bench           # how well agents can use Nito; `-- run` starts paid agents
 ```
 
-For lookups without opening files, `.mcp.json` starts the `nito` MCP server: `find_component`, `get_contract`, `find_token`.
+For lookups without opening files, `.mcp.json` starts the `nito` MCP server: `find_component`, `get_contract`, `find_token`, `check_screen`.
 
 ---
 
@@ -163,7 +166,7 @@ For lookups without opening files, `.mcp.json` starts the `nito` MCP server: `fi
 > 3. `check:contrast` — worst rendered pixel ≥ 7:1 for text people read, 4.5:1 for text on controls, 3:1 for icons. `check:contrast:reduced` repeats it with reduced transparency. Record it with `npm run check:contrast -- --write` (all stories), which updates `$extensions.nito.a11y`.
 > 4. `check:behavior` — add a test there for any keyboard or focus behavior you add.
 > 5. `check:layout` — 44px touch targets, no sideways scroll at 1440, 1024, 768 and 320px, nothing cut off with wide text spacing.
-> 6. `check:system` — the apps use Nito's components and tokens, not their own.
+> 6. `check:system` — the apps use Nito's components and tokens, not their own, and follow the `composition` rules in the contracts. `check:screen` tests those rules.
 >
 > A component that renders beautifully but has unmeasured contrast is **not done**. axe catches the easy things; the glass+metallic identity sits on top of the hard ones.
 

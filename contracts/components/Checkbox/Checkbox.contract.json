@@ -8,6 +8,7 @@
 
   "intent": {
     "purpose": "A single on/off choice, with the option of a third 'mixed' state for parent checkboxes that aggregate children in different states. One Checkbox = one independent decision.",
+    "keywords": ["tick", "consent", "agree", "boolean"],
     "behaviour": [
       "Toggles between unchecked and checked on click (anywhere on label), Space keypress, or programmatic value change.",
       "A mixed/indeterminate checkbox resolves to CHECKED when the user activates it — mixed is not a user-reachable state, only a visual summary.",

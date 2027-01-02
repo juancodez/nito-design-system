@@ -904,7 +904,7 @@ SelectProps {
 }
 ```
 
-- Use something else for: Select with 1 option: Read-only display or remove the control; Select with 20+ options: Combobox with search; Select for yes/no: Switch or Checkbox or RadioGroup; Opening a Select to configure something that takes effect immediately on selection without a Save: RadioGroup (if few options) or Switch (if binary)
+- Use something else for: Select with 1 option: Read-only display or remove the control; Select with 20+ options: Combobox with search; Select for yes/no: Switch or Checkbox or RadioGroup; A setting that is saved the moment someone picks it: RadioGroup (if few options) or Switch (if binary)
 
 ## Skeleton
 

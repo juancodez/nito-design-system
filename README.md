@@ -61,7 +61,7 @@ Start with [`AGENTS.md`](AGENTS.md). Agents outside the repository can start wit
 
 How agents score with Nito: [`docs/benchmark.md`](docs/benchmark.md).
 
-[`.mcp.json`](.mcp.json) starts a small read-only MCP server with `find_component`, `get_contract` and `find_token`. Your agent asks before it uses it the first time.
+[`.mcp.json`](.mcp.json) starts a small read-only MCP server with `find_component`, `get_contract`, `find_token` and `check_screen`. Your agent asks before it uses it the first time.
 
 ## Project layout
 
@@ -89,8 +89,8 @@ apps/
   www/                       landing page, built from the real components and contracts
 
 docs/
-  ADR/                       18 Architecture Decision Records
-  design/                    12 design records (accessibility, glass, metallic, etc.)
+  ADR/                       20 Architecture Decision Records
+  design/                    14 design records (accessibility, glass, metallic, etc.)
   quality.md, taste.md       rules and look, for people and agents generating UI
 
 scripts/

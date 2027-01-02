@@ -5,6 +5,7 @@
   "tier": 3,
   "intent": {
     "purpose": "The frame of a product: name, navigation, account and the page itself.",
+    "keywords": ["layout", "sidebar", "header", "page frame", "navigation", "dashboard", "skip link"],
     "behaviour": [
       "placement start: a sidebar that becomes a top bar on narrow screens. placement top: always a bar.",
       "Starts with a skip link to the page content.",

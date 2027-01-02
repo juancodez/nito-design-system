@@ -1,12 +1,13 @@
 {
   "$schema": "../../component.schema.json",
   "name": "Select",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "tier": 3,
   "_doc": "First compound component (Fase 2 #1 per ADR 011). Trigger + floating listbox. Dismissal + linear-navigation conformance. The trigger mirrors Input's visual recipe (chrome rim + glass plate) with a chevron iconEnd; the panel is a floating glass card with a role=listbox and its options. Not a native <select> — the identity requires custom paint, and ADR 005 says Nito owns the visual surface.",
 
   "intent": {
     "purpose": "Pick one option from a known set of 2-~12. More than that — reach for Combobox (search + filter). Fewer than 2 — reach for Switch or Checkbox.",
+    "keywords": ["dropdown", "choose one", "options", "filter by", "picker"],
     "behaviour": [
       "Click or Space/Enter on trigger opens the listbox panel.",
       "Arrow Up/Down moves the HIGHLIGHTED option (not yet committed).",
@@ -23,7 +24,7 @@
       "Multi-selection. Use a list of Checkboxes.",
       "Long/unknown option lists. Use Combobox with search.",
       "Binary choice. Use Switch.",
-      "Immediate-effect toggles. Use Switch; Select implies commit after a 'Save' or form submission."
+      "A setting that changes at once. Use Switch or RadioGroup. Filtering or sorting a list at once is fine: nothing is saved."
     ]
   },
 
@@ -39,7 +40,7 @@
       { "case": "Select with 1 option", "useInstead": "Read-only display or remove the control", "why": "A select of one choice is a decoration, not an input." },
       { "case": "Select with 20+ options", "useInstead": "Combobox with search", "why": "Scanning 20 options is slower than typing 3 letters." },
       { "case": "Select for yes/no", "useInstead": "Switch or Checkbox or RadioGroup", "why": "Binary needs no dropdown — show both options at once." },
-      { "case": "Opening a Select to configure something that takes effect immediately on selection without a Save", "useInstead": "RadioGroup (if few options) or Switch (if binary)", "why": "Select implies 'I'll commit when I submit'. Instant-effect pickers use visible-options controls." }
+      { "case": "A setting that is saved the moment someone picks it", "useInstead": "RadioGroup (if few options) or Switch (if binary)", "why": "People expect to confirm a saved choice. Filters and sorting are not saved, so they may use a Select." }
     ],
     "related": [
       { "component": "RadioGroup", "relation": "alternative", "difference": "RadioGroup shows all options at once; use when the set is small (2-5) and options are consulted frequently." },
@@ -48,6 +49,7 @@
     ]
   },
 
+  "composition": {"needsName": true, "limits": {"options": {"min": 2, "max": 19}}},
   "axes": {
     "size":    { "values": ["s", "m", "l"], "default": "m" },
     "variant": { "values": ["neutral", "danger"], "default": "neutral", "description": "danger paints the trigger rim with danger-metal for inline validation. Options list rim stays chrome." }
@@ -59,7 +61,7 @@
     "value":        { "type": "string", "description": "Controlled selected value (option id)." },
     "defaultValue": { "type": "string", "description": "Uncontrolled initial." },
     "onChange":     { "type": "function", "description": "Fires with (nextValue, option, event) when a selection is committed." },
-    "options":      { "type": "node", "description": "Array of { value: string, label: string, disabled?: boolean }" },
+    "options":      { "type": "array", "description": "Array of { value: string, label: string, disabled?: boolean }" },
     "placeholder":  { "type": "string", "default": "Select…", "description": "Shown when no option is selected." },
     "disabled":     { "description": "Cannot be used, and looks it.", "type": "boolean", "default": false },
     "invalid":      { "type": "boolean", "default": false, "description": "aria-invalid=true; triggers danger metal." },
