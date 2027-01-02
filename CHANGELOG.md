@@ -4,6 +4,25 @@ What changed for people who use Nito. Each component also has its own `CHANGELOG
 
 Nito is not on npm yet, so versions mark states of the repository.
 
+## Unreleased
+
+### Added
+
+- Skills `review-ui`, `run-benchmark` and `figma-component`.
+- `npm run bench` tests Nito with coding agents.
+- The `nito-ui` skill carries the component list, a setup guide and an example, so its folder works in another project.
+- Contracts hold search words and composition rules. `check:system` applies the rules to code, in Nito's apps or in any folder you name.
+- `packages/screen`, a prototype: a screen as JSON that renders only when it follows every rule. The MCP server has `check_screen`.
+- Checks run on every pull request.
+
+### Changed
+
+- Select may filter or sort a list at once. The contract used to forbid it, and our own example did it.
+
+### Fixed
+
+- Nito type-checks in projects with React 19. Menu, Popover and Tooltip read the ref of their trigger where React 19 keeps it.
+
 ## 0.2.0 — 2026-12-23
 
 ### Added

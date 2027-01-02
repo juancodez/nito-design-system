@@ -5,6 +5,7 @@
   "tier": 1,
   "intent": {
     "purpose": "Pairs names with values: the facts about one thing.",
+    "keywords": ["details", "facts", "key value", "summary", "metadata"],
     "behaviour": [
       "horizontal puts the value beside its name, vertical below."
     ],

@@ -8,6 +8,7 @@
 
   "intent": {
     "purpose": "Runs an action when chosen. Nito's Button is the only primitive with a glass surface + metallic edge whose rank is read by the eye before the label is read — hierarchy is CARRIED by chrome vs gold, not by color.",
+    "keywords": ["action", "submit", "save", "cta", "press"],
     "behaviour": [
       "Runs its onPress on click, Enter and Space, because the host is a native <button>.",
       "Carries hierarchy (primary/secondary/tertiary) separately from variant (neutral/brand/success/warning/danger). A destructive secondary action is `variant='danger'` + `hierarchy='secondary'` — never one combined axis.",
@@ -60,6 +61,7 @@
     ]
   },
 
+  "composition": {"onePerView": {"hierarchy": "primary"}},
   "axes": {
     "size": {
       "values": ["s", "m", "l"],

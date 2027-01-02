@@ -10,7 +10,7 @@ const MenuContext = createContext<() => void>(() => {});
 
 export interface MenuProps {
   /** A Button or IconButton. */
-  trigger: ReactElement;
+  trigger: ReactElement<any>;
   /** MenuItem takes onPress or href, icon, variant (neutral or danger) and disabled. */
   children: ReactNode;
   /** Where it sits. Floating panels move when there is no room. */

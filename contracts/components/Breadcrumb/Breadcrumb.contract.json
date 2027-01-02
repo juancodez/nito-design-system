@@ -6,6 +6,7 @@
   "_doc": "Part of Fase 3 'Navegación' (ADR 011).",
   "intent": {
     "purpose": "Shows where the current page sits in the hierarchy and offers the way back up.",
+    "keywords": ["navigation", "path", "hierarchy", "back"],
     "behaviour": [
       "An ordered list of Links; the last item is the current page and is not a link.",
       "Wraps on narrow screens instead of hiding levels.",
@@ -49,7 +50,7 @@
   "axes": {},
   "props": {
     "items": {
-      "type": "node",
+      "type": "array",
       "description": "Array<{ label, href? }>, top level first. href is ignored on the last item."
     },
     "aria-label": {

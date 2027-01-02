@@ -1,10 +1,11 @@
 {
   "$schema": "../../component.schema.json",
   "name": "CodeBlock",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "tier": 1,
   "intent": {
     "purpose": "Code to read and copy.",
+    "keywords": ["code", "snippet", "copy"],
     "behaviour": [
       "Scrolls sideways instead of wrapping. The copy button puts all of it on the clipboard and says so."
     ],
@@ -33,6 +34,7 @@
   },
   "axes": {},
   "props": {
+    "aria-label": { "type": "string", "required": true, "description": "Names the code for screen readers, because it can scroll: 'Install command'." },
     "copyLabel": {
       "description": "Text of the copy button.",
       "type": "string",

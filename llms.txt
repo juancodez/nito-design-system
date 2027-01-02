@@ -4,7 +4,8 @@
 
 Rules that matter most:
 
-- Read a component's contract before you use it. Never invent a prop or a value.
+- Import from `@nito/react`: `import { Button } from "@nito/react"`. Load `tokens/variables.css` once, where the app starts. Not on npm yet: [how to set it up](https://github.com/juancodez/nito-design-system/blob/main/.claude/skills/nito-ui/references/setup.md).
+- Look up a component's types before you use it. Never invent a prop or a value.
 - Every color, size and duration is a `var(--nito-*)` token. Never override `--nito-locked-*`.
 - Put every form control in a FormField, or give it an `aria-label`. One primary action per view.
 - Names from other libraries: Alert is `Notice`, Banner is `Notice`, Callout is `Notice`, Snackbar is `Toast`, Autocomplete is `Combobox`, TagsInput is `MultiSelect`, Dropdown is `Menu`, DropdownMenu is `Menu`, Box is `Stack`, Flex is `Stack`, HStack is `Stack`, VStack is `Stack`, Container is `AppShell`, Calendar is `DatePicker`, Chip is `Tag`, Pill is `Badge`, Toggle is `Switch`, ConfirmDialog is `AlertDialog`, Modal is `Dialog`, ModalHeader is `Dialog`, Sheet is `Drawer`, Counter is `NumberInput`, Stepper is `Steps`, Dropzone is `FileInput`, FileUpload is `FileInput`, Separator is `Divider`, Loader is `Spinner`, ProgressBar is `Progress`, TextField is `Input`, Textarea is `TextArea`, Typography is `Text`, Title is `Heading`, Sidebar is `NavList`, TreeView is `Tree`, DataTable is `Table`. Props: spacing is `gap`, alignItems is `align`, justifyContent is `justify`, direction is `orientation`, color is `variant`, severity is `variant`, tone is `variant`, status is `variant`, isInvalid is `invalid`, isDisabled is `disabled`, isLoading is `loading`, isOpen is `open`, onClose is `onOpenChange`, onClick is `onPress`, fullwidth is `fullWidth`.
@@ -12,7 +13,7 @@ Rules that matter most:
 ## Start here
 
 - [AGENTS.md](https://github.com/juancodez/nito-design-system/blob/main/AGENTS.md): rules and commands for coding agents
-- [Component map](https://github.com/juancodez/nito-design-system/blob/main/.ai/maps/components.md): every component with its props and what to use instead
+- [Component map](https://github.com/juancodez/nito-design-system/blob/main/.ai/maps/components.md): every component with its exact types and what to use instead
 - [Component manifest](https://github.com/juancodez/nito-design-system/blob/main/.ai/maps/components.json): the same for tools
 - [Quality rules](https://github.com/juancodez/nito-design-system/blob/main/docs/quality.md): what is checked, and by which command
 - [Tokens](https://github.com/juancodez/nito-design-system/blob/main/tokens/variables.css): every CSS variable

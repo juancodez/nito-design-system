@@ -5,6 +5,7 @@
   "tier": 1,
   "intent": {
     "purpose": "Lines things up in as many equal columns as fit.",
+    "keywords": ["columns", "layout", "cards", "dashboard", "kpi row"],
     "behaviour": [
       "Columns are at least as wide as size asks, and never wider than the container.",
       "No breakpoints to set."

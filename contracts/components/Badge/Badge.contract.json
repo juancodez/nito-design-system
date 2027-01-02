@@ -5,6 +5,7 @@
   "tier": 1,
   "intent": {
     "purpose": "Names the state of the thing next to it: paid, overdue, draft. Read, never operated.",
+    "keywords": ["status", "state", "label", "pill"],
     "behaviour": [
       "Static text on a tinted pill.",
       "Color supports the word and never replaces it.",

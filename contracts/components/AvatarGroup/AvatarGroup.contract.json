@@ -5,6 +5,7 @@
   "tier": 1,
   "intent": {
     "purpose": "Shows who is part of something, in little space.",
+    "keywords": ["team", "members", "people", "facepile"],
     "behaviour": [
       "Shows the first people and a count of the rest.",
       "The names behind the count are there for screen readers."

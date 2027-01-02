@@ -5,6 +5,7 @@
   "tier": 1,
   "intent": {
     "purpose": "Labels something with a category the person chose, and lets them take it off again.",
+    "keywords": ["category", "keyword", "removable", "label"],
     "behaviour": [
       "Chrome-rimmed pill with a label.",
       "With onRemove it gains a remove button, named after the tag.",

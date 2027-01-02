@@ -1,0 +1,56 @@
+{
+  "screen": "Employees",
+  "root": {
+    "type": "Stack",
+    "props": { "gap": 7 },
+    "children": [
+      {
+        "type": "Stack",
+        "props": { "orientation": "horizontal", "justify": "between", "align": "center", "wrap": true },
+        "children": [
+          { "type": "Heading", "props": { "level": 1 }, "children": "Employees" },
+          { "type": "Button", "on": { "onPress": "addPerson" }, "children": "Add person" }
+        ]
+      },
+      {
+        "type": "Grid",
+        "props": { "size": "s" },
+        "children": [
+          { "type": "Stat", "props": { "label": "Headcount", "value": 248, "detail": "12 more than last quarter" } },
+          { "type": "Stat", "props": { "label": "Open roles", "value": 14, "detail": "3 more than last quarter" } },
+          { "type": "Stat", "props": { "label": "On leave", "value": 9, "detail": "2 fewer than last quarter" } }
+        ]
+      },
+      {
+        "type": "FormField",
+        "props": { "label": "Department" },
+        "children": {
+          "type": "Select",
+          "filter": { "data": "employees", "field": "team" },
+          "props": {
+            "options": [
+              { "value": "all", "label": "All departments" },
+              { "value": "Design", "label": "Design" },
+              { "value": "Engineering", "label": "Engineering" },
+              { "value": "People", "label": "People" }
+            ]
+          }
+        }
+      },
+      {
+        "type": "Table",
+        "bind": "employees",
+        "props": {
+          "caption": "Employees",
+          "stacked": true,
+          "columns": [
+            { "key": "id", "header": "Number" },
+            { "key": "name", "header": "Name" },
+            { "key": "team", "header": "Department" },
+            { "key": "status", "header": "Status", "badge": { "Active": "success", "On leave": "warning" } }
+          ]
+        }
+      }
+    ]
+  }
+}

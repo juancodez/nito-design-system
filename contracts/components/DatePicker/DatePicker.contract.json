@@ -7,6 +7,7 @@
 
   "intent": {
     "purpose": "Pick a single calendar date. For a first and a last day use DateRangePicker, for time of day TimePicker.",
+    "keywords": ["calendar", "day", "due date"],
     "behaviour": [
       "Click trigger → calendar panel appears below.",
       "Arrow keys move focus one day; PageUp/Down one month; Home/End jump to start/end of the visible month.",
@@ -39,6 +40,7 @@
     ]
   },
 
+  "composition": {"needsName": true},
   "axes": {
     "size":    { "values": ["s", "m", "l"], "default": "m" },
     "variant": { "values": ["neutral", "danger"], "default": "neutral" }

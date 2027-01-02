@@ -6,6 +6,7 @@
   "_doc": "Completes the action family (Fase 1b in ADR 011). Button's contract sends all navigation here.",
   "intent": {
     "purpose": "Takes the person to another place: a page, a section, a file. The address is real, so it can be copied, bookmarked and opened in a new tab.",
+    "keywords": ["navigation", "url", "anchor", "go to"],
     "behaviour": [
       "Renders a native <a href>. Enter follows it; Space scrolls the page, as links do.",
       "hierarchy='tertiary' is text inside text: it inherits the surrounding size. 'primary' and 'secondary' borrow Button's rim and plate, for the one link on a page that must stand out.",
@@ -48,6 +49,7 @@
       }
     ]
   },
+  "composition": {"onePerView": {"hierarchy": "primary"}},
   "axes": {
     "size": {
       "values": [

@@ -16,6 +16,7 @@
     "typecheck": "tsc --noEmit -p apps/storybook/tsconfig.json && tsc --noEmit -p apps/www/tsconfig.json && tsc --noEmit -p apps/react-sandbox/tsconfig.json",
     "maps": "node scripts/build-maps.mjs",
     "mcp": "node scripts/mcp-server.mjs",
+    "bench": "node scripts/bench.mjs",
     "check:agents": "node scripts/build-maps.mjs --check && node scripts/mcp-check.mjs",
     "check:contracts": "node scripts/contracts-check.mjs",
     "check:system": "node scripts/system-check.mjs",
@@ -26,7 +27,9 @@
     "check:layout": "node scripts/layout-check.mjs",
     "check:www": "node scripts/www-check.mjs",
     "check:portal": "node scripts/portal-check.mjs",
-    "check": "npm run typecheck && npm run check:tokens && npm run check:contracts && npm run check:agents && npm run check:system && npm run check:contrast && npm run check:contrast:reduced && npm run check:a11y && npm run check:layout && npm run check:behavior"
+    "check:screen": "node scripts/screen-check.mjs",
+    "check:static": "npm run check:tokens && npm run check:contracts && npm run check:agents && npm run check:system && npm run check:screen",
+    "check": "npm run typecheck && npm run check:static && npm run check:contrast && npm run check:contrast:reduced && npm run check:a11y && npm run check:layout && npm run check:behavior"
   },
   "devDependencies": {
     "ajv": "^8.17.1",

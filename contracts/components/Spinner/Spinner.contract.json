@@ -6,6 +6,7 @@
   "_doc": "ADR 011 kept it inside Button until it was needed elsewhere. Button and IconButton now draw the same glyph from packages/react/internal.",
   "intent": {
     "purpose": "Says that something is on its way when nobody can tell how long it takes.",
+    "keywords": ["loading", "busy", "waiting"],
     "behaviour": [
       "Turns until it is unmounted.",
       "Speaks its label once when it appears in a mounted status region.",

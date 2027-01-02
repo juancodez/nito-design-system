@@ -6,6 +6,7 @@
   "_doc": "Composition pattern — icon + title + description + action. Visible when a list/screen has no data.",
   "intent": {
     "purpose": "Show something meaningful when the natural content is empty — help the user understand why + what to do next.",
+    "keywords": ["no results", "nothing here", "zero", "blank", "first use"],
     "behaviour": [
       "Center-aligned, vertical stack.",
       "Icon is decorative (aria-hidden).",

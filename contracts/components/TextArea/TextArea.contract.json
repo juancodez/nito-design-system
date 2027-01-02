@@ -6,6 +6,7 @@
   "_doc": "Input's multi-line twin. Shares Input's stylesheet, so the two cannot drift apart.",
   "intent": {
     "purpose": "Collects text that may run over several lines: a message, a description, notes.",
+    "keywords": ["message", "comment", "notes", "long text", "multiline"],
     "behaviour": [
       "Enter makes a new line; it never submits.",
       "Resizes vertically by hand.",
@@ -41,6 +42,7 @@
       }
     ]
   },
+  "composition": {"needsName": true},
   "axes": {
     "size": {
       "values": [

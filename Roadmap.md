@@ -6,6 +6,90 @@ Date-by-date log of everything done, what was achieved, why decisions were taken
 
 ---
 
+## 2027-01-02 — Compared with an AI-native case study, and closed the gaps
+
+### Done
+
+- **Compared Nito** with a [public case study](https://www.demi107.net/case-ai-design-system.html): 4 of its criteria met, 5 partly, 4 missing. Built its example screen outside the repository.
+- **Composition rules are data** in the contracts, and `check:system` applies them to code. It takes any folder. [ADR 020](docs/ADR/020-screens-checked-before-they-render.md).
+- **`packages/screen`**, a prototype: a screen as JSON, checked before it renders. Agents reach the same check through the MCP tool `check_screen`.
+- **Search words** in all 65 contracts, so `find_component` answers "navigation" and "metric".
+- **Checks on pull requests**, `.github/workflows/check.yml`, with the types of React 18 and 19.
+
+### Achieved
+
+- Of ten deliberate mistakes, our static checks caught five before. Now all ten: eight by `check:system`, two by the type check.
+- `check:screen` refuses 24 kinds of bad screens, among them a script hidden in an address and a salary column nobody offered.
+
+### Fixed
+
+- Four contracts (NavList, Tree, Toolbar, CodeBlock) did not list `aria-label`, which the code requires. `check:contracts` now finds that.
+- The Select contract forbade what our own example did: filter a list at once.
+
+### Checks
+
+All pass: types, contracts, tokens, skills, both apps, accessibility 686 audits, contrast 11,812 measurements, the same again with reduced transparency, layout 1,372, keyboard 56 tests.
+
+### Why
+
+Our composition rules were sentences. Nothing read them, so an agent could break them and every check still passed.
+
+### Known gaps
+
+- The free audit stays at 72.9: it does not look at any of this.
+- The screen prototype has one example. No model has written a screen for it in a product.
+- The branch `ai-readiness-92` holds other work on the same topic and conflicts with this one.
+
+### What's next
+
+1. Run the agent benchmark again, five agents, and compare with 94.7.
+2. Decide what to take from `ai-readiness-92`.
+3. Tabs and dates in JSON screens.
+
+---
+
+## 2026-12-27 — Tested with agents
+
+### Done
+
+- **`npm run bench`** runs Open Design System Bench, set up beside this repository in `../nito-bench`. [ADR 019](docs/ADR/019-tested-with-agents.md).
+- **Three skills**: `run-benchmark`, `review-ui`, `figma-component`. Seven in total.
+- **`nito-ui` works in other projects**: component list, setup guide and example in its own folder.
+- **Results** in [docs/benchmark.md](docs/benchmark.md).
+
+### Achieved
+
+- Agents with the `nito-ui` skill score 94.7 of 100, agents without it 77.2. The first version of the skill scored 57.3.
+- The two tasks that still failed pass after the last fix, both with 100.
+
+### Fixed
+
+- Nito did not type-check with React 19: 34 errors in the shared hooks, Menu, Popover and Tooltip.
+- The component map did not show what `useToast()` and `useRadioGroup()` return, so agents guessed.
+- The benchmark wrote Windows paths that its own compiler could not read. Fixed in our patch, not in its graders.
+
+### Checks
+
+All pass: types, contracts, tokens, skills, both apps, accessibility 680 audits, contrast 11,412 measurements, layout 1,360, keyboard 56 tests. React 19 was checked for types only, not in a browser.
+
+### Why
+
+The documents for agents were guesses until agents used them. Every fix here came from reading what an agent opened before it went wrong.
+
+### Known gaps
+
+- One agent per task, one model. The spread is unknown.
+- `figma-component` has not been run: there is no Figma file.
+- Nothing checks the types of React 19 automatically.
+
+### What's next
+
+1. CI for `npm run check`, with the types of React 18 and 19.
+2. The Figma file (Layer 6): variables first, then the first run of `figma-component`.
+3. NVDA + VoiceOver pass over the portal.
+
+---
+
 ## 2026-12-23 (part 7) — 65 components, and Nito for agents
 
 ### Done

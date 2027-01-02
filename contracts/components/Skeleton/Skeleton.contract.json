@@ -5,6 +5,7 @@
   "tier": 1,
   "intent": {
     "purpose": "Holds the place of content that is loading, in its shape.",
+    "keywords": ["loading", "placeholder", "shimmer"],
     "behaviour": [
       "Hidden from screen readers.",
       "A light passes over it; with reduced motion it stands still."

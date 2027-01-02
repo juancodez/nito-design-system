@@ -5,6 +5,7 @@
   "tier": 1,
   "intent": {
     "purpose": "Running text in Nito's type scale.",
+    "keywords": ["paragraph", "body", "copy"],
     "behaviour": [
       "Sets size, weight and line height; no margins of its own."
     ],

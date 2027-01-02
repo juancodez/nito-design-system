@@ -5,6 +5,7 @@
   "tier": 2,
   "intent": {
     "purpose": "Picks one of a few options that are all in view.",
+    "keywords": ["view switch", "choose one", "toggle view"],
     "behaviour": [
       "Changes take effect at once.",
       "Native radio buttons underneath, so arrows and forms work."
@@ -38,6 +39,7 @@
       }
     ]
   },
+  "composition": {"needsName": true},
   "axes": {
     "size": {
       "values": [

@@ -5,6 +5,7 @@
   "tier": 2,
   "intent": {
     "purpose": "Shows how much of a known piece of work is done.",
+    "keywords": ["percentage", "loading", "upload", "completion"],
     "behaviour": [
       "Gold fill grows with value. The number is written out, so the bar never carries it alone.",
       "Without value it is indeterminate: work has started, the share is unknown."

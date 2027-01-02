@@ -5,6 +5,7 @@
   "tier": 1,
   "intent": {
     "purpose": "Stands for a person or team with their picture, or their initials when there is none.",
+    "keywords": ["user", "person", "profile picture", "initials", "photo"],
     "behaviour": [
       "Falls back to initials when src is missing or fails to load.",
       "At xs it shows one letter: two would touch the rim.",

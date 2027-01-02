@@ -5,6 +5,7 @@
   "tier": 1,
   "intent": {
     "purpose": "Says when something happened, in the reader's language.",
+    "keywords": ["relative time", "ago", "when", "updated"],
     "behaviour": [
       "relative writes 'yesterday' or 'in 3 hours' and keeps it true while the page is open.",
       "The full date and time is always in the element for machines, and as a title for mice."

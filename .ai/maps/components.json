@@ -62,6 +62,13 @@
    "name": "Accordion",
    "version": "0.1.1",
    "purpose": "Lets people open only the parts they need, when most will need few of them.",
+   "keywords": [
+    "expand",
+    "collapse",
+    "faq",
+    "disclosure",
+    "details"
+   ],
    "contract": "contracts/components/Accordion/Accordion.contract.json",
    "source": "packages/react/Accordion/Accordion.tsx",
    "props": {
@@ -105,6 +112,13 @@
    "name": "AlertDialog",
    "version": "0.1.0",
    "purpose": "Asks someone to confirm one action before it happens.",
+   "keywords": [
+    "confirm",
+    "delete",
+    "destructive",
+    "warning",
+    "are you sure"
+   ],
    "contract": "contracts/components/AlertDialog/AlertDialog.contract.json",
    "source": "packages/react/AlertDialog/AlertDialog.tsx",
    "props": {
@@ -168,6 +182,15 @@
    "name": "AppShell",
    "version": "0.1.0",
    "purpose": "The frame of a product: name, navigation, account and the page itself.",
+   "keywords": [
+    "layout",
+    "sidebar",
+    "header",
+    "page frame",
+    "navigation",
+    "dashboard",
+    "skip link"
+   ],
    "contract": "contracts/components/AppShell/AppShell.contract.json",
    "source": "packages/react/AppShell/AppShell.tsx",
    "props": {
@@ -207,6 +230,13 @@
    "name": "Avatar",
    "version": "0.1.1",
    "purpose": "Stands for a person or team with their picture, or their initials when there is none.",
+   "keywords": [
+    "user",
+    "person",
+    "profile picture",
+    "initials",
+    "photo"
+   ],
    "contract": "contracts/components/Avatar/Avatar.contract.json",
    "source": "packages/react/Avatar/Avatar.tsx",
    "props": {
@@ -247,6 +277,12 @@
    "name": "AvatarGroup",
    "version": "0.1.0",
    "purpose": "Shows who is part of something, in little space.",
+   "keywords": [
+    "team",
+    "members",
+    "people",
+    "facepile"
+   ],
    "contract": "contracts/components/AvatarGroup/AvatarGroup.contract.json",
    "source": "packages/react/AvatarGroup/AvatarGroup.tsx",
    "props": {
@@ -281,6 +317,12 @@
    "name": "Badge",
    "version": "0.1.0",
    "purpose": "Names the state of the thing next to it: paid, overdue, draft. Read, never operated.",
+   "keywords": [
+    "status",
+    "state",
+    "label",
+    "pill"
+   ],
    "contract": "contracts/components/Badge/Badge.contract.json",
    "source": "packages/react/Badge/Badge.tsx",
    "props": {
@@ -322,11 +364,17 @@
    "name": "Breadcrumb",
    "version": "0.2.0",
    "purpose": "Shows where the current page sits in the hierarchy and offers the way back up.",
+   "keywords": [
+    "navigation",
+    "path",
+    "hierarchy",
+    "back"
+   ],
    "contract": "contracts/components/Breadcrumb/Breadcrumb.contract.json",
    "source": "packages/react/Breadcrumb/Breadcrumb.tsx",
    "props": {
     "items": {
-     "type": "node",
+     "type": "array",
      "description": "Array<{ label, href? }>, top level first. href is ignored on the last item."
     },
     "aria-label": {
@@ -351,6 +399,13 @@
    "name": "Button",
    "version": "0.4.1",
    "purpose": "Runs an action when chosen. Nito's Button is the only primitive with a glass surface + metallic edge whose rank is read by the eye before the label is read — hierarchy is CARRIED by chrome vs gold, not by color.",
+   "keywords": [
+    "action",
+    "submit",
+    "save",
+    "cta",
+    "press"
+   ],
    "contract": "contracts/components/Button/Button.contract.json",
    "source": "packages/react/Button/Button.tsx",
    "props": {
@@ -441,6 +496,13 @@
    "name": "Card",
    "version": "0.2.0",
    "purpose": "Groups the content and actions of one thing, so several things can sit side by side and still be told apart.",
+   "keywords": [
+    "tile",
+    "panel",
+    "container",
+    "box",
+    "surface"
+   ],
    "contract": "contracts/components/Card/Card.contract.json",
    "source": "packages/react/Card/Card.tsx",
    "props": {
@@ -486,6 +548,12 @@
    "name": "Checkbox",
    "version": "0.2.0",
    "purpose": "A single on/off choice, with the option of a third 'mixed' state for parent checkboxes that aggregate children in different states. One Checkbox = one independent decision.",
+   "keywords": [
+    "tick",
+    "consent",
+    "agree",
+    "boolean"
+   ],
    "contract": "contracts/components/Checkbox/Checkbox.contract.json",
    "source": "packages/react/Checkbox/Checkbox.tsx",
    "props": {
@@ -569,6 +637,11 @@
    "name": "CheckboxGroup",
    "version": "0.1.0",
    "purpose": "Picks any number of options under one question.",
+   "keywords": [
+    "choose several",
+    "options",
+    "multiple choice"
+   ],
    "contract": "contracts/components/CheckboxGroup/CheckboxGroup.contract.json",
    "source": "packages/react/CheckboxGroup/CheckboxGroup.tsx",
    "props": {
@@ -627,11 +700,21 @@
   },
   {
    "name": "CodeBlock",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "purpose": "Code to read and copy.",
+   "keywords": [
+    "code",
+    "snippet",
+    "copy"
+   ],
    "contract": "contracts/components/CodeBlock/CodeBlock.contract.json",
    "source": "packages/react/CodeBlock/CodeBlock.tsx",
    "props": {
+    "aria-label": {
+     "type": "string",
+     "required": true,
+     "description": "Names the code for screen readers, because it can scroll: 'Install command'."
+    },
     "copyLabel": {
      "type": "string",
      "default": "Copy",
@@ -657,6 +740,13 @@
    "name": "Combobox",
    "version": "0.1.0",
    "purpose": "Pick one option from a long list by typing part of its name.",
+   "keywords": [
+    "autocomplete",
+    "search options",
+    "type ahead",
+    "choose one",
+    "long list"
+   ],
    "contract": "contracts/components/Combobox/Combobox.contract.json",
    "source": "packages/react/Combobox/Combobox.tsx",
    "props": {
@@ -722,6 +812,12 @@
    "name": "CommandPalette",
    "version": "0.1.0",
    "purpose": "Finds and runs any command from the keyboard.",
+   "keywords": [
+    "shortcuts",
+    "quick actions",
+    "search",
+    "ctrl k"
+   ],
    "contract": "contracts/components/CommandPalette/CommandPalette.contract.json",
    "source": "packages/react/CommandPalette/CommandPalette.tsx",
    "props": {
@@ -775,6 +871,11 @@
    "name": "DatePicker",
    "version": "0.2.3",
    "purpose": "Pick a single calendar date. For a first and a last day use DateRangePicker, for time of day TimePicker.",
+   "keywords": [
+    "calendar",
+    "day",
+    "due date"
+   ],
    "contract": "contracts/components/DatePicker/DatePicker.contract.json",
    "source": "packages/react/DatePicker/DatePicker.tsx",
    "props": {
@@ -865,6 +966,14 @@
    "name": "DateRangePicker",
    "version": "0.1.0",
    "purpose": "Pick a first and a last day.",
+   "keywords": [
+    "calendar",
+    "period",
+    "from",
+    "to",
+    "start",
+    "end"
+   ],
    "contract": "contracts/components/DateRangePicker/DateRangePicker.contract.json",
    "source": "packages/react/DateRangePicker/DateRangePicker.tsx",
    "props": {
@@ -943,6 +1052,13 @@
    "name": "DescriptionList",
    "version": "0.1.0",
    "purpose": "Pairs names with values: the facts about one thing.",
+   "keywords": [
+    "details",
+    "facts",
+    "key value",
+    "summary",
+    "metadata"
+   ],
    "contract": "contracts/components/DescriptionList/DescriptionList.contract.json",
    "source": "packages/react/DescriptionList/DescriptionList.tsx",
    "props": {
@@ -971,6 +1087,12 @@
    "name": "Dialog",
    "version": "0.2.1",
    "purpose": "Interrupt the user flow to require a decision or present important info that needs full attention.",
+   "keywords": [
+    "popup",
+    "overlay",
+    "modal window",
+    "decision"
+   ],
    "contract": "contracts/components/Dialog/Dialog.contract.json",
    "source": "packages/react/Dialog/Dialog.tsx",
    "props": {
@@ -1034,6 +1156,11 @@
    "name": "Divider",
    "version": "0.1.0",
    "purpose": "Marks a change of subject where space alone is not enough.",
+   "keywords": [
+    "line",
+    "separator",
+    "rule"
+   ],
    "contract": "contracts/components/Divider/Divider.contract.json",
    "source": "packages/react/Divider/Divider.tsx",
    "props": {
@@ -1062,6 +1189,12 @@
    "name": "Drawer",
    "version": "0.1.0",
    "purpose": "A panel from the edge for details or a longer form, without leaving the page.",
+   "keywords": [
+    "side panel",
+    "details",
+    "sheet",
+    "overlay"
+   ],
    "contract": "contracts/components/Drawer/Drawer.contract.json",
    "source": "packages/react/Drawer/Drawer.tsx",
    "props": {
@@ -1109,6 +1242,13 @@
    "name": "EmptyState",
    "version": "0.2.0",
    "purpose": "Show something meaningful when the natural content is empty — help the user understand why + what to do next.",
+   "keywords": [
+    "no results",
+    "nothing here",
+    "zero",
+    "blank",
+    "first use"
+   ],
    "contract": "contracts/components/EmptyState/EmptyState.contract.json",
    "source": "packages/react/EmptyState/EmptyState.tsx",
    "props": {
@@ -1150,6 +1290,12 @@
    "name": "FileInput",
    "version": "0.1.0",
    "purpose": "Takes files from someone's device, chosen or dropped.",
+   "keywords": [
+    "upload",
+    "attachment",
+    "drop",
+    "browse"
+   ],
    "contract": "contracts/components/FileInput/FileInput.contract.json",
    "source": "packages/react/FileInput/FileInput.tsx",
    "props": {
@@ -1211,6 +1357,11 @@
    "name": "FilterChip",
    "version": "0.1.0",
    "purpose": "Turns one filter of a list on or off.",
+   "keywords": [
+    "toggle filter",
+    "narrow",
+    "facet"
+   ],
    "contract": "contracts/components/FilterChip/FilterChip.contract.json",
    "source": "packages/react/FilterChip/FilterChip.tsx",
    "props": {
@@ -1259,6 +1410,13 @@
    "name": "FormField",
    "version": "0.3.0",
    "purpose": "Provide the surrounding chrome (label + hint + error) that every form control needs. Keeps the controls themselves label-free so they're composable.",
+   "keywords": [
+    "label",
+    "hint",
+    "error",
+    "validation",
+    "form"
+   ],
    "contract": "contracts/components/FormField/FormField.contract.json",
    "source": "packages/react/FormField/FormField.tsx",
    "props": {
@@ -1301,6 +1459,13 @@
    "name": "Grid",
    "version": "0.1.0",
    "purpose": "Lines things up in as many equal columns as fit.",
+   "keywords": [
+    "columns",
+    "layout",
+    "cards",
+    "dashboard",
+    "kpi row"
+   ],
    "contract": "contracts/components/Grid/Grid.contract.json",
    "source": "packages/react/Grid/Grid.tsx",
    "props": {
@@ -1357,6 +1522,11 @@
    "name": "Heading",
    "version": "0.1.0",
    "purpose": "A title, with its level and its size chosen separately.",
+   "keywords": [
+    "title",
+    "h1",
+    "headline"
+   ],
    "contract": "contracts/components/Heading/Heading.contract.json",
    "source": "packages/react/Heading/Heading.tsx",
    "props": {
@@ -1389,6 +1559,12 @@
    "name": "IconButton",
    "version": "0.2.1",
    "purpose": "Runs an action represented by a single icon, with no visible text label. The icon IS the control; aria-label is the only accessible name.",
+   "keywords": [
+    "icon action",
+    "close",
+    "more",
+    "toolbar button"
+   ],
    "contract": "contracts/components/IconButton/IconButton.contract.json",
    "source": "packages/react/IconButton/IconButton.tsx",
    "props": {
@@ -1481,6 +1657,12 @@
    "name": "Input",
    "version": "0.3.0",
    "purpose": "A single-line text entry control. The one control for free-form short text — email, name, search terms, URLs, numbers. The form building-block every consumer needs on day one.",
+   "keywords": [
+    "text",
+    "email",
+    "form control",
+    "single line"
+   ],
    "contract": "contracts/components/Input/Input.contract.json",
    "source": "packages/react/Input/Input.tsx",
    "props": {
@@ -1601,6 +1783,11 @@
    "name": "Kbd",
    "version": "0.1.0",
    "purpose": "Shows a key to press.",
+   "keywords": [
+    "shortcut",
+    "key",
+    "keyboard"
+   ],
    "contract": "contracts/components/Kbd/Kbd.contract.json",
    "source": "packages/react/Kbd/Kbd.tsx",
    "props": {},
@@ -1618,6 +1805,12 @@
    "name": "Link",
    "version": "0.2.0",
    "purpose": "Takes the person to another place: a page, a section, a file. The address is real, so it can be copied, bookmarked and opened in a new tab.",
+   "keywords": [
+    "navigation",
+    "url",
+    "anchor",
+    "go to"
+   ],
    "contract": "contracts/components/Link/Link.contract.json",
    "source": "packages/react/Link/Link.tsx",
    "props": {
@@ -1674,6 +1867,12 @@
    "name": "Menu",
    "version": "0.1.0",
    "purpose": "A short list of actions behind one button.",
+   "keywords": [
+    "actions",
+    "more",
+    "context menu",
+    "overflow"
+   ],
    "contract": "contracts/components/Menu/Menu.contract.json",
    "source": "packages/react/Menu/Menu.tsx",
    "props": {
@@ -1709,6 +1908,12 @@
    "name": "MultiSelect",
    "version": "0.1.0",
    "purpose": "Pick several options from a long list by typing.",
+   "keywords": [
+    "choose several",
+    "tags",
+    "options",
+    "search"
+   ],
    "contract": "contracts/components/MultiSelect/MultiSelect.contract.json",
    "source": "packages/react/MultiSelect/MultiSelect.tsx",
    "props": {
@@ -1777,11 +1982,23 @@
   },
   {
    "name": "NavList",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "purpose": "The places someone can go, with the current one marked.",
+   "keywords": [
+    "navigation",
+    "sidebar",
+    "menu",
+    "links",
+    "tabs between pages"
+   ],
    "contract": "contracts/components/NavList/NavList.contract.json",
    "source": "packages/react/NavList/NavList.tsx",
    "props": {
+    "aria-label": {
+     "type": "string",
+     "required": true,
+     "description": "Names the navigation: 'Main', 'Settings'."
+    },
     "orientation": {
      "type": "enum",
      "values": [
@@ -1805,6 +2022,14 @@
    "name": "Notice",
    "version": "0.1.0",
    "purpose": "A message that belongs to this page and stays until it is solved or dismissed.",
+   "keywords": [
+    "alert",
+    "banner",
+    "message",
+    "info",
+    "warning",
+    "error"
+   ],
    "contract": "contracts/components/Notice/Notice.contract.json",
    "source": "packages/react/Notice/Notice.tsx",
    "props": {
@@ -1844,6 +2069,12 @@
    "name": "NumberInput",
    "version": "0.1.0",
    "purpose": "Sets an exact number by typing or in steps.",
+   "keywords": [
+    "quantity",
+    "amount",
+    "steps",
+    "plus minus"
+   ],
    "contract": "contracts/components/NumberInput/NumberInput.contract.json",
    "source": "packages/react/NumberInput/NumberInput.tsx",
    "props": {
@@ -1919,6 +2150,12 @@
    "name": "Pagination",
    "version": "0.1.0",
    "purpose": "Moves through a long list one page at a time.",
+   "keywords": [
+    "pages",
+    "next",
+    "previous",
+    "long list"
+   ],
    "contract": "contracts/components/Pagination/Pagination.contract.json",
    "source": "packages/react/Pagination/Pagination.tsx",
    "props": {
@@ -1961,6 +2198,12 @@
    "name": "PasswordInput",
    "version": "0.1.0",
    "purpose": "Takes a password, and lets people check what they typed.",
+   "keywords": [
+    "sign in",
+    "login",
+    "secret",
+    "show password"
+   ],
    "contract": "contracts/components/PasswordInput/PasswordInput.contract.json",
    "source": "packages/react/PasswordInput/PasswordInput.tsx",
    "props": {
@@ -2010,6 +2253,11 @@
    "name": "Popover",
    "version": "0.1.0",
    "purpose": "Holds a few controls or a short explanation next to the button that opens it.",
+   "keywords": [
+    "floating panel",
+    "more info",
+    "overlay"
+   ],
    "contract": "contracts/components/Popover/Popover.contract.json",
    "source": "packages/react/Popover/Popover.tsx",
    "props": {
@@ -2055,6 +2303,12 @@
    "name": "Progress",
    "version": "0.1.0",
    "purpose": "Shows how much of a known piece of work is done.",
+   "keywords": [
+    "percentage",
+    "loading",
+    "upload",
+    "completion"
+   ],
    "contract": "contracts/components/Progress/Progress.contract.json",
    "source": "packages/react/Progress/Progress.tsx",
    "props": {
@@ -2098,6 +2352,10 @@
    "name": "Radio",
    "version": "0.2.0",
    "purpose": "One of a set of mutually exclusive options. Must live inside a RadioGroup (which owns the name attribute and selection) — a lone Radio is a usage error.",
+   "keywords": [
+    "option",
+    "choose one"
+   ],
    "contract": "contracts/components/Radio/Radio.contract.json",
    "source": "packages/react/Radio/Radio.tsx",
    "props": {
@@ -2158,6 +2416,12 @@
    "name": "RadioGroup",
    "version": "0.2.0",
    "purpose": "Group of mutually exclusive Radio options. Owns the selection and the keyboard navigation pattern (arrow keys follow focus + select).",
+   "keywords": [
+    "choose one",
+    "options",
+    "plan",
+    "form"
+   ],
    "contract": "contracts/components/RadioGroup/RadioGroup.contract.json",
    "source": "packages/react/RadioGroup/RadioGroup.tsx",
    "props": {
@@ -2242,6 +2506,12 @@
    "name": "SearchField",
    "version": "0.1.0",
    "purpose": "Searches or narrows down a list by text.",
+   "keywords": [
+    "search",
+    "find",
+    "filter",
+    "query"
+   ],
    "contract": "contracts/components/SearchField/SearchField.contract.json",
    "source": "packages/react/SearchField/SearchField.tsx",
    "props": {
@@ -2297,6 +2567,11 @@
    "name": "SegmentedControl",
    "version": "0.1.0",
    "purpose": "Picks one of a few options that are all in view.",
+   "keywords": [
+    "view switch",
+    "choose one",
+    "toggle view"
+   ],
    "contract": "contracts/components/SegmentedControl/SegmentedControl.contract.json",
    "source": "packages/react/SegmentedControl/SegmentedControl.tsx",
    "props": {
@@ -2341,8 +2616,15 @@
   },
   {
    "name": "Select",
-   "version": "0.2.1",
+   "version": "0.2.2",
    "purpose": "Pick one option from a known set of 2-~12. More than that — reach for Combobox (search + filter). Fewer than 2 — reach for Switch or Checkbox.",
+   "keywords": [
+    "dropdown",
+    "choose one",
+    "options",
+    "filter by",
+    "picker"
+   ],
    "contract": "contracts/components/Select/Select.contract.json",
    "source": "packages/react/Select/Select.tsx",
    "props": {
@@ -2359,7 +2641,7 @@
      "description": "Fires with (nextValue, option, event) when a selection is committed."
     },
     "options": {
-     "type": "node",
+     "type": "array",
      "description": "Array of { value: string, label: string, disabled?: boolean }"
     },
     "placeholder": {
@@ -2415,7 +2697,7 @@
      "useInstead": "Switch or Checkbox or RadioGroup"
     },
     {
-     "case": "Opening a Select to configure something that takes effect immediately on selection without a Save",
+     "case": "A setting that is saved the moment someone picks it",
      "useInstead": "RadioGroup (if few options) or Switch (if binary)"
     }
    ]
@@ -2424,6 +2706,11 @@
    "name": "Skeleton",
    "version": "0.1.0",
    "purpose": "Holds the place of content that is loading, in its shape.",
+   "keywords": [
+    "loading",
+    "placeholder",
+    "shimmer"
+   ],
    "contract": "contracts/components/Skeleton/Skeleton.contract.json",
    "source": "packages/react/Skeleton/Skeleton.tsx",
    "props": {
@@ -2455,6 +2742,11 @@
    "name": "Slider",
    "version": "0.1.0",
    "purpose": "Sets a number where the rough position matters more than the exact value.",
+   "keywords": [
+    "range",
+    "volume",
+    "approximate number"
+   ],
    "contract": "contracts/components/Slider/Slider.contract.json",
    "source": "packages/react/Slider/Slider.tsx",
    "props": {
@@ -2508,6 +2800,11 @@
    "name": "Spinner",
    "version": "0.1.0",
    "purpose": "Says that something is on its way when nobody can tell how long it takes.",
+   "keywords": [
+    "loading",
+    "busy",
+    "waiting"
+   ],
    "contract": "contracts/components/Spinner/Spinner.contract.json",
    "source": "packages/react/Spinner/Spinner.tsx",
    "props": {
@@ -2542,6 +2839,13 @@
    "name": "Stack",
    "version": "0.1.0",
    "purpose": "Puts things in a row or column with even spacing that follows density.",
+   "keywords": [
+    "layout",
+    "row",
+    "column",
+    "spacing",
+    "flex"
+   ],
    "contract": "contracts/components/Stack/Stack.contract.json",
    "source": "packages/react/Stack/Stack.tsx",
    "props": {
@@ -2628,6 +2932,15 @@
    "name": "Stat",
    "version": "0.1.0",
    "purpose": "One number worth seeing first, with its name.",
+   "keywords": [
+    "metric",
+    "kpi",
+    "number",
+    "figure",
+    "dashboard",
+    "total",
+    "count"
+   ],
    "contract": "contracts/components/Stat/Stat.contract.json",
    "source": "packages/react/Stat/Stat.tsx",
    "props": {},
@@ -2647,6 +2960,13 @@
    "name": "StatusDot",
    "version": "0.1.0",
    "purpose": "The state of something in a dense list: a dot and a word.",
+   "keywords": [
+    "status",
+    "state",
+    "online",
+    "health",
+    "dense list"
+   ],
    "contract": "contracts/components/StatusDot/StatusDot.contract.json",
    "source": "packages/react/StatusDot/StatusDot.tsx",
    "props": {
@@ -2675,6 +2995,12 @@
    "name": "Steps",
    "version": "0.1.0",
    "purpose": "Shows how far along a fixed sequence someone is.",
+   "keywords": [
+    "wizard",
+    "stages",
+    "multi step",
+    "progress"
+   ],
    "contract": "contracts/components/Steps/Steps.contract.json",
    "source": "packages/react/Steps/Steps.tsx",
    "props": {
@@ -2712,6 +3038,12 @@
    "name": "Switch",
    "version": "0.2.0",
    "purpose": "An on/off setting that takes effect immediately — notifications, dark mode, airplane mode. Feels like a hardware switch. Immediate commitment.",
+   "keywords": [
+    "toggle",
+    "on off",
+    "setting",
+    "preference"
+   ],
    "contract": "contracts/components/Switch/Switch.contract.json",
    "source": "packages/react/Switch/Switch.tsx",
    "props": {
@@ -2790,15 +3122,24 @@
    "name": "Table",
    "version": "0.3.0",
    "purpose": "Render tabular data with consistent spacing, metallic rim, zebra-on-hover, and basic a11y (native <table>, <th scope>, caption).",
+   "keywords": [
+    "data",
+    "rows",
+    "columns",
+    "list of records",
+    "grid",
+    "dashboard",
+    "report"
+   ],
    "contract": "contracts/components/Table/Table.contract.json",
    "source": "packages/react/Table/Table.tsx",
    "props": {
     "columns": {
-     "type": "node",
+     "type": "array",
      "description": "Array<{key, header, cell, align?, width?}>"
     },
     "rows": {
-     "type": "node",
+     "type": "array",
      "description": "Array<T>"
     },
     "rowKey": {
@@ -2850,6 +3191,11 @@
    "name": "Tabs",
    "version": "0.2.1",
    "purpose": "Switch between sibling views without changing route.",
+   "keywords": [
+    "switch view",
+    "sections",
+    "panels"
+   ],
    "contract": "contracts/components/Tabs/Tabs.contract.json",
    "source": "packages/react/Tabs/Tabs.tsx",
    "props": {
@@ -2891,6 +3237,12 @@
    "name": "Tag",
    "version": "0.1.0",
    "purpose": "Labels something with a category the person chose, and lets them take it off again.",
+   "keywords": [
+    "category",
+    "keyword",
+    "removable",
+    "label"
+   ],
    "contract": "contracts/components/Tag/Tag.contract.json",
    "source": "packages/react/Tag/Tag.tsx",
    "props": {
@@ -2930,6 +3282,11 @@
    "name": "Text",
    "version": "0.1.0",
    "purpose": "Running text in Nito's type scale.",
+   "keywords": [
+    "paragraph",
+    "body",
+    "copy"
+   ],
    "contract": "contracts/components/Text/Text.contract.json",
    "source": "packages/react/Text/Text.tsx",
    "props": {
@@ -2988,6 +3345,13 @@
    "name": "TextArea",
    "version": "0.1.1",
    "purpose": "Collects text that may run over several lines: a message, a description, notes.",
+   "keywords": [
+    "message",
+    "comment",
+    "notes",
+    "long text",
+    "multiline"
+   ],
    "contract": "contracts/components/TextArea/TextArea.contract.json",
    "source": "packages/react/TextArea/TextArea.tsx",
    "props": {
@@ -3047,6 +3411,11 @@
    "name": "TimePicker",
    "version": "0.1.0",
    "purpose": "Pick a time of day.",
+   "keywords": [
+    "hour",
+    "clock",
+    "appointment"
+   ],
    "contract": "contracts/components/TimePicker/TimePicker.contract.json",
    "source": "packages/react/TimePicker/TimePicker.tsx",
    "props": {
@@ -3128,6 +3497,12 @@
    "name": "Timestamp",
    "version": "0.1.0",
    "purpose": "Says when something happened, in the reader's language.",
+   "keywords": [
+    "relative time",
+    "ago",
+    "when",
+    "updated"
+   ],
    "contract": "contracts/components/Timestamp/Timestamp.contract.json",
    "source": "packages/react/Timestamp/Timestamp.tsx",
    "props": {
@@ -3161,6 +3536,12 @@
    "name": "Toast",
    "version": "0.3.0",
    "purpose": "Give feedback for user actions (saved, failed, warning) without blocking the flow. Alternative to Dialog for non-blocking confirmations.",
+   "keywords": [
+    "saved",
+    "feedback",
+    "notification",
+    "success message"
+   ],
    "contract": "contracts/components/Toast/Toast.contract.json",
    "source": "packages/react/Toast/Toast.tsx",
    "props": {
@@ -3201,6 +3582,12 @@
    "name": "ToggleButton",
    "version": "0.1.0",
    "purpose": "Switches a tool or a view option on and off.",
+   "keywords": [
+    "pressed",
+    "on off",
+    "bold",
+    "tool"
+   ],
    "contract": "contracts/components/ToggleButton/ToggleButton.contract.json",
    "source": "packages/react/ToggleButton/ToggleButton.tsx",
    "props": {
@@ -3245,11 +3632,21 @@
   },
   {
    "name": "Toolbar",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "purpose": "Groups the tools for one thing into a single Tab stop.",
+   "keywords": [
+    "tools",
+    "editor",
+    "actions group"
+   ],
    "contract": "contracts/components/Toolbar/Toolbar.contract.json",
    "source": "packages/react/Toolbar/Toolbar.tsx",
    "props": {
+    "aria-label": {
+     "type": "string",
+     "required": true,
+     "description": "Names the group of tools: 'Text formatting'."
+    },
     "orientation": {
      "type": "enum",
      "values": [
@@ -3273,6 +3670,11 @@
    "name": "Tooltip",
    "version": "0.1.0",
    "purpose": "Shows sighted people the words behind an icon-only control.",
+   "keywords": [
+    "hint",
+    "hover",
+    "icon name"
+   ],
    "contract": "contracts/components/Tooltip/Tooltip.contract.json",
    "source": "packages/react/Tooltip/Tooltip.tsx",
    "props": {
@@ -3307,11 +3709,22 @@
   },
   {
    "name": "Tree",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "purpose": "Shows things inside things: folders, categories, teams.",
+   "keywords": [
+    "folders",
+    "nested",
+    "hierarchy",
+    "files"
+   ],
    "contract": "contracts/components/Tree/Tree.contract.json",
    "source": "packages/react/Tree/Tree.tsx",
    "props": {
+    "aria-label": {
+     "type": "string",
+     "required": true,
+     "description": "Names the tree: 'Files', 'Teams'."
+    },
     "items": {
      "type": "node",
      "description": "{ id, label, icon?, children? }[]"
@@ -3349,6 +3762,10 @@
    "name": "VisuallyHidden",
    "version": "0.1.0",
    "purpose": "Words for screen readers only, where the screen already says it another way.",
+   "keywords": [
+    "screen reader only",
+    "accessible text"
+   ],
    "contract": "contracts/components/VisuallyHidden/VisuallyHidden.contract.json",
    "source": "packages/react/VisuallyHidden/VisuallyHidden.tsx",
    "props": {},

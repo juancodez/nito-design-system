@@ -8,6 +8,7 @@
   ],
   "intent": {
     "purpose": "Asks someone to confirm one action before it happens.",
+    "keywords": ["confirm", "delete", "destructive", "warning", "are you sure"],
     "behaviour": [
       "Focus starts on the cancel button, so Enter never confirms by accident.",
       "A press on the backdrop does nothing. Escape cancels.",
@@ -49,6 +50,7 @@
       }
     ]
   },
+  "composition": {"ownView": ["AlertDialog"]},
   "axes": {
     "variant": {
       "values": [

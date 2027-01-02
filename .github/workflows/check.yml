@@ -1,0 +1,46 @@
+# The gates of AGENTS.md on every pull request. `static` needs no browser and takes a few minutes; `browser` runs one gate per machine.
+name: check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        react: ["18", "19"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - if: matrix.react == '19'
+        run: npm install --no-save --no-package-lock @types/react@19 @types/react-dom@19
+      - run: npm run typecheck
+      - if: matrix.react == '18'
+        run: npm run check:static
+
+  browser:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        gate: [a11y, contrast, "contrast:reduced", layout, behavior]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run build-storybook
+      - run: |
+          npx --yes http-server@14 apps/storybook/storybook-static -p 6006 --silent &
+          timeout 60 sh -c 'until curl -sf localhost:6006/index.json > /dev/null; do sleep 1; done'
+          npm run check:${{ matrix.gate }}

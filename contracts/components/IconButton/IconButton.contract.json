@@ -8,6 +8,7 @@
 
   "intent": {
     "purpose": "Runs an action represented by a single icon, with no visible text label. The icon IS the control; aria-label is the only accessible name.",
+    "keywords": ["icon action", "close", "more", "toolbar button"],
     "behaviour": [
       "Fires onPress on click + Enter + Space (native button).",
       "Enforces aria-label at the TypeScript type level — the prop is required, not optional.",

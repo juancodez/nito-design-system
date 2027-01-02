@@ -7,6 +7,7 @@
 
   "intent": {
     "purpose": "Render tabular data with consistent spacing, metallic rim, zebra-on-hover, and basic a11y (native <table>, <th scope>, caption).",
+    "keywords": ["data", "rows", "columns", "list of records", "grid", "dashboard", "report"],
     "behaviour": [
       "Pass `columns` array describing each column (key, header, cell renderer, align, width).",
       "Pass `rows` + `rowKey` for keyed rendering.",
@@ -38,8 +39,8 @@
     "size": { "values": ["s", "m", "l"], "default": "m" }
   },
   "props": {
-    "columns":      { "type": "node", "description": "Array<{key, header, cell, align?, width?}>" },
-    "rows":         { "type": "node", "description": "Array<T>" },
+    "columns":      { "type": "array", "description": "Array<{key, header, cell, align?, width?}>" },
+    "rows":         { "type": "array", "description": "Array<T>" },
     "rowKey":       { "type": "function", "description": "(row, index) => string | number" },
     "caption":      { "description": "Visible title of the table.", "type": "node" },
     "stickyHeader": { "description": "The header stays while the rows scroll.", "type": "boolean", "default": false },

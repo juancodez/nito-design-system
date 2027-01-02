@@ -10,6 +10,7 @@
   ],
   "intent": {
     "purpose": "Pick one option from a long list by typing part of its name.",
+    "keywords": ["autocomplete", "search options", "type ahead", "choose one", "long list"],
     "behaviour": [
       "Typing filters, ignoring case and accents. The first match is highlighted.",
       "Leaving the field restores the chosen option. Emptying it clears the choice.",
@@ -51,6 +52,7 @@
       }
     ]
   },
+  "composition": {"needsName": true},
   "axes": {
     "size": {
       "values": [

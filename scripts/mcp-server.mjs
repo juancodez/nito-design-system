@@ -3,6 +3,7 @@
  *  Configured in .mcp.json. Checked by scripts/mcp-check.mjs. */
 import { readFileSync } from "node:fs";
 import { createInterface } from "node:readline";
+import { checkScreen } from "../packages/screen/check.mjs";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const manifest = () => JSON.parse(read(".ai/maps/components.json"));
@@ -17,7 +18,10 @@ const tools = {
       const { components, otherNames } = manifest();
       const alias = Object.entries(otherNames.components).find(([name]) => same(name, query.trim()))?.[1];
       const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-      const hits = components.filter((c) => c.name === alias || words.every((w) => `${c.name} ${c.purpose}`.toLowerCase().includes(w)));
+      const has = (c) => (w) => `${c.name} ${c.purpose} ${c.keywords.join(" ")}`.toLowerCase().includes(w);
+      let hits = components.filter((c) => c.name === alias || words.every(has(c)));
+      // "monthly revenue metric": no component knows every word, one knows the last.
+      if (!hits.length) hits = components.filter((c) => words.some((w) => w.length > 3 && has(c)(w)));
       if (!hits.length) return `Nothing matches "${query}". Call this without a query to see all ${components.length}. If none fits, say so. Do not build a look-alike.`;
       return hits.map((c) => `${c.name}: ${c.purpose}${c.useInstead.length ? ` Not for: ${c.useInstead.map((u) => `${u.case} (${u.useInstead})`).join("; ")}.` : ""}`).join("\n");
     },
@@ -41,6 +45,17 @@ const tools = {
     run: ({ query }) => {
       const found = [...new Set(read("tokens/variables.css").match(/--nito-[a-z0-9-]+: [^;]+;/g))].filter((l) => l.split(":")[0].includes(query.toLowerCase()));
       return found.join("\n") || `No token contains "${query}".`;
+    },
+  },
+  check_screen: {
+    description: "Checks a screen written as JSON against every contract, before it is shown: { screen, root: { type, props, children, on, bind, filter } }. Returns each problem with a fix. Repeat until it says it passes.",
+    properties: { screen: text },
+    required: ["screen"],
+    run: ({ screen }) => {
+      let spec;
+      try { spec = JSON.parse(screen); } catch (e) { throw new Error(`Not JSON: ${e.message}`); }
+      const problems = checkScreen(spec, JSON.parse(read("packages/screen/rules.json")));
+      return problems.map((p) => `${p.at}: ${p.what}. Fix: ${p.fix}.`).join("\n") || "Passes every rule. Data and actions are checked by the product that shows it.";
     },
   },
 };

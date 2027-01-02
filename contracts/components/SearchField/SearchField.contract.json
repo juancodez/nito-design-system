@@ -5,6 +5,7 @@
   "tier": 2,
   "intent": {
     "purpose": "Searches or narrows down a list by text.",
+    "keywords": ["search", "find", "filter", "query"],
     "behaviour": [
       "Has a clear button while it holds text. Clearing keeps the cursor in the field.",
       "Escape clears it."
@@ -39,6 +40,7 @@
       }
     ]
   },
+  "composition": {"needsName": true},
   "axes": {
     "size": {
       "values": [

@@ -6,6 +6,7 @@
   "_doc": "ADR 011 places it with the composites. Uses the strong plate because it holds arbitrary text (ADR 013).",
   "intent": {
     "purpose": "Groups the content and actions of one thing, so several things can sit side by side and still be told apart.",
+    "keywords": ["tile", "panel", "container", "box", "surface"],
     "behaviour": [
       "Glass surface with a still chrome rim. It does not drift: a grid of moving cards would be noise.",
       "With href, the title is a link and the whole card is clickable. Screen readers hear one link, not a card-sized blob.",
@@ -48,6 +49,7 @@
       }
     ]
   },
+  "composition": {"notInside": ["Card"]},
   "axes": {},
   "props": {
     "title": {

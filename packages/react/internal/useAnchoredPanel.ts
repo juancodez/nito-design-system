@@ -10,8 +10,8 @@ const GUTTER = 16;
  * does not fit below, and moves sideways just enough to stay on screen.
  */
 export function useAnchoredPanel(
-  rootRef: RefObject<HTMLElement>,
-  panelRef: RefObject<HTMLElement>,
+  rootRef: RefObject<HTMLElement | null>,
+  panelRef: RefObject<HTMLElement | null>,
   open: boolean,
   close: () => void,
 ): "top" | "bottom" {

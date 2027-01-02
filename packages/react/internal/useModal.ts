@@ -8,7 +8,7 @@ const openPanels: HTMLElement[] = [];
 
 /** Shared by Dialog and Drawer: focus trap, scroll lock, Escape, and focus back to the opener.
  *  A close button marked data-dialog-close gets focus only when there is nothing else. */
-export function useModal(panelRef: RefObject<HTMLElement>, open: boolean, close: () => void, closeOnEscape = true) {
+export function useModal(panelRef: RefObject<HTMLElement | null>, open: boolean, close: () => void, closeOnEscape = true) {
   // Latest props, read by the effect below without re-running it. Re-running on every parent
   // render would restore and re-steal focus on each keystroke in a controlled field.
   const latest = useRef({ closeOnEscape, close });

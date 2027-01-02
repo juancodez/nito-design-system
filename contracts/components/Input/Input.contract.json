@@ -8,6 +8,7 @@
 
   "intent": {
     "purpose": "A single-line text entry control. The one control for free-form short text — email, name, search terms, URLs, numbers. The form building-block every consumer needs on day one.",
+    "keywords": ["text", "email", "form control", "single line"],
     "behaviour": [
       "Accepts text input via the native HTML <input> element — keyboard, paste, autofill, IME composition all work free.",
       "Fires onChange on every keystroke; parent controls value (React controlled pattern) or Input holds its own (uncontrolled via defaultValue).",
@@ -71,6 +72,7 @@
     ]
   },
 
+  "composition": {"needsName": true},
   "axes": {
     "size": {
       "values": ["s", "m", "l"],
